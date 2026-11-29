@@ -1286,7 +1286,7 @@ body .say .lb{font-size:13px;font-weight:800;color:var(--sub);display:block;marg
 .ubox .ut{font-size:17px;font-weight:800;line-height:1.4}.us{font-size:13px;color:var(--sub);line-height:1.55}
 .um{height:7px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.um .uf{height:100%;border-radius:4px;background:var(--tx3)}
 body .ubox.lv{border-left-color:var(--lv);background:color-mix(in srgb,var(--lv) 12%,transparent)}.ubox.lv .uf{background:var(--lv)}.ubox.g .uf{background:var(--good)}.ubox.b .uf{background:var(--bad)}.ubox.w .uf{background:var(--acc)}
-.pill.n{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
+.pill.lvp{background:color-mix(in srgb,var(--lv) 16%,transparent);border:1px solid var(--lv);color:var(--tx);font-weight:700}.pill.n{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
 .fg{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0}.fg .fk{font-size:13px;color:var(--tx3)}.fg .fv{font-size:15px;color:var(--tx);line-height:1.55}
 .stw{position:relative;margin:10px 0 6px;padding-left:34px}.stw:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .stp{position:relative;margin-bottom:10px}.stp .sn{position:absolute;left:-34px;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--bg2);color:var(--tx);border:2px solid var(--card)}.stp .sn.r{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
@@ -1709,7 +1709,18 @@ function riskPct(bap, badHouse, heavyN, grp) {
   return { pct: grp === "good" ? raw / 2 : raw, parts: { ดาว: bap ? 25 : 0, ภพ: badHouse ? 25 : 0, ชน: chonW, ฐาน: base }, half: grp === "good" };
 }
 const CHON_BAND = p => (p >= 100 ? "เสีย · ระวังให้มาก" : p >= 75 ? "เสีย · ระวัง" : p >= 50 ? "เสียค่อนข้างมาก" : p >= 25 ? "ต้องต่อสู้ ผ่านได้แต่เหนื่อย" : "เสียเล็กน้อย");
-function verdictOf(n, h, key, sc) {
+// รอบ ๑๒๔: ผลรวมตัวเลขเดียว ๐–๑๐๐ (ฝั่งดี) ให้ป้าย สี แถบ และตัวเลขมุมขวาไปทางเดียวกัน
+// ป้ายกำหนด "ช่วง" · กำลังเลขกำหนด "ตำแหน่งในช่วง" (เรือนเสีย: กำลังมาก = ร้ายชัด จึงกลับเป็น ๑๐๐ − กำลัง) · ชนเสีย: ช่วง = (๑๐๐ − ความเสี่ยง − ๑๕) ถึง (๑๐๐ − ความเสี่ยง)
+const V_BAND = { "ดีมาก": [85, 100], "ดี": [70, 84], "เสมอตัว ค่อนดี": [60, 69], "เสมอตัว": [50, 59], "เป็นกลาง": [45, 55], "เสมอตัว (ฐานดีช่วยให้เบา)": [45, 55], "เสมอตัว ค่อนเสียเล็กน้อย (รบกวน เหนื่อย)": [38, 48], "ค่อนเสีย": [25, 40] };
+const vBand = v => v.tier === "chon" ? [Math.max(0, 100 - v.pct - 15), 100 - v.pct] : (V_BAND[v.label] || [40, 60]);
+const vFin = (v, score, tone) => { const [lo, hi] = vBand(v), x = Math.max(0, Math.min(100, tone <= -1 ? 100 - score : score)); return Math.round(lo + (hi - lo) * x / 100); };
+function verdictOf(n, h, key, sc) { const v = verdictOf0(n, h, key, sc); v.band = vBand(v); v.fin = vFin(v, sc.score, houseTone(h, key)); v.str = sc.score; return v; }
+const vPill = v => `<span class="pill lvp" style="--lv:${lvColor(v.fin)}">ผลรวม ${TH(v.fin)}</span>`;
+function verdictBox(v, sum1) {
+  return `<div class="ubox lv" style="--lv:${lvColor(v.fin)}"><div class="ut">${esc(v.label)}</div>${sum1 ? `<div class="us">${esc(sum1)}</div>` : ""}<div class="um"><div class="uf" style="width:${Math.max(3, v.fin)}%"></div></div><div class="us">ผลรวม ${TH(v.fin)} จาก ๑๐๐${v.tier === "chon" ? ` · ความเสี่ยงฝั่งเสีย ${TH(v.pct)}%` : ""} · กำลังเลข ${TH(v.str)}</div></div>`;
+}
+const vSum1 = v => v.tier === "chon" ? (v.rule || "").split(" · ")[0] : (v.rule || v.why.filter(t => !/^เรือน/.test(t))[0] || "");
+function verdictOf0(n, h, key, sc) {
   const tone = houseTone(h, key), cn = sc.cn, grp = sc.sup ? sc.grp : "mid", hv = cn.heavy.length, gd = cn.good.length;
   const gTh = ["ไม่ดี", "ปานกลาง", "ดี"][["bad", "mid", "good"].indexOf(grp)];
   const sm = (x, k) => `${x} (${shortMean(x, k || "day")})`;
@@ -1804,7 +1815,7 @@ const ROWTH = { day: "ฐาน ๑ วัน", month: "ฐาน ๒ เดื�
 // กล่องอ่านในหน้า (แตะเลข ๑–๗ ที่ช่องไหนก็ได้)
 function numPane(ch, n) {
   const L = linksOf(n, ch.rows, ch.B), sup = supNatal(n, ch.rows), sc = houseScore(n, L[0].k, ch);
-  const rows = L.map(x => `<div class="pr"><b>${esc(x.h)}</b> <span class="pk">${esc(is89(x.k) ? B89TH[x.k] : ROWTH[x.k])}</span> ${scPill(houseScore(n, x.k, ch), x.h, x.k)}
+  const rows = L.map(x => `<div class="pr"><b>${esc(x.h)}</b> <span class="pk">${esc(is89(x.k) ? B89TH[x.k] : ROWTH[x.k])}</span> ${vPill(verdictOf(n, x.h, x.k, houseScore(n, x.k, ch)))}
 <div class="pm">${esc(meanOf(x.h, x.k) || "")}</div></div>`).join("");
   return `<div class="ph"><b>เลข ${TH(n)} ${esc(P[n].n)}</b><span class="tag">${isSup(n) ? "ศุภเคราะห์" : "บาปเคราะห์"}</span></div>
 <div class="pl">ตั้งอยู่ ${TH(L.length)} ที่ · ฐานรองรับ ${sup ? `${TH(sup.sum)} ${esc(sumName(sup.sum))} (${esc(GRP_TH[["bad", "mid", "good"].indexOf(sc.grp)])})` : "ไม่มี (ไม่พบเลขนี้ในแถวปี)"}</div>
@@ -1876,9 +1887,10 @@ function cellPane(ch, k, c) {
   const R = ch.rows, B = ch.B, n = R[k][c], house = HSX(ch)[k][c], ki = ROW3.indexOf(k), hk = CHING_PAIR[k], m = B[hk][c], self = m === n;
   const Ln = linksOf(n, R, B), Lm = self ? [] : linksOf(m, R, B), sup = supNatal(n, R), sc = houseScore(n, k, ch), cn = sc.cn;
   const G = chingGroups(Ln, Lm), bad = houseTone(house, k) < 0, [vw] = bad ? BADV(sc.score) : [sc.word];
-  const x89 = echo89(Ln);
+  const x89 = echo89(Ln), vd = verdictOf(n, house, k, sc);
   const h = `<div class="ph"><b>${TH(n)} ${esc(P[n].n)}</b><span class="tag">${isSup(n) ? "ศุภเคราะห์" : "บาปเคราะห์"}</span><span class="pk">เรือน${esc(house)} · ฐาน ${TH(ki + 1)} หลัก ${TH(c + 1)}</span></div>
-<div class="lad"><span>ฐานรองรับ <b>${sup ? `${TH(sup.sum)} ${esc(sumName(sup.sum))}` : "–"}</b> <i class="${sup ? { good: "g", mid: "m", bad: "b" }[sup.grp] : ""}">${sup ? GRP_TH[["bad", "mid", "good"].indexOf(sup.grp)] : ""}</i></span><span class="ar">→</span>${cn.bad ? `<span class="b">ชนเสีย ${esc(cn.heavy.join(" "))}</span>` : `<span class="g">ไม่ชนเสีย</span>`}<span class="ar">→</span>${scPill(sc, house, k)}</div>
+${verdictBox(vd, vSum1(vd))}
+<div class="lad"><span>ฐานรองรับ <b>${sup ? `${TH(sup.sum)} ${esc(sumName(sup.sum))}` : "–"}</b> <i class="${sup ? { good: "g", mid: "m", bad: "b" }[sup.grp] : ""}">${sup ? GRP_TH[["bad", "mid", "good"].indexOf(sup.grp)] : ""}</i></span><span class="ar">→</span>${cn.bad ? `<span class="b">ชนเสีย ${esc(cn.heavy.join(" "))}</span>` : `<span class="g">ไม่ชนเสีย</span>`}<span class="ar">→</span>${vPill(vd)}</div>
 <div class="pk">เลข ${TH(n)} ตั้งอยู่ ${TH(Ln.length)} ที่ (เขียว = เรือนดี · แดง = เรือนเสีย)</div>${bar5(Ln)}
 ${x89.length ? `<div class="pl">ฐาน ๘ ๙ ย้ำเรื่อง: ${esc(x89.join(" · "))} ✎</div>` : ""}
 <div class="scope"><div class="sh">◯ ขอบเขต · ${self ? "เลขคู่คือตัวเอง" : `เลขคู่ ${TH(m)} ${esc(P[m].n)}`} <span class="pk">(จับคู่ ฐาน ${TH(ki + 1)} ↔ ${TH(ki + 5)} หลักเดียวกัน)</span></div>
@@ -1893,6 +1905,7 @@ ${chingSay({ lead: "พื้นดวง · ", house, verdict: `${vw} (${TH(sc.
 function cell89Pane(ch, k, c) {
   const R = ch.rows, B = ch.B, n = B[k][c], house = (k === "b8" ? H8 : H9)[c], Ln = linksOf(n, R, B), cn = chonOf(n, R, B, k), sup = supNatal(n, R), x89 = echo89(Ln);
   const h = `<div class="ph"><b>${TH(n)} ${esc(P[n].n)}</b><span class="tag">${isSup(n) ? "ศุภเคราะห์" : "บาปเคราะห์"}</span><span class="pk">เรือน${esc(house)} · ${B89TH[k]} หลัก ${TH(c + 1)}</span></div>
+${(vd => verdictBox(vd, vSum1(vd)))(verdictOf(n, house, k, houseScore(n, k, ch)))}
 <div class="pl">${esc(house)}: ${esc(meanOf(house, k))}</div>
 <div class="pk">เลข ${TH(n)} ตั้งอยู่ ${TH(Ln.length)} ที่</div>${bar5(Ln)}
 ${x89.length ? `<div class="pl">ย้ำเรื่อง: ${esc(x89.join(" · "))} ✎</div>` : ""}
@@ -2066,22 +2079,16 @@ function houseBlock(x, first, tag) {
   const v = x.verdict, w = x.view;
   const relH = x.rel.length ? `<div class="hl rl">${relLines(x.rel)}</div>` : "";
   if (!w) return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)} ${TH(x.n)} ${esc(P[x.n].n)}</span>${scPill(x.sc, x.h, x.key)}</div><div class="hl">${x.lines.map(esc).join("<br>")}</div>${relH}</div>`;
-  // รอบ ๑๒๑–๑๒๒: สีของการ์ดมีสัญญาณเดียวคือ "ผลรวม" (เขียว ดี · เหลือง กลาง/ต้องสู้ · แดง เสีย) · คะแนนกำลังเลขเป็นป้ายสีกลาง ไม่ใช้สีดี/ร้าย
-  const tone = v.tier === "chon" ? "lv" : /^ค่อนเสีย|^เสีย/.test(v.label) ? "b" : /^ดี|ค่อนดี/.test(v.label) ? "g" : "w";
-  // ชนเสีย: แถบแสดง "ฝั่งดี" = ๑๐๐ − ความเสี่ยงฝั่งเสีย · ยิ่งน้อยสียิ่งไล่จากเขียว → เหลือง → แดงต่อเนื่อง
-  const gd = v.tier === "chon" ? Math.max(0, Math.min(100, 100 - v.pct)) : null;
-  const lvCol = gd === null ? "" : lvColor(gd);
+  // รอบ ๑๒๔: ตัวเลขมุมขวา แถบ และสีกรอบ = ผลรวมตัวเดียวกัน (vFin) · กำลังเลขอยู่ในตารางข้อเท็จจริง
   const bad = houseTone(x.h, x.key) < 0, pw = bad ? BADV(x.sc.score)[0] : x.sc.word;
-  const sum1 = v.tier === "chon" ? (v.rule || "").split(" · ")[0] : (v.rule || v.why.filter(t => !/^เรือน/.test(t))[0] || "");
-  const meter = v.tier === "chon" ? `<div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ฝั่งดี ${TH(Math.round(gd))} จาก ๑๐๐ · ความเสี่ยงฝั่งเสีย ${TH(v.pct)}%</div>` : "";
   const row = (k, t) => t ? `<span class="fk">${esc(k)}</span><span class="fv">${t}</span>` : "";
   const grid = [row("เลข", esc(w.num.replace(/^เลข /, ""))), row("กำลังของเลข", `${TH(x.sc.score)} · ${esc(pw)} <span class="us">(วัดแรงของเลขที่ตั้งเรือน ไม่ใช่ดีหรือร้าย)</span>`),
     w.baseB ? row("ฐานรองรับ", `<b>${esc(w.baseB)}</b> · กลุ่ม${esc(w.baseG)}${w.baseW ? ` · ${esc(w.baseW)}` : ""}`) : row("ฐานรองรับ", esc(w.base)),
     row("ชนเสีย/ดี", esc(w.chon)), row("เลขเดียวกันอยู่", esc((w.where || "").replace(/^เลขเดียวกันไปอยู่ /, "")))].join("");
   const texts = [w.star ? `<div class="hl"><b>ดาว ${esc(w.starH)}</b> — ${esc(w.starT)}</div>` : "", w.pair ? `<div class="hl">${esc(w.pair)}</div>` : "", w.sp ? `<div class="hl"><b>${esc(w.spN)}</b> — ${esc(w.spT)}</div>` : ""].join("");
-  const why = v.why.concat(v.rule ? [v.rule] : []).map((t, i) => `${["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][i] || "•"} ${esc(t)}`);
-  return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)}${tag ? ` <small>${esc(tag)}</small>` : ""} ${TH(x.n)} ${esc(P[x.n].n)}</span><span class="pill n">กำลัง ${TH(x.sc.score)}</span></div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
-<div class="ubox ${tone}"${lvCol ? ` style="--lv:${lvCol}"` : ""}><div class="ut">${esc(v.label)}</div>${sum1 ? `<div class="us">${esc(sum1)}</div>` : ""}${meter}</div>
+  const why = v.why.concat(v.rule ? [v.rule] : [], [`ผลรวม: ป้าย «${v.label}» อยู่ช่วง ${TH(v.band[0])}–${TH(v.band[1])} · กำลังเลข ${TH(v.str)}${bad ? " (เรือนเสีย กำลังมาก = ร้ายชัด จึงนับกลับ)" : ""} → ${TH(v.fin)}`]).map((t, i) => `${["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][i] || "•"} ${esc(t)}`);
+  return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)}${tag ? ` <small>${esc(tag)}</small>` : ""} ${TH(x.n)} ${esc(P[x.n].n)}</span>${vPill(v)}</div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
+${verdictBox(v, vSum1(v))}
 <div class="fg">${grid}</div>${texts}
 <details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (${TH(why.length)} ข้อ)</summary><div class="hl">${why.join("<br>")}</div></details>${relH}</div>`;
 }
@@ -2089,7 +2096,7 @@ function houseBlock(x, first, tag) {
 function selfEcho(sf, x, tag) {
   const m = [[sf.atta, "อัตตะ แถววัน"], [sf.tanu, "ตนุ แถวเดือน"]].find(([y]) => y && y.n === x.n);
   if (!m) return houseBlock(x, false, tag);
-  return `<div class="hr"><div class="hn2"><span class="nm">${esc(x.h)} <small>${esc(tag)}</small> ${TH(x.n)} ${esc(P[x.n].n)}</span>${scPill(x.sc, x.h, x.key)}</div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
+  return `<div class="hr"><div class="hn2"><span class="nm">${esc(x.h)} <small>${esc(tag)}</small> ${TH(x.n)} ${esc(P[x.n].n)}</span>${vPill(x.verdict)}</div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
 <div class="hl">เลข ${TH(x.n)} ตัวเดียวกับ${esc(m[1])} · ฐานรองรับ คำดาวบนฐาน และคำฐาน เหมือนด้านบน (ฐาน ๘ ๙ ใช้ฐานรองรับของเลขตัวเดียวกันในแถวปี)</div></div>`;
 }
 // ฐานกำลังพระเคราะห์ของเจ้าชะตา "อยู่หน้า" = ฐานบวกของหลักแรก (อัตตะ–ตนุ–มรณะ) · กลาง = ปิตา–พันธุ–ลาภะ · ท้าย = มัชฌิมา–ปัตนิ–ทาสี
@@ -2154,7 +2161,7 @@ function selfCard(ch, rd) {
     const grpTag = isBap(p.n) ? `<span class="b" style="font-size:11.5px">บาปเคราะห์</span>` : `<span class="g" style="font-size:11.5px">สมปเคราะห์</span>`;
     const s8 = s8Pak(p.keyT, p.n);
     const s8Fold = s8 ? `<details class="s9" style="margin-top:4px"><summary>เทียบถ้อยคำเดิม ตำรารองเล่ม ๘</summary>${s8}</details>` : "";
-    return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${scPill(p.sc, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day")}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
+    return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${vPill(verdictOf(p.n, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day", p.sc))}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
 <div class="hl">${esc(p.t)}</div>${s8Fold}${p.rel.length ? pakRelH(p.lab, p.rel) : ""}</div>`;
   };
   return `<div class="card"><h2>ตัวเจ้าชะตา <span>อัตตะ ตนุ อาตมา · ปาก ใจ ที่นั่ง</span></h2>
@@ -2714,9 +2721,12 @@ function topicDetail(ch, s) {
     ["ต้องระวัง", tpFacH(f.negX, "ไม่มีจุดที่ชัดเจน"), "b"],
     ["มักเกี่ยวกับ", relList.length ? esc(relList.join(" · ")) : "ดูจากเกณฑ์ในการ์ดด้านล่าง"]
   ];
-  const ans = `<div class="ans ${lv > 0 ? "good" : lv < 0 ? "bad" : ""}"><div class="aw"><b>${mkW(s.word)}</b><span class="bdg">${TH(s.score)} / ๑๐๐</span></div>${mechLine(ch, s)}${scoringHTML(s.secondary)}${["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"].includes(s.tp.k) ? `<div class="kv sub">คะแนนไม่ใช่การวินิจฉัย การประเมินโอกาสเจ็บป่วย หรือคำแนะนำทางการแพทย์</div>` : ""}${tc ? `<div class="kv sub" style="font-size:12px">เรื่องนี้ดูจากเรือนเสีย: ผลดี = เรื่องร้ายเบาบาง คลี่คลาย · ผลร้าย = เรื่องร้ายสำแดงชัด</div>` : ""}
-<div class="kbx">${boxes.map(([l, t, c]) => `<div class="kb${c ? " " + c : ""}"><span>${l}</span><p>${t}</p></div>`).join("")}</div>
-${starRow(ch, s, tc)}${s.tp.k === "ความรัก คู่ครอง" ? patniRow(ch) + satRowH(ch) : ""}</div>`;
+  // รอบ ๑๒๔: หน้าเรื่องพื้นดวงแบบเดียวกับการ์ดเรือนและจรเจาะเรื่อง — กรอบผลรวม (แถบไล่สี) → ตารางข้อเท็จจริง → ส่งผลให้ → พับ "เหตุผลที่ได้ผลรวมนี้"
+  const row = (k, v) => v ? `<span class="fk">${esc(k)}</span><span class="fv">${v}</span>` : "";
+  const grid = [row("เรื่องนี้ดู", relList.length ? esc(relList.join(" · ")) : "ดูจากเกณฑ์ในการ์ดด้านล่าง"), row("ตัวช่วย", tpFacH(f.posX, "ไม่มีจุดเด่นชัดเจน")), row("ต้องระวัง", tpFacH(f.negX, "ไม่มีจุดที่ชัดเจน"))].join("");
+  const ans = `<div class="tans"><div class="ubox lv" style="--lv:${lvColor(s.score)}"><div class="ut">เรื่อง${esc(s.tp.k)} ${mkW(s.word)}</div>${mechLine(ch, s)}<div class="um"><div class="uf" style="width:${Math.max(3, s.score)}%"></div></div><div class="us">ผลรวม ${TH(s.score)} จาก ๑๐๐</div>${scoringHTML(s.secondary)}</div>${["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"].includes(s.tp.k) ? `<div class="kv sub">คะแนนไม่ใช่การวินิจฉัย การประเมินโอกาสเจ็บป่วย หรือคำแนะนำทางการแพทย์</div>` : ""}${tc ? `<div class="kv sub">เรื่องนี้ดูจากเรือนเสีย: ผลดี = เรื่องร้ายเบาบาง คลี่คลาย · ผลร้าย = เรื่องร้ายสำแดงชัด</div>` : ""}
+<div class="fg">${grid}</div>${starRow(ch, s, tc)}${s.tp.k === "ความรัก คู่ครอง" ? patniRow(ch) + satRowH(ch) : ""}
+<div class="hl"><b>ส่งผลให้</b> ${esc(s.txt)}</div></div>`;
   let bec = "";
   if (s.seerV) {
     bec = `<div class="s7c"><div class="s7h"><b>เกณฑ์ดวงชะตาหมอดู ๖ ข้อ</b>${tgH(sg1(lv))}<span>${esc(s.seerV.n)}</span></div>${s.parts.filter(p => p.d).map(p => `<div class="s7"><span>${p.d > 0 ? "เข้าเกณฑ์" : "ปรับ"}</span><p>${tgH(sg1(p.d))} ${esc(p.why)} <span class="sub">(${sgn(p.d)})</span></p></div>`).join("") || `<div class="s7"><span>ผล</span><p>ไม่เข้าเกณฑ์ข้อใด</p></div>`}</div>`;
@@ -2735,7 +2745,7 @@ ${c.items.map((x, i) => `<div class="s7"><span>${SLOT_N[i]} ${esc(TP_ROW[x.k])} 
 ${s.cells.filter(c => c.sc).map(c => `<br><b>${esc(c.h)}${is89(c.k) ? ` ${B89TH[c.k]}` : ""} เลข ${TH(c.n)}</b>: ${c.sc.parts.map(p => `${p.d ? sgn(p.d) + " " : ""}${esc(p.why)}`).join(" · ")} = ${TH(c.sc.score)}`).join("")}
 ${s.tp.off ? `<br>หมายเหตุ: ${esc(s.tp.off)}` : ""}</div></details>`;
   const go = HLREG ? `<a class="tgo" data-go="c">🔍 ดูบนผัง ›</a>` : "";
-  return `${ans}<details class="tbk"><summary>📜 ดูตามตำรา › <small class="sub">เพราะ ①–⑦ · กฎ · คะแนน</small></summary><div class="bec"><div class="bh">เพราะ</div>${bec}${ru}</div>${mech}</details>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒
+  return `${ans}<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · กฎ · คะแนน)</summary><div class="bec"><div class="bh">เพราะ</div>${bec}${ru}</div>${mech}</details>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒
 }
 const TP_CATS = [
   { id: "love",   lab: "💞 ความรัก",   ks: ["ความรัก คู่ครอง", "หุ้นส่วน คู่สัญญา"] },
@@ -6381,6 +6391,15 @@ function r43Check() {
   { const ch = chartOf(7, 3, 5), hs = natalRead(ch).all.map(x => houseBlock(x, false));
     T(hs.length === 35 && hs.every(h => h.includes('class="ubox ') && h.includes('class="fg"') && (h.match(/<details/g) || []).length === 1 && h.includes("เหตุผลที่ได้ผลรวมนี้") && h.indexOf('class="ubox ') < h.indexOf('class="fg"')), "R121 การ์ดเรือน ๓๕ ภพ: ผลรวมขึ้นก่อนตารางข้อเท็จจริง · พับเฉพาะเหตุผลที่ได้ผลรวม ข้อความตำราแสดงต่อเนื่อง");
   }
+  { let n = 0, bad = 0, mono = true; const seen = {};
+    for (let d = 1; d <= 7; d++) for (let mo = 1; mo <= 12; mo++) for (let y = 1; y <= 12; y += 3) { const c = chartOf(d, mo, y); natalRead(c).all.forEach(x => { const v = x.verdict; n++;
+      if (!(v.fin >= v.band[0] && v.fin <= v.band[1]) || houseBlock(x, false).indexOf(`ผลรวม ${TH(v.fin)}</span>`) < 0 || houseBlock(x, false).indexOf(`ผลรวม ${TH(v.fin)} จาก ๑๐๐`) < 0) bad++;
+      const kk = v.label + "|" + (houseTone(x.h, x.key) <= -1) + "|" + (v.pct || 0); (seen[kk] = seen[kk] || []).push([houseTone(x.h, x.key) <= -1 ? -x.sc.score : x.sc.score, v.fin]); }); }
+    Object.values(seen).forEach(L => L.forEach(([a, f]) => L.forEach(([b, g]) => { if (a < b && f > g) mono = false; })));
+    T(n > 0 && bad === 0 && mono, `R124 ผลรวมตัวเดียว: ตัวเลขมุมขวา = แถบ = อยู่ในช่วงของป้าย · ป้ายเดียวกันกำลังมากกว่าไม่ได้ผลรวมสวนทาง ครบ ${TH(n)} เรือน`);
+    const v1 = { tier: "chon", pct: 25, label: "มีอุปสรรค · ผลออกดี" };
+    T(vFin(v1, 82, 1) === 72 && vFin(v1, 100, 1) === 75 && vFin(v1, 0, 1) === 60 && vFin({ tier: "plain", label: "ค่อนเสีย" }, 90, -1) < vFin({ tier: "plain", label: "ค่อนเสีย" }, 30, -1), "R124 ปรับเทียบ: ชนเสีย ๒๕% กำลัง ๘๒ → ๗๒ (ช่วง ๖๐–๗๕) · เรือนเสียกำลังมากได้ผลรวมต่ำกว่า");
+  }
   T(relText("กัมมะ", "อัตตะ") === "มักชอบดำเนินกิจการของตนเอง ไม่ชอบพึ่งพาอาศัยผู้ใด", "R4 คู่เรือนอัตตะ-กัมมะอยู่ในตารางคู่เรือน (S4-HP1-010)");
   T(relText("ปัตนิ", "ทาสา") === "เจ้าชะตาจะได้คู่ที่ต่ำกว่าตนหรือจะได้คู่ที่ อยู่ในเครื่องแบบหรือทำราชการ" && relText("ทาสี", "ปัตนิ") === relText("ปัตนิ", "ทาสา"), "R82 คู่เรือนปัตนิ–ทาสา/ทาสี ครบท้ายประโยค (KB M1-HP-119 น.๒๕)");
   { const c82 = natalChart({ iso: "2000-01-01", time: null, name: "x", sex: "f" }), h82 = numHTML(c82, 3), sec82 = (h82.split('เรือนที่เลขนี้โยงถึงกัน</h2><div class="hl">')[1] || "").split("</div>")[0].split("<br>");
@@ -7735,13 +7754,14 @@ function twCheck() {
   T(nt === 224 && nf > 300, `ตัวช่วย/ต้องระวังของ ๘ ดวง × ๒๘ เรื่อง (${TH(nt)} เรื่อง · ${TH(nf)} ช่อง · ชนิด ${Object.keys(kinds).map(k => `${k} ${TH(kinds[k])}`).join(" ")})`);
   T(!unk.length && !same.length, `ทุกช่องมีภาษาคนต่างจากคำตำรา (ไม่รู้จัก ${TH(unk.length)} · ซ้ำคำเดิม ${TH(same.length)}${unk.length ? " · " + unk.slice(0, 2).join(" | ") : ""})`);
   const c = natalChart({ iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }), M = mpBuild(c);
-  const tk = Object.keys(M.nodes).filter(k => /<div class="ans /.test(M.nodes[k].html));
+  const tk = Object.keys(M.nodes).filter(k => /<div class="tans">/.test(M.nodes[k].html));
   const pg = k => mpRender(M, { r: "p", k, y: 0 }, M.nodes[k].tab);
-  const kid = k => Object.keys(M.nodes).find(x => M.nodes[x].parent === k && /ดูตามตำรา/.test(M.nodes[x].sum));
+
   T(tk.length >= 28, `หน้าเรื่องที่มีกล่องคำตอบ ${TH(tk.length)} หน้า`);
-  T(tk.every(k => !/class="s7c/.test(M.nodes[k].html) && /ดูตามตำรา/.test(pg(k))), "ชั้น ๑ ไม่มีการ์ด ①–⑦ · มีแถว \"📜 ดูตามตำรา ›\" ทุกหน้าเรื่อง");
-  T(tk.every(k => { const x = kid(k); return x && /<div class="bh">เพราะ<\/div>/.test(M.nodes[x].html) && /กลไกและคะแนน/.test(pg(x)); }), "ชั้น ๒ (หน้าย่อย) มี เพราะ ①–⑦ กฎ และกลไกและคะแนน ครบทุกเรื่อง");
-  T(tk.every(k => /<div class="kb g"><span>ตัวช่วย<\/span><p>(ไม่มี|(?!\()[^<]+ <span class="sub">\()/.test(M.nodes[k].html)), "ช่องตัวช่วยขึ้นต้นด้วยภาษาคน แล้ววงเล็บคำตำรา");
+  T(tk.every(k => { const h = M.nodes[k].html, u = h.indexOf('class="ubox lv"'), g = h.indexOf('class="fg"'), r = h.indexOf("<b>ส่งผลให้</b>"), w = h.indexOf('<details class="why">');
+    return u >= 0 && u < g && g < r && r < w && !/class="kbx"|ดูตามตำรา ›/.test(h); }), "R124 หน้าเรื่องพื้นดวง: กรอบผลรวม → ตารางข้อเท็จจริง → ส่งผลให้ → พับเหตุผล (ไม่มีกล่องเก่าและชั้น \"ดูตามตำรา ›\")");
+  T(tk.every(k => { const h = M.nodes[k].html.split('<details class="why">')[1] || ""; return /<div class="bh">เพราะ<\/div>/.test(h) && /กลไกและคะแนน/.test(h) && !Object.keys(M.nodes).some(x => M.nodes[x].parent === k && /เหตุผลที่ได้ผลรวมนี้/.test(M.nodes[x].sum)); }), "R124 เหตุผลที่ได้ผลรวมมี เพราะ ①–⑦ กฎ และกลไกและคะแนน · พับในหน้าเดียวกัน ไม่แตกเป็นหน้าย่อย");
+  T(tk.every(k => /<span class="fk">ตัวช่วย<\/span><span class="fv">(ไม่มี|(?!\()[^<]+ <span class="sub">\()/.test(M.nodes[k].html)), "ช่องตัวช่วยขึ้นต้นด้วยภาษาคน แล้ววงเล็บคำตำรา");
   const all = [...M.order.map(id => mpRender(M, { r: "tab", k: id, y: 0 }, id)), ...Object.keys(M.nodes).map(pg)].join("");
   T(!/▲▲|▼▼/.test(all), "ไม่มี ▲▲ ▼▼ ในหน้าใด (ชุดเดิมรอบ 68)");
   const adj = (all.match(/<span>④ ตัวปรับ<\/span><p>[\s\S]*?<\/p>/g) || []).concat(Object.keys(M.nodes).map(k => M.nodes[k].html).join("").match(/<span>④ ตัวปรับ<\/span><p>[\s\S]*?<\/p>/g) || []);
