@@ -1285,7 +1285,7 @@ body .say.tqc{border-left-color:var(--tx3);background:color-mix(in srgb,var(--tx
 body .say .lb{font-size:13px;font-weight:800;color:var(--sub);display:block;margin-bottom:2px}
 .ubox .ut{font-size:17px;font-weight:800;line-height:1.4}.us{font-size:13px;color:var(--sub);line-height:1.55}
 .um{height:7px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.um .uf{height:100%;border-radius:4px;background:var(--tx3)}
-.ubox.g .uf{background:var(--good)}.ubox.b .uf{background:var(--bad)}.ubox.w .uf{background:var(--acc)}
+body .ubox.lv{border-left-color:var(--lv);background:color-mix(in srgb,var(--lv) 12%,transparent)}.ubox.lv .uf{background:var(--lv)}.ubox.g .uf{background:var(--good)}.ubox.b .uf{background:var(--bad)}.ubox.w .uf{background:var(--acc)}
 .pill.n{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
 .fg{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0}.fg .fk{font-size:13px;color:var(--tx3)}.fg .fv{font-size:15px;color:var(--tx);line-height:1.55}
 details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}details.why summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub)}.hl.rl{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
@@ -2062,11 +2062,13 @@ function houseBlock(x, first, tag) {
   const relH = x.rel.length ? `<div class="hl rl">${relLines(x.rel)}</div>` : "";
   if (!w) return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)} ${TH(x.n)} ${esc(P[x.n].n)}</span>${scPill(x.sc, x.h, x.key)}</div><div class="hl">${x.lines.map(esc).join("<br>")}</div>${relH}</div>`;
   // รอบ ๑๒๑–๑๒๒: สีของการ์ดมีสัญญาณเดียวคือ "ผลรวม" (เขียว ดี · เหลือง กลาง/ต้องสู้ · แดง เสีย) · คะแนนกำลังเลขเป็นป้ายสีกลาง ไม่ใช้สีดี/ร้าย
-  const tone = v.tier === "chon" ? (v.label.indexOf("ผลออกดี") >= 0 ? "g" : v.pct >= 50 ? "b" : "w")
-    : /^ค่อนเสีย|^เสีย/.test(v.label) ? "b" : /^ดี|ค่อนดี/.test(v.label) ? "g" : "w";
+  const tone = v.tier === "chon" ? "lv" : /^ค่อนเสีย|^เสีย/.test(v.label) ? "b" : /^ดี|ค่อนดี/.test(v.label) ? "g" : "w";
+  // ชนเสีย: แถบแสดง "ฝั่งดี" = ๑๐๐ − ความเสี่ยงฝั่งเสีย · ยิ่งน้อยสียิ่งไล่จากเขียว → เหลือง → แดงต่อเนื่อง
+  const gd = v.tier === "chon" ? Math.max(0, Math.min(100, 100 - v.pct)) : null;
+  const lvCol = gd === null ? "" : gd >= 70 ? "var(--good)" : gd >= 40 ? `color-mix(in srgb,var(--good) ${Math.round((gd - 40) / 30 * 100)}%,var(--acc))` : gd >= 10 ? `color-mix(in srgb,var(--acc) ${Math.round((gd - 10) / 30 * 100)}%,var(--bad))` : "var(--bad)";
   const bad = houseTone(x.h, x.key) < 0, pw = bad ? BADV(x.sc.score)[0] : x.sc.word;
   const sum1 = v.tier === "chon" ? (v.rule || "").split(" · ")[0] : (v.rule || v.why.filter(t => !/^เรือน/.test(t))[0] || "");
-  const meter = v.tier === "chon" ? `<div class="um"><div class="uf" style="width:${Math.max(3, Math.min(100, v.pct))}%"></div></div><div class="us">ความเสี่ยงฝั่งเสีย ${TH(v.pct)} จาก ๑๐๐</div>` : "";
+  const meter = v.tier === "chon" ? `<div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ฝั่งดี ${TH(Math.round(gd))} จาก ๑๐๐ · ความเสี่ยงฝั่งเสีย ${TH(v.pct)}%</div>` : "";
   const row = (k, t) => t ? `<span class="fk">${esc(k)}</span><span class="fv">${t}</span>` : "";
   const grid = [row("เลข", esc(w.num.replace(/^เลข /, ""))), row("กำลังของเลข", `${TH(x.sc.score)} · ${esc(pw)} <span class="us">(วัดแรงของเลขที่ตั้งเรือน ไม่ใช่ดีหรือร้าย)</span>`),
     w.baseB ? row("ฐานรองรับ", `<b>${esc(w.baseB)}</b> · กลุ่ม${esc(w.baseG)}${w.baseW ? ` · ${esc(w.baseW)}` : ""}`) : row("ฐานรองรับ", esc(w.base)),
@@ -2074,7 +2076,7 @@ function houseBlock(x, first, tag) {
   const texts = [w.star ? `<div class="hl"><b>ดาว ${esc(w.starH)}</b> — ${esc(w.starT)}</div>` : "", w.pair ? `<div class="hl">${esc(w.pair)}</div>` : "", w.sp ? `<div class="hl"><b>${esc(w.spN)}</b> — ${esc(w.spT)}</div>` : ""].join("");
   const why = v.why.concat(v.rule ? [v.rule] : []).map((t, i) => `${["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][i] || "•"} ${esc(t)}`);
   return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)}${tag ? ` <small>${esc(tag)}</small>` : ""} ${TH(x.n)} ${esc(P[x.n].n)}</span><span class="pill n">กำลัง ${TH(x.sc.score)}</span></div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
-<div class="ubox ${tone}"><div class="ut">${esc(v.label)}</div>${sum1 ? `<div class="us">${esc(sum1)}</div>` : ""}${meter}</div>
+<div class="ubox ${tone}"${lvCol ? ` style="--lv:${lvCol}"` : ""}><div class="ut">${esc(v.label)}</div>${sum1 ? `<div class="us">${esc(sum1)}</div>` : ""}${meter}</div>
 <div class="fg">${grid}</div>${texts}
 <details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (${TH(why.length)} ข้อ)</summary><div class="hl">${why.join("<br>")}</div></details>${relH}</div>`;
 }
