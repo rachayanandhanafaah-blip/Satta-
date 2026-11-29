@@ -1460,9 +1460,9 @@ details.hlon{background:none;box-shadow:none;border-radius:0}
 .kn-tpc{background:var(--tile);border-radius:12px;padding:9px 9px 7px;min-width:0;border:1px solid var(--line)}
 .kn-tph{font-size:12.5px;font-weight:800;margin:0 0 6px;line-height:1.3}
 .kn-tph.g{color:var(--good)}.kn-tph.b{color:var(--bad)}
-a.kn-tpi{display:block;text-decoration:none;color:var(--tx);padding:6px 7px;border-radius:9px;background:var(--card);border:1px solid var(--line);margin-bottom:5px}
-a.kn-tpi:last-child{margin-bottom:0}
-a.kn-tpi:active{background:var(--tile2)}
+a.kn-tpi{display:block;text-decoration:none;color:var(--tx);padding:7px 2px 8px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+a.kn-tpi:last-child{border-bottom:0;padding-bottom:2px}
+a.kn-tpi:active{opacity:.7}
 .kn-tpr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;line-height:1.35}
 .kn-tpn{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kn-tps{flex:none;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -1482,6 +1482,20 @@ input.kn-r{display:none !important;width:0;height:0;margin:0;padding:0;border:0}
 .kn-stx{font-size:13.5px;color:var(--sub);line-height:1.5}
 .kn-empty{font-size:13px;color:var(--tx3);padding:8px 10px;border-radius:10px;background:var(--tile)}
 .kn-subt{display:grid;gap:6px;margin:8px 0 6px}
+/* รอบ ๑๒๕: ภพและดาว เด่น/ต้องระวัง · เกณฑ์หมอดู · ธาตุเสีย — แบบเรียบ ใช้มาตรฐานกลาง (แถบสีซ้าย · ตารางข้อเท็จจริง · ขั้น) */
+body .kn-signals{grid-template-columns:1fr;gap:12px}
+body .kn-sig-col{background:transparent;border:0;border-left:4px solid var(--line);border-radius:0;padding:2px 0 2px 12px}
+body .kn-sig-col.g{border-left-color:var(--good)}body .kn-sig-col.b{border-left-color:var(--bad)}body .kn-sig-mid{border-left-color:var(--tx3)}
+body .kn-sig-col h3{font-size:17px;font-weight:800;margin:0 0 4px}body .kn-sig-col.g h3{color:var(--good)}body .kn-sig-col.b h3{color:var(--bad)}
+body .kn-sig-col h4{border-top:0;padding-top:0;margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--tx3);letter-spacing:.04em}
+body .kn-sig-col li,body .kn-sig-star{padding:7px 0;border-bottom:1px solid var(--line)}
+body .kn-sig-label{align-items:center;gap:6px}body .kn-sig-label b{font-size:16px}body .kn-sig-label small{color:var(--tx3);font-size:12.5px}
+body .kn-sig-col li .kn-sig-text{color:var(--sub);font-size:14px;margin-top:2px}
+body .kn-sig-midlist{display:flex;flex-wrap:wrap;gap:6px 14px}body .kn-sig-midlist .kn-sig-star{border-bottom:0;padding:3px 0}
+.sx2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sx2 b{font-size:15.5px}
+.stp .sn.ok{background:color-mix(in srgb,var(--good) 22%,var(--card));color:var(--tx);border-color:var(--good)}
+.elb{padding:9px 0 10px;border-bottom:1px solid var(--line)}.elb:last-of-type{border-bottom:0}.elh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.elh b{font-size:16px}
+.nlab{font-size:12px;font-weight:700;color:var(--tx3);letter-spacing:.04em;margin:12px 0 2px}
 .kn-tpan{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--tx)}
 .kn-tpan .sub{display:block;font-size:12px;color:var(--tx3);margin-top:4px;margin-bottom:0}
 .kn-tpan h3,.kn-stlist h3{margin:0 0 3px;font-size:14px}
@@ -2046,7 +2060,8 @@ function selfScoreTiles(sf) {
 function knowSignals(ch, rd, S) {
   const hi = S.list.filter(x => x.lv > 0), lo = S.list.filter(x => x.lv < 0), mid = S.list.filter(x => !x.lv);
   const matched = s9EvalAll(ch).matched;
-  const house = (x, warn) => `<li><div class="kn-sig-label"><span><b>${esc(x.h)}</b>${x.also?.length ? ` <small>+ ${esc(x.also.join(" · "))}</small>` : ""}</span>${scPill(x.sc, x.h, x.key)}</div><div class="kn-sig-text">${esc(shortMean(x.h, x.key) || x.mean)}${warn ? ` — ${esc(rd.warnWhy(x))}` : ""}</div></li>`;
+  const hPill = x => scPill(x.sc, x.h, x.key);   // รายการนี้คัดและเรียงตามกำลังเลข จึงคงป้ายกำลัง (ดูหมายเหตุรอบ ๑๒๕)
+  const house = (x, warn) => `<li><div class="kn-sig-label"><span><b>${esc(x.h)}</b>${x.also?.length ? ` <small>+ ${esc(x.also.join(" · "))}</small>` : ""}</span>${hPill(x)}</div><div class="kn-sig-text">${esc(shortMean(x.h, x.key) || x.mean)}${warn ? ` — ${esc(rd.warnWhy(x))}` : ""}</div></li>`;
   const star = x => {
     const cl = x.lv > 0 ? "g" : x.lv < 0 ? "b" : "";
     const extra = matched.filter(q => s9Rank(q.c) === 0).flatMap(q => q.lines.filter(y => y.n === x.n).map(y => [y,q.c.id]))[0];
@@ -2816,10 +2831,14 @@ function seerCard(ch, tt) {
   const phanH = `<div class="kv sec-inline"><b>📗 ตำรารอง · ไม่คิดคะแนน</b><div>${readingLead("ดาวพฤหัสบดี (๕) อยู่ภพพันธุ", [cidH("month","พันธุ",ch)])} ${secGo([cidH("month","พันธุ",ch)])}</div><div class="refonly">เล่ม ๗ · เกร็ดการพยากรณ์ (R8-04) · หัวข้อกฎเกณฑ์ของคนร่างทรง</div><div>${phan ? "เกร็ดยกไว้เป็นอีกตำแหน่งในการอ่านเรื่องร่างทรงและการเรียนศาสตร์ลึกลับตามคติของเล่มนี้ ส่วนพฤหัสในสุภะ กัมมะ และลาภะซ้ำกับข้อ ๕ จึงไม่แสดงซ้ำ" : "ไม่เข้า: ภพพันธุไม่ได้เป็นดาวพฤหัสบดี"}</div></div>`;
   const li = c => { const h = hs.find(x => x.c.i === c.i);
     return `<div class="kv"${hlA("se" + c.i, hlSeerItem(ch, c, h))}>${h ? "✓" : "✗"} <b>ข้อ ${TH(c.i)} ${esc(c.n)}</b><br>${h ? `<span class="hl">พบที่ ${esc(h.w.join(" · "))} — ${esc(c.t)}</span><br>` : ""}<span class="foot">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</span></div>`; };
-  return `<div class="card"><h2>เกณฑ์ดวงชะตาหมอดู ๖ ข้อ <span>เข้าเกณฑ์ ${TH(ids.length)} จาก ๖ ข้อ</span></h2>
-<div class="kv"><b>${esc(v.n)}</b><br><span class="hl">${esc(v.t)}</span>${sr ? `<br><span class="foot">คะแนนเรื่องญาณ ศาสตร์ลึกลับ ${TH(sr.score)} ${esc(sr.word)}</span>` : ""}</div>
-<div class="kv sub">กล่าวตามคติของตำรา ครอบคลุมการพยากรณ์ วิชาการ พิธีกรรม คนทรงเจ้า และไสยศาสตร์ ไม่ใช่หลักยืนยันความสามารถหรือเหตุเหนือธรรมชาติ</div>
-${SEER6.filter(c => ids.includes(c.i)).map(c => li(c) + (c.i === 4 && ext.ok ? extra : "")).join("") || '<div class="kv">ไม่พบข้อที่เข้าเกณฑ์ตำราหลัก</div>'}
+  // รอบ ๑๒๕: ข้อที่เข้าเรียงเป็นขั้น (วงเลขข้อ) · หัวการ์ดเป็นกรอบผลรวมพร้อมแถบจำนวนข้อ
+  const st = c => { const h = hs.find(x => x.c.i === c.i);
+    return `<div class="stp"${hlA("se" + c.i, hlSeerItem(ch, c, h))}><span class="sn ok">${TH(c.i)}</span><div class="sx"><b>${esc(c.n)}</b><div class="us">พบที่ ${esc(h.w.join(" · "))}</div><div>${esc(c.t)}</div><div class="us">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</div></div></div>${c.i === 4 && ext.ok ? extra : ""}`; };
+  const gd = Math.round(ids.length / 6 * 100);
+  return `<div class="card"><h2>เกณฑ์ดวงชะตาหมอดู ๖ ข้อ</h2>
+<div class="ubox lv" style="--lv:${lvColor(ids.length ? 40 + gd * 0.6 : 25)}"><div class="ut">${esc(v.n)}</div><div class="us">${esc(v.t)}</div><div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">เข้าเกณฑ์ ${TH(ids.length)} จาก ๖ ข้อ${sr ? ` · คะแนนเรื่องญาณ ศาสตร์ลึกลับ ${TH(sr.score)} ${esc(sr.word)}` : ""}</div></div>
+<div class="us">กล่าวตามคติของตำรา ครอบคลุมการพยากรณ์ วิชาการ พิธีกรรม คนทรงเจ้า และไสยศาสตร์ ไม่ใช่หลักยืนยันความสามารถหรือเหตุเหนือธรรมชาติ</div>
+${ids.length ? `<div class="nlab">ข้อที่เข้าเกณฑ์</div><div class="stw">${SEER6.filter(c => ids.includes(c.i)).map(st).join("")}</div>` : '<div class="kv">ไม่พบข้อที่เข้าเกณฑ์ตำราหลัก</div>'}
 ${phan ? phanH : ""}
 ${ids.length < 6 || !ext.ok || !phan ? `<details class="grp seer-miss"><summary>เกณฑ์ที่ไม่เข้า (${TH(6 - ids.length)} ข้อตำราหลัก${ext.ok && phan ? "" : ` · ${TH(Number(!ext.ok) + Number(!phan))} ข้อตำรารอง`})</summary>${SEER6.filter(c => !ids.includes(c.i)).map(li).join("")}${ext.ok ? "" : extra}${phan ? "" : phanH}</details>` : ""}
 <details><summary>กฎผสมของตำรา</summary><div class="foot">
@@ -3779,17 +3798,20 @@ function bbHealth(ch) {
 }
 function bbHealthCard(ch) {
   const H = bbHealth(ch);
-  const elRow = x => `<div class="kv"${hlA("bh" + x.n, hlBB(ch, x))}>• <b>ธาตุ${esc(x.el)} (เลข ${TH(x.n)} ${esc(P[x.n].n)})</b> เสีย เพราะไปตั้งที่ภพ ${x.bad.map(b => `${esc(b.h)} ฐาน ${TH(b.sum)} ${esc(sumName(b.sum))}`).join(" · ")}<br>
-<span class="hl">อวัยวะที่ตำราผูกไว้กับเลขนี้: ${esc(x.dis.or)}</span><br><span class="foot">โรคที่ตำราให้ระวัง: ${esc(x.dis.di)}</span></div>`;
+  const row = (k, v) => v ? `<span class="fk">${esc(k)}</span><span class="fv">${v}</span>` : "";
+  // รอบ ๑๒๕: ธาตุละหนึ่งบล็อก (หัว + ตารางข้อเท็จจริง) · หัวการ์ดเป็นกรอบสรุป
+  const elRow = x => `<div class="elb"${hlA("bh" + x.n, hlBB(ch, x))}><div class="elh"><b>ธาตุ${esc(x.el)}</b><span class="pill b">เลข ${TH(x.n)} ${esc(P[x.n].n)}</span></div>
+<div class="fg">${row("เสียเพราะตั้งที่", x.bad.map(b => `${esc(b.h)} <span class="us">ฐาน ${TH(b.sum)} ${esc(sumName(b.sum))}</span>`).join(" · "))}${row("อวัยวะ", esc(x.dis.or))}${row("โรคที่ให้ระวัง", esc(x.dis.di))}</div></div>`;
+  const nE = H.el.length, extraN = [H.wind.length ? `<div class="kv">• <b>ธาตุลมเสีย</b> (เลข ${H.wind.map(x => TH(x.n)).join(" ")}) — มีคำทายว่า "ผู้มีธาตุลมเสียจะมีอายุสั้น" ซึ่งแอปไม่นำมาใช้ทำนายอายุ เพราะเป็นคำกว้างและไม่มีเกณฑ์รองรับ · อ่านเป็นข้อเตือนให้ดูแลระบบลมปราณ การหายใจ ภูมิแพ้</div>` : "",
+    H.b12.length ? `<div class="kv">• <b>มีเลขตั้งอยู่บนฐานบวก ๑๒</b> (${H.b12.map(x => `${TH(x.n)} ที่${esc(x.h)}`).join(" · ")}) — เล่ม B ว่าเป็นสมุฏฐานของโรคจากสุรา ของมึนเมา ยาเสพติด และโรคจากสิ่งแวดล้อมอย่างมะเร็งและภูมิแพ้ <span class="pill">พบใน ๗๕% ของแบบผัง</span></div>` : "",
+    H.b9.length ? `<div class="kv">• <b>มีเลขตั้งอยู่บนฐานบวก ๙</b> (${H.b9.map(x => `${TH(x.n)} ที่${esc(x.h)}`).join(" · ")}) — เล่ม B ว่ามักป่วยแบบหาสาเหตุไม่ได้ ตรวจไม่เจอง่าย ๆ <span class="pill">พบใน ๕๗% ของแบบผัง</span></div>` : ""].join("");
   return `<div class="card"><h2>ธาตุเสียและโรคที่ควรเฝ้าระวัง</h2>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">เลขใดเป็นธาตุอะไร ถ้าเลขนั้นไปตั้งในภพ หินะ อริ มรณะ พยายะ แปลว่าธาตุนั้นเสีย แล้วอ่านโรคจากอวัยวะที่ผูกไว้กับเลขนั้น — <b>เป็นแนวให้เฝ้าระวังและไปตรวจ ไม่ใช่การวินิจฉัยโรค</b></div>
-${H.el.length ? H.el.map(elRow).join("") : `<div class="kv">ไม่มีเลขธาตุใดไปตกในภพ หินะ อริ มรณะ พยายะ — ตามเกณฑ์นี้ถือว่าไม่มีธาตุเสียเด่นชัด</div>`}
-<div class="kv" style="color:var(--tx3);font-size:11.5px">วัดจาก ๑,๐๐๘ ผังทั้งระบบ: <b>ทุกผังมีธาตุเสีย ๒–๔ ธาตุ</b> (๒ ธาตุ ๘% · ๓ ธาตุ ๕๑% · ๔ ธาตุ ๔๑%) เพราะเลขหนึ่งตัวไปตั้งหลายภพ และภพเสียมีถึง ๔ ใน ๒๑ ภพ — การมีธาตุเสียจึงเป็นเรื่องปกติของทุกคน ให้ดูว่า<b>เสียที่ภพไหนและฐานรองรับเป็นอย่างไร</b> มากกว่าดูว่าเสียหรือไม่เสีย</div>
-${H.wind.length ? `<div class="kv" style="margin-top:6px">• <b>ธาตุลมเสีย</b> (เลข ${H.wind.map(x => TH(x.n)).join(" ")}) — มีคำทายว่า "ผู้มีธาตุลมเสียจะมีอายุสั้น" ซึ่งแอปไม่นำมาใช้ทำนายอายุ เพราะเป็นคำกว้างและไม่มีเกณฑ์รองรับ · อ่านเป็นข้อเตือนให้ดูแลระบบลมปราณ การหายใจ ภูมิแพ้ และหลอดเลือดมากกว่าปกติ <span class="pill">พบใน ๔๖% ของแบบผัง</span></div>` : ""}
-${H.b12.length ? `<div class="kv">• <b>มีเลขตั้งอยู่บนฐานบวก ๑๒</b> (${H.b12.map(x => `${TH(x.n)} ที่${esc(x.h)}`).join(" · ")}) — เล่ม B ว่าเป็นสมุฏฐานของโรคจากสุรา ของมึนเมา ยาเสพติด และโรคจากสิ่งแวดล้อมอย่างมะเร็งและภูมิแพ้ <span class="pill">พบใน ๗๕% ของแบบผัง</span></div>` : ""}
-${H.b9.length ? `<div class="kv">• <b>มีเลขตั้งอยู่บนฐานบวก ๙</b> (${H.b9.map(x => `${TH(x.n)} ที่${esc(x.h)}`).join(" · ")}) — เล่ม B ว่ามักป่วยแบบหาสาเหตุไม่ได้ ตรวจไม่เจอง่าย ๆ <span class="pill">พบใน ๕๗% ของแบบผัง</span></div>` : ""}
-<div class="kv" style="margin-top:6px">• <b>แร่ประจำดวง</b> ภพโภคาเป็นเลข ${TH(H.bhoka.n)} → แร่${esc(H.bhoka.min)}${H.bhoka.sup ? ` · ฐานรองรับ ${TH(H.bhoka.sup.sum)} ${esc(H.bhoka.sup.name)}` : ""}<br>
-<span class="hl">${H.bhoka.banned ? `เลขนี้ไปตกภพเสีย (${H.bhoka.where.map(esc).join(" ")}) และฐานรองรับไม่ดี — <b>ห้ามมีแร่นี้ไว้กับตัว</b>` : `เล่ม B ว่าแร่นี้ถูกโฉลกกับดวง เหมาะจะมีไว้กับตัวหรือฝังไว้ในบ้านเพื่อเสริมทรัพย์ (ผังที่ตำราห้ามมีแร่ประจำดวงพบ ๒๔%)`}</span></div>
+<div class="ubox lv" style="--lv:${lvColor(nE >= 4 ? 25 : nE === 3 ? 40 : nE ? 55 : 80)}"><div class="ut">${nE ? `ธาตุเสีย ${TH(nE)} ธาตุ` : "ไม่มีธาตุเสียเด่นชัด"}</div><div class="us">เลขธาตุที่ไปตั้งในภพ หินะ อริ มรณะ พยายะ = ธาตุนั้นเสีย แล้วอ่านโรคจากอวัยวะที่ผูกไว้กับเลขนั้น · <b>เป็นแนวให้เฝ้าระวังและไปตรวจ ไม่ใช่การวินิจฉัยโรค</b></div></div>
+${nE ? H.el.map(elRow).join("") : `<div class="kv">ไม่มีเลขธาตุใดไปตกในภพ หินะ อริ มรณะ พยายะ — ตามเกณฑ์นี้ถือว่าไม่มีธาตุเสียเด่นชัด</div>`}
+<div class="us" style="margin-top:6px">วัดจาก ๑,๐๐๘ ผังทั้งระบบ: <b>ทุกผังมีธาตุเสีย ๒–๔ ธาตุ</b> (๒ ธาตุ ๘% · ๓ ธาตุ ๕๑% · ๔ ธาตุ ๔๑%) เพราะเลขหนึ่งตัวไปตั้งหลายภพ และภพเสียมีถึง ๔ ใน ๒๑ ภพ — การมีธาตุเสียจึงเป็นเรื่องปกติของทุกคน ให้ดูว่า<b>เสียที่ภพไหนและฐานรองรับเป็นอย่างไร</b> มากกว่าดูว่าเสียหรือไม่เสีย</div>
+${extraN ? `<div class="nlab">ข้อสังเกตเพิ่ม</div>${extraN}` : ""}
+<div class="nlab">แร่ประจำดวง</div>
+<div class="fg">${row("ภพโภคา", `เลข ${TH(H.bhoka.n)} → <b>แร่${esc(H.bhoka.min)}</b>`)}${H.bhoka.sup ? row("ฐานรองรับ", `${TH(H.bhoka.sup.sum)} ${esc(H.bhoka.sup.name)}`) : ""}${row("ตำราว่า", H.bhoka.banned ? `เลขนี้ไปตกภพเสีย (${H.bhoka.where.map(esc).join(" ")}) และฐานรองรับไม่ดี — <b>ห้ามมีแร่นี้ไว้กับตัว</b>` : `แร่นี้ถูกโฉลกกับดวง เหมาะจะมีไว้กับตัวหรือฝังไว้ในบ้านเพื่อเสริมทรัพย์ (เล่ม B · ผังที่ตำราห้ามมีแร่ประจำดวงพบ ๒๔%)`)}</div>
 <details><summary>ที่มา ขอบเขต และจุดที่สองเล่มไม่ตรงกัน</summary><div class="foot"><b>เล่ม B หน้า ๖๓–๖๕ และ ๗๗–๗๙</b><br>
 ธาตุประจำเลข ๑–๘ ของเล่ม B ตรงกับธาตุประจำดาวในตำราหลักทุกตัว (๑ ไฟ · ๒ ดิน · ๓ ลม · ๔ น้ำ · ๕ ดิน · ๖ น้ำ · ๗ ไฟ · ๘ ลม) เล่ม B เพิ่มเลข ๙ เป็นอากาศธาตุ<br>
 รายการอวัยวะและโรคข้างบนเป็นสำนวนเล่ม B ซึ่งละเอียดกว่าตำราหลักในบางเลข แต่<b>จัดอวัยวะบางอย่างไว้คนละเลข</b>: หัวใจ (B ให้เลข ๕ · A ให้เลข ๑) · ฟันและหู (B ให้ ๗ และ ๕ · A ให้ ๔) · ม้าม (B ให้ ๓ เท่านั้น) · กระเพาะและไต (B ให้ ๔ และ ๖ · A ให้ ๒) — การ์ดสุขภาพของแอปที่อ่านตามตำราหลักยังอยู่ตามเดิม ส่วนนี้เป็นสำนวนที่สองไว้เทียบ<br>
@@ -6399,6 +6421,9 @@ function r43Check() {
     T(n > 0 && bad === 0 && mono, `R124 ผลรวมตัวเดียว: ตัวเลขมุมขวา = แถบ = อยู่ในช่วงของป้าย · ป้ายเดียวกันกำลังมากกว่าไม่ได้ผลรวมสวนทาง ครบ ${TH(n)} เรือน`);
     const v1 = { tier: "chon", pct: 25, label: "มีอุปสรรค · ผลออกดี" };
     T(vFin(v1, 82, 1) === 72 && vFin(v1, 100, 1) === 75 && vFin(v1, 0, 1) === 60 && vFin({ tier: "plain", label: "ค่อนเสีย" }, 90, -1) < vFin({ tier: "plain", label: "ค่อนเสีย" }, 30, -1), "R124 ปรับเทียบ: ชนเสีย ๒๕% กำลัง ๘๒ → ๗๒ (ช่วง ๖๐–๗๕) · เรือนเสียกำลังมากได้ผลรวมต่ำกว่า");
+  }
+  { const c5 = natalChart({ id: "r125", iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }), sc5 = seerCard(c5), bh5 = bbHealthCard(c5), ids5 = seer6(c5).length;
+    T(sc5.indexOf('class="ubox lv"') > 0 && (sc5.match(/class="sn ok"/g) || []).length === ids5 && bh5.indexOf('class="ubox lv"') > 0 && (bh5.match(/class="elb"/g) || []).length === bbHealth(c5).el.length && bh5.includes('<div class="nlab">แร่ประจำดวง</div>') && CSS.includes("a.kn-tpi{display:block;text-decoration:none;color:var(--tx);padding:7px 2px 8px;background:transparent;border:0"), "R125 เกณฑ์หมอดู: กรอบสรุป + ขั้นข้อที่เข้า · ธาตุเสีย: กรอบสรุป + บล็อกต่อธาตุ + แร่ประจำดวงเป็นตาราง · เรื่องเด่นไม่มีกรอบขาว");
   }
   T(relText("กัมมะ", "อัตตะ") === "มักชอบดำเนินกิจการของตนเอง ไม่ชอบพึ่งพาอาศัยผู้ใด", "R4 คู่เรือนอัตตะ-กัมมะอยู่ในตารางคู่เรือน (S4-HP1-010)");
   T(relText("ปัตนิ", "ทาสา") === "เจ้าชะตาจะได้คู่ที่ต่ำกว่าตนหรือจะได้คู่ที่ อยู่ในเครื่องแบบหรือทำราชการ" && relText("ทาสี", "ปัตนิ") === relText("ปัตนิ", "ทาสา"), "R82 คู่เรือนปัตนิ–ทาสา/ทาสี ครบท้ายประโยค (KB M1-HP-119 น.๒๕)");
