@@ -1288,6 +1288,9 @@ body .say .lb{font-size:13px;font-weight:800;color:var(--sub);display:block;marg
 body .ubox.lv{border-left-color:var(--lv);background:color-mix(in srgb,var(--lv) 12%,transparent)}.ubox.lv .uf{background:var(--lv)}.ubox.g .uf{background:var(--good)}.ubox.b .uf{background:var(--bad)}.ubox.w .uf{background:var(--acc)}
 .pill.n{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
 .fg{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0}.fg .fk{font-size:13px;color:var(--tx3)}.fg .fv{font-size:15px;color:var(--tx);line-height:1.55}
+.stw{position:relative;margin:10px 0 6px;padding-left:34px}.stw:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.stp{position:relative;margin-bottom:10px}.stp .sn{position:absolute;left:-34px;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--bg2);color:var(--tx);border:2px solid var(--card)}.stp .sn.r{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
+.stp .sx{font-size:14.5px;line-height:1.6;color:var(--tx)}.lab2{font-size:13px;font-weight:700;color:var(--sub);margin-top:12px}
 details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}details.why summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub)}.hl.rl{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 
 .s6h{font-size:16px;font-weight:800;color:var(--acc);line-height:1.4;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
@@ -2057,6 +2060,8 @@ function pakRelH(lab, rel) {
   rel.forEach(r => { const g = G.find(x => x.t === r.t); if (g) { if (!g.h.includes(r.h)) g.h.push(r.h); } else G.push({ t: r.t, h: [r.h] }); });
   return `<div class="kv sub" style="font-size:12px;margin-top:6px">ภพสัมพันธ์ของ${esc(lab)} (เลขเดียวกันที่ไปตกภพอื่น)</div>` + G.map(g => `<div class="hl"><b>${esc(lab)}เป็น${esc(g.h.join(" · "))}</b> ทายว่า ${esc(g.t)}</div>`).join("");
 }
+// สีไล่ตามระดับ "ฝั่งดี" ๐–๑๐๐: เขียว (≥๗๐) → เหลือง (~๔๐) → แดง (≤๑๐) ใช้ร่วมกันทุกการ์ด
+const lvColor = gd => gd >= 70 ? "var(--good)" : gd >= 40 ? `color-mix(in srgb,var(--good) ${Math.round((gd - 40) / 30 * 100)}%,var(--acc))` : gd >= 10 ? `color-mix(in srgb,var(--acc) ${Math.round((gd - 10) / 30 * 100)}%,var(--bad))` : "var(--bad)";
 function houseBlock(x, first, tag) {
   const v = x.verdict, w = x.view;
   const relH = x.rel.length ? `<div class="hl rl">${relLines(x.rel)}</div>` : "";
@@ -2065,7 +2070,7 @@ function houseBlock(x, first, tag) {
   const tone = v.tier === "chon" ? "lv" : /^ค่อนเสีย|^เสีย/.test(v.label) ? "b" : /^ดี|ค่อนดี/.test(v.label) ? "g" : "w";
   // ชนเสีย: แถบแสดง "ฝั่งดี" = ๑๐๐ − ความเสี่ยงฝั่งเสีย · ยิ่งน้อยสียิ่งไล่จากเขียว → เหลือง → แดงต่อเนื่อง
   const gd = v.tier === "chon" ? Math.max(0, Math.min(100, 100 - v.pct)) : null;
-  const lvCol = gd === null ? "" : gd >= 70 ? "var(--good)" : gd >= 40 ? `color-mix(in srgb,var(--good) ${Math.round((gd - 40) / 30 * 100)}%,var(--acc))` : gd >= 10 ? `color-mix(in srgb,var(--acc) ${Math.round((gd - 10) / 30 * 100)}%,var(--bad))` : "var(--bad)";
+  const lvCol = gd === null ? "" : lvColor(gd);
   const bad = houseTone(x.h, x.key) < 0, pw = bad ? BADV(x.sc.score)[0] : x.sc.word;
   const sum1 = v.tier === "chon" ? (v.rule || "").split(" · ")[0] : (v.rule || v.why.filter(t => !/^เรือน/.test(t))[0] || "");
   const meter = v.tier === "chon" ? `<div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ฝั่งดี ${TH(Math.round(gd))} จาก ๑๐๐ · ความเสี่ยงฝั่งเสีย ${TH(v.pct)}%</div>` : "";
@@ -3570,7 +3575,7 @@ function tqEasy(t, x) {
 // รอบ 84 ข้อตัดสิน 105: สายดาว ✎ = ค่าจากผังล้วน เรียงตามหลักตำรา ภพบอกเรื่อง ดาวบอกเรื่องและตัวแสดง ฐานรองรับบอกดีเลว (หน้า ๒๑๕–๒๑๘)
 const TQ_BASE = { day: "ฐาน ๑", month: "ฐาน ๒", year: "ฐาน ๓", b8: "ฐาน ๘", b9: "ฐาน ๙" };
 const jnK = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(" ") + " และ" + a[a.length - 1]);
-function tqChain(t, x) {
+function tqChainParts(t, x) {
   const kind = t.age !== undefined ? "ปีจร" : "เดือนจร", own = new Set([...x.core, ...x.sup].map(c => c.h));
   const nums = t.same ? [[t.n, t.L1]] : [[t.n, t.L1], [t.pair, t.L2]];
   const hit = nums.map(([n, L]) => ({ n, L: L.filter(e => own.has(e.h)) }));
@@ -3590,16 +3595,40 @@ function tqChain(t, x) {
   if (ob.length) r += `${car && cb.length ? " ส่วน" : car ? " แต่" : " · "}${ob.map(b => `${esc(P[b.n].n)}ไปตก${jnK(b.H.map(esc))}`).join(" ")}`;
   if (!nBad) r += " และไม่ชนภพเสีย";
   r += ` · ผลรวม${esc(t.word)}: ${esc(tqNoPg(t.sumTxt))}`;
+  return { L, r, nBad };
+}
+function tqChain(t, x) {
+  const { L, r } = tqChainParts(t, x);
   return `<div class="say tqc"><span class="lb">สายดาว ✎</span>${L.join("<br>")}<br><b>→ ส่งผลให้ ✎</b> ${r}<div class="refonly">ภพบอกเรื่อง ดาวบอกเรื่องและตัวแสดง ฐานรองรับบอกดีเลว (หน้า ๒๑๕–๒๑๘) · ①–④ เป็นค่าจากผัง · บรรทัดส่งผลให้แอปประกอบจาก ①–④</div></div>`;
+}
+// รอบ ๑๒๓: การ์ดจรเจาะเรื่องแบบเดียวกับการ์ดเรือน — กรอบผลรวม + แถบฝั่งดีไล่สี → ตารางข้อเท็จจริง → ส่งผลให้ → พับ "เหตุผลที่ได้ผลรวมนี้" (สายดาว ①–④ เรียงเป็นขั้น) · ตามตำราแสดงต่อเนื่อง
+function tqTopicCard(t, x) {
+  const who = t.age !== undefined ? "ปีนี้" : "เดือนนี้", dir = TQ_EZ_DIR(t).split(" · "), { L, r, nBad } = tqChainParts(t, x);
+  const gd = Math.max(0, Math.min(100, t.lv > 0 ? t.score : t.lv < 0 ? 100 - t.score : 50)), col = lvColor(gd);
+  const list = a => a.map(c => `${esc(tqPl(x.k, c))} <span class="us">(${esc(c.h)})</span>`).join(" · ");
+  const row = (k, v) => v ? `<span class="fk">${esc(k)}</span><span class="fv">${v}</span>` : "";
+  const grid = [row("เรื่องนี้ดู", TQ_PLAIN[x.k] ? esc(TQ_PLAIN[x.k].intro.replace(/^เรื่อง/, "")) : ""), row("เข้ามา", x.core.length ? list(x.core) : ""), row("ส่วนประกอบ", x.sup.length ? list(x.sup) : ""),
+    row(t.chon.bad ? "ต้องระวัง" : "ชนภพเสีย", t.chon.bad ? t.chon.heavy.map(h => `${esc(shortMean(h))} <span class="us">(${esc(h)})</span>`).join(" · ") : "ไม่ชน"),
+    row("ฐานรองรับ", `<b>${TH(t.sum)} ${esc(sumName(t.sum))}</b>${nBad ? ` · ชนเสีย ${TH(nBad)} ต่อ` : ""}`)].join("");
+  let extra = "";
+  if (x.k === "เงินทอง") { const ben = TQ_BEN.includes(t.n);
+    extra = `<div class="hl">${ben && t.lv < 0 ? `ดาวที่จรมา (${esc(PNAME[t.n] || "")}) เป็นดาวดี ตำราว่าถ้าได้ก็ได้มาก (หน้า ๑๙๕) แต่ฐานรองรับเป็นตัวตัดสิน จึงอ่านว่ามีเงินเข้ามาเกี่ยว แต่มักมีปัญหาตามมา`
+      : !ben && t.lv > 0 ? `ฐานรองรับดี แต่ดาวที่จรมา (${esc(PNAME[t.n] || "")}) เป็นดาวบาป ตำราว่าได้น้อย ได้แล้วอยู่ไม่นาน (หน้า ๑๙๕)`
+      : ben ? `ดาวที่จรมา (${esc(PNAME[t.n] || "")}) เป็นดาวดี ตำราว่าได้มาก ได้แล้วอยู่นาน (หน้า ๑๙๕)`
+      : `ดาวที่จรมา (${esc(PNAME[t.n] || "")}) เป็นดาวบาป ตำราว่าได้น้อย ได้แล้วอยู่ไม่นาน (หน้า ๑๙๕)`}</div>`; }
+  const steps = L.map(l => { const m = l.match(/^([①②③④]) ([\s\S]*)$/); return m ? `<div class="stp"><span class="sn${m[1] === "④" && nBad ? " r" : ""}">${m[1]}</span><div class="sx">${m[2].replace(/ → <span class="pill[^"]*">(?:<span class="lvm">[^<]*<\/span>)?[^<]*<\/span>/, "")}</div></div>` : ""; }).join("");
+  return `<div class="ubox lv" style="--lv:${col}"><div class="ut">${who}เรื่อง${esc(x.k)}${esc(dir[0])}</div><div class="us">${esc(dir.slice(1).join(" · "))}</div><div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ฝั่งดี ${TH(gd)} จาก ๑๐๐ · ${trPill(t)}</div></div>
+<div class="fg">${grid}</div>${extra}
+<div class="hl"><b>ส่งผลให้</b> ${r}</div>
+<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (สายดาว ${TH(L.length)} ข้อ)</summary><div class="stw">${steps}</div><div class="refonly">ภพบอกเรื่อง ดาวบอกเรื่องและตัวแสดง ฐานรองรับบอกดีเลว (หน้า ๒๑๕–๒๑๘) · ①–④ เป็นค่าจากผัง · บรรทัดส่งผลให้แอปประกอบจาก ①–④</div></details>`;
 }
 function tqBlock(ch, t, limit, hk) {
   const sec = hk === "tqY" || hk === "tqM" ? secTrPlace(ch,t,hk === "tqY" ? "year" : "month").topic : {};
   const list = trTopics(ch, t).slice(0, limit || 6);
   if (!list.length) return `<div class="kv">${t.age !== undefined ? "ปีนี้" : "เดือนนี้"}ไม่มีภพของเรื่องเจาะจงเข้ามาเกี่ยว — ตำราให้อ่านตามความหมายของภพที่จรไปตกตามปกติ</div>`;
   return `<div class="kv"><span class="hl">${esc(list[0].dir)}</span><span class="sub"> · ใช้กับทุกเรื่องด้านล่าง</span></div>` + list.map((x, i) => `<details class="grp"${hk ? hlA(hk + "q" + i, hlTq(t, x)) : ""}><summary>${x.ic} ${esc(x.k)} <span class="pill ${TR_CLS[x.lv]}">${esc(x.dir.split(" — ")[0])}</span></summary>
-${tqEasy(t, x)}
-${tqChain(t, x)}
-<div class="kv sub" style="margin-top:8px"><b>ตามตำรา</b></div>
+${tqTopicCard(t, x)}
+<div class="lab2">ตามตำรา</div>
 <div class="kv"><b>${esc(x.label)}</b> · ย้ำ ${TH(x.weight)} ที่</div>
 ${x.why.map(w => `<div class="kv">• ${esc(w)}</div>`).join("")}
 <div class="foot">${esc(x.pg)}</div>${secInline((sec[x.k] || []).join(""))}</details>`).join("");
@@ -5956,7 +5985,7 @@ function mpExplode(html, pk, tab, nodes, HL, rt, seq) {
     const blk = html.slice(j, e), om = /^<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/.exec(blk);
     if (!om) { out += blk; i = e; continue; }
     const at = om[1], cls = mpAttr(at, "class") || "", hl = mpAttr(at, "data-hl"), sum = om[2], body = blk.slice(om[0].length, -"</details>".length);
-    if (/(?:^| )(?:seer-miss|src-inline|s9-other)(?: |$)/.test(cls)) {
+    if (/(?:^| )(?:seer-miss|src-inline|s9-other|why)(?: |$)/.test(cls)) {
       out += `<details${at}><summary>${sum}</summary>${mpHLLinks(body, HL)}</details>`;
       i = e; continue;
     }
@@ -6368,7 +6397,7 @@ function r43Check() {
     T(MP_TMODE.every(k => /<h2>ดาวจรกระทบฐานบวก\s*<\/h2>/.test(PG[k]) && !PG[k].includes("เกณฑ์ในพื้นดวง <span>")) && P1.includes("เกณฑ์ในพื้นดวง <span>ไม่เปลี่ยนตามจร") && !/พบใน [๐-๙]+% ของแบบผัง/.test(P1), "R83 เกณฑ์อยู่แท็บพื้นดวง ไม่มีป้ายร้อยละ");
     T(MP_TMODE.every(k => PG[k].indexOf("<small") > 0 && (PG[k].match(/href="satta7:\/\/cmode\?m=[a-z]+">[^<]+<small/g) || []).length === 4), "R83 คะแนนจรอยู่บนปุ่มทั้ง ๔");
     const tqN = Object.keys(M83.nodes).filter(k => M83.nodes[k].tab === "s3" && /class="pill/.test(M83.nodes[k].sum) && /ย้ำ /.test(M83.nodes[k].html));
-    T(tqN.length >= 5 && tqN.every(k => M83.nodes[k].html.indexOf("อ่านง่าย ✎") >= 0 && M83.nodes[k].html.indexOf("<b>ตามตำรา</b>") > 0), `R83 หน้าเรื่องจรเจาะเรื่องมีกล่องอ่านง่าย ✎ ทุกเรื่อง (${TH(tqN.length)} หน้า · ข้อตัดสิน 103)`);
+    T(tqN.length >= 5 && tqN.every(k => M83.nodes[k].html.indexOf("class=\"ubox ") >= 0 && M83.nodes[k].html.indexOf("ตามตำรา") > 0), `R83 หน้าเรื่องจรเจาะเรื่องมีกรอบผลรวมทุกเรื่อง (${TH(tqN.length)} หน้า · ข้อตัดสิน 103)`);
     let bad = 0, nn = 0; for (let t = Date.UTC(1950, 0, 1); t < Date.UTC(2010, 0, 1); t += 211 * 864e5) { const c = natalChart({ iso: new Date(t).toISOString().slice(0, 10), time: "", name: "x", sex: "" }); if (c.err) continue;
       for (let a = 1; a <= 60; a += 7) { const y = trYear(c, a); nn++; const h = trSay(y); if (y.lv < 0 && h.indexOf("ได้ในเรื่อง") >= 0) bad++; if (y.lv === 0 && h.indexOf("ได้ในเรื่อง") >= 0 && h.indexOf("ได้บ้างแต่ไม่เต็มที่ในเรื่อง") < 0) bad++; } }
     T(!bad && nn > 500, `R83 คำทำนายรวมของจรไม่เขียน "ได้ในเรื่อง" เมื่อฐานรองรับไม่ดี/ปานกลาง (${TH(nn)} ปีจร)`);
@@ -6376,7 +6405,7 @@ function r43Check() {
     T(mny && tqEasy(trYear(c83, 34), mny).indexOf("มักมีปัญหาตามมา") > 0, "R83 ตัวอย่างฟีดแบค: เงินทองปีอายุ ๓๔ อธิบายว่าดาวดีแต่ฐานรองรับไม่ดี"); }
   { const c84 = natalChart({ id: "r84", iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }), M84 = mpBuild(c84, null, null), Y84 = trYear(c84, 34);
     const tqN = Object.keys(M84.nodes).filter(k => M84.nodes[k].tab === "s3" && /class="pill/.test(M84.nodes[k].sum) && /ย้ำ /.test(M84.nodes[k].html));
-    T(tqN.length >= 5 && tqN.every(k => { const h = M84.nodes[k].html, a1 = h.indexOf("อ่านง่าย ✎"), a2 = h.indexOf("สายดาว ✎"), a3 = h.indexOf("<b>ตามตำรา</b>"); return a1 >= 0 && a2 > a1 && a3 > a2; }), `R84 หน้าเรื่องมีกล่องสายดาว ✎ ใต้กล่องอ่านง่าย ก่อนตามตำรา (${TH(tqN.length)} หน้า · ข้อตัดสิน 105)`);
+    T(tqN.length >= 5 && tqN.every(k => { const h = M84.nodes[k].html, a1 = h.indexOf("class=\"ubox "), a2 = h.indexOf("เหตุผลที่ได้ผลรวมนี้ (สายดาว"), a3 = h.indexOf('<div class="lab2">ตามตำรา'); return a1 >= 0 && a2 > a1 && a3 > a2 && h.indexOf("ส่งผลให้") > a1 && h.indexOf("ส่งผลให้") < a2; }), `R84 หน้าเรื่อง: กรอบผลรวม → ส่งผลให้ → พับเหตุผล (สายดาว ①–④) → ตามตำรา (${TH(tqN.length)} หน้า · ข้อตัดสิน 105)`);
     const mn = trTopics(c84, Y84).find(x => x.k === "เงินทอง"), h84 = mn ? tqChain(Y84, mn) : "";
     T(h84.indexOf("ย้ำเรื่องเงินทอง ๒ ที่: เลข ๖ ไปตรง <b>สิทธิโชค</b> (ฐาน ๘) และ<b>ธนัง</b> (ฐาน ๙) · เลข ๑ ไม่ไปตรงภพของเรื่องนี้") > 0 && h84.indexOf("ชนเสีย ๓ ต่อ") > 0 && h84.indexOf("เข้ามาผ่านดาวศุกร์") > 0 && h84.indexOf("ศุกร์ตัวเดียวกันไปตกอริ และพยายะ") > 0, "R84 ตัวอย่างเงินทองอายุ ๓๔: สายดาว ศุกร์ย้ำสิทธิโชค ธนัง · ชนเสีย ๓ ต่อ");
     T(Object.keys(TQ_PLAIN).length === TQ.length && TQ.every(d => TQ_PLAIN[d.k] && TQ_PLAIN[d.k].intro && [...Object.keys(d.core || {}), ...Object.keys(d.sup || {})].every(h => TQ_PLAIN[d.k].h[h]) && (!d.sexCore || (TQ_PLAIN[d.k].h.ทาสา && TQ_PLAIN[d.k].h.ทาสี))), "R84 TQ_PLAIN ครบทุกเรื่องทุกภพของ TQ (ข้อตัดสิน 106)");
