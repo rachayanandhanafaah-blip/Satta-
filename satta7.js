@@ -1278,6 +1278,11 @@ table.tb td:first-child,table.tb th:first-child{text-align:right;color:var(--tx3
 .hn{font-size:15.5px;font-weight:700;line-height:1.55}
 .hn span.w{font-weight:400;color:var(--tx3);font-size:13px}
 .hl{font-size:14.5px;color:var(--sub);line-height:1.65;margin-top:3px}
+.vb{margin:9px 0 6px;padding:9px 12px;border-left:4px solid var(--acc);background:var(--hl);border-radius:6px;color:var(--tx)}.vb.g{border-left-color:var(--good)}.vb.b{border-left-color:var(--bad)}.vb .vbig{font-size:16.5px;font-weight:800}.vb .vsm,.vsm{font-size:13px;color:var(--sub);line-height:1.5}
+.vbar{height:6px;border-radius:3px;background:var(--line);margin:7px 0 3px;overflow:hidden}.vbar i{display:block;height:100%;background:var(--bad)}
+.fg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.fg .fk{font-size:13px;color:var(--tx3)}.fg .fv{font-size:14.5px;color:var(--tx);line-height:1.55}
+details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}details.why summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub)}.hl.rl{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+
 .s6h{font-size:16px;font-weight:800;color:var(--acc);line-height:1.4;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
 .s6h3{font-size:14px;font-weight:700;color:var(--tx);line-height:1.4;margin:14px 0 4px;padding-left:8px;border-left:3px solid var(--acc)}
 body.big .s6h{font-size:17.5px}body.big .s6h3{font-size:15.5px}
@@ -1729,19 +1734,20 @@ function houseRead(key, col, ch) {
   const sc = houseScore(n, key, ch);
   const where = sc.cn.L.filter(x => x.h !== h || x.k !== key);
   const rel = where.map(x => ({ h: x.h, k: x.k, t: relText2(h, x.h, n, sc) })).filter(x => x.t);
-  const lines = [];
-  lines.push(`เลข ${TH(n)} ${P[n].n} (${isSup(n) ? "ศุภเคราะห์ ได้มากและอยู่นาน" : "บาปเคราะห์ ได้น้อยและอยู่ไม่นาน"})`);
-  if (where.length) lines.push(`เลขเดียวกันไปอยู่ ${whereMean(where)}`);
-  lines.push(sc.sup ? `ฐานรองรับ ${TH(sc.sum)} ${sumName(sc.sum)} (${GRP_TH[["bad", "mid", "good"].indexOf(sc.grp)]}) · ${sumWhat(sc.sum) || "—"}` : "ไม่พบเลขนี้ในแถวปี จึงไม่มีฐานรองรับ");
-  lines.push(chonTxt(sc.cn));
+  const lines = [], view = {};
+  lines.push(view.num = `เลข ${TH(n)} ${P[n].n} (${isSup(n) ? "ศุภเคราะห์ ได้มากและอยู่นาน" : "บาปเคราะห์ ได้น้อยและอยู่ไม่นาน"})`);
+  if (where.length) lines.push(view.where = `เลขเดียวกันไปอยู่ ${whereMean(where)}`);
+  lines.push(view.base = sc.sup ? `ฐานรองรับ ${TH(sc.sum)} ${sumName(sc.sum)} (${GRP_TH[["bad", "mid", "good"].indexOf(sc.grp)]}) · ${sumWhat(sc.sum) || "—"}` : "ไม่พบเลขนี้ในแถวปี จึงไม่มีฐานรองรับ");
+  if (sc.sup) view.baseB = `${TH(sc.sum)} ${sumName(sc.sum)}`, view.baseG = GRP_TH[["bad", "mid", "good"].indexOf(sc.grp)], view.baseW = sumWhat(sc.sum) || "";
+  lines.push(view.chon = chonTxt(sc.cn));
   const ps = PSUM[`${n}/${sc.sum}`];
-  if (ps) lines.push(`ดาว ${P[n].n} บนฐาน ${TH(sc.sum)}: ${ps[1]}`);
-  { const pb = pairBaseTxt(n, sc); if (pb) lines.push(pb); }
+  if (ps) lines.push(view.star = `ดาว ${P[n].n} บนฐาน ${TH(sc.sum)}: ${ps[1]}`), view.starT = ps[1], view.starH = `${P[n].n} บนฐาน ${TH(sc.sum)}`;
+  { const pb = pairBaseTxt(n, sc); if (pb) lines.push(view.pair = pb); }
   const sp = spbOf(n, sc.sum, sc.cn.bad);
-  if (sp) lines.push(`${sp.n}: ${sp.g}${sp.t ? ` · ${sp.t}` : ""}${sp.cut ? ` · ชนเสีย → ${sp.cut}` : ""}`);
+  if (sp) lines.push(view.sp = `${sp.n}: ${sp.g}${sp.t ? ` · ${sp.t}` : ""}${sp.cut ? ` · ชนเสีย → ${sp.cut}` : ""}`), view.spN = sp.n, view.spT = `${sp.g}${sp.t ? ` · ${sp.t}` : ""}${sp.cut ? ` · ชนเสีย → ${sp.cut}` : ""}`;
   const verdict = verdictOf(n, h, key, sc);
   verdictLines(verdict).forEach(x => lines.push(x));
-  return { key, col, h, n, mean: meanOf(h, key), sc, rel, lines, verdict };
+  return { key, col, h, n, mean: meanOf(h, key), sc, rel, lines, verdict, view };
 }
 const NAT_ROWS = [["day", "ฐาน ๑ แถววัน"], ["month", "ฐาน ๒ แถวเดือน"], ["year", "ฐาน ๓ แถวปี"], ["b8", "ฐาน ๘"], ["b9", "ฐาน ๙"]];
 // อ่านครบ ๓๕ ภพ
@@ -2045,9 +2051,22 @@ function pakRelH(lab, rel) {
   return `<div class="kv sub" style="font-size:12px;margin-top:6px">ภพสัมพันธ์ของ${esc(lab)} (เลขเดียวกันที่ไปตกภพอื่น)</div>` + G.map(g => `<div class="hl"><b>${esc(lab)}เป็น${esc(g.h.join(" · "))}</b> ทายว่า ${esc(g.t)}</div>`).join("");
 }
 function houseBlock(x, first, tag) {
-  const rel = x.rel.length ? `<div class="hl">${relLines(x.rel)}</div>` : "";
+  const v = x.verdict, w = x.view;
+  const relH = x.rel.length ? `<div class="hl rl">${relLines(x.rel)}</div>` : "";
+  if (!w) return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)} ${TH(x.n)} ${esc(P[x.n].n)}</span>${scPill(x.sc, x.h, x.key)}</div><div class="hl">${x.lines.map(esc).join("<br>")}</div>${relH}</div>`;
+  // รอบ ๑๒๑: จัดการ์ดเรือนใหม่ — ผลรวมขึ้นก่อน · ข้อเท็จจริงเป็นตาราง · ข้อความตำราแสดงต่อเนื่อง · พับเฉพาะเหตุผลของผลรวม
+  const tone = v.tier === "chon" ? (v.pct >= 50 ? "b" : "w") : (/ดี/.test(v.label) && !/ค่อนเสีย/.test(v.label) ? "g" : /เสีย/.test(v.label) ? "b" : "w");
+  const sum1 = v.tier === "chon" ? (v.rule || "").split(" · ")[0] : (v.rule || v.why.filter(t => !/^เรือน/.test(t))[0] || "");
+  const bar = v.tier === "chon" ? `<div class="vbar"><i style="width:${Math.max(2, Math.min(100, v.pct))}%"></i></div><div class="vsm">ความเสี่ยงฝั่งเสีย ${TH(v.pct)}%</div>` : "";
+  const row = (k, t) => t ? `<span class="fk">${esc(k)}</span><span class="fv">${t}</span>` : "";
+  const grid = [row("เลข", esc(w.num.replace(/^เลข /, ""))), w.baseB ? row("ฐานรองรับ", `<b>${esc(w.baseB)}</b> · กลุ่ม${esc(w.baseG)}${w.baseW ? ` · ${esc(w.baseW)}` : ""}`) : row("ฐานรองรับ", esc(w.base)),
+    row("ชนเสีย/ดี", esc(w.chon)), row("เลขเดียวกันอยู่", esc((w.where || "").replace(/^เลขเดียวกันไปอยู่ /, "")))].join("");
+  const texts = [w.star ? `<div class="hl"><b>ดาว ${esc(w.starH)}</b> — ${esc(w.starT)}</div>` : "", w.pair ? `<div class="hl">${esc(w.pair)}</div>` : "", w.sp ? `<div class="hl"><b>${esc(w.spN)}</b> — ${esc(w.spT)}</div>` : ""].join("");
+  const why = v.why.concat(v.rule ? [v.rule] : []).map((t, i) => `${["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][i] || "•"} ${esc(t)}`);
   return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)}${tag ? ` <small>${esc(tag)}</small>` : ""} ${TH(x.n)} ${esc(P[x.n].n)}</span>${scPill(x.sc, x.h, x.key)}</div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
-<div class="hl">${x.lines.map(esc).join("<br>")}</div>${rel}</div>`;
+<div class="vb ${tone}"><div class="vbig">${esc(v.label)}</div>${sum1 ? `<div class="vsm">${esc(sum1)}</div>` : ""}${bar}</div>
+<div class="fg">${grid}</div>${texts}
+<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (${TH(why.length)} ข้อ)</summary><div class="hl">${why.join("<br>")}</div></details>${relH}</div>`;
 }
 // v3.9.18 เลขเดียวกัน → ฐานรองรับ คำดาวบนฐาน และคำฐานเป็นชุดเดียวกัน (ฐาน ๘ ๙ ใช้ฐานรองรับของเลขตัวเดียวกันในแถวปี)
 function selfEcho(sf, x, tag) {
@@ -6317,6 +6336,9 @@ function r43Check() {
     const mk = Object.keys(mixKinds);
     T(mk.every(x => ({ "good>a": 1, "foe>b": 1, "minor>b": 1, "mid>both": 1 })[x]) && mk.length >= 3, `R120 ฐานรวมกลาง ดูคู่ดาวฐาน ๓ ชนฐาน ๔: คู่ดี→ก · คู่ศัตรู→ข · คู่กลาง→ไม่ฟันธง (พบ ${mk.length} แบบ)`);
     T(relText2("ปัตนิ", "ทาสา", 1, fake("good", 4)) === relText("ปัตนิ", "ทาสา") && REL2["อัตตะ|ตนุ"] === undefined, "R120 ข้อความที่ไม่ใช่สองทางแบบให้/รับ ใช้ข้อความตำราเดิมทุกตัวอักษร");
+  }
+  { const ch = chartOf(7, 3, 5), hs = natalRead(ch).all.map(x => houseBlock(x, false));
+    T(hs.length === 35 && hs.every(h => h.includes('class="vb ') && h.includes('class="fg"') && (h.match(/<details/g) || []).length === 1 && h.includes("เหตุผลที่ได้ผลรวมนี้") && h.indexOf('class="vb ') < h.indexOf('class="fg"')), "R121 การ์ดเรือน ๓๕ ภพ: ผลรวมขึ้นก่อนตารางข้อเท็จจริง · พับเฉพาะเหตุผลที่ได้ผลรวม ข้อความตำราแสดงต่อเนื่อง");
   }
   T(relText("กัมมะ", "อัตตะ") === "มักชอบดำเนินกิจการของตนเอง ไม่ชอบพึ่งพาอาศัยผู้ใด", "R4 คู่เรือนอัตตะ-กัมมะอยู่ในตารางคู่เรือน (S4-HP1-010)");
   T(relText("ปัตนิ", "ทาสา") === "เจ้าชะตาจะได้คู่ที่ต่ำกว่าตนหรือจะได้คู่ที่ อยู่ในเครื่องแบบหรือทำราชการ" && relText("ทาสี", "ปัตนิ") === relText("ปัตนิ", "ทาสา"), "R82 คู่เรือนปัตนิ–ทาสา/ทาสี ครบท้ายประโยค (KB M1-HP-119 น.๒๕)");
