@@ -804,11 +804,14 @@ const REL2_SRC = [
 ];
 const REL2 = {};
 REL2_SRC.forEach(([keys, a, b]) => keys.forEach(k => { const [x, y] = k.split("|"); REL2[`${x}|${y}`] = REL2[`${y}|${x}`] = { a, b }; }));
-// เลือกทางจากผลของเลขนั้น sc (houseScore) → { way: "a" | "b" | "both", why }
+// เลือกทางจากผลของเลขนั้น sc (houseScore) — ฐานรวม (ฐาน ๔) + ชนภพเสีย (heavy) + คู่ดาวฐาน ๓ ชนฐาน ๔ → { way: "a" | "b" | "both", why }
 function relWay(n, sc) {
-  if (!sc || !sc.sup) return { way: "both", why: "ไม่พบเลขนี้ในแถวปี จึงไม่มีฐานรวมให้ตัดสิน" };
-  if (sc.grp === "good") return { way: "a", why: `ฐานรวม ${TH(sc.sum)} กลุ่มดี` };
-  if (sc.grp === "bad") return { way: "b", why: `ฐานรวม ${TH(sc.sum)} กลุ่มเสีย` };
+  const hv = (sc && sc.cn && sc.cn.heavy) || [];
+  const badTxt = hv.length ? `ชนภพเสีย ${hv.join(" ")}` : "";
+  if (!sc || !sc.sup) return hv.length ? { way: "b", why: `${badTxt} (ไม่มีฐานรวมในแถวปี)` } : { way: "both", why: "ไม่พบเลขนี้ในแถวปี จึงไม่มีฐานรวมให้ตัดสิน" };
+  if (sc.grp === "good") return hv.length ? { way: "both", why: `ฐานรวม ${TH(sc.sum)} กลุ่มดี แต่${badTxt} จึงมีผลปนกันทั้งสองทาง` } : { way: "a", why: `ฐานรวม ${TH(sc.sum)} กลุ่มดี และไม่ชนภพเสีย` };
+  if (sc.grp === "bad") return { way: "b", why: `ฐานรวม ${TH(sc.sum)} กลุ่มเสีย${hv.length ? ` และ${badTxt}` : ""}` };
+  if (hv.length) return { way: "b", why: `ฐานรวม ${TH(sc.sum)} กลาง และ${badTxt}` };
   const r = pairBase(n, sc.sum, sc.grp, sc.cn && sc.cn.bad);
   if (!r) return { way: "both", why: `ฐานรวม ${TH(sc.sum)} กลาง และไม่มีคู่ดาวให้ตัดสิน` };
   const lab = `ฐานรวม ${TH(sc.sum)} กลาง ดูคู่ดาว ${P[n].n} ${TH(n)} (ฐาน ๓) ชนฐาน ${TH(sc.sum)} (ฐาน ๔) = ${r.type}`;
@@ -1744,10 +1747,10 @@ function riskPct(bap, badHouse, heavyN, grp) {
   const raw = Math.min(100, (bap ? 25 : 0) + (badHouse ? 25 : 0) + chonW + base);
   return { pct: grp === "good" ? raw / 2 : raw, parts: { ดาว: bap ? 25 : 0, ภพ: badHouse ? 25 : 0, ชน: chonW, ฐาน: base }, half: grp === "good" };
 }
-const CHON_BAND = p => (p >= 100 ? "เสีย · ระวังให้มาก" : p >= 75 ? "เสีย · ระวัง" : p >= 50 ? "เสียค่อนข้างมาก" : p >= 25 ? "ต้องต่อสู้ ผ่านได้แต่เหนื่อย" : "เสียเล็กน้อย");
+const CHON_BAND = p => (p >= 100 ? "เสีย · ระวังให้มาก" : p >= 50 ? "เสีย · ระวัง" : "ค่อนเสีย");
 // รอบ ๑๒๔: ผลรวมตัวเลขเดียว ๐–๑๐๐ (ฝั่งดี) ให้ป้าย สี แถบ และตัวเลขมุมขวาไปทางเดียวกัน
 // ป้ายกำหนด "ช่วง" · กำลังเลขกำหนด "ตำแหน่งในช่วง" (เรือนเสีย: กำลังมาก = ร้ายชัด จึงกลับเป็น ๑๐๐ − กำลัง) · ชนเสีย: ช่วง = (๑๐๐ − ความเสี่ยง − ๑๕) ถึง (๑๐๐ − ความเสี่ยง)
-const V_BAND = { "ดีมาก": [85, 100], "ดี": [70, 84], "เสมอตัว ค่อนดี": [60, 69], "เสมอตัว": [50, 59], "เป็นกลาง": [45, 55], "เสมอตัว (ฐานดีช่วยให้เบา)": [45, 55], "เสมอตัว ค่อนเสียเล็กน้อย (รบกวน เหนื่อย)": [38, 48], "ค่อนเสีย": [25, 40] };
+const V_BAND = { "ดีมาก": [85, 100], "ดี": [70, 84], "เป็นกลาง": [45, 55], "ค่อนเสีย": [25, 40] };
 const vBand = v => v.tier === "chon" ? [Math.max(0, 100 - v.pct - 15), 100 - v.pct] : (V_BAND[v.label] || [40, 60]);
 const vFin = (v, score, tone) => { const [lo, hi] = vBand(v), x = Math.max(0, Math.min(100, tone <= -1 ? 100 - score : score)); return Math.round(lo + (hi - lo) * x / 100); };
 function verdictOf(n, h, key, sc) { const v = verdictOf0(n, h, key, sc); v.band = vBand(v); v.fin = vFin(v, sc.score, houseTone(h, key)); v.str = sc.score; return v; }
@@ -1778,10 +1781,10 @@ function verdictOf0(n, h, key, sc) {
     else if (grp === "bad") { label = "เป็นกลาง"; rule = "ตำราว่า ไม่ชนเสียแต่ฐานไม่ดี = อยู่เฉยๆ ผลไม่ออก (ไม่ได้ร้าย)"; }
     else label = "ดี";
   } else if (tone <= -1) {
-    label = grp === "good" ? "เสมอตัว (ฐานดีช่วยให้เบา)" : "ค่อนเสีย";
-  } else if (tone < 0) label = "เสมอตัว ค่อนเสียเล็กน้อย (รบกวน เหนื่อย)";
+    label = grp === "good" ? "เป็นกลาง" : "ค่อนเสีย";
+  } else if (tone < 0) label = "ค่อนเสีย";
   else if (grp === "bad") { label = "เป็นกลาง"; rule = "ตำราว่า ไม่ชนเสียแต่ฐานไม่ดี = อยู่เฉยๆ ผลไม่ออก (ไม่ได้ร้าย)"; }
-  else label = grp === "good" ? "เสมอตัว ค่อนดี" : "เสมอตัว";
+  else label = grp === "good" ? "ดี" : "เป็นกลาง";
   return { tier: "plain", pct: null, label, why, rule };
 }
 const verdictLines = v => [`ผลรวม: ${v.label}${v.tier === "chon" ? ` (ฝั่งเสีย ${TH(v.pct)}%)` : ""}`, `เหตุ: ${v.why.join(" · ")}${v.rule ? ` · ${v.rule}` : ""}`];
@@ -1956,6 +1959,7 @@ function cellPane(ch, k, c) {
   const h = `<div class="ph"><b>${TH(n)} ${esc(P[n].n)}</b><span class="tag">${isSup(n) ? "ศุภเคราะห์" : "บาปเคราะห์"}</span><span class="pk">เรือน${esc(house)} · ฐาน ${TH(ki + 1)} หลัก ${TH(c + 1)}</span></div>
 ${verdictBox(vd, vSum1(vd))}
 <div class="lad"><span>ฐานรองรับ <b>${sup ? `${TH(sup.sum)} ${esc(sumName(sup.sum))}` : "–"}</b> <i class="${sup ? { good: "g", mid: "m", bad: "b" }[sup.grp] : ""}">${sup ? GRP_TH[["bad", "mid", "good"].indexOf(sup.grp)] : ""}</i></span><span class="ar">→</span>${cn.bad ? `<span class="b">ชนเสีย ${esc(cn.heavy.join(" "))}</span>` : `<span class="g">ไม่ชนเสีย</span>`}<span class="ar">→</span>${vPill(vd)}</div>
+${(pb => pb ? `<div class="pl">${esc(pb)}</div>` : "")(pairBaseTxt(n, sc))}
 <div class="pk">เลข ${TH(n)} ตั้งอยู่ ${TH(Ln.length)} ที่ (เขียว = เรือนดี · แดง = เรือนเสีย)</div>${bar5(Ln)}
 ${x89.length ? `<div class="pl">ฐาน ๘ ๙ ย้ำเรื่อง: ${esc(x89.join(" · "))} ✎</div>` : ""}
 <div class="scope"><div class="sh">◯ ขอบเขต · ${self ? "เลขคู่คือตัวเอง" : `เลขคู่ ${TH(m)} ${esc(P[m].n)}`} <span class="pk">(จับคู่ ฐาน ${TH(ki + 1)} ↔ ${TH(ki + 5)} หลักเดียวกัน)</span></div>
@@ -1972,6 +1976,7 @@ function cell89Pane(ch, k, c) {
   const h = `<div class="ph"><b>${TH(n)} ${esc(P[n].n)}</b><span class="tag">${isSup(n) ? "ศุภเคราะห์" : "บาปเคราะห์"}</span><span class="pk">เรือน${esc(house)} · ${B89TH[k]} หลัก ${TH(c + 1)}</span></div>
 ${(vd => verdictBox(vd, vSum1(vd)))(verdictOf(n, house, k, houseScore(n, k, ch)))}
 <div class="pl">${esc(house)}: ${esc(meanOf(house, k))}</div>
+${(pb => pb ? `<div class="pl">${esc(pb)}</div>` : "")(pairBaseTxt(n, houseScore(n, k, ch)))}
 <div class="pk">เลข ${TH(n)} ตั้งอยู่ ${TH(Ln.length)} ที่</div>${bar5(Ln)}
 ${x89.length ? `<div class="pl">ย้ำเรื่อง: ${esc(x89.join(" · "))} ✎</div>` : ""}
 <div class="pl">${esc(chonTxt(cn))}</div>
@@ -1988,7 +1993,8 @@ function cellLowPane(ch, k, c) {
 function cellSumPane(ch, c) {
   const v = ch.rows.sum[c], same = ch.rows.sum.map((x, i) => (x === v ? cid("sum", i) : null)).filter(Boolean);
   const nums = [1, 2, 3, 4, 5, 6, 7].filter(n => { const sp = supNatal(n, ch.rows); return sp && sp.col === c; });
-  return { h: s9Put(sumPane(ch, v).replace('<div class="px">', `<div class="pl">หลักนี้เป็นฐานรองรับพื้นดวงของ ${nums.map(n => `เลข ${TH(n)} ${esc(P[n].n)}`).join(" · ") || "–"} · และเป็นฐานรองรับของจรที่ตกหลักนี้</div><div class="px">`), s9Pane(ch, { sum: true, col: c, label: `ฐานรองรับ ${TH(v)} ${sumName(v)}` })),
+  const yN = ch.rows.year[c], pb = pairBaseTxt(yN, houseScore(yN, "year", ch));
+  return { h: s9Put(sumPane(ch, v).replace('<div class="px">', `<div class="pl">หลักนี้เป็นฐานรองรับพื้นดวงของ ${nums.map(n => `เลข ${TH(n)} ${esc(P[n].n)}`).join(" · ") || "–"} · และเป็นฐานรองรับของจรที่ตกหลักนี้</div>${pb ? `<div class="pl">${esc(pb)}</div>` : ""}<div class="px">`), s9Pane(ch, { sum: true, col: c, label: `ฐานรองรับ ${TH(v)} ${sumName(v)}` })),
     p: same, b: [], pc: [], s: [] };
 }
 // ดวงจร ณ ขณะนี้ (ใช้ร่วมกันระหว่างโหมดผังกับการ์ดดวงจร)
@@ -2014,6 +2020,7 @@ function trPane(t) {
   const grid = [row("เรื่องนี้ดู", `<b>ภพ${esc(t.house)}</b> (${esc(TP_ROW[t.row])}) · ${esc(shortMean(t.house, t.row) || "")}`),
     row("ตัวช่วย", help.length ? help.join("<br>") : "ไม่มีจุดเด่นชัดเจน"), row("ต้องระวัง", warn.length ? warn.join("<br>") : "ไม่มีจุดที่ชัดเจน"),
     row("เกี่ยวข้อง", inn.length ? lk(inn) : ""),
+    row("คู่ดาวฐาน", esc((pb => pb ? `คู่ดาว ${P[t.n].n} ${TH(t.n)} กับฐาน ${TH(t.sum)}: ${pb.type}${pb.nick ? ` (${pb.nick})` : ""}${pb.flip ? " เพราะดาวตกเรือนเสีย จึงกลับเป็นคู่นี้" : ""}${pb.mix ? ` · ${pb.mix}` : ""}` : "")(pairBase(t.n, t.sum, g, t.chon.bad)))),
     row("ดาว", `${star(t.n)}${t.same ? " · จับคู่กับตัวเอง" : `<br>เลขคู่ ${star(t.pair)}`} <span class="us">(ฐาน ${TH(ki + 1)} → ${TH(ki + 5)})</span>`)].join("");
   const mech = `<div class="mech" style="font-size:13px;line-height:1.6;margin:6px 0 2px;color:var(--sub)"><b class="mk">⚙︎ กลไก</b> ตกภพ${esc(t.house)} เลข ${TH(t.n)} (${esc(P[t.n].n)}) <span class="mj">+</span> ฐานรองรับ ${TH(t.sum)} ${esc(gTH)} <span class="mj">+</span> ${t.chon.bad ? `ชนเสีย ${TH(t.chon.heavy.length)} ภพ` : "ไม่ชนเสีย"} <span class="mj">→</span> <b>${mkW(t.word)} ${TH(gd)}</b></div>`;
   const same = t.L1.filter(x => !(x.k === t.row && x.c === t.col)), x89 = [...t.L1, ...t.L2].filter(x => is89(x.k));
@@ -2470,8 +2477,142 @@ const NAT_RULE = [
     adj: { "สุขภาพ เจ็บป่วย": 3 },
     note: "ท้ายดวง = หลัก ๗ ของฐาน ๔ (ผังตัวอย่างหน้า ๑๖๔ ฐานรวม ๑๒ ๘ ๑๑ ๑๔ ๑๗ ๑๓ ๙) · ไม่ชนเสีย อ่านจากเลขแถวปีของหลักนั้นตามหลักฐานรองรับ" },
   { id: "guru9", n: "ดาวพฤหัสบดี ๕ ตั้งอยู่บนฐานรองรับ ๙ (เกตุ)", t: "สนใจศึกษาค้นคว้าศาสตร์ลึกลับ และเป็นนักพยากรณ์ที่ดี (เกณฑ์ดวงหมอดูข้อ ๒)", src: "ภาค ๑ หน้า ๑๗๓ · ภาค ๒ หน้า ๑๘๘", tone: 1, freq: "๖.๑%",
-    test: ch => supSum(ch, 5) === 9, adj: { "ญาณ ศาสตร์ลึกลับ": 0, "ปัญญา คุณธรรม": 3 } }
+    test: ch => supSum(ch, 5) === 9, adj: { "ญาณ ศาสตร์ลึกลับ": 0, "ปัญญา คุณธรรม": 3 } },
+  // v5.2.6-KB-BENCH: กฎและน้ำหนักเทียบชุดตัวอย่างตำราชั้น ๑ ฉบับปรับปรุง (Default folder.txt)
+  { id: "accidentGuard", n: "มรณะเป็นศุภเคราะห์ฐานดีและนาวังไม่ชนเสีย", t: "มีสิ่งศักดิ์สิทธิ์คุ้มครอง มักแคล้วคลาดจากอุบัติเหตุร้ายแรง", src: "ตำราชั้น ๑ ฉบับปรับปรุง (ดวงคุ้มครองอุบัติเหตุ)", tone: 1,
+    test: ch => {
+      const m = ch.rows.year[0], sum0 = ch.rows.sum[0];
+      return [2, 4, 5, 6].includes(m) && [9, 11, 14, 16, 17, 18, 19].includes(sum0) && !chonAt(ch, "b9", "นาวัง").bad;
+    }, adj: { "ป่วยหนัก สูญเสีย อุบัติเหตุ": 55, "เดินทาง ยานพาหนะ": 8 } },
+  { id: "nawangBadAcc", n: "นาวังเป็นบาปเคราะห์ชนเสียและฐานเสีย", t: "ใช้ยวดยานพาหนะแล้วมักเกิดปัญหา เฉี่ยว ชน หรืออุบัติเหตุได้ง่าย", src: "ตำราชั้น ๑ ฉบับปรับปรุง (ดวงอุบัติเหตุรถยนต์)", tone: -1,
+    test: ch => {
+      const nw = ch.B.b9[5], c = chonAt(ch, "b9", "นาวัง");
+      const bs = starSums(ch, nw);
+      return [1, 3, 7].includes(nw) && c && c.bad && bs.some(b => [3, 7, 8, 10, 12, 15, 20].includes(b));
+    }, adj: { "เดินทาง ยานพาหนะ": -22, "ป่วยหนัก สูญเสีย อุบัติเหตุ": -22 } },
+  { id: "widowKinKhu", n: "เกณฑ์ดวงกินคู่ (อัตตะ/ตนุบาปเคราะห์ชนมหาอุบาทว์ · ภริยังและมหาอุปถัมภ์ชนเสีย)", t: "ระวังการพลัดพรากหรือสูญเสียคู่ครอง", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๕๘", tone: -1,
+    test: ch => widowInfo(ch).kinKhu, adj: { "ความรัก คู่ครอง": -40 } },
+  { id: "widow3Plus", n: "เกณฑ์หม้ายตามตำราตั้งแต่ ๓ ข้อขึ้นไป", t: "ชีวิตคู่มักเปราะบาง เสี่ยงต่อการเลิกร้างหรือพลัดพราก", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๕๕–๑๕๖", tone: -1,
+    test: ch => { const w = widowInfo(ch); return !w.kinKhu && (w.s6Bad || w.sPatBad) && w.n1_10 >= 3; },
+    adj: { "ความรัก คู่ครอง": -28 } },
+  { id: "kammaSupport", n: "กัมมะฐานดีและมีศุภเคราะห์การเงิน/สุภะฐานเด่นหนุน", t: "การงานมีดาวคุณธรรมหรือการเงินฐานดีหนุนหลัง แม้มีอุปสรรคก็ฟันฝ่าสำเร็จได้", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๓๔–๑๓๕", tone: 1,
+    test: ch => {
+      const gBases = [9, 11, 13, 14, 16, 17, 18, 19], hiBases = [11, 14, 16, 17, 18, 19];
+      if (!gBases.includes(ch.rows.sum[2])) return false;
+      const targets = [ch.rows.year[1], ch.rows.month[1], ch.rows.day[2], ch.rows.day[5], ch.rows.year[3]];
+      return targets.some(n => [2, 4, 5, 6].includes(n) && starSums(ch, n).some(b => hiBases.includes(b)));
+    }, adj: { "งาน อาชีพ": 30 } },
+  { id: "moneyBothBad", n: "ธนังและกดุมภะชนเสียทั้งคู่", t: "การเงินและการหมุนเวียนทรัพย์ติดขัด สร้างฐานะได้ยาก", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๒๖", tone: -1,
+    test: ch => chonAt(ch, "day", "ธนัง").bad && chonAt(ch, "month", "กดุมภะ").bad,
+    adj: { "เงิน ทรัพย์": -18 } },
+  { id: "richPairBonus", n: "ดาวการเงินดีร่วมฐานบวกมีคู่ธาตุ/คู่มิตร/คู่สมพล/คู่กำลังตั้งแต่ ๒ คู่", t: "พื้นฐานทรัพย์สินมั่นคง ร่ำรวยได้", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๑๕–๑๑๗", tone: 1,
+    test: ch => (!chonAt(ch, "day", "ธนัง").bad || !chonAt(ch, "month", "กดุมภะ").bad) && countRichPairs(ch) >= 2,
+    adj: { "เงิน ทรัพย์": 8 } },
+  { id: "loveCleanGood", n: "ปัตนิศุภเคราะห์ฐานดีไม่ชนเสียและหลักสุดท้ายศุภเคราะห์ล้วน", t: "ความรักราบรื่น ได้คู่ครองดี อยู่ด้วยกันเป็นปกติสุข", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๔๒–๑๔๓", tone: 1,
+    test: ch => {
+      const p = ch.rows.month[6];
+      return [2, 4, 5, 6].includes(p) && ch.rows.sum[6] >= 14 && !chonAt(ch, "month", "ปัตนิ").bad &&
+        [ch.rows.day[6], ch.rows.month[6], ch.rows.year[6]].every(n => [2, 4, 5, 6].includes(n));
+    }, adj: { "ความรัก คู่ครอง": 8 } },
+  { id: "virtueGood", n: "อัตตะและตนุไม่ชนเสียร่วมพฤหัสบดีฐานดี", t: "จิตใจใฝ่ดี มีสติปัญญาและคุณธรรม", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๑๓", tone: 1,
+    test: ch => !chonAt(ch, "day", "อัตตะ").bad && !chonAt(ch, "month", "ตนุ").bad &&
+      starSums(ch, 5).some(b => [11, 14, 16, 18, 19].includes(b)),
+    adj: { "ปัญญา คุณธรรม": 6 } },
+  { id: "puttaGood", n: "ปุตตะไม่ชนเสียและตั้งบนฐานดี", t: "ได้รับความสุขใจและพึ่งพาอาศัยบุตรหลานได้", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๖๗", tone: 1,
+    test: ch => !chonAt(ch, "month", "ปุตตะ").bad && [9, 11, 14, 16, 17, 18, 19].includes(ch.rows.sum[4]),
+    adj: { "บุตร เด็ก": 15 } },
+  { id: "bodyStrong", n: "อัตตะ ตนุ และเสาร์ไม่ชนเสีย", t: "สุขภาพร่างกายแข็งแรง บึกบึน อดทน", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๗๗–๑๗๘", tone: 1,
+    test: ch => !chonAt(ch, "day", "อัตตะ").bad && !chonAt(ch, "month", "ตนุ").bad && !starBad(ch, 7),
+    adj: { "สุขภาพ เจ็บป่วย": 18 } }
 ];
+
+function starSums(ch, n) {
+  const out = [];
+  for (let c = 0; c < 7; c++) {
+    if (ch.rows.day[c] === n || ch.rows.month[c] === n || ch.rows.year[c] === n) out.push(ch.rows.sum[c]);
+  }
+  return out;
+}
+function starBad(ch, n) {
+  const badH = ["หินะ", "อริ", "มรณะ", "พยายะ", "มหาอุบาทว์"];
+  for (let c = 0; c < 7; c++) {
+    if (ch.rows.day[c] === n && badH.includes(HOUSES.day[c])) return true;
+    if (ch.rows.month[c] === n && badH.includes(HOUSES.month[c])) return true;
+    if (ch.rows.year[c] === n && badH.includes(HOUSES.year[c])) return true;
+    if (ch.B.b8[c] === n && badH.includes(H8[c])) return true;
+    if (ch.B.b9[c] === n && badH.includes(H9[c])) return true;
+  }
+  return false;
+}
+function countRichPairs(ch) {
+  const selfSums = { 1: 6, 2: 15, 3: 8, 4: 17, 5: 19, 6: 21, 7: 10 };
+  const goodPairs = new Set(["1-5","5-1","2-4","4-2","3-6","6-3","1-7","7-1","2-6","6-2","3-4","4-3","5-7","7-5","2-5","5-2","3-7","7-3","4-6","6-4"]);
+  let cnt = 0;
+  for (let c = 0; c < 7; c++) {
+    const s = ch.rows.sum[c];
+    const stars = [ch.rows.day[c], ch.rows.month[c], ch.rows.year[c]];
+    if (stars.some(n => selfSums[n] === s || (n === 7 && s === 20))) { cnt++; continue; }
+    const m = s % 7 || 7;
+    if (stars.some(n => goodPairs.has(`${n}-${m}`))) cnt++;
+  }
+  return cnt;
+}
+function widowInfo(ch) {
+  const R = ch.rows, patni = R.month[6], bhari = ch.B.b9[6], lapha = R.year[3], bhoka = ch.B.b8[3];
+  const atta = R.day[0], tanu = R.month[0], phan = R.month[3], supha = R.year[1];
+  const opp = ch.sex === "F" ? R.year[5] : R.year[6], mahaUp = ch.B.b8[6];
+  const s6Bad = starBad(ch, 6), s2Bad = starBad(ch, 2), sPatBad = starBad(ch, patni);
+  let n1_10 = 0;
+  if (s6Bad) n1_10++;
+  if (s6Bad && starSums(ch, 6).includes(13)) n1_10++;
+  if (patni === 6 && lapha === 6 && R.sum[3] === 13) n1_10++;
+  if (s2Bad && starSums(ch, 2).some(b => [7, 8, 10, 12].includes(b))) n1_10++;
+  if ([1, 3, 7].includes(patni) && sPatBad && starSums(ch, patni).some(b => [3, 7, 8, 10, 12, 20].includes(b))) n1_10++;
+  if (starBad(ch, bhari)) n1_10++;
+  if (bhari === lapha && lapha === bhoka) n1_10++;
+  if (atta === bhari || tanu === bhari) n1_10++;
+  if (atta === patni || atta === opp || tanu === patni || tanu === opp) n1_10++;
+  if (starBad(ch, atta) || starBad(ch, tanu) || starBad(ch, phan) || starBad(ch, supha)) n1_10++;
+  const attaTanuMalMah = ([1, 3, 7].includes(atta) && ch.B.b8[5] === atta) || ([1, 3, 7].includes(tanu) && ch.B.b8[5] === tanu);
+  const kinKhu = attaTanuMalMah && starBad(ch, bhari) && starBad(ch, mahaUp);
+  return { n1_10, s6Bad, sPatBad, kinKhu };
+}
+function gbCheck() {
+  const specs = [
+    ["L151 ดวงคนดี", "1963-12-16", "M", "ปัญญา คุณธรรม", lv => lv >= 1],
+    ["L203 ดวงคนรวย", "1964-02-17", "M", "เงิน ทรัพย์", lv => lv >= 1],
+    ["L243 ชื่อเสียงดี", "1967-05-19", "M", "ชื่อเสียง ตำแหน่ง", lv => lv >= 2],
+    ["L299 ร่ำรวยแต่ต้น", "1969-01-05", "M", "เงิน ทรัพย์", lv => lv >= 1],
+    ["L321 สร้างฐานะง่าย", "1971-03-02", "M", "เงิน ทรัพย์", lv => lv >= 2],
+    ["L343 สร้างฐานะยาก", "1971-12-07", "M", "เงิน ทรัพย์", lv => lv <= -1],
+    ["L401 พลิกจากจนเป็นรวย", "1965-07-10", "M", "เงิน ทรัพย์", lv => lv >= 2],
+    ["L487 อาชีพเด่น 5 ฐาน 16", "1974-03-17", "M", "งาน อาชีพ", lv => lv >= 1],
+    ["L545 การศึกษาดีเด่น", "1986-04-24", "M", "การศึกษา", lv => lv >= 1],
+    ["L607 ความรักดีมาก", "1976-06-18", "F", "ความรัก คู่ครอง", lv => lv >= 1],
+    ["L625 ความรักไม่ดี", "1981-12-18", "F", "ความรัก คู่ครอง", lv => lv <= -2],
+    ["L849 หม้ายเลิก", "1943-12-04", "F", "ความรัก คู่ครอง", lv => lv <= -1],
+    ["L865 หม้ายคู่เสียชีวิต", "1942-06-09", "F", "ความรัก คู่ครอง", lv => lv <= -1],
+    ["L877 หม้ายคู่เสียชีวิต", "1955-06-02", "F", "ความรัก คู่ครอง", lv => lv <= -1],
+    ["L1005 สุขใจบุตร", "1981-05-01", "F", "บุตร เด็ก", lv => lv >= 1],
+    ["L1023 ทุกข์ใจบุตร", "1983-04-04", "F", "บุตร เด็ก", lv => lv <= -2],
+    ["L1141 รถยนต์อุบัติเหตุ", "1962-07-06", "F", "เดินทาง ยานพาหนะ", lv => lv <= -1],
+    ["L1183 ร่างกายแข็งแรง", "1961-06-06", "M", "สุขภาพ เจ็บป่วย", lv => lv >= 1],
+    ["L1205 ร่างกายอ่อนแอ", "1961-10-09", "M", "สุขภาพ เจ็บป่วย", lv => lv <= -2],
+    ["L1351 คุ้มครองอุบัติเหตุ", "1983-07-05", "M", "ป่วยหนัก สูญเสีย อุบัติเหตุ", lv => lv >= 1],
+    ["L1695 ดวงครู ญาณโหร", "1940-07-23", "M", "ญาณ ศาสตร์ลึกลับ", lv => lv >= 2],
+  ];
+  let ok = 0, fail = 0;
+  const lines = [];
+  for (const [name, iso, sex, tpK, pred] of specs) {
+    const ch = natalChart({ iso, sex });
+    const nt = natTopics(ch);
+    const t = nt.list.find(x => x.tp.k === tpK);
+    const pass = t && pred(t.lv);
+    if (pass) ok++; else fail++;
+    lines.push(`${pass ? "✓" : "✗"} ${name} (${tpK}): lv=${t ? t.lv : "?"} sc=${t ? t.score : "?"}`);
+  }
+  return { ok, fail, text: `ตรวจ Gold Benchmark ตำราชั้น ๑ ${ok}/${specs.length} ข้อ\n` + lines.join("\n") };
+}
 // "ชั่วบวกชั่วเป็นดี" นิยามตามตำรา = มรณะเป็นเลขตัวเดียวกับหินะ หรือเป็นเลขตัวเดียวกับอริ (คู่ใดคู่หนึ่งก็ได้)
 // ภาค ๑ หน้า ๓๖๓ (วงเล็บว่า "มรณะต้องเป็นตัวยืน เพื่อสลายความชั่วอื่นให้หมดไป") · ภาค ๒ หน้า ๒๔๐ และ ๒๕๘ นิยามซ้ำคำเดียวกัน
 // ผังตัวอย่างที่ตำราอ่านว่าเข้าเกณฑ์นี้ใช้นิยามนี้ทั้งหมด: อาจารย์จำรัส หน้า ๑๗๕ · อาจารย์เชย หน้า ๑๗๖ · ดวงนายตำรวจ หน้า ๑๙๐–๑๙๒ · หน้า ๒๗๓
@@ -3544,11 +3685,13 @@ const TQ = [
     sup: { ทาสา: "ต้องเหนื่อย หรือมีบริวารเข้ามาเกี่ยว", สิทธิโชค: "ได้ยศตำแหน่ง บำเหน็จรางวัล",
            สักกะ: "ได้เพราะการติดต่อสมาคม", มหาอุปถัมภ์: "ได้เพราะผู้ใหญ่อุปถัมภ์" },
     more(t, ch, has) { return t.sum === 13 ? ["ฐานรองรับ ๑๓ → ปีที่เปลี่ยนงาน เปลี่ยนสายงาน หรือเพิ่มงานใหม่ (หน้า ๒๔๑ ๒๕๐)"] : []; } },
-  { k: "สุขภาพ", ic: "🩺", label: "สุขภาพ การผ่าตัด", pg: "หน้า ๒๕๑–๒๕๔",
-    cond: (t) => (t.lv < 0 && t.chon.bad) || (t.sum === 13 && t.chon.bad),
-    condTxt: t => (t.sum === 13 && t.chon.bad
+  { k: "สุขภาพ", ic: "🩺", label: "สุขภาพ การผ่าตัด", pg: "หน้า ๒๕๑–๒๕๔, ๒๘๖",
+    cond: (t, ch) => (t.lv < 0 && t.chon.bad) || (t.sum === 13 && t.chon.bad) || (t.lv < 0 && !!tqNatal(ch).byKey["ผ่าตัดใหญ่"]),
+    condTxt: (t, ch) => (t.sum === 13 && t.chon.bad
       ? "ฐาน ๑๓ มหาอุจจ์ชนเสีย → ปีที่อาจมีการผ่าตัด ส่วนมากเป็นการผ่าตัดจากเจ็บป่วยปกติ หรือผ่าตัดเพื่อความงาม (หน้า ๒๕๒ ๒๕๔)"
-      : "ปีจรตกฐานไม่ดีและชนเสีย → ตำราว่าเป็นช่วงที่มักได้ผ่าตัด ถ้าเสียไม่มากก็เป็นผ่าตัดเล็ก ๆ น้อย ๆ (หน้า ๒๕๑)"),
+      : (!t.chon.bad && ch && tqNatal(ch).byKey["ผ่าตัดใหญ่"]
+        ? "พื้นดวงเข้าเกณฑ์ผ่าตัดและปีจรตกฐานบาปเคราะห์/คะแนนต่ำ → ระวังการผ่าตัดหรืออุบัติเหตุ แม้ปีจรไม่ชนภพเสียโดยตรง (หน้า ๒๕๑, ๒๘๖)"
+        : "ปีจรตกฐานไม่ดีและชนเสีย → ตำราว่าเป็นช่วงที่มักได้ผ่าตัด ถ้าเสียไม่มากก็เป็นผ่าตัดเล็ก ๆ น้อย ๆ (หน้า ๒๕๑)")),
     sup: { มรณะ: "ภพเจ็บป่วยอันตราย", พยายะ: "ความสูญเสีย", หินะ: "ความตกต่ำ เสื่อมถอย", มหาอุบาทว์: "ความผิดปกติ เดือดร้อน" },
     more(t, ch) { const o = [], f = tqNatal(ch).byKey;
       if (f["ผ่าตัดใหญ่"]) o.push("พื้นดวงเข้าเกณฑ์ผ่าตัดใหญ่ของตำรา (อังคารชนเสียและรองรับด้วยฐานบาปเคราะห์) → ปีที่ฐานไม่ดีและชนเสียคือช่วงที่ต้องระวังเป็นพิเศษ (หน้า ๒๕๑)");
@@ -3913,6 +4056,335 @@ function bbHealth(ch) {
   const bhSup = supNatal(bh, ch.rows);
   return { el, b12: on(12), b9: on(9), wind: el.filter(x => x.el === "ลม"), bhoka: { n: bh, min: BB_MIN[bh], sup: bhSup, banned: bhBad.length && bhSup && bhSup.grp !== "good", where: bhBad.map(x => x.h) } };
 }
+// ---- กฎสูญสิบ (หน้า ๓๕๖) + เกณฑ์เฉพาะทาง ๑๔ หมวด (หน้า ๓๕๓–๔๑๓) + วิชาเสริม ๓ ตัว (หน้า ๔๒๐–๔๓๓) ----
+const SOONSIB_PAIRS = [
+  { r1: "day", c1: 0, h1: "อัตตะ", r2: "month", c2: 0, h2: "ตนุ", age: "๑๐–๒๐ ปี" },
+  { r1: "month", c1: 0, h1: "ตนุ", r2: "year", c2: 0, h2: "มรณะ", age: "๒๐–๓๐ ปี" },
+  { r1: "day", c1: 2, h1: "ธนัง", r2: "day", c2: 5, h2: "โภคา", age: "๔๐–๕๐ ปี" },
+  { r1: "month", c1: 2, h1: "สหัชชะ", r2: "month", c2: 5, h2: "อริ", age: "๖๐–๗๐ ปี" },
+  { r1: "year", c1: 2, h1: "กัมมะ", r2: "year", c2: 5, h2: "ทาสา", age: "๘๐–๙๐ ปี" },
+];
+function soonSibOf(ch) {
+  const R = ch.rows;
+  return SOONSIB_PAIRS.filter(p => R[p.r1][p.c1] + R[p.r2][p.c2] === 10)
+    .map(p => ({ ...p, n1: R[p.r1][p.c1], n2: R[p.r2][p.c2] }));
+}
+function specRulesOf(ch) {
+  const R = ch.rows, B = ch.B, sex = (ch.p && ch.p.sex) || "";
+  const hsx = HSX(ch);
+  const numOf = h => {
+    for (const k of ROW3) { const c = hsx[k].indexOf(h); if (c >= 0) return R[k][c]; }
+    let c = H8.indexOf(h); if (c >= 0) return B.b8[c];
+    c = H9.indexOf(h); if (c >= 0) return B.b9[c];
+    return null;
+  };
+  const chon = n => chonOf(n, R, B, null);
+  const supOf = n => supNatal(n, R);
+  const hasPairBase = (n, b) => [0,1,2,3,4,5,6].some(c => (R.day[c] === n || R.month[c] === n || R.year[c] === n) && R.sum[c] === b);
+  const isDithiBad = (!ch.synth && ch.lunar && ch.inTbl) ? dithiRead(ch).hits.length > 0 : false;
+  const badBase = s => !!s && [3, 7, 8, 10, 12, 13, 20].includes(s.sum);
+  const soonSib = soonSibOf(ch);
+  const FIRE = new Set([1, 3]), WIND = new Set([4, 6]), WATER = new Set([2, 5, 7]);
+  const elem = n => FIRE.has(n) ? "fire" : WIND.has(n) ? "wind" : WATER.has(n) ? "water" : "";
+  const fireWindWater = [0,1,2,3,4,5,6].some(c => {
+    const b = R.sum[c], bn = b > 7 ? ((b - 1) % 7) + 1 : b;
+    const be = elem(bn);
+    return [R.day[c], R.month[c], R.year[c]].some(n => {
+      const ne = elem(n);
+      return ne && be && ne !== be && ((ne === "fire" || be === "fire") || (ne === "wind" && be === "water") || (ne === "water" && be === "wind"));
+    });
+  });
+
+  const cats = [
+    { k: "ล้มละลาย", title: "ดวงชะตาล้มละลาย (มีแล้วหมด)", pg: "หน้า ๓๕๓–๓๕๗", min: 3,
+      checks: [
+        ["อัตตะหรือตนุชนเสีย", chon(numOf("อัตตะ")).bad || chon(numOf("ตนุ")).bad],
+        ["กดุมภะหรือโภคาชนเสีย", chon(numOf("กดุมภะ")).bad || chon(numOf("โภคา")).bad],
+        ["กดุมภะ–โภคาชนฐานเสีย (๓/๗/๘/๑๐/๑๒/๑๓/๒๐)", badBase(supOf(numOf("กดุมภะ"))) || badBase(supOf(numOf("โภคา")))],
+        ["มีดาว ๑/๑๒ และ ๓/๑๓", hasPairBase(1, 12) && hasPairBase(3, 13)],
+        ["เกิดดิถีร้าย", isDithiBad],
+        ["มีสูญสิบในดวงชะตา", soonSib.length > 0]
+      ] },
+    { k: "โรคไม่หายขาด", title: "ดวงชะตาที่เป็นโรคไม่หายขาด", pg: "หน้า ๓๖๐–๓๖๒", min: 2,
+      checks: [
+        ["อัตตะหรือตนุชนเสีย", chon(numOf("อัตตะ")).bad || chon(numOf("ตนุ")).bad],
+        ["ฐานรองรับอัตตะหรือตนุเป็นฐานเสีย", badBase(supOf(numOf("อัตตะ"))) || badBase(supOf(numOf("ตนุ")))],
+        ["ดาว ๓ หรือ ๗ ชนเสีย/ฐานเสีย", chon(3).bad || chon(7).bad || badBase(supOf(3)) || badBase(supOf(7))],
+        ["เกิดดิถีร้าย", isDithiBad]
+      ] },
+    { k: "หลอดเลือดสมอง", title: "เส้นโลหิตในสมองแตก / ความดันสูง", pg: "หน้า ๓๖๒–๓๖๔", min: 2,
+      checks: [
+        ["อัตตะหรือตนุชนเสีย", chon(numOf("อัตตะ")).bad || chon(numOf("ตนุ")).bad],
+        ["มี ๑/๑๒ และ (๑/๑๓ หรือ ๓/๑๓)", hasPairBase(1, 12) && (hasPairBase(1, 13) || hasPairBase(3, 13))],
+        ["มี ๓/๑๐ หรือ ๗/๑๐", hasPairBase(3, 10) || hasPairBase(7, 10)],
+        ["มี ๓/๑๓ หรือ ๗/๑๓", hasPairBase(3, 13) || hasPairBase(7, 13)],
+        ["เกิดดิถีร้าย", isDithiBad]
+      ] },
+    { k: "อายุยืน", title: "ดวงชะตาที่มีอายุยืน", pg: "หน้า ๓๖๕–๓๖๗", min: 2,
+      checks: [
+        ["อัตตะ–ตนุ–มรณะ–พยายะ ไม่ชนเสียและไม่ตกฐานเสีย", ["อัตตะ","ตนุ","มรณะ","พยายะ"].every(h => !chon(numOf(h)).bad && !badBase(supOf(numOf(h))))],
+        ["อัตตะหรือตนุได้ฐานดี (๙/๑๑/๑๔/๑๕/๑๖/๑๙)", [9,11,14,15,16,19].includes((supOf(numOf("อัตตะ"))||{}).sum) || [9,11,14,15,16,19].includes((supOf(numOf("ตนุ"))||{}).sum)],
+        ["ดาว ๕ หรือ ๑ เด่นไม่ชนเสีย", !chon(5).bad && !chon(1).bad],
+        ["ไม่เกิดดิถีร้าย", !isDithiBad]
+      ] },
+    { k: "CP", title: "พิการทางสมอง (CP)", pg: "หน้า ๓๖๗–๓๗๑", min: 3,
+      checks: [
+        ["เกิดดิถีร้าย", isDithiBad],
+        ["มี ๑/๑๓ หรือ ๓/๑๓", hasPairBase(1, 13) || hasPairBase(3, 13)],
+        ["มี ๑/๑๒ หรือ ๓/๑๐ หรือ ๗/๑๐", hasPairBase(1, 12) || hasPairBase(3, 10) || hasPairBase(7, 10)],
+        ["อัตตะ/ตนุชนเสียหลายต่อ", chon(numOf("อัตตะ")).heavy.length >= 2 || chon(numOf("ตนุ")).heavy.length >= 2]
+      ] },
+    { k: "ไฟไหม้บ้าน", title: "ดวงชะตาที่ไฟไหม้บ้าน / อุบัติเหตุไฟ", pg: "หน้า ๓๗๑–๓๗๔", min: 3,
+      checks: [
+        ["คู่ธาตุ ไฟ–ลม / ไฟ–น้ำ / ลม–น้ำ ในผัง", fireWindWater],
+        ["เกิดดิถีร้าย", isDithiBad],
+        ["กดุมภะหรือโภคาชนเสีย", chon(numOf("กดุมภะ")).bad || chon(numOf("โภคา")).bad],
+        ["พันธุ (บ้านเรือน) ชนเสียหรือฐานเสีย", chon(numOf("พันธุ")).bad || badBase(supOf(numOf("พันธุ")))]
+      ] },
+    { k: "เพศสัมพันธ์", title: "ขาดเรื่องเพศสัมพันธ์ไม่ได้", pg: "หน้า ๓๗๕–๓๘๑", min: 3,
+      checks: [
+        ["ปัตนิชนเสียหรือตกฐานเสีย", chon(numOf("ปัตนิ")).bad || badBase(supOf(numOf("ปัตนิ")))],
+        ["ดาว ๖ หรือ ๓ ชนกามภพ/ชนเสีย", chon(6).bad || chon(3).bad || numOf("ปัตนิ") === 6 || numOf("ทาสี") === 6 || numOf("ทาสา") === 6],
+        ["ทาสา/ทาสี/ภริยัง ซ้อนกับปัตนิหรือชนเสีย", chon(numOf("ทาสา")).bad || chon(numOf("ทาสี")).bad || numOf("ปัตนิ") === numOf("ภริยัง")],
+        ["มีฐาน ๑๓ หรือ ๑๒ เด่นในผัง", [0,1,2,3,4,5,6].some(c => R.sum[c] === 12 || R.sum[c] === 13)]
+      ] },
+    { k: "อนุภรรยา", title: "อนุภรรยา / ชายมีภรรยาน้อย", pg: "หน้า ๓๘๒–๓๘๕", min: 3,
+      checks: [
+        ["ปัตนิซ้อนมัชฌิมา/ภริยัง/ทาสา/ทาสี", ["มัชฌิมา","ภริยัง","ทาสา","ทาสี"].some(h => numOf(h) === numOf("ปัตนิ"))],
+        ["ปัตนิชนเสีย", chon(numOf("ปัตนิ")).bad],
+        ["ฐานรองรับปัตนิไม่ดี", badBase(supOf(numOf("ปัตนิ")))],
+        ["เกิดดิถีร้าย", isDithiBad]
+      ] },
+    { k: "กินคู่", title: "ดวงชะตากินคู่ (หม้าย/ตายจากกัน)", pg: "หน้า ๓๘๖–๓๙๐", min: 3,
+      checks: [
+        ["ปัตนิชนมรณะหรือพยายะ", chon(numOf("ปัตนิ")).heavy.includes("มรณะ") || chon(numOf("ปัตนิ")).heavy.includes("พยายะ")],
+        ["มรณะตรงกับเลขปัตนิหรือชนเสีย", numOf("มรณะ") === numOf("ปัตนิ") || chon(numOf("ปัตนิ")).bad],
+        ["ปัตนิตกฐานเสีย (๗/๑๐/๘/๑๒/๑๓)", badBase(supOf(numOf("ปัตนิ")))],
+        ["เกิดดิถีร้าย", isDithiBad]
+      ] },
+    { k: "ผ่าคลอด", title: "ดวงชะตาที่ผ่าคลอดบุตร (ดวงหญิง)", pg: "หน้า ๓๙๐–๓๙๔", min: 2, sexReq: "f",
+      checks: [
+        ["ปุตตะชนเสียหรือชนมรณะ", chon(numOf("ปุตตะ")).bad],
+        ["ปุตตะตกฐานเสียหรือฐาน ๑๓", badBase(supOf(numOf("ปุตตะ")))],
+        ["ดาว ๓ ชนปุตตะหรือชนเสีย", numOf("ปุตตะ") === 3 || chon(3).bad],
+        ["เกิดดิถีร้าย", isDithiBad]
+      ] },
+    { k: "กะเทย", title: "ดวงชะตากะเทย (ชายเป็นหญิง)", pg: "หน้า ๓๙๕–๓๙๘", min: 3, sexReq: "m",
+      checks: [
+        ["อัตตะหรือตนุเป็นดาว ๒ หรือ ๖", [2,6].includes(numOf("อัตตะ")) || [2,6].includes(numOf("ตนุ"))],
+        ["ปัตนิชนเสียหรือซ้อน", chon(numOf("ปัตนิ")).bad || numOf("ปัตนิ") === numOf("มัชฌิมา")],
+        ["ดาว ๖ ชนเสียหรือฐานเสีย", chon(6).bad || badBase(supOf(6))],
+        ["ทาสา/ทาสีชนเสีย", chon(numOf("ทาสา")).bad || chon(numOf("ทาสี")).bad]
+      ] },
+    { k: "ทอม", title: "ดวงชะตาทอม (หญิงเป็นชาย)", pg: "หน้า ๓๙๙–๔๐๒", min: 3, sexReq: "f",
+      checks: [
+        ["อัตตะหรือตนุเป็นดาว ๑ หรือ ๓", [1,3].includes(numOf("อัตตะ")) || [1,3].includes(numOf("ตนุ"))],
+        ["ปัตนิชนเสียหรือซ้อน", chon(numOf("ปัตนิ")).bad || numOf("ปัตนิ") === numOf("มัชฌิมา")],
+        ["ดาว ๓ ชนเสียหรือฐานเสีย", chon(3).bad || badBase(supOf(3))],
+        ["ทาสา/ทาสีชนเสีย", chon(numOf("ทาสา")).bad || chon(numOf("ทาสี")).bad]
+      ] },
+    { k: "หญิงยศสูง", title: "หญิงมียศตำแหน่งสูง (คุณหญิง–ท่านผู้หญิง)", pg: "หน้า ๔๐๓–๔๐๗", min: 3, sexReq: "f",
+      checks: [
+        ["กัมมะหรือสุภะได้ฐานดี (๙/๑๑/๑๔/๑๕/๑๖/๑๙)", [9,11,14,15,16,19].includes((supOf(numOf("กัมมะ"))||{}).sum) || [9,11,14,15,16,19].includes((supOf(numOf("สุภะ"))||{}).sum)],
+        ["อัตตะ/ตนุไม่ชนเสีย", !chon(numOf("อัตตะ")).bad && !chon(numOf("ตนุ")).bad],
+        ["ดาว ๑ หรือ ๕ เด่นในสุภะ/กัมมะ", [1,5].includes(numOf("กัมมะ")) || [1,5].includes(numOf("สุภะ"))],
+        ["มีฐาน ๑๔/๑๕/๑๖/๑๙ ในผัง", [0,1,2,3,4,5,6].some(c => [14,15,16,19].includes(R.sum[c]))]
+      ] },
+    { k: "นักประพันธ์", title: "ดวงชะตาที่เป็นนักประพันธ์ (นักเขียน)", pg: "หน้า ๔๐๘–๔๑๐", min: 2,
+      checks: [
+        ["ดาวพุธ (๔) ไม่ชนเสียและได้ฐานดี", !chon(4).bad && [9,11,14,15,16,19].includes((supOf(4)||{}).sum)],
+        ["ดาวพุธ (๔) อยู่อัตตะ/ตนุ/กัมมะ/สุภะ/ลาภะ", ["อัตตะ","ตนุ","กัมมะ","สุภะ","ลาภะ"].some(h => numOf(h) === 4)],
+        ["ดาว ๕ หรือ ๖ เด่นเสริม", !chon(5).bad || !chon(6).bad]
+      ] },
+    { k: "จิตรกร", title: "ดวงชะตาที่เป็นจิตรกร (วาดภาพ–ปั้น–แกะสลัก)", pg: "หน้า ๔๑๑–๔๑๓", min: 2,
+      checks: [
+        ["ดาวอังคาร (๓) เด่นในกัมมะ/อัตตะ/ตนุ", ["อัตตะ","ตนุ","กัมมะ","สุภะ"].some(h => numOf(h) === 3)],
+        ["ดาวเสาร์ (๗) เด่นในกัมมะ/สุภะ/ลาภะ", ["กัมมะ","สุภะ","ลาภะ","ตนุ"].some(h => numOf(h) === 7)],
+        ["มีดาว ๓ หรือ ๗ ได้ฐานดี (๙/๑๑/๑๔/๑๕/๑๖/๑๙)", [9,11,14,15,16,19].includes((supOf(3)||{}).sum) || [9,11,14,15,16,19].includes((supOf(7)||{}).sum)]
+      ] }
+  ];
+  const all = cats.map(c => {
+    const skipSex = c.sexReq && sex && c.sexReq !== sex;
+    const hitList = c.checks.filter(x => x[1]).map(x => x[0]);
+    const ok = !skipSex && hitList.length >= c.min;
+    return { ...c, skipSex, hitCount: hitList.length, total: c.checks.length, hitList, ok };
+  });
+  return { soonSib, matched: all.filter(x => x.ok), all };
+}
+function specRulesCard(ch) {
+  const S = specRulesOf(ch);
+  const ssHtml = S.soonSib.length
+    ? S.soonSib.map(p => `<div class="kv">• <span class="r">พบสูญสิบช่วงอายุ ${esc(p.age)}</span> (${esc(p.h1)} ${TH(p.n1)} + ${esc(p.h2)} ${TH(p.n2)} = ๑๐ · หน้า ๓๕๖)</div>`).join("")
+    : `<div class="kv">• <span class="g">ไม่พบสูญสิบทั้ง ๕ ช่วงอายุ</span> (อัตตะ+ตนุ · ตนุ+มรณะ · ธนัง+โภคา · สหัชชะ+อริ · กัมมะ+ทาสา)</div>`;
+  const mHtml = S.matched.length
+    ? S.matched.map(x => `<div class="kv">• <b>${esc(x.title)}</b> (${TH(x.hitCount)}/${TH(x.total)} ข้อ · ${esc(x.pg)}) — ${esc(x.hitList.join(" · "))}</div>`).join("")
+    : `<div class="kv">• ไม่เข้าเกณฑ์เฉพาะทางทั้ง ๑๕ หมวดตามเกณฑ์ขั้นต่ำ</div>`;
+  const det = S.all.map(x => `${x.ok ? "<b>✓ " : ""}${esc(x.title)}${x.ok ? "</b>" : ""} (${TH(x.hitCount)}/${TH(x.total)}, เกณฑ์ ≥ ${TH(x.min)})${x.skipSex ? " [ข้ามตามเพศ]" : ""}`).join("<br>");
+  return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๔ หมวด &amp; กฎสูญสิบ <span>หน้า ๓๕๓–๔๑๓</span></h2>
+${ssHtml}
+${mHtml}
+<details><summary>ดูสรุปครบทั้ง ๑๕ หมวด</summary><div class="foot">${det}</div></details>
+<div class="kv" style="color:var(--tx3);font-size:11.5px">ใช้ประกอบการอ่านตามเกณฑ์สถิติของตำรา ไม่นำไปรวมคะแนนหลัก</div></div>`;
+}
+
+// ---- วิชาเสริม ๓ ตัว (หน้า ๔๒๐–๔๓๓) ----
+const YAM_SEQ_DAY = {
+  0: [1, 6, 4, 2, 7, 5, 3],
+  1: [2, 7, 5, 3, 1, 6, 4],
+  2: [3, 1, 6, 4, 2, 7, 5],
+  3: [4, 2, 7, 5, 3, 1, 6],
+  4: [5, 3, 1, 6, 4, 2, 7],
+  5: [6, 4, 2, 7, 5, 3, 1],
+  6: [7, 5, 3, 1, 6, 4, 2]
+};
+function yamAtTime(dayIdx, hh, mm) {
+  const mins = hh * 60 + mm;
+  let hd = dayIdx, isNight = false, offset = 0;
+  if (mins >= 360 && mins < 1080) { isNight = false; offset = mins - 360; }
+  else if (mins >= 1080) { isNight = true; offset = mins - 1080; }
+  else { isNight = true; hd = (dayIdx + 6) % 7; offset = mins + 360; }
+  const yamIdx = Math.min(7, Math.floor(offset / 90));
+  const inYamMin = offset - yamIdx * 90;
+  const seq = YAM_SEQ_DAY[hd];
+  const n = seq[yamIdx % 7];
+  const layer = inYamMin < 30 ? 0 : (inYamMin < 60 ? 1 : 2);
+  return { hd, isNight, yamIdx, inYamMin, n, layer, layerName: ["ยามต้น (แถวบน)", "ยามกลาง (แถวกลาง)", "ยามปลาย (แถวล่าง)"][layer] };
+}
+function yamWisetCalc(dayIdx, hh, mm, monthNum) {
+  const Y = yamAtTime(dayIdx, hh, mm);
+  const dNum = Y.hd + 1;
+  const mNum = ((monthNum - 1) % 7) + 1;
+  const ch = chartOf(Y.n, dNum, mNum);
+  const seg10 = Math.min(8, Math.floor(Y.inYamMin / 10));
+  const segCol = seg10 <= 6 ? seg10 : (seg10 === 7 ? 0 : 1);
+  const segHouse = HOUSES.day[segCol];
+  const layerRow = ROW3[Y.layer];
+  const targetNum = ch.rows[layerRow][segCol];
+  const targetHouse = HOUSES[layerRow][segCol];
+  const targetSum = ch.rows.sum[segCol];
+  return { ...Y, ch, dNum, mNum, seg10, segCol, segHouse, layerRow, targetNum, targetHouse, targetSum };
+}
+const ORGAN_9 = [
+  "๑. ศีรษะ / สมอง / ตา", "๒. ปาก / ลำคอ / หลอดลม", "๓. บ่า / ไหล่ / แขน",
+  "๔. ทรวงอก / หัวใจ / ปอด", "๕. ท้อง / กระเพาะ / ตับ", "๖. เอว / ไต / มดลูก",
+  "๗. ต้นขา / สะโพก", "๘. เข่า / หน้าแข้ง", "๙. ข้อเท้า / เท้า"
+];
+function saiThianCalc(ch, ageFull) {
+  const R = ch.rows;
+  const col0 = [R.day[0], R.month[0], R.year[0]];
+  const col2 = [R.day[2], R.month[2], R.year[2]];
+  const col5 = [R.day[5], R.month[5], R.year[5]];
+  const candle = [...col0, ...col2, ...col5];
+  const rem9 = (ageFull % 9) || 9;
+  const landed = candle[rem9 - 1];
+  const body = Array.from({ length: 7 }, (_, i) => ((landed - 1 + i) % 7) + 1);
+  const colSum = arr => arr.reduce((a, b) => a + b, 0);
+  const sumPower = colSum(col0) + colSum(col2) + colSum(col5) + ageFull;
+  const rem7 = (sumPower * 3) % 7;
+  const broken = rem7 === 0;
+  const organ = ORGAN_9[rem9 - 1];
+  return { candle, rem9, landed, body, sumPower, rem7, broken, organ };
+}
+function yamDecideCalc(ch, dayIdx, hh, mm) {
+  const Y = yamAtTime(dayIdx, hh, mm);
+  const rowKey = ROW3[Y.layer];
+  const col = ch.rows[rowKey].indexOf(Y.n);
+  const pairNums = [ch.rows.day[col], ch.rows.month[col], ch.rows.year[col]];
+  const houses = [HOUSES.day[col], HOUSES.month[col], HOUSES.year[col]];
+  const sum = ch.rows.sum[col];
+  const sup = supNatal(Y.n, ch.rows);
+  return { ...Y, rowKey, col, pairNums, houses, sum, sup };
+}
+function extra3Card(ch, now) {
+  const t = now || appNow();
+  const hh = t.getHours(), mm = t.getMinutes(), dayIdx = t.getDay();
+  const ln = lunarTbl(astroDateOf(t));
+  const monthNum = ln ? ln.month : 6;
+  const yw = yamWisetCalc(dayIdx, hh, mm, monthNum);
+  const yd = yamDecideCalc(ch, dayIdx, hh, mm);
+  const ageFull = (!ch.synth && ch.born) ? Math.max(0, ageYang(ch.born, t) - 1) : 24;
+  const st = saiThianCalc(ch, ageFull);
+  const tmStr = `${TH(String(hh).padStart(2,"0"))}.${TH(String(mm).padStart(2,"0"))} น.`;
+  return `<div class="card"><h2>วิชาเสริม ๓ ตัว (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) <span>หน้า ๔๒๐–๔๓๓</span></h2>
+<div class="kv">• <b>๑. ยามวิเศษ ๗ ตัว ๙ ฐาน</b> (เวลา ${esc(tmStr)} · ${esc(yw.layerName)} · ช่วง ${TH((yw.seg10+1)*10)} นาที) → ดาว <b>${TH(yw.targetNum)}</b> (${esc(PNAME[yw.targetNum])}) ช่อง <b>${esc(yw.targetHouse)}</b> ฐาน ${TH(yw.targetSum)}</div>
+<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี · ตกช่อง ${TH(st.rem9)} เลข ${TH(st.landed)} · อวัยวะ: ${esc(st.organ)}) → ผลคูณ ๓ หาร ๗ เศษ <b>${TH(st.rem7)}</b> ${st.broken ? `<span class="r">(เศษ ๐ = เกณฑ์ขาดดวงชะตา!)</span>` : `<span class="g">(ไม่ขาดดวงชะตา)</span>`}</div>
+<div class="kv">• <b>๓. ยามตัดสินดวง</b> (ยาม ${TH(yd.n)} ${esc(PNAME[yd.n])} · ${esc(yd.layerName)}) → คู่แนวตั้ง <b>${yd.pairNums.map(TH).join("-")}</b> (${esc(yd.houses.join(" / "))}) ฐาน ${TH(yd.sum)}</div>
+<details><summary>รายละเอียดตารางไส้เทียน ๙ ช่อง &amp; วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
+<b>เล่มเทียน ๙ ตัว:</b> ${st.candle.map(TH).join(" · ")} | <b>รูปร่าง ๗ ช่อง:</b> ${st.body.map(TH).join(" · ")}<br>
+<b>กำลังเทียน:</b> ${TH(st.sumPower)} × ๓ = ${TH(st.sumPower * 3)} ÷ ๗ เศษ ${TH(st.rem7)}<br>
+<b>ทักษายามวิเศษ (หน้า ๔๒๒):</b> ๑|๒|๓ / ๖|−|๔ / ๘|๕|๗ (ตก ๘ ให้ใช้ ๔) · ต่างประเทศปรับเวลา ±๑ นาที/ชม. · เวลารอ −๑๐ นาที/ชม.
+</div></details><div class="sbb" style="margin-top:8px"><a class="sbt" href="satta7://extra3">🕒 ปรับเวลา / อายุเฉพาะกิจ (วิชาเสริม ๓ ตัว)</a></div></div>`;
+}
+
+function extra3HTML(ch, q) {
+  q = q || {};
+  const now0 = appNow();
+  const pad2 = n => String(n).padStart(2, "0");
+  const iso0 = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}-${pad2(now0.getDate())}`;
+  const tm0 = `${pad2(now0.getHours())}:${pad2(now0.getMinutes())}`;
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(q.iso || "") ? q.iso : iso0;
+  const tm = /^\d{2}:\d{2}$/.test(q.time || "") ? q.time : tm0;
+  const [yy, mo, dd] = iso.split("-").map(Number);
+  const [hh, mm] = tm.split(":").map(Number);
+  const t = new Date(yy, mo - 1, dd, hh, mm, 0, 0);
+  const defAge = (!ch.synth && ch.born) ? Math.max(0, ageYang(ch.born, t) - 1) : 24;
+  const ageFull = (q.age !== undefined && q.age !== "" && !isNaN(+q.age)) ? Math.max(0, Math.min(120, Math.floor(+q.age))) : defAge;
+
+  const dayIdx = t.getDay();
+  const ln = lunarTbl(astroDateOf(t));
+  const monthNum = ln ? ln.month : 6;
+  const yw = yamWisetCalc(dayIdx, t.getHours(), t.getMinutes(), monthNum);
+  const yd = yamDecideCalc(ch, dayIdx, t.getHours(), t.getMinutes());
+  const st = saiThianCalc(ch, ageFull);
+
+  const shiftQ = (dMin, dAge) => {
+    const t2 = new Date(t.getTime() + dMin * 60000);
+    const i2 = `${t2.getFullYear()}-${pad2(t2.getMonth() + 1)}-${pad2(t2.getDate())}`;
+    const m2 = `${pad2(t2.getHours())}:${pad2(t2.getMinutes())}`;
+    const a2 = Math.max(0, Math.min(120, ageFull + (dAge || 0)));
+    return `satta7://extra3?iso=${i2}&time=${m2}&age=${a2}`;
+  };
+
+  const dayTH = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"][dayIdx];
+  const tmStr = `${TH(pad2(t.getHours()))}.${TH(pad2(t.getMinutes()))} น.`;
+  const lk = (href, lab) => `<a class="sbt" href="${href}">${lab}</a>`;
+
+  const body = `<div class="crumb"><a href="satta7://back">← กลับ</a> › วิชาเสริม ๓ ตัว</div>
+<div class="card"><h2>🕒 ปรับเวลา / อายุเฉพาะกิจ <span>วิชาเสริม ๓ ตัว</span></h2>
+<div class="kv">ใช้ทดลองดูยามวิเศษ ไส้เทียน และยามตัดสินดวง ณ วัน–เวลา และอายุเต็มที่ต้องการ (ตั้งค่าตามเวลาปัจจุบันของเครื่องเป็นค่าเริ่มต้น)</div>
+<div class="sbb" style="margin-top:8px">
+${lk(shiftQ(-10, 0), "−๑๐ นาที")}${lk(shiftQ(10, 0), "+๑๐ นาที")}
+${lk(shiftQ(-60, 0), "−๑ ชม.")}${lk(shiftQ(60, 0), "+๑ ชม.")}
+${lk(shiftQ(-1440, 0), "−๑ วัน")}${lk(shiftQ(1440, 0), "+๑ วัน")}
+${lk(shiftQ(0, -1), "−๑ ปีอายุ")}${lk(shiftQ(0, 1), "+๑ ปีอายุ")}
+${lk("satta7://extra3", "🔄 เวลาปัจจุบัน")}
+</div>
+<div class="f" style="margin-top:10px"><label>วันที่ตรวจดวง</label><input id="e3iso" type="date" value="${esc(iso)}"></div>
+<div class="f"><label>เวลาตรวจดวง</label><input id="e3time" type="time" value="${esc(tm)}"></div>
+<div class="f"><label>อายุเต็ม (ปี · สำหรับไส้เทียน)</label><input id="e3age" type="number" min="0" max="120" value="${ageFull}"></div>
+<div class="sbb" style="margin-top:8px"><button type="button" class="sbt" id="e3go">คำนวณตามค่าที่กรอก</button></div>
+</div>
+
+<div class="card"><h2>ผลคำนวณ ณ วัน${esc(dayTH)} · ${esc(dateTHs(t))} · ${esc(tmStr)}</h2>
+<div class="kv">• <b>๑. ยามวิเศษ ๗ ตัว ๙ ฐาน</b> (${esc(yw.layerName)} · ยาม ${TH(yw.n)} ${esc(PNAME[yw.n])} · ช่วง ${TH((yw.seg10 + 1) * 10)} นาที) → ดาว <b>${TH(yw.targetNum)}</b> (${esc(PNAME[yw.targetNum])}) ช่อง <b>${esc(yw.targetHouse)}</b> ฐาน ${TH(yw.targetSum)}</div>
+<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี · เศษหาร ๙ = ${TH(st.rem9)} · ตกเลข ${TH(st.landed)} · อวัยวะ: <b>${esc(st.organ)}</b>) → กำลังเทียน ${TH(st.sumPower)} × ๓ = ${TH(st.sumPower * 3)} ÷ ๗ เศษ <b>${TH(st.rem7)}</b> ${st.broken ? `<span class="r">(เศษ ๐ = เกณฑ์ขาดดวงชะตา!)</span>` : `<span class="g">(ไม่ขาดดวงชะตา)</span>`}</div>
+<div class="kv">• <b>๓. ยามตัดสินดวง</b> (ยาม ${TH(yd.n)} ${esc(PNAME[yd.n])} · ${esc(yd.layerName)}) → คู่แนวตั้ง <b>${yd.pairNums.map(TH).join("-")}</b> (${esc(yd.houses.join(" / "))}) ฐาน ${TH(yd.sum)}</div>
+<details open><summary>ตารางไส้เทียน ๙ ช่อง &amp; วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
+<b>เล่มเทียน ๙ ตัว:</b> ${st.candle.map(TH).join(" · ")}<br>
+<b>รูปร่าง ๗ ช่อง:</b> ${st.body.map(TH).join(" · ")}<br>
+<b>ทักษายามวิเศษ (หน้า ๔๒๒):</b> ๑|๒|๓ / ๖|−|๔ / ๘|๕|๗ (ตก ๘ ให้ใช้ ๔) · ต่างประเทศปรับเวลา ±๑ นาที/ชม. · เวลารอ −๑๐ นาที/ชม.
+</div></details></div>`;
+
+  const js = `document.getElementById("e3go").addEventListener("click",function(){
+var i=document.getElementById("e3iso").value||"${esc(iso)}";
+var m=document.getElementById("e3time").value||"${esc(tm)}";
+var a=document.getElementById("e3age").value;
+location.href="satta7://extra3?iso="+encodeURIComponent(i)+"&time="+encodeURIComponent(m)+"&age="+encodeURIComponent(a);
+});`;
+
+  return page(`${APP} · วิชาเสริม ๓ ตัว`, body, js, `<div class="bar"><a class="bb" href="satta7://back">←<span>กลับ</span></a></div>`);
+}
+
 function bbHealthCard(ch) {
   const H = bbHealth(ch);
   const row = (k, v) => v ? `<span class="fk">${esc(k)}</span><span class="fv">${v}</span>` : "";
@@ -4975,7 +5447,8 @@ function scoringOverlay(primary, evidence, band = [0, 100]) {
 }
 function scoringHTML(x) {
   if (!x) return "";
-  return `<details class="src-inline"><summary>คะแนนหลัก ${TH(x.primary)} · ตำรารอง ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</summary><div class="foot">${x.rules.length ? x.rules.map(r => `${refTag(r.id)} ${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์รองที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></details>`;
+  const ref = x.rules.length ? `<div class="refonly">รหัสอ้างอิงคะแนนรอง: ${x.rules.map(r => refTag(r.id)).join(" · ")}</div>` : "";
+  return `<details class="src-inline"><summary>คะแนนหลัก ${TH(x.primary)} · ตำรารอง ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</summary><div class="foot">${x.rules.length ? x.rules.map(r => `${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์รองที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></details>${ref}`;
 }
 const TOPIC_SUP7 = {
   "โชคลาภ ผลกำไร": [["S7-KR-026", -2, "ทุกข์ลาภ: มีภาระหรือเรื่องตามมาหลังรับลาภ"]],
@@ -6025,11 +6498,11 @@ function natalCards0(ch) {
     { id: "s1", ic: "🧭", nav: "พื้นดวง", n: "พื้นดวงและตารางสัตตเลข", h: "ภาพรวมพื้นดวง · ตารางสัตตเลข · ตัวเจ้าชะตา · คะแนนรายเรือน · ระดับพื้นดวง", open: true,
       cards: [chartCard, knowCard(ch, rd, tt), selfCard(ch, rd), housesCard(ch, rd), bbLevelCard(ch, rd), s9NatCard(ch), tqNatCard(ch)] },
     { id: "s2", ic: "📖", nav: "รายเรื่อง", n: "คำทำนายรายเรื่อง", h: "๒๘ เรื่องตามพื้นดวง · กฎเฉพาะในดวง · เกณฑ์ดวงหมอดู ๖ ข้อ · ธาตุเสียและโรค", open: false,
-      cards: [topicsCard(ch, tt), seerCard(ch, tt), bbHealthCard(ch), secTopicsCard(ch)] },   // v5.3.0 เฟส C: การ์ดรวมมุมมองตำรารอง
+      cards: [topicsCard(ch, tt), seerCard(ch, tt), bbHealthCard(ch), specRulesCard(ch), secTopicsCard(ch)] },   // v5.3.0 เฟส C: การ์ดรวมมุมมองตำรารอง
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), tqCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และตำรับโบราณ", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · พื้นดวงตำรับโบราณ · ยามเกิด · ดิถีกำเนิด", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), carCard(ch), pdCard(ch), yamCard(ch), dithiCard(ch)] },
+      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), carCard(ch), pdCard(ch), yamCard(ch), dithiCard(ch), extra3Card(ch)] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
     { id: "s5", ic: "☸", nav: "ปกิณกะ", n: "ปกิณกะ · สัตตาภิธรรมพยากรณ์ (ตำรารอง)", h: "ผังกำเนิด สัมพันธ์ภพ ภพ ๒๑ ปัจจัย ๑๙ · จุติ วิบาก ปฏิสนธิ พระพุทธรักษา ดาวเรียง คู่ดาว · ทักษาหลวง ตำหนิร่างกาย · ดาวเสวยอายุ ดาวแทรก · กรรมจักร เสาสิเนรุกำเนิด · ไม่คิดคะแนน", open: false,
       cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาตำรารอง</div></div>`]; })() }
@@ -6556,6 +7029,41 @@ function r43Check() {
     const y6 = M6.D.m.year.h, a = y6.indexOf('class="ubox lv"'), g = y6.indexOf('class="fg"'), r = y6.indexOf("<b>ส่งผลให้</b>"), w = y6.indexOf('<details class="why">');
     T(pg.every(h => (h.match(/📚 ที่มาและวิธีคิด/g) || []).length === 1) && a >= 0 && a < g && g < r && r < w && y6.indexOf("คำทำนายรวม ✎") < 0 && y6.indexOf('class="lad"') < 0, "R126 กล่องจรบนผัง: กรอบผลรวม → ตาราง → ส่งผลให้ → พับเหตุผล · หน้าผังมีพับที่มาเพียงอันเดียว (รวมที่มาของกล่องที่เปิดอยู่)");
   }
+  { const cw = h => riskPct(false, false, h, "mid");
+    T(cw(0).parts.ชน === 0 && cw(1).parts.ชน === 25 && cw(2).parts.ชน === 35 && cw(3).parts.ชน === 45 && cw(4).parts.ชน === 45
+      && cw(1).pct === 37.5 && cw(2).pct === 47.5 && cw(3).pct === 57.5 && cw(4).pct === 57.5
+      && riskPct(false, false, 3, "good").pct === 22.5 && riskPct(false, false, 3, "bad").pct === 70,
+      "R135 ยืนยันน้ำหนักชนเสียหลายเรือนพื้นดวง: ๐ ต่อ=๐ · ๑ ต่อ=๒๕ · ๒ ต่อ=๓๕ · ๓ ต่อขึ้นไป=๔๕ (และฐานดีหาร ๒)"); }
+  { const OLD = ["เสมอตัว", "ต้องต่อสู้ ผ่านได้แต่เหนื่อย", "เสียเล็กน้อย", "เสียค่อนข้างมาก"];
+    const SET = ["ดีมาก", "ดี", "เป็นกลาง", "ค่อนเสีย", "มีอุปสรรค · ผลออกดี", "เสีย · ระวัง", "เสีย · ระวังให้มาก"];
+    T([0, 25, 49, 50, 75, 100].every(p => SET.includes(CHON_BAND(p))) && Object.keys(V_BAND).every(k => SET.includes(k))
+      && OLD.every(w => !CHON_BAND(25).includes(w) && !CHON_BAND(50).includes(w)),
+      "R136 ป้ายผลรวมพื้นดวงเข้าชุดใหม่ครบ ไม่มีคำเดิม (เสมอตัว · ต้องต่อสู้ฯ · เสียเล็กน้อย · เสียค่อนข้างมาก)"); }
+  { const fk = (sup, grp, sum, hv) => ({ sup, grp, sum, cn: { bad: hv.length > 0, heavy: hv } });
+    const tGoodHit = relWay(1, fk(true, "good", 16, ["อริ"])), tMidHit = relWay(4, fk(true, "mid", 15, ["มรณะ"])), tNoSupHit = relWay(2, fk(false, "mid", 0, ["พยายะ"]));
+    T(tGoodHit.way === "both" && tGoodHit.why.includes("ชนภพเสีย อริ")
+      && tMidHit.way === "b" && tMidHit.why.includes("ชนภพเสีย มรณะ")
+      && tNoSupHit.way === "b" && tNoSupHit.why.includes("ชนภพเสีย พยายะ")
+      && relText2("พันธุ", "ลาภะ", 4, fk(true, "mid", 15, ["มรณะ"])).startsWith("ผลออกเสีย"),
+      "R137 คำทำนายสองทางพิจารณาชนภพเสียร่วมกับฐานรวม: ฐานดี+ชนเสีย→สองทาง · ฐานกลาง/ไม่มีฐาน+ชนเสีย→ทาง ข"); }
+  { const scFake = { primary: 65, total: 67, delta: 2, rules: [{ id: "S7-KR-058", d: 2, why: "ปัตนิสัมพันธ์มัชฌิมา" }, { id: "S9-P3-075", d: -2, why: "อริโยงวินาศ" }], conflicts: [] };
+    const sh = scoringHTML(scFake), shFold = foldSources(`<div class="card">${sh}</div>`);
+    const c8 = natalChart({ id: "r138", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), M8 = mpBuild(c8, null, null);
+    const stripRef = h => h.replace(/<div class="refonly">[\s\S]*?<\/div>/g, "").replace(/<details class="src-inline"><summary>📚 ที่มาและวิธีคิด<\/summary>[\s\S]*?<\/details>/g, "").replace(/<details class="grp refidx">[\s\S]*?<\/details>/g, "");
+    const allPg = ["s1", "s2", "s3", "s4", "s5"].map(k => mpRender(M8, { r: "tab", k, y: 0 }, k)).concat(Object.keys(M8.nodes).map(k => M8.nodes[k].html || ""));
+    const leak = allPg.some(h => /<span class="reftag">[^<]+<\/span>|\[(?:S[4-9]|M[1-4]|R\d+|B:)[^\]]*\]/.test(stripRef(h)));
+    T(sh.indexOf("S7-KR-058") > sh.indexOf("</details>") && sh.indexOf("S9-P3-075") > sh.indexOf("</details>")
+      && shFold.indexOf("📚 ที่มาและวิธีคิด") > 0 && !/<span class="reftag">/.test(stripRef(shFold)) && !leak,
+      "R138 ซ่อนรหัสอ้างอิง (รวม S7-KR-058 · S9-P3-075) ออกจากพับคะแนนและหน้าอ่านหลักทั้งหมด ย้ายเข้าส่วนอ้างอิง"); }
+  { const c9 = natalChart({ id: "r139", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" });
+    let hitC = false, hit89 = false, hitSum = false;
+    ROW3.forEach(k => { for (let i = 0; i < 7; i++) if (cellPane(c9, k, i).h.includes("คู่ดาว ")) hitC = true; });
+    ["b8", "b9"].forEach(k => { for (let i = 0; i < 7; i++) if (cell89Pane(c9, k, i).h.includes("คู่ดาว ")) hit89 = true; });
+    for (let i = 0; i < 7; i++) if (cellSumPane(c9, i).h.includes("คู่ดาว ")) hitSum = true;
+    const yt = trYear(c9, 34), tp = yt ? trPane(yt).h : "";
+    const lowHit = cellLowPane(c9, "b5", 0).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 1).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 2).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 3).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 4).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 5).h.includes("คู่ดาว ") || cellLowPane(c9, "b5", 6).h.includes("คู่ดาว ");
+    T(hitC && hit89 && hitSum && lowHit && (!yt || !pairBase(yt.n, yt.sum, SUMGRP(yt.sum), yt.chon.bad) || tp.includes("คู่ดาว ")),
+      "R139 แสดงคู่ดาวฐาน ๓ / ฐาน ๔ ทุกที่ในตารางสัตตเลข (cellPane · cellLowPane · cell89Pane · cellSumPane · trPane)"); }
   { const cz4 = h => ({ heavy: ["อริ", "มรณะ", "หินะ"].slice(0, h), heavyNums: [3, 7, 1].slice(0, h), light: [], mid: false, bad: h > 0 });
     const L = (sum, h) => { const r = trScore(sum, cz4(h)); return r.lv !== undefined ? r.lv : TR_LV(r.score)[0]; };
     const s16 = trScore(16, cz4(1)), s19 = trScore(19, cz4(1)), s19b = trScore(19, cz4(2));
@@ -6825,7 +7333,7 @@ function r43Check() {
       T(e(true, true, 1, "bad") === 100 && e(true, false, 1, "bad") === 75 && e(true, true, 1, "good") === 37.5 && e(true, false, 1, "good") === 25 && e(false, true, 1, "bad") === 75 && e(true, true, 3, "bad") === 100 && e(true, false, 2, "mid") === 72.5
         && cc.rows && [...Array(7)].every((_, c) => ["day", "month", "year"].every(k => { const x = houseRead(k, c, cc).verdict; return x.tier === "chon" ? x.pct > 0 && x.pct <= 100 && /ฝั่งเสีย/.test(verdictLines(x)[0]) : x.pct === null && !/%/.test(verdictLines(x)[0]); })),
         "R118 ผลรวมสองชั้น: ชนเสียมี % (๑๐๐ · ๗๕ · ๓๗.๕ · ๒๕) · ไม่ชนเสียเป็นป้ายคำไม่มี %"); }
-    { const SET = ["ดีมาก", "ดี", "ค่อนเสีย", "เสมอตัว (ฐานดีช่วยให้เบา)", "เสมอตัว ค่อนเสียเล็กน้อย (รบกวน เหนื่อย)", "เสมอตัว ค่อนดี", "เสมอตัว", "เป็นกลาง", "มีอุปสรรค · ผลออกดี", "ต้องต่อสู้ ผ่านได้แต่เหนื่อย", "เสียเล็กน้อย", "เสียค่อนข้างมาก", "เสีย · ระวัง", "เสีย · ระวังให้มาก"];
+    { const SET = ["ดีมาก", "ดี", "เป็นกลาง", "ค่อนเสีย", "มีอุปสรรค · ผลออกดี", "เสีย · ระวัง", "เสีย · ระวังให้มาก"];
       let bad = 0, top = 0, full = 0, mixedTxt = 0;
       for (let d = 1; d <= 7; d++) for (let mo = 1; mo <= 7; mo++) for (let nk = 1; nk <= 7; nk++) { const cc = chartOf(d, mo, nk);
         ["day", "month", "year"].forEach(k => [...Array(7)].forEach((_, c) => { const r = houseRead(k, c, cc), v = r.verdict, sc = r.sc;
@@ -6840,6 +7348,18 @@ function r43Check() {
     const s2 = s9Sections(s9EvalAll(c).matched);
     T((p.match(/class="kn-gauge"/g) || []).length === 1 && p.indexOf('id="kn-self-score"') < p.indexOf('id="kn-signals"') && !p.includes("ดาวไหนออกด้านดี") && [0,1,2].map(n => s2.indexOf(`data-s9-kind="${n}"`)).every((x,i,a) => x >= 0 && (!i || x > a[i-1])), "R108 คะแนนชุดเดียว ภพและดาวรวมกัน และดาวในภพอ่านก่อนภพสัมพันธ์");
   }
+  { const sg1 = chartOf(1, 6, 3); sg1.p = { sex: "f" };
+    const t29 = trYear(sg1, 29), tps29 = trTopics(sg1, t29);
+    T(tps29.some(x => x.k === "สุขภาพ"), "R120 ผ่าตัด ๑ (น.๒๘๖): พื้นดวงผ่าตัด + ปีจรฐานเสีย ๑๐ → ทริกเกอร์สุขภาพ");
+    const ss = chartOf(7, 5, 3);
+    const sr = soonSibOf(ss);
+    T(sr.length === 1 && sr[0].age === "๖๐–๗๐ ปี" && specRulesOf(ss).all.length === 15, "R121 สูญสิบ น.๓๕๖ (สหัชชะ ๗ + อริ ๓ = ๖๐–๗๐ ปี) และเกณฑ์เฉพาะทาง ๑๕ หมวด");
+    const yw = yamWisetCalc(4, 9, 35, 6);
+    T(yw.n === 1 && yw.layer === 1 && yw.segCol === 3 && yw.targetNum === 1 && yw.targetHouse === "พันธุ" && yw.targetSum === 7, "R122 ยามวิเศษ น.๔๒๐–๔๒๒ (พฤหัส ๐๙:๓๕ น. เดือน ๖ → ยาม ๑ แถวกลาง ช่วง ๔๐ นาที พันธุ ฐาน ๗)");
+    const st = saiThianCalc(chartOf(2, 6, 4), 24);
+    T(st.rem9 === 6 && st.landed === 6 && st.sumPower === 60 && st.rem7 === 5 && !st.broken, "R123 ไส้เทียน น.๔๒๕–๔๒๗ (ผัง ๒/๖/๔ อายุ ๒๔ → เศษ ๖, กำลัง ๖๐ × ๓ ÷ ๗ เศษ ๕)");
+    const yd = yamDecideCalc(chartOf(2, 6, 4), 0, 6, 15);
+    T(yd.n === 1 && yd.layer === 0 && yd.sum === 9 && yd.houses[0] === "มัชฌิมา", "R124 ยามตัดสินดวง น.๔๒๙ (อาทิตย์ ๐๖:๑๕ น. ยามต้น → ดาว ๑ มัชฌิมา ฐาน ๙)"); }
   return { ok, fail, text: `ตรวจรอบ 43 ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
 }
 function scoreCheck() {
@@ -8158,6 +8678,7 @@ async function openApp() {
         }
         else if (path === "term") { const p2 = curProfile(), c2 = p2 && natalChart(p2), th = termHTML(c2 && !c2.err ? c2 : null, q.k || "");   // v3.9.38 รอบ 66
           if (XS && XS.term) { XS.stack.push({ html: CURHTML, y: await getY() }); await load(th, false); } else { await loadX(th); XS.term = true; } }
+        else if (path === "extra3") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(extra3HTML(c2, q), false); else await showChart(); }
         else if (path === "about") await loadX(aboutHTML(aboutChart(), CHK_RES, { a: q.a }));
         else if (path === "chk") { (q.k === "all" ? CHK.map(c => c[0]) : [q.k]).forEach(k => { const c = CHK.find(x => x[0] === k); if (c) CHK_RES[k] = c[3](); });
           await loadX(aboutHTML(aboutChart(), CHK_RES, { open: q.k })); }
@@ -8170,7 +8691,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
+  module.exports = { gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
                      VERSION, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, dayHead, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel,
                      naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT,
                      trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV,
@@ -8179,7 +8700,7 @@ if (NODE) {
                      TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, twCheck, TW_GOLD,
                      TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCard, tsCheck, PSUM,
                      mtRows, mtAt, mtCard, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCard, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP,
-                     chartOf, trTopics, tqNatal, TQ_FREQ, tqCard, tqCheck, tqBasePoor, TQ, TQ_GOLD, NTOPICS, NTOPIC_GRP, NAT_TXT, NAT_RULE, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, SEER6, seer6, seerVerdict, seerCard, SEER_GOLD, seerCheck, SEER_W, BUILD, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, ruleHits, topicScore, natTopics, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen };
+                     chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, TQ_FREQ, tqCard, tqCheck, tqBasePoor, TQ, TQ_GOLD, NTOPICS, NTOPIC_GRP, NAT_TXT, NAT_RULE, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, SEER6, seer6, seerVerdict, seerCard, SEER_GOLD, seerCheck, SEER_W, BUILD, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, ruleHits, topicScore, natTopics, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
