@@ -1312,7 +1312,7 @@ body.big .s6c b{font-size:28px}body.big .s6c.m b{font-size:23px}body.big .s6c.t 
 .err{color:var(--bad);font-size:14.5px;margin-top:10px;min-height:19px}
 .lvm{font-size:.78em;letter-spacing:-1px;font-style:normal}
 .mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.mc-m{font-size:12px;color:var(--sub);margin-bottom:4px}.mc-t{font-size:13px;color:var(--tx);line-height:1.55}
-.mc-h{display:flex;align-items:center;gap:9px}.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;padding:3px 6px;border-radius:8px;font-weight:800;line-height:1.05;font-size:13px;border:1px solid var(--line);background:var(--card)}.frac.g{color:var(--good);border-color:var(--good)}.frac.r{color:var(--bad);border-color:var(--bad)}.frac.b{color:var(--acc);border-color:var(--acc)}.frac .bar{width:100%;height:1.5px;background:currentColor;margin:2px 0;opacity:.75}.mc-nm b{display:block;font-size:13.5px;color:var(--tx)}.mc-nm span{display:block;font-size:11.5px;color:var(--sub)}
+.mc-h{display:flex;align-items:center;gap:9px}.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;padding:3px 6px;border-radius:8px;font-weight:800;line-height:1.05;font-size:13px;border:1px solid var(--line);background:var(--card)}.frac.g{color:var(--good);border-color:var(--good)}.frac.r{color:var(--bad);border-color:var(--bad)}.frac.b{color:var(--acc);border-color:var(--acc)}.frac .fline{display:block;width:100%;height:1.5px;background:currentColor;margin:2px 0;padding:0;border:0;border-radius:0;opacity:.75}.nlist{margin-top:4px}.nitem{padding:6px 0;border-bottom:1px solid var(--line);font-size:inherit;line-height:1.55}.nitem:last-child{border-bottom:0}.nhead{font-weight:700;color:var(--tx);margin-bottom:2px}.nsub{color:var(--sub)}.sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}.mc-nm b{display:block;font-size:13.5px;color:var(--tx)}.mc-nm span{display:block;font-size:11.5px;color:var(--sub)}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:13.5px;margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{color:var(--good)}.pill.b{color:var(--bad)}
 .chip{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--tile2);font-size:14px;margin:3px 5px 3px 0;white-space:nowrap}
@@ -2276,7 +2276,7 @@ function selfCard(ch, rd) {
     const s8 = s8Pak(p.keyT, p.n);
     const s8Fold = s8 ? `<details class="s9" style="margin-top:4px"><summary>เทียบถ้อยคำเดิม ตำรารองเล่ม ๘</summary>${s8}</details>` : "";
     return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${vPill(verdictOf(p.n, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day", p.sc))}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
-<div class="hl">${esc(p.t)}</div>${s8Fold}${p.rel.length ? pakRelH(p.lab, p.rel) : ""}</div>`;
+<div class="hl">${p.t.split(/\s*·\s*|(?=(?:ทว่า|บางตำราก็ว่า|และมีข้อเสียคือ))/).map(s=>s.trim()).filter(Boolean).map(s=>`<div style="margin:3px 0">• ${esc(s)}</div>`).join("")}</div>${s8Fold}${p.rel.length ? pakRelH(p.lab, p.rel) : ""}</div>`;
   };
   return `<div class="card"><h2>ตัวเจ้าชะตา <span>อัตตะ ตนุ อาตมา · ปาก ใจ ที่นั่ง</span></h2>
 ${houseBlock(sf.atta, true)}${houseBlock(sf.tanu)}
@@ -3034,7 +3034,7 @@ function topicsCard(ch, tt) {
 <div class="tp-list">${TOPIC_LV5.map(([lv, lab, open, c]) => { const L = tt.list.filter(x => x.lv === lv);
   return L.length ? `<div class="lvg"><details class="grp lvh lvh-${c}${lv === TOPIC_LV5[0][0] || lv === TOPIC_LV5[TOPIC_LV5.length - 1][0] ? " lvx" : ""}"${open ? " open" : ""}><summary><span class="lvw">${esc(lab)}</span><span class="lvn">${TH(L.length)} เรื่อง</span></summary>${lvAdvice(lv, L)}${L.map(x => topicLine(x, ch, (NTOPIC_GRP.find(g => g.ks.includes(x.tp.k)) || {}).n, true)).join("")}</details></div>` : ""; }).join("")}</div>
 </div>
-<details class="grp"><summary>กฎที่ไม่เข้าเงื่อนไขในดวงนี้</summary><div class="foot">${NAT_RULE.filter(r => !tt.hits.some(x => x.rule.id === r.id)).map(r => esc(r.n)).join(" · ") || "—"}</div></details>
+<details class="grp"><summary>กฎที่ไม่เข้าเงื่อนไขในดวงนี้</summary><div class="foot"><div class="nlist">${NAT_RULE.filter(r => !tt.hits.some(x => x.rule.id === r.id)).map((r, i) => `<div class="nitem"><div class="nhead">${TH(i + 1)}. ${esc(r.n)}</div><div class="nsub">${esc(r.t)}</div></div>`).join("") || "—"}</div></div></details>
 <details><summary>คะแนนรายเรื่องคิดอย่างไร</summary><div class="foot">
 คะแนนรายเรื่องคิดแบบ "ดีต่อเจ้าชะตา" ต่างจากคะแนนรายเรือนที่เป็นกำลังของเลข — เรือนให้คุณใช้คะแนนเลขตรง ๆ · เรือนให้โทษกลับด้าน (เลขแรงในเรือนเสีย = เรื่องร้ายยิ่งสำแดง = ไม่ดีต่อเจ้าชะตา) โดยสะท้อนรอบ ๗๓ ซึ่งเป็นกลางของการกระจายคะแนนรายเรือนทั้ง ๑,๐๐๘ แบบ ไม่ใช่รอบ ๕๐ มิฉะนั้นเรื่องสุขภาพจะอ่านว่าร้ายแทบทุกดวง<br>
 เรือนหลักของเรื่องน้ำหนัก ๑ · เรือนประกอบจากฐาน ๘ ๙ น้ำหนัก ๐.๔ ยกเว้นเมื่อย้ำดาวเดียวกันและมีทิศเดียวกับเรือนหลัก (ภาค ๑ หน้า ๒๕–๒๖ ว่าฐาน ๘ ๙ ย้ำหรือตัดทอนเรื่องของเรือนนั้น) · เรื่องตามดาวใช้กำลังของเลขดาวจากทุกที่ที่เลขนั้นตั้งอยู่ (แถว ๑–๓ น้ำหนัก ๑ · ฐาน ๘ ๙ น้ำหนัก ๐.๔)<br>
@@ -3813,12 +3813,12 @@ function tqNatal(ch) {
   if (pu === numOf("พยายะ") && pu === ub) add("ระวังบุตร", "เกณฑ์ระวังเรื่องบุตร", `ปุตตะ พยายะ และมหาอุบาทว์เป็นเลข ${TH(pu)} ตัวเดียวกัน → ตำราเตือนเรื่องแท้งหรือไม่ได้เลี้ยง ให้ดูฐานรองรับประกอบ`, "หน้า ๒๗๕");
   // ๑๐. เสาร์เสีย (หน้า ๒๖๔)
   const m7 = chon(7);
-  if (m7.bad) add("เสาร์เสีย", "เสาร์เสีย → แต่งงานก่อนอายุ ๓๐ ยาก", `เสาร์ ๗ ชน ${m7.heavy.join(" ")} → ตำราว่าคนที่เสาร์สูงและเสาร์เสีย แต่งงานก่อนอายุ ๓๐ ปียาก ต้องเลย ๓๐ ไปแล้ว · “เสาร์สูง” แอปใช้นิยามภาค ๒ หน้า ๑๔๓ (ดาวเสาร์ฐานรองรับสูง ยกเว้น ๑๕ ๑๗ ๒๑) และแยกเป็นเกณฑ์ “เสาร์สูง” ต่างหาก ข้อนี้จับเฉพาะเสาร์เสีย และไม่ตัดสินว่าจะไม่แต่งงาน`, "หน้า ๒๖๔");
+  if (m7.bad) add("เสาร์เสีย", "เสาร์เสีย → แต่งงานก่อนอายุ ๓๐ ยาก", `เสาร์ ๗ ชน ${m7.heavy.join(" ")} → ตำราว่าคนที่เสาร์เสีย แต่งงานก่อนอายุ ๓๐ ปียาก ต้องเลย ๓๐ ไปแล้ว`, "หน้า ๒๖๔");
   // ๑๑. เสาร์สูง — v3.9.29 ข้อตัดสิน 55: นิยาม M2-LV-005 ข้อ (1) อย่างเดียว · ดาวเสาร์ ๗ ฐานรองรับสูง (SAT_HI · ยกเว้น ๑๕ ๑๗ ๒๑)
   //   ไม่ต้องให้อัตตะเป็นเสาร์ และไม่ตัดกรณีชนเสีย (ตัวอย่าง น.๒๕๘ อัตตะเป็นเสาร์ ฐาน ๑๖ ยังเข้าเกณฑ์นี้)
   const sp7 = supOf(7);
   if (sp7 && SAT_HI.includes(sp7.sum))
-    add("เสาร์สูง", "เสาร์สูง → แต่งงานช้า", `ดาวเสาร์ ๗ ฐานรองรับ ${TH(sp7.sum)} ${sp7.name} ซึ่งเป็นฐานสูง (ตำราไม่นับ ๑๕ ๑๗ ๒๑ เป็นฐานสูง) → ตำราเรียกว่าเสาร์สูง ยกตัวอย่างหญิงอายุ ๔๐ ปีที่ยังไม่แต่งงานเพราะเหตุนี้ (หน้า ๒๕๘) · ไม่ได้แปลว่าจะไม่แต่งงาน แต่มักช้ากว่าคนอื่น · ถ้าเสาร์ชนเสียด้วย ดูเกณฑ์เสาร์เสียและการ์ดดวงคนไม่แต่งงาน`, "ภาค ๒ หน้า ๑๔๓ · หน้า ๒๕๘");
+    add("เสาร์สูง", "เสาร์สูง → แต่งงานช้า", `ดาวเสาร์ ๗ ฐานรองรับ ${TH(sp7.sum)} ${sp7.name} ซึ่งเป็นฐานสูง → ตำราเรียกว่าเสาร์สูง มักแต่งงานช้ากว่าคนอื่น (ไม่ได้แปลว่าจะไม่แต่งงาน)`, "ภาค ๒ หน้า ๑๔๓ · หน้า ๒๕๘");
   // ๑๒. ชั่วบวกชั่วเป็นดี (มรณะชนหินะ หรือ มรณะชนอริ) หน้า ๒๕๘ — ใช้ NAT_BB ตัวเดียวกับกฎ badBad เพื่อไม่ให้มีนิยามสองชุด
   const bbPairs = NAT_BB(ch);
   if (bbPairs.length)
@@ -4221,7 +4221,9 @@ function specRulesCard(ch) {
   const mHtml = S.matched.length
     ? S.matched.map(x => `<div class="mc gold"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill b">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">${esc(x.pg)}</div><div class="mc-t">${esc(x.hitList.join(" · "))}</div></div>`).join("")
     : `<div class="kv">• ไม่เข้าเกณฑ์เฉพาะทางทั้ง ๑๕ หมวดตามเกณฑ์ขั้นต่ำ</div>`;
-  const det = S.all.map(x => `${x.ok ? "<b>✓ " : ""}${esc(x.title)}${x.ok ? "</b>" : ""} (${TH(x.hitCount)}/${TH(x.total)}, เกณฑ์ ≥ ${TH(x.min)})${x.skipSex ? " [ข้ามตามเพศ]" : ""}`).join("<br>");
+  const detIn = S.all.filter(x => x.ok), detOut = S.all.filter(x => !x.ok);
+  const detRow = x => `<div class="nitem"><div class="nhead">${x.ok ? "✓ " : "○ "}${esc(x.title)}</div><div class="nsub">เข้า ${TH(x.hitCount)}/${TH(x.total)} ข้อ · เกณฑ์ขั้นต่ำ ≥ ${TH(x.min)}${x.skipSex ? " · ข้ามตามเพศ" : ""}</div></div>`;
+  const det = `<div class="nlist">${detIn.length ? `<div class="nhead" style="margin:4px 0">๑. เข้าเกณฑ์ในดวงนี้ (${TH(detIn.length)} หมวด)</div>` + detIn.map(detRow).join("") : ""}<div class="nhead" style="margin:8px 0 4px">${detIn.length ? "๒. " : ""}ยังไม่เข้าเกณฑ์ / ข้ามตามเพศ (${TH(detOut.length)} หมวด)</div>${detOut.map(detRow).join("")}</div>`;
   return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๔ หมวด &amp; กฎสูญสิบ <span>หน้า ๓๕๓–๔๑๓</span></h2>
 ${ssHtml}
 ${mHtml}
@@ -4572,8 +4574,8 @@ function starBaseCard(ch, mode) {
   if (!rows.length) return "";
   const featured = rows.filter(x => x.score >= 3 || x.badH.length > 0 || [9, 11, 13, 14, 16, 18, 19].includes(x.sup.sum)).slice(0, 4);
   const shown = featured.length ? featured : rows.slice(0, 3);
-  const renderMc = x => { const fc = x.tone > 0 ? "g" : x.tone < 0 ? "r" : "b"; return `<div class="mc${x.tone < 0 ? " bad" : x.tone === 0 ? " gold" : ""}"><div class="mc-top"><div class="mc-h"><div class="frac ${fc}"><span>${TH(x.n)}</span><span class="bar"></span><span>${TH(x.sup.sum)}</span></div><div class="mc-nm"><b>${esc(PNAME[x.n])} × ${esc(x.sup.name)}</b><span>ตั้งที่ ${esc(x.hList.join(" · "))}</span></div></div>${x.tonePill}</div><div class="mc-m">${x.chonTag}</div>${isS2 && x.tagTopics.length ? `<div style="margin-bottom:4px"><span class="pill">${esc(x.tagTopics.join(" · "))}</span></div>` : ""}<div class="mc-t">${esc(x.txt)}</div></div>`; };
-  const allRows = rows.map(x => `<div class="kv">• <b>${TH(x.n)}/${TH(x.sup.sum)} (${esc(PNAME[x.n])} × ${esc(x.sup.name)})</b> ${x.tonePill} <span class="us">ตั้งที่ ${esc(x.hList.join(" · "))} (${x.chonTag})</span><br>${esc(x.txt)}</div>`).join("");
+  const renderMc = x => { const fc = x.tone > 0 ? "g" : x.tone < 0 ? "r" : "b"; return `<div class="mc${x.tone < 0 ? " bad" : x.tone === 0 ? " gold" : ""}"><div class="mc-top"><div class="mc-h"><div class="frac ${fc}"><span>${TH(x.n)}</span><span class="fline"></span><span>${TH(x.sup.sum)}</span></div><div class="mc-nm"><b>${esc(PNAME[x.n])} × ${esc(x.sup.name)}</b><span>ตั้งที่ ${esc(x.hList.join(" · "))}</span></div></div>${x.tonePill}</div><div class="mc-m">${x.chonTag}</div>${isS2 && x.tagTopics.length ? `<div style="margin-bottom:4px"><span class="pill">${esc(x.tagTopics.join(" · "))}</span></div>` : ""}<div class="mc-t">${esc(x.txt)}</div></div>`; };
+  const allRows = rows.map(renderMc).join("");
   const title = isS2 ? "สรุปผลรายเรื่องจากดาว × ฐานบวก" : "ดาวสัมพันธ์ฐานบวกเด่นในพื้นดวง (ดาว × ฐานบวก)";
   const sub = isS2 ? "เจาะคู่ดาว/ฐานสำคัญตามหมวดเรื่อง · ภาค ๑–๒" : "สรุปคู่เด่น ๗ ตัว × ฐานบวก · ไม่ต้องกดเข้าทีละหลัก";
   return `<div class="card"><h2>${title} <span>${sub}</span></h2>
