@@ -1239,6 +1239,7 @@ body.big .ckr,body.big details.ck>summary{font-size:16.5px}body.big .ct{font-siz
 .cgrp{margin-top:5px;font-size:13.5px;line-height:1.55}.cgrp b{margin-right:4px}
 .say{margin-top:10px;padding:0 0 0 10px;border-radius:0;background:none;border-left:3px solid var(--acc);color:var(--tx);font-size:14.5px;line-height:1.65}
 .say .lb{font-size:12px;font-weight:800;color:var(--acc);display:block;margin-bottom:2px}
+.say .sv{margin:2px 0 6px}.say .sl{margin:0;padding-left:18px}.say .sl li{margin:3px 0}.say .sl li.b>b{color:var(--bad)}.say .sl li.g>b{color:var(--good)}
 .pe{font-size:12px;color:var(--tx3);margin-top:7px;line-height:1.5}
 .pane .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:800}
 .pane .tag{font-size:12.5px;font-weight:700;padding:0;border-radius:0;background:none;color:var(--acc)}
@@ -1908,11 +1909,39 @@ function chingSay(o) {   // o = { lead, house, verdict, n, m, G, scope (เล�
   if (o.transit && hs.includes("มหาอุปถัมภ์")) out.push("มีผู้ช่วยเหลืออุปถัมภ์");
   if (o.transit && hs.includes("มหาโจร")) out.push("เรื่องมักมาแบบกะทันหัน ต้องรีบฉวยโอกาส");
   if (o.plain) return { txt: out.join(" · "), go: o.cells?.length ? secGo(o.cells) : "" };
-  return `<div class="say"><span class="lb">คำทำนายรวม ✎</span>${out.join(" · ")}${o.cells?.length ? `<div>${secGo(o.cells)}</div>` : ""}</div>`;
+  return chingBox(o, hs);
+}
+// รอบ ๑๓๐: กล่องคำทำนายรวมแบบ «สรุปภาพรวม» + รายการหัวข้อ (เรื่องหลัก · ได้ · ต้องระวัง · เหนื่อย · ตัวแสดง · ภพตัวเอง …) · ถ้อยคำมาจากชุดเดียวกับข้อความเดิม
+const w3 = t => String(t || "").split(" ").slice(0, 3).join(" ");
+function chingBox(o, hs) {
+  const G = o.G, mean = meanOf(o.house, o.row || "day") || "", items = [];
+  const it = (k, v, cl) => items.push(`<li${cl ? ` class="${cl}"` : ""}><b>${esc(k)}:</b> ${v}</li>`);
+  const gWord = { good: "ดี", mid: "กลาง", bad: "ไม่ดี" }, sm = [];
+  sm.push(`${esc(o.lead.replace(/ · $/, "").trim())}มีเรื่อง${esc(w3(mean.replace(/\s*\([^)]*\)/g, "")) || o.house)}เป็นแกน`);
+  if (o.sum) sm.push(`ฐานรองรับ ${TH(o.sum)} เป็นฐาน${gWord[o.grp] || ""}`);
+  if (o.chon) sm.push(o.chon.bad ? `${o.grp === "good" ? "แต่" : "และ"}ชนภพเสีย${esc(jnTH(o.chon.heavy))}` : `${o.grp === "bad" ? "แต่" : "และ"}ไม่ชนภพเสีย`);
+  if (o.res) sm.push(`ผลจึง${esc(o.res)}`);
+  const tx = String(o.sumTxt || "").replace(/^ฐาน\s*\S+\s*(?:ไม่ชนเสีย|ชนเสีย)?\s*/, "").trim();
+  if (tx) sm.push(`ตำราว่า${esc(tx)}`);
+  it("เรื่องหลัก", `${esc(mean || "-")} (ภพ${esc(o.house)})`);
+  if (G.g.length) { const gs = jnTH(G.g.slice(0, 3).map(sayIt));
+    if (o.transit && o.lv < 0) it("มีเรื่องเข้ามาแต่ยังไม่ได้", `${gs} · ${o.g === "good" && o.chonBad ? "ชนภพเสีย ผลจึงออกทางเสีย" : "ฐานรองรับไม่ดี"} ยังไม่ใช่จังหวะที่จะได้ (ตำราให้ฐานรองรับตัดสินดีร้าย หน้า ๒๑๑)`, "b");
+    else if (o.transit && o.lv === 0) it("ได้บ้างแต่ไม่เต็มที่ในเรื่อง", `${gs} มีโอกาสในเรื่องเหล่านี้ แต่ได้ไม่ครบอย่างที่หวัง`);
+    else it("ได้ในเรื่อง", gs, "g"); }
+  if (G.b.length) it("ต้องระวัง", `${jnTH(G.b.slice(0, 3).map(sayIt))}${o.chon && o.chon.bad && G.b.some(x => o.chon.heavy.includes(x.h)) ? " · ภพเหล่านี้คือที่ชนเสีย" : ""}`, "b");
+  if (G.l.length) it("เหนื่อยเพราะ", `${jnTH(G.l.map(sayIt))} รบกวนให้เหนื่อย แต่ไม่ถึงกับเสีย`);
+  if (o.scope && o.scope.length) it("ขอบเขตของเรื่อง", jnTH([...new Set(o.scope.map(x => x.h))].slice(0, 3).map(h => esc(h))));
+  const A = P[o.n], B = o.m && o.m !== o.n ? P[o.m] : null;
+  it(`ตัวแสดง ${A.n}${B ? ` คู่ ${B.n}` : ""}`, `${esc(A.n)}คือ${esc(A.tay || "")}${B ? ` · ${esc(B.n)}คือ${esc(B.tay || "")} เรื่องจึงออกมาทาง${esc(w3(A.tay))} ผสมกับ${esc(w3(B.tay))}` : ` เรื่องจึงออกมาทาง${esc(w3(A.tay))}`}`);
+  if (o.transit && hs.some(h => TR_SELF.includes(h))) it("ภพตัวเองเข้ามาเกี่ยว", TR_SELF.includes(o.house) ? "ภพหลักเป็นภพตัวเอง เจ้าชะตาเป็นตัวตั้งของเรื่อง มีส่วนทำให้เกิดเอง ยอมให้เกิด หรือรู้เห็นเป็นใจ (หน้า ๒๑๔ ๒๒๖)" : "เรื่องบางส่วนมาจากการตัดสินใจหรือการยอมของเจ้าชะตาเอง ตำราว่ามีส่วนทำให้เกิดเอง ยอมให้เกิด หรือรู้เห็นเป็นใจ (หน้า ๒๑๔ ๒๒๖)");
+  if (o.transit && hs.includes("มหาอุปถัมภ์")) it("มีผู้ช่วยเหลืออุปถัมภ์", "มีภพมหาอุปถัมภ์อยู่ในชุดภพที่เกี่ยวข้อง", "g");
+  if (o.transit && hs.includes("มหาโจร")) it("เรื่องมาแบบกะทันหัน", "มีภพมหาโจรอยู่ในชุดภพที่เกี่ยวข้อง เรื่องมักมาแบบกะทันหัน ต้องรีบฉวยโอกาส");
+  return `<div class="say"><span class="lb">คำทำนายรวม ✎</span><div class="sv"><b>สรุปภาพรวม:</b> ${sm.join(" ")}</div><ul class="sl">${items.join("")}</ul>${o.cells?.length ? `<div>${secGo(o.cells)}</div>` : ""}</div>`;
 }
 const trVerdict = lv => (lv > 0 ? "ผลออกทางดี" : lv < 0 ? "ผลออกทางเสีย" : "ผลปานกลาง ได้ครึ่งเสียครึ่ง");
 const trLead = t => (t.age !== undefined ? "ปีนี้" : t.lmon !== undefined ? "เดือนนี้" : t.yamNo !== undefined ? "ยามนี้" : "วันนี้");
-const trSay = (t, plain) => chingSay({ plain, g: SUMGRP(t.sum), chonBad: !!(t.chon && t.chon.bad), lead: trLead(t) + " ", house: t.house, verdict: trVerdict(t.lv), n: t.n, m: t.pair, G: chingGroups(t.L1, t.L2), transit: true, lv: t.lv, cells: [cid(t.row,t.col), cid(TR_PAIR[t.row],t.col), cid("sum",t.col), ...lid(t.L1), ...lid(t.L2)] });
+const trRes = lv => (lv > 0 ? "ออกไปทางดี" : lv < 0 ? "ออกไปทางเสีย" : "ตกมาที่กลาง");
+const trSay = (t, plain) => chingSay({ plain, row: t.row, sum: t.sum, grp: SUMGRP(t.sum), chon: t.chon, res: t.lv === 0 ? `ตกมาที่${t.word}` : `${trRes(t.lv)} (${t.word})`, sumTxt: t.sumTxt, g: SUMGRP(t.sum), chonBad: !!(t.chon && t.chon.bad), lead: trLead(t) + " ", house: t.house, verdict: trVerdict(t.lv), n: t.n, m: t.pair, G: chingGroups(t.L1, t.L2), transit: true, lv: t.lv, cells: [cid(t.row,t.col), cid(TR_PAIR[t.row],t.col), cid("sum",t.col), ...lid(t.L1), ...lid(t.L2)] });
 // รอบ 83: ป้ายระดับจรในการ์ดแท็บดวงจร · mpRender0 เลือกเฉพาะระดับของปุ่มที่กด (tmPick) · หน้าอื่นตัดป้ายทิ้ง (tmStrip)
 const TM = (k, h) => (h ? `<!--tm:${k}-->${h}<!--/tm-->` : "");
 const tmPick = (h, md) => String(h).replace(/<!--tm:([a-z ]+)-->([\s\S]*?)<!--\/tm-->/g, (m, k, b) => (k.split(" ").includes(md) ? b : ""));
@@ -1931,7 +1960,7 @@ ${x89.length ? `<div class="pl">ฐาน ๘ ๙ ย้ำเรื่อง: $
 <div class="scope"><div class="sh">◯ ขอบเขต · ${self ? "เลขคู่คือตัวเอง" : `เลขคู่ ${TH(m)} ${esc(P[m].n)}`} <span class="pk">(จับคู่ ฐาน ${TH(ki + 1)} ↔ ${TH(ki + 5)} หลักเดียวกัน)</span></div>
 ${self ? `<div class="pl">จับคู่กับตัวเอง = ๕ เรื่อง ย้ำเรือนเดิม</div>` : `<div>${hxRow(Lm)}</div>`}
 <details open><summary>${TH(G.n)} เรื่องจากการจับคู่</summary>${chingGrpHTML(G)}</details></div>
-${chingSay({ lead: "พื้นดวง · ", house, verdict: `${vw} (${TH(sc.score)})`, n, m, G: chingGroups(Ln, []), scope: Lm, cells: [cid(k,c), cid(hk,c), ...lid(Ln), ...lid(Lm), ...(sup ? [cid("sum",sup.col)] : [])] })}
+${chingSay({ row: k, sum: sup ? sup.sum : 0, grp: sup ? sup.grp : "", chon: cn, res: `ออกมา${vw} (${TH(sc.score)})`, lead: "พื้นดวง · ", house, verdict: `${vw} (${TH(sc.score)})`, n, m, G: chingGroups(Ln, []), scope: Lm, cells: [cid(k,c), cid(hk,c), ...lid(Ln), ...lid(Lm), ...(sup ? [cid("sum",sup.col)] : [])] })}
 <div class="pe">${esc(CHING_NOTE)}</div>
 <details><summary>ความหมายทั้ง ${TH(Ln.length)} ที่ของเลข ${TH(n)} และชนเสีย</summary>${numPane(ch, n).replace(/<div class="px">[\s\S]*$/, "")}</details>
 <div class="px"><a class="btn sm pri" href="satta7://num?n=${n}">อ่านเลขนี้แบบเต็ม ›</a><span class="pk">แตะช่องเดิมอีกครั้งเพื่อปิด</span></div>`;
@@ -6489,6 +6518,9 @@ function r43Check() {
     const pg = ["year", "month"].map(k => mpRender(M6, { r: "cmode", k }, "s1")).concat(["c-day0", "c-year3", "c-b81"].map(k => mpRender(M6, { r: "cell", k }, "s1")));
     const y6 = M6.D.m.year.h, a = y6.indexOf('class="ubox lv"'), g = y6.indexOf('class="fg"'), r = y6.indexOf("<b>ส่งผลให้</b>"), w = y6.indexOf('<details class="why">');
     T(pg.every(h => (h.match(/📚 ที่มาและวิธีคิด/g) || []).length === 1) && a >= 0 && a < g && g < r && r < w && y6.indexOf("คำทำนายรวม ✎") < 0 && y6.indexOf('class="lad"') < 0, "R126 กล่องจรบนผัง: กรอบผลรวม → ตาราง → ส่งผลให้ → พับเหตุผล · หน้าผังมีพับที่มาเพียงอันเดียว (รวมที่มาของกล่องที่เปิดอยู่)");
+  }
+  { const c0 = natalChart({ id: "r130", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), y0 = trSay(trYear(c0, 34)), m0 = trSay(trMonth(c0, 12)), n0 = cellPane(c0, "day", 2).h;
+    T([y0, m0, n0].every(h => /class="say"/.test(h) && h.indexOf("<b>สรุปภาพรวม:</b>") > 0 && h.indexOf("<b>เรื่องหลัก:</b>") > 0 && /<b>ตัวแสดง [^<]+:<\/b>/.test(h)) && y0.indexOf("<b>ต้องระวัง:</b>") > 0 && y0.indexOf("<b>ภพตัวเองเข้ามาเกี่ยว:</b>") > 0 && m0.indexOf("<b>มีผู้ช่วยเหลืออุปถัมภ์:</b>") > 0 && m0.indexOf("<b>เรื่องมาแบบกะทันหัน:</b>") > 0 && y0.indexOf("ตกมาที่กลาง (") < 0, "R130 คำทำนายรวมแบบ สรุปภาพรวม + หัวข้อ (เรื่องหลัก · ได้ · ต้องระวัง · เหนื่อย · ตัวแสดง · ภพตัวเอง · ผู้อุปถัมภ์ · กะทันหัน) ทั้งจรและพื้นดวง");
   }
   { const c9 = natalChart({ id: "r129", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), M9 = mpBuild(c9, null, null);
     const pg9 = ["s1", "s2", "s3", "s4", "s5"].map(k => mpRender(M9, { r: "tab", k, y: 0 }, k)).concat(["year", "month"].map(k => mpRender(M9, { r: "cmode", k }, "s1"))), tb9 = chartTable(c9, trNow(c9));
