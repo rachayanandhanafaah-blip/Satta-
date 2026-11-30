@@ -1223,7 +1223,7 @@ body.big .ckr,body.big details.ck>summary{font-size:16.5px}body.big .ct{font-siz
 .cell.rs{box-shadow:inset 0 0 0 2.5px var(--acc)}
 .leg2{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--tx3);margin-top:8px;line-height:1.5}
 .leg2 i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
-.pane{margin:12px 8px 0 10px;padding:12px 12px 10px;border-radius:14px;background:var(--tile);color:var(--tx);border:0;scroll-margin-top:8px}
+.pane{margin:12px 0 0;padding:14px 2px 10px;border-radius:0;background:none;color:var(--tx);border:0;border-top:1px solid var(--line);scroll-margin-top:8px}
 .pane .lad{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
 .pane .lad span{font-size:13.5px;padding:0;border-radius:0;background:none;line-height:1.5}
 .pane .lad span.ar{background:none;padding:3px 0;color:var(--tx3)}
@@ -1239,7 +1239,7 @@ body.big .ckr,body.big details.ck>summary{font-size:16.5px}body.big .ct{font-siz
 .cgrp{margin-top:5px;font-size:13.5px;line-height:1.55}.cgrp b{margin-right:4px}
 .say{margin-top:10px;padding:0 0 0 10px;border-radius:0;background:none;border-left:3px solid var(--acc);color:var(--tx);font-size:14.5px;line-height:1.65}
 .say .lb{font-size:12px;font-weight:800;color:var(--acc);display:block;margin-bottom:2px}
-.say .sv{margin:2px 0 6px}.say .sl{margin:0;padding-left:18px}.say .sl li{margin:3px 0}.say .sl li.b>b{color:var(--bad)}.say .sl li.g>b{color:var(--good)}
+.say .sv,.hl.hsay .sv{margin:2px 0 6px}.say .sl,.hl.hsay .sl{margin:0;padding-left:18px}.say .sl li,.hl.hsay .sl li{margin:3px 0}.say .sl li.b>b,.hl.hsay .sl li.b>b{color:var(--bad)}.say .sl li.g>b,.hl.hsay .sl li.g>b{color:var(--good)}
 .pe{font-size:12px;color:var(--tx3);margin-top:7px;line-height:1.5}
 .pane .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:800}
 .pane .tag{font-size:12.5px;font-weight:700;padding:0;border-radius:0;background:none;color:var(--acc)}
@@ -2028,7 +2028,7 @@ function trPane(t) {
   const mk = `<div class="foot"><b>กลไกและคะแนน</b><br>${esc(t.why || "")}${t.notes && t.notes.length ? `<br>${t.notes.map(esc).join("<br>")}` : ""}${t.flags && t.flags.length ? `<br>${t.flags.map(esc).join("<br>")}` : ""}</div>`;
   const h = `<div class="tans"><div class="ubox lv" style="--lv:${col}"><div class="ut">${esc(t.kind)} ${mkW(t.word)}</div>${mech}<div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ผลรวม ${TH(gd)} จาก ๑๐๐</div>${scoringHTML(t.secondary)}</div>
 <div class="fg">${grid}</div>
-<div class="hl"><b>ส่งผลให้</b> ${say.txt}${say.go ? `<div>${say.go}</div>` : ""}</div></div>
+<div class="hl hsay"><b>ส่งผลให้</b>${trSay(t).replace(/^<div class="say"><span class="lb">คำทำนายรวม ✎<\/span>/, "").replace(/<\/div>$/, "")}</div></div>
 <details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · คะแนน)</summary>${bec}${mk}<div class="refonly">${esc(CHING_TR_NOTE)}</div></details>
 <div class="px"><span class="pk">แตะเลขอื่นเพื่ออ่านพื้นดวง · แตะช่องเดิมเพื่อกลับมาที่จรนี้</span></div>`;
   return { h, p: lid(t.L1), b: lid(t.L2), pc: [cid(TR_PAIR[t.row], t.col)], s: [cid("sum", t.col)], f: cid(t.row, t.col) };
@@ -6518,6 +6518,9 @@ function r43Check() {
     const pg = ["year", "month"].map(k => mpRender(M6, { r: "cmode", k }, "s1")).concat(["c-day0", "c-year3", "c-b81"].map(k => mpRender(M6, { r: "cell", k }, "s1")));
     const y6 = M6.D.m.year.h, a = y6.indexOf('class="ubox lv"'), g = y6.indexOf('class="fg"'), r = y6.indexOf("<b>ส่งผลให้</b>"), w = y6.indexOf('<details class="why">');
     T(pg.every(h => (h.match(/📚 ที่มาและวิธีคิด/g) || []).length === 1) && a >= 0 && a < g && g < r && r < w && y6.indexOf("คำทำนายรวม ✎") < 0 && y6.indexOf('class="lad"') < 0, "R126 กล่องจรบนผัง: กรอบผลรวม → ตาราง → ส่งผลให้ → พับเหตุผล · หน้าผังมีพับที่มาเพียงอันเดียว (รวมที่มาของกล่องที่เปิดอยู่)");
+  }
+  { const c1 = natalChart({ id: "r131", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), M1 = mpBuild(c1, null, null), y1 = M1.D.m.year.h;
+    T(/\.pane\{margin:12px 0 0;padding:14px 2px 10px;[^}]*background:none/.test(CSS) && y1.indexOf('<div class="hl hsay"><b>ส่งผลให้</b><div class="sv"><b>สรุปภาพรวม:</b>') > 0 && y1.indexOf('<ul class="sl">') > 0 && y1.indexOf("<b>เรื่องหลัก:</b>") > 0 && y1.indexOf("คำทำนายรวม ✎") < 0, "R131 กล่องบนผังชิดขอบเดียวกับการ์ดด้านล่าง (ไม่มีขอบใน/พื้นแยก) · «ส่งผลให้» ของจรบนผังเป็นสรุปภาพรวม + หัวข้อ");
   }
   { const c0 = natalChart({ id: "r130", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), y0 = trSay(trYear(c0, 34)), m0 = trSay(trMonth(c0, 12)), n0 = cellPane(c0, "day", 2).h;
     T([y0, m0, n0].every(h => /class="say"/.test(h) && h.indexOf("<b>สรุปภาพรวม:</b>") > 0 && h.indexOf("<b>เรื่องหลัก:</b>") > 0 && /<b>ตัวแสดง [^<]+:<\/b>/.test(h)) && y0.indexOf("<b>ต้องระวัง:</b>") > 0 && y0.indexOf("<b>ภพตัวเองเข้ามาเกี่ยว:</b>") > 0 && m0.indexOf("<b>มีผู้ช่วยเหลืออุปถัมภ์:</b>") > 0 && m0.indexOf("<b>เรื่องมาแบบกะทันหัน:</b>") > 0 && y0.indexOf("ตกมาที่กลาง (") < 0, "R130 คำทำนายรวมแบบ สรุปภาพรวม + หัวข้อ (เรื่องหลัก · ได้ · ต้องระวัง · เหนื่อย · ตัวแสดง · ภพตัวเอง · ผู้อุปถัมภ์ · กะทันหัน) ทั้งจรและพื้นดวง");
