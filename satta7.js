@@ -1311,6 +1311,7 @@ body.big .s6c b{font-size:28px}body.big .s6c.m b{font-size:23px}body.big .s6c.t 
 .foot{font-size:13px;color:var(--tx3);line-height:1.7;margin-top:6px}
 .err{color:var(--bad);font-size:14.5px;margin-top:10px;min-height:19px}
 .lvm{font-size:.78em;letter-spacing:-1px;font-style:normal}
+.acc{border:1px solid var(--line);border-radius:10px;margin:7px 0;background:var(--card);overflow:hidden}.acc>summary{list-style:none;cursor:pointer;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;background:var(--tile);color:var(--tx)}.acc>summary::-webkit-details-marker{display:none}.acc-b{padding:9px 11px;font-size:13px;border-top:1px solid var(--line);color:var(--tx);line-height:1.55}.acc-m{font-size:12px;color:var(--sub);margin-bottom:4px}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:13.5px;margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{color:var(--good)}.pill.b{color:var(--bad)}
 .chip{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--tile2);font-size:14px;margin:3px 5px 3px 0;white-space:nowrap}
@@ -3970,7 +3971,7 @@ function tqNatCard(ch) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
   const nf = tqNatal(ch);
   return `<div class="card"><h2>เกณฑ์ในพื้นดวง <span>ไม่เปลี่ยนตามจร · ${TH(nf.list.length)} เกณฑ์ที่เข้าเงื่อนไข</span></h2>
-${nf.list.length ? nf.list.map(x => `<div class="kv">• <b>${esc(x.t)}</b><br><span class="hl">${esc(x.txt)}</span>${secGo(tqNatCells(ch,x))}<div class="refonly">${esc(x.pg)}</div></div>`).join("")
+${nf.list.length ? nf.list.map((x, idx) => `<details class="acc"${idx === 0 ? " open" : ""}><summary><span><b>${esc(x.t)}</b></span><span class="pill b">เข้าเกณฑ์</span></summary><div class="acc-b"><span class="hl">${esc(x.txt)}</span>${secGo(tqNatCells(ch,x))}<div class="refonly">${esc(x.pg)}</div></div></details>`).join("")
   : `<div class="kv">ไม่มีเกณฑ์เจาะจงข้อใดเข้าเงื่อนไขในดวงนี้</div>`}
 <details><summary>เกณฑ์ที่แอปตรวจทั้งหมด</summary><div class="foot">
 ปัตนิซ้อน (รักซ้อน) · คู่ชาวต่างชาติ · สุภะเสียไปอยู่ต่างแดน · ดวงพลิกผันเปลี่ยนแปลงบ่อย · ผ่าตัดใหญ่ · ผ่าตัดผิดปกติธรรมดา · มีคู่สองคน (ดวงชาย) · นาวังเป็นมรณะ · บาปเคราะห์หาบชะตาชีวิต · ระวังเรื่องบุตร · เสาร์เสีย<br>เกณฑ์ที่ต้องใช้เพศจะทำงานเมื่อกรอกเพศในฟอร์ม</div></details></div>`;
@@ -4214,10 +4215,10 @@ function specRulesOf(ch) {
 function specRulesCard(ch) {
   const S = specRulesOf(ch);
   const ssHtml = S.soonSib.length
-    ? S.soonSib.map(p => `<div class="kv">• <span class="r">พบสูญสิบช่วงอายุ ${esc(p.age)}</span> (${esc(p.h1)} ${TH(p.n1)} + ${esc(p.h2)} ${TH(p.n2)} = ๑๐ · หน้า ๓๕๖)</div>`).join("")
-    : `<div class="kv">• <span class="g">ไม่พบสูญสิบทั้ง ๕ ช่วงอายุ</span> (อัตตะ+ตนุ · ตนุ+มรณะ · ธนัง+โภคา · สหัชชะ+อริ · กัมมะ+ทาสา)</div>`;
+    ? S.soonSib.map(p => `<details class="acc" open><summary><span><b>กฎสูญสิบ: ช่วงอายุ ${esc(p.age)}</b></span><span class="pill r">พบเกณฑ์</span></summary><div class="acc-b">${esc(p.h1)} ${TH(p.n1)} + ${esc(p.h2)} ${TH(p.n2)} = ๑๐ (หน้า ๓๕๖)</div></details>`).join("")
+    : `<details class="acc"><summary><span><b>กฎสูญสิบ ๕ ช่วงอายุ</b></span><span class="pill g">ไม่พบ</span></summary><div class="acc-b">ตรวจทั้ง ๕ ช่วงแล้วไม่พบ (อัตตะ+ตนุ · ตนุ+มรณะ · ธนัง+โภคา · สหัชชะ+อริ · กัมมะ+ทาสา)</div></details>`;
   const mHtml = S.matched.length
-    ? S.matched.map(x => `<div class="kv">• <b>${esc(x.title)}</b> (${TH(x.hitCount)}/${TH(x.total)} ข้อ · ${esc(x.pg)}) — ${esc(x.hitList.join(" · "))}</div>`).join("")
+    ? S.matched.map((x, idx) => `<details class="acc"${idx === 0 ? " open" : ""}><summary><span><b>${esc(x.title)}</b></span><span class="pill b">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></summary><div class="acc-b"><div class="acc-m">${esc(x.pg)}</div>${esc(x.hitList.join(" · "))}</div></details>`).join("")
     : `<div class="kv">• ไม่เข้าเกณฑ์เฉพาะทางทั้ง ๑๕ หมวดตามเกณฑ์ขั้นต่ำ</div>`;
   const det = S.all.map(x => `${x.ok ? "<b>✓ " : ""}${esc(x.title)}${x.ok ? "</b>" : ""} (${TH(x.hitCount)}/${TH(x.total)}, เกณฑ์ ≥ ${TH(x.min)})${x.skipSex ? " [ข้ามตามเพศ]" : ""}`).join("<br>");
   return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๔ หมวด &amp; กฎสูญสิบ <span>หน้า ๓๕๓–๔๑๓</span></h2>
@@ -4570,12 +4571,12 @@ function starBaseCard(ch, mode) {
   if (!rows.length) return "";
   const featured = rows.filter(x => x.score >= 3 || x.badH.length > 0 || [9, 11, 13, 14, 16, 18, 19].includes(x.sup.sum)).slice(0, 4);
   const shown = featured.length ? featured : rows.slice(0, 3);
-  const renderRow = x => `<div class="kv">• <b>${TH(x.n)}/${TH(x.sup.sum)} (${esc(PNAME[x.n])} × ${esc(x.sup.name)})</b> ${x.tonePill} <span class="us">ตั้งที่ ${esc(x.hList.join(" · "))} (${x.chonTag})</span><br>${isS2 && x.tagTopics.length ? `<span class="pill">${esc(x.tagTopics.join(" · "))}</span> ` : ""}${esc(x.txt)}</div>`;
-  const allRows = rows.map(renderRow).join("");
+  const renderAcc = (x, idx) => `<details class="acc"${idx === 0 ? " open" : ""}><summary><span><b>${TH(x.n)}/${TH(x.sup.sum)}</b> · ${esc(PNAME[x.n])} × ${esc(x.sup.name)}</span>${x.tonePill}</summary><div class="acc-b"><div class="acc-m">ตั้งที่ ${esc(x.hList.join(" · "))} (${x.chonTag})</div>${isS2 && x.tagTopics.length ? `<div style="margin-bottom:4px"><span class="pill">${esc(x.tagTopics.join(" · "))}</span></div>` : ""}${esc(x.txt)}</div></details>`;
+  const allRows = rows.map(x => `<div class="kv">• <b>${TH(x.n)}/${TH(x.sup.sum)} (${esc(PNAME[x.n])} × ${esc(x.sup.name)})</b> ${x.tonePill} <span class="us">ตั้งที่ ${esc(x.hList.join(" · "))} (${x.chonTag})</span><br>${esc(x.txt)}</div>`).join("");
   const title = isS2 ? "สรุปผลรายเรื่องจากดาว × ฐานบวก" : "ดาวสัมพันธ์ฐานบวกเด่นในพื้นดวง (ดาว × ฐานบวก)";
-  const sub = isS2 ? "เจาะคู่ดาว/ฐานสำคัญตามหมวดเรื่อง · ภาค ๑–๒" : "สรุปคู่เด่น ๗ ตัว × ฐานบวก · ไม่ต้องกดเข้าทีละหลัก";
+  const sub = isS2 ? "เจาะคู่ดาว/ฐานสำคัญตามหมวดเรื่อง · ภาค ๑–๒" : "แตะแต่ละคู่เพื่อกางอ่าน · ไม่ต้องกดเข้าทีละหลัก";
   return `<div class="card"><h2>${title} <span>${sub}</span></h2>
-${shown.map(renderRow).join("")}
+${shown.map((x, idx) => renderAcc(x, idx)).join("")}
 <details><summary>ดูครบทั้ง ๗ ดาวในดวงนี้ (${TH(rows.length)} คู่)</summary><div class="foot">${allRows}</div></details></div>`;
 }
 
