@@ -4534,6 +4534,51 @@ function tsLine(r) {
 <span style="color:var(--tx3);font-size:11.5px">${esc(r.mod.why)} → ${esc(r.emph)}</span>${r.x ? `<br><span class="b" style="font-size:11.5px">ข้อยกเว้นในตำรา: ${esc(r.x)} — แอปแสดงเป็นคำเตือนให้ดูแลใจตัวเอง ไม่ใช่คำชี้ชะตา ถ้ารู้สึกสิ้นหวังควรคุยกับคนใกล้ชิดหรือสายด่วนสุขภาพจิต ๑๓๒๓</span>` : ""}</div>`;
 }
 const tsEcho = (r, lab) => `<div class="kv">• <b>${esc(r.kind)}</b> ดาว${esc(P[r.n].n)} กระทบฐานบวก ${TH(r.sum)} <span class="pill ${TS_CLS[r.tone]}">${esc(r.key)} ${esc(TS_TONE_TH[r.tone])}</span><br><span style="color:var(--tx3);font-size:11.5px">ตกช่องเดียวกับ${esc(lab)} · คำอ่านเหมือน${esc(lab)}ด้านบน</span></div>`;
+function starBaseCard(ch, mode) {
+  if (!ch || !ch.rows) return "";
+  const isS2 = mode === "s2";
+  const rows = [];
+  for (let n = 1; n <= 7; n++) {
+    const sup = supNatal(n, ch.rows);
+    if (!sup) continue;
+    const key = `${n}/${sup.sum}`;
+    const ps = PSUM[key];
+    const ts = typeof TSUM !== "undefined" ? TSUM[key] : null;
+    const txt = (ps && ps[1]) || (ts && (Array.isArray(ts) ? ts[1] : ts)) || "";
+    if (!txt) continue;
+    const tone = ps ? ps[0] : 0;
+    const cn = chonOf(n, ch.rows);
+    const badH = (cn && cn.heavy) ? cn.heavy : [];
+    const goodBase = [9, 11, 14, 16, 18, 19].includes(sup.sum);
+    const highOrStrong = sup.sum >= 14 || [8, 10, 12, 13].includes(sup.sum);
+    const score = (badH.length ? 3 : 0) + (tone !== 0 ? 2 : 0) + (goodBase || highOrStrong ? 2 : 0);
+    const tonePill = tone > 0 ? `<span class="pill g">ทางดี</span>` : tone < 0 ? `<span class="pill r">ต้องระวัง</span>` : `<span class="pill b">กลาง/มีเงื่อนไข</span>`;
+    const chonTag = badH.length ? `<span class="r">ชนเสีย: ${esc(badH.join(" · "))}</span>` : `<span class="g">ไม่ชนภพเสีย</span>`;
+    const hList = ["day", "month", "year"].map(rk => {
+      const c = ch.rows[rk].indexOf(n);
+      return c >= 0 ? HSX(ch.rows)[rk][c] : "";
+    }).filter(Boolean);
+    const tagTopics = [];
+    if (/เงิน|ทรัพย์|รวย|เศรษฐี|ลาภ/.test(txt)) tagTopics.push("การเงิน");
+    if (/งาน|อำนาจ|ตำแหน่ง|บารมี|เกียรติ/.test(txt)) tagTopics.push("การงาน");
+    if (/คู่|รัก|แต่งงาน|ครอบครัว|ชู้/.test(txt)) tagTopics.push("คู่ครอง");
+    if (/ที่ดิน|อสังหา|บ้าน|ทรัพย์/.test(txt)) tagTopics.push("ที่ดิน/อสังหาฯ");
+    if (/โรค|ป่วย|เจ็บ|อุบัติเหตุ|ผ่าตัด/.test(txt)) tagTopics.push("สุขภาพ");
+    if (/คดี|ศัตรู|ฟ้อง|ขัดแย้ง/.test(txt)) tagTopics.push("คดีความ/อุปสรรค");
+    rows.push({ n, sup, key, txt, tone, badH, score, tonePill, chonTag, hList, tagTopics });
+  }
+  if (!rows.length) return "";
+  const featured = rows.filter(x => x.score >= 3 || x.badH.length > 0 || [9, 11, 13, 14, 16, 18, 19].includes(x.sup.sum)).slice(0, 4);
+  const shown = featured.length ? featured : rows.slice(0, 3);
+  const renderRow = x => `<div class="kv">• <b>${TH(x.n)}/${TH(x.sup.sum)} (${esc(PNAME[x.n])} × ${esc(x.sup.name)})</b> ${x.tonePill} <span class="us">ตั้งที่ ${esc(x.hList.join(" · "))} (${x.chonTag})</span><br>${isS2 && x.tagTopics.length ? `<span class="pill">${esc(x.tagTopics.join(" · "))}</span> ` : ""}${esc(x.txt)}</div>`;
+  const allRows = rows.map(renderRow).join("");
+  const title = isS2 ? "สรุปผลรายเรื่องจากดาว × ฐานบวก" : "ดาวสัมพันธ์ฐานบวกเด่นในพื้นดวง (ดาว × ฐานบวก)";
+  const sub = isS2 ? "เจาะคู่ดาว/ฐานสำคัญตามหมวดเรื่อง · ภาค ๑–๒" : "สรุปคู่เด่น ๗ ตัว × ฐานบวก · ไม่ต้องกดเข้าทีละหลัก";
+  return `<div class="card"><h2>${title} <span>${sub}</span></h2>
+${shown.map(renderRow).join("")}
+<details><summary>ดูครบทั้ง ๗ ดาวในดวงนี้ (${TH(rows.length)} คู่)</summary><div class="foot">${allRows}</div></details></div>`;
+}
+
 function tsCard(ch, nowIn) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
   const now = nowIn || appNow(), astroNow = astroDateOf(now), Ln = lunarTbl(astroNow);
@@ -6496,9 +6541,9 @@ function natalCards0(ch) {
   // v1.1.0: จัดการ์ดทั้งหมดเป็น ๔ หมวด เปิดหมวดแรกไว้ ที่เหลือพับเก็บ — หน้าไม่ยาวเป็นพรวดเดียวอีก
   const SECS = [
     { id: "s1", ic: "🧭", nav: "พื้นดวง", n: "พื้นดวงและตารางสัตตเลข", h: "ภาพรวมพื้นดวง · ตารางสัตตเลข · ตัวเจ้าชะตา · คะแนนรายเรือน · ระดับพื้นดวง", open: true,
-      cards: [chartCard, knowCard(ch, rd, tt), selfCard(ch, rd), housesCard(ch, rd), bbLevelCard(ch, rd), s9NatCard(ch), tqNatCard(ch)] },
+      cards: [chartCard, knowCard(ch, rd, tt), selfCard(ch, rd), housesCard(ch, rd), bbLevelCard(ch, rd), s9NatCard(ch), tqNatCard(ch), starBaseCard(ch, "s1")] },
     { id: "s2", ic: "📖", nav: "รายเรื่อง", n: "คำทำนายรายเรื่อง", h: "๒๘ เรื่องตามพื้นดวง · กฎเฉพาะในดวง · เกณฑ์ดวงหมอดู ๖ ข้อ · ธาตุเสียและโรค", open: false,
-      cards: [topicsCard(ch, tt), seerCard(ch, tt), bbHealthCard(ch), specRulesCard(ch), secTopicsCard(ch)] },   // v5.3.0 เฟส C: การ์ดรวมมุมมองตำรารอง
+      cards: [topicsCard(ch, tt), seerCard(ch, tt), bbHealthCard(ch), specRulesCard(ch), starBaseCard(ch, "s2"), secTopicsCard(ch)] },   // v5.3.0 เฟส C: การ์ดรวมมุมมองตำรารอง
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), tqCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และตำรับโบราณ", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · พื้นดวงตำรับโบราณ · ยามเกิด · ดิถีกำเนิด", open: false,
@@ -8691,7 +8736,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
+  module.exports = { gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, starBaseCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
                      VERSION, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, dayHead, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel,
                      naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT,
                      trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV,
