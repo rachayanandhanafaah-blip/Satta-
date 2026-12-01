@@ -1131,7 +1131,7 @@ background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 340px,var(--bg3) 900px
 .lr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .lr:last-child{border-bottom:0}.lr .lx{flex:1;min-width:0}.lr .lx b{font-size:15.5px}.lr .lx .lm2{font-size:14px;color:var(--sub);line-height:1.5}
 .lr .pill{margin-left:0;flex:none}
-.hn2{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:700;line-height:1.5}.hn2 .nm{flex:1;min-width:0}.hn2 .pill{flex:none;margin-left:0}
+.hn2{display:flex;gap:8px;align-items:baseline;font-size:15.5px;font-weight:700;line-height:1.5}.hn2 .nm{flex:1;min-width:0}.hn2 .pill{flex:none;margin-left:0}
 .st2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 6px}
 .stt{background:var(--tile);border-radius:11px;padding:8px 10px;min-width:0}.stt small{display:block;font-size:12.5px;color:var(--tx3)}.stt b{font-size:19px;font-variant-numeric:tabular-nums}.stt em{font-style:normal;font-size:13px;margin-left:5px}.stt em.g,.lr .g{color:var(--good)}.stt em.b{color:var(--bad)}
 h1{font-size:23px;font-weight:700;margin:0 0 3px;line-height:1.28;letter-spacing:.01em}
@@ -1424,6 +1424,7 @@ details.hlon{background:none;box-shadow:none;border-radius:0}
 .kb.g{box-shadow:inset 3px 0 0 var(--good)}.kb.b{box-shadow:inset 3px 0 0 var(--bad)}
 .kb span{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin:0 0 2px}
 .kb p{margin:0}
+.stv{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 4px}.stl{font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:4px}.stc{display:flex;flex-direction:column;gap:3px;width:78px}.stc em{font-style:normal;font-size:11px;color:var(--tx3);margin-top:3px}.stc i{display:flex;justify-content:space-between;align-items:center;font-style:normal;font-size:16px;padding:3px 9px;border-radius:7px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stc i small{font-size:10px;color:var(--tx3)}.stc i.on{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stb{display:grid;grid-template-columns:repeat(3,38px);gap:4px}.stb i{display:grid;place-items:center;height:36px;font-style:normal;font-size:16px;border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stb i.sp{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:6px 0 4px}.stm i{display:flex;flex-direction:column;align-items:center;font-style:normal;padding:5px 2px;border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line);min-width:0}.stm i b{font-size:14px;font-weight:600}.stm i small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.stm i.nx{border-style:dashed}.stm i.kh{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
 .bec{margin-top:10px}
 .bec .bh{font-size:12.5px;font-weight:600;color:var(--tx3);letter-spacing:.3px;margin:0 2px 2px}
 .s7c{margin-top:8px;padding:10px 12px 4px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);color:var(--tx)}
@@ -4295,21 +4296,45 @@ const ORGAN_9 = [
   "๔. ทรวงอก / หัวใจ / ปอด", "๕. ท้อง / กระเพาะ / ตับ", "๖. เอว / ไต / มดลูก",
   "๗. ต้นขา / สะโพก", "๘. เข่า / หน้าแข้ง", "๙. ข้อเท้า / เท้า"
 ];
+// ไส้เทียน (ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๔๒๕–๔๒๘) · ตรวจกับตัวอย่างในตำรา: เกิดจันทร์ ๑๑ พ.ค. ๒๕๓๐ อายุเต็ม ๒๔ → ๖๘ × ๓ ÷ ๗ เศษ ๑ ตกมัชฌิมา ฐาน ๙ · เดือนเคราะห์ ๗ ๑๑ ๑๒ · เดือน ๑๑ วันจันทร์ อังคาร พฤหัสบดี
+//  ๑ เล่มเทียน = แถวกลางแนวตั้งของรูปร่างดวง (หลัก ๑ ๓ ๖) ๓ ชั้น ต้น กลาง โคน · ๒ อายุเต็ม ÷ ๙ นับจากต้นเทียน · ๓ เลขที่ตกตั้งเป็นรูปร่างตัวคน
+//  ๔ อายุเต็ม + กำลังดาวแถวกลางแนวตั้งของรูปร่างตัวคน × ๓ ÷ ๗ · ๕ เศษ = ดาว เทียบในแถวอายุ · เศษ ๐ = ขาดดวงชะตา · ๖ นับเดือนเกิด/วันเกิดจากตำแหน่งที่เศษตก หาเดือน วันเคราะห์
+const ST_PW = { 1: 6, 2: 15, 3: 8, 4: 17, 5: 19, 6: 21, 7: 10 };
+const ST_HEAVY = ["มรณะ", "พยายะ", "อริ"], ST_BADH = ["หินะ", "อริ", "มรณะ", "พยายะ"];
+const ST_MON = ["", "อ้าย", "ยี่", "๓", "๔", "๕", "๖", "๗", "๘", "๙", "๑๐", "๑๑", "๑๒"];
+const ST_DAY = ["", "อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+const ST_REGION = ["หัวเทียน", "หัวเทียน", "หัวเทียน", "กลางเทียน", "กลางเทียน", "กลางเทียน", "โคนเทียน", "โคนเทียน", "โคนเทียน"];
 function saiThianCalc(ch, ageFull) {
-  const R = ch.rows;
-  const col0 = [R.day[0], R.month[0], R.year[0]];
-  const col2 = [R.day[2], R.month[2], R.year[2]];
-  const col5 = [R.day[5], R.month[5], R.year[5]];
-  const candle = [...col0, ...col2, ...col5];
-  const rem9 = (ageFull % 9) || 9;
-  const landed = candle[rem9 - 1];
-  const body = Array.from({ length: 7 }, (_, i) => ((landed - 1 + i) % 7) + 1);
-  const colSum = arr => arr.reduce((a, b) => a + b, 0);
-  const sumPower = colSum(col0) + colSum(col2) + colSum(col5) + ageFull;
-  const rem7 = (sumPower * 3) % 7;
-  const broken = rem7 === 0;
-  const organ = ORGAN_9[rem9 - 1];
-  return { candle, rem9, landed, body, sumPower, rem7, broken, organ };
+  const R = ch.rows, colOf = c => [R.day[c], R.month[c], R.year[c]];
+  const candle = [...colOf(0), ...colOf(2), ...colOf(5)];
+  const rem9 = (ageFull % 9) || 9, landed = candle[rem9 - 1];
+  const body = Array.from({ length: 7 }, (_, i) => ((landed - 1 + i) % 7) + 1);   // หัว · กลาง ๓ · ล่าง ๓
+  const spine = [body[0], body[2], body[5]];                                         // แถวกลางแนวตั้งของรูปร่างตัวคน
+  const sumPower = ageFull + spine.reduce((a, n) => a + ST_PW[n], 0);
+  const rem7 = (sumPower * 3) % 7, broken = rem7 === 0, star = rem7 || 7;
+  const organ = `${PNAME[star]}: ${(BB_DIS[star] || {}).or || "-"}`;
+  return { candle, rem9, landed, region: ST_REGION[rem9 - 1], body, spine, sumPower, rem7, star, broken, organ };
+}
+const stMain = ch => new Set([...HSX(ch).day, ...HSX(ch).month, ...HSX(ch).year]);
+function stCell(ch, i) {
+  const k = ((i % 21) + 21) % 21, row = ROW3[Math.floor(k / 7)], col = k % 7, t = trEval(ch, row, col, "ไส้เทียน"), M = stMain(ch);
+  const heavy = (t.chon.heavy || []).filter(h => M.has(h)), g = SUMGRP(t.sum);
+  const kh = heavy.length > 0 && (g === "bad" || ST_BADH.includes(t.house));   // ชนเสีย + ฐานไม่ดี (หรือตัวช่องเป็นภพเสียเอง) · ตรงตัวอย่างตำรา ๗ ๑๑ ๑๒ · จันทร์ อังคาร พฤหัสบดี
+  return { i: k, row, col, house: t.house, n: t.n, pair: t.pair, sum: t.sum, g, heavy, kh, t };
+}
+function saiThianRead(ch, ageFull) {
+  const st = saiThianCalc(ch, ageFull), yang = ageFull + 1, i0 = (yang - 1) % 21, row = ROW3[Math.floor(i0 / 7)];
+  const col = ch.rows[row].indexOf(st.star), at = stCell(ch, Math.floor(i0 / 7) * 7 + col);
+  const sev = st.broken ? { lv: -2, t: "ขาดดวงชะตา", d: "หารแล้วเศษ ๐ ตำราถือว่าขาดดวงชะตา ต้องพิจารณาให้รอบคอบก่อนออกคำพยากรณ์" }
+    : ST_HEAVY.includes(at.house) ? { lv: -2, t: "หนักมาก", d: `เศษตก${at.house} ตำราว่าหนักมาก มีผ่าตัด หรือเรื้อรังรักษายาก` }
+    : at.house === "หินะ" ? { lv: 0, t: "ไม่เป็นอะไรมาก", d: "เศษตกหินะ ตำราว่าไม่เป็นอะไรมาก รักษาไม่นานก็หายได้" }
+    : at.heavy.some(h => ST_HEAVY.includes(h)) ? (at.g === "good" ? { lv: 0, t: "เจ็บป่วยแต่ไม่หนัก", d: `ดาวที่เศษตกชน${at.heavy.filter(h => ST_HEAVY.includes(h)).join(" ")} จึงมีเจ็บป่วยหรือเข้าโรงพยาบาล แต่ฐาน ${TH(at.sum)} ดี และมี${at.house}รับไว้ จึงไม่เป็นอะไรมาก` }
+      : { lv: -1, t: "เจ็บป่วยต้องระวัง", d: `ดาวที่เศษตกชน${at.heavy.filter(h => ST_HEAVY.includes(h)).join(" ")} บนฐาน ${TH(at.sum)} ที่ไม่ดี ถ้าป่วยอยู่แล้วมักหนักและเรื้อรัง` })
+    : { lv: 1, t: "ไม่พบเกณฑ์เจ็บป่วยเด่น", d: `เศษตก${at.house} ไม่ชนมรณะ พยายะ อริ` };
+  const m0 = (ch.lunar && ch.lunar.month) || ch.monthForRow || 1, d0 = ch.dayNum || 1;
+  const months = Array.from({ length: 12 }, (_, k) => ({ m: ((m0 - 1 + k) % 12) + 1, nx: m0 - 1 + k >= 12, c: stCell(ch, at.i + k) }));
+  const days = months.filter(x => x.c.kh).map(x => ({ m: x.m, d: Array.from({ length: 7 }, (_, k) => ({ d: ((d0 - 1 + k) % 7) + 1, c: stCell(ch, x.c.i + k) })) }));
+  return { ...st, ageFull, yang, row, at, sev, m0, d0, months, days };
 }
 function yamDecideCalc(ch, dayIdx, hh, mm) {
   const Y = yamAtTime(dayIdx, hh, mm);
@@ -4321,6 +4346,39 @@ function yamDecideCalc(ch, dayIdx, hh, mm) {
   const sup = supNatal(Y.n, ch.rows);
   return { ...Y, rowKey, col, pairNums, houses, sum, sup };
 }
+// การ์ดพยากรณ์ไส้เทียน (หน้า ๔๒๕–๔๒๘) · ใช้เมื่อมีเหตุ เช่น เจ็บป่วยเข้าโรงพยาบาล อุบัติเหตุ หรือตรวจดวงแล้วยังตัดสินไม่ได้
+function saiThianCard(ch, ageFull, opt) {
+  opt = opt || {};
+  const r = saiThianRead(ch, ageFull), at = r.at, col = r.sev.lv > 0 ? "var(--good)" : r.sev.lv < -1 ? "var(--bad)" : r.sev.lv < 0 ? "color-mix(in srgb,var(--acc) 50%,var(--bad))" : "var(--acc)";
+  const cnd = r.candle.map((n, i) => `${i % 3 === 0 ? `<em>${["ต้นเทียน", "กลางเทียน", "โคนเทียน"][i / 3]}</em>` : ""}<i class="${i === r.rem9 - 1 ? "on" : ""}">${TH(n)}<small>${TH(i + 1)}</small></i>`).join("");
+  const b = r.body, cell = (n, sp) => `<i class="${sp ? "sp" : ""}">${TH(n)}</i>`;
+  const fig = `<div class="stb"><span></span>${cell(b[0], 1)}<span></span>${cell(b[1])}${cell(b[2], 1)}${cell(b[3])}${cell(b[4])}${cell(b[5], 1)}${cell(b[6])}</div>`;
+  const slot = (lab, t, txt) => `<div class="s7"><span>${lab}</span><p>${tgH(t)} ${txt}</p></div>`;
+  const pw = r.spine.map(n => `${esc(PNAME[n])} (${TH(n)}) ${TH(ST_PW[n])}`).join(" + ");
+  const rowTH = { day: "แถววัน (ฐาน ๑)", month: "แถวเดือน (ฐาน ๒)", year: "แถวปี (ฐาน ๓)" }[r.row];
+  const steps = [
+    slot("① เล่มเทียน", "n", `ยกแถวกลางแนวตั้งของดวง (หลัก ๑ ๓ ๖) ตั้งเป็นเล่มเทียน ๙ ตัว: ${r.candle.map(TH).join(" ")}`),
+    slot("② อายุเต็ม ÷ ๙", "n", `อายุเต็ม ${TH(r.ageFull)} ปี (ย่าง ${TH(r.yang)} ใช้อายุเต็ม) ÷ ๙ เศษ ${TH(r.rem9)} → นับจากต้นเทียนลงมา ตก${esc(r.region)} เลข ${TH(r.landed)}`),
+    slot("③ รูปร่างตัวคน", "n", `ตั้งเลข ${TH(r.landed)} เป็นรูปร่างตัวคน · แถวกลางแนวตั้ง ${r.spine.map(TH).join(" ")}`),
+    slot("④ รวมกำลัง", "n", `อายุเต็ม ${TH(r.ageFull)} + ${pw} = ${TH(r.sumPower)}`),
+    slot("⑤ × ๓ ÷ ๗", r.broken ? -1 : "n", `${TH(r.sumPower)} × ๓ = ${TH(r.sumPower * 3)} ÷ ๗ เศษ ${TH(r.rem7)}${r.broken ? " = ขาดดวงชะตา" : ` → ดาว${esc(PNAME[r.star])} (${TH(r.star)})`}`),
+    slot("⑥ เทียบดวง", sg1(r.sev.lv), `อายุอยู่${rowTH} เศษอยู่แถวนั้น → ดาว${esc(PNAME[r.star])} ตก${esc(at.house)} ย้ำ ${TH(at.pair)} ฐาน ${TH(at.sum)} ${esc(sumName(at.sum))}${at.heavy.length ? ` · ชนเสีย ${esc(at.heavy.join(" "))}` : " · ไม่ชนภพเสีย"}`),
+    slot("⑦ อวัยวะ", "n", `ตีความตามดาว${esc(PNAME[r.star])}: ${esc((BB_DIS[r.star] || {}).or || "-")}${at.pair !== r.star ? ` · ดาวคู่${esc(PNAME[at.pair])}: ${esc((BB_DIS[at.pair] || {}).or || "-")}` : ""}`)].join("");
+  const mm = r.months.map(x => `<i class="${x.c.kh ? "kh" : ""}${x.nx ? " nx" : ""}"><b>${esc(ST_MON[x.m])}</b><small>${esc(x.c.house)}</small></i>`).join("");
+  const khM = r.months.filter(x => x.c.kh);
+  const dd = r.days.map(x => { const kd = x.d.filter(y => y.c.kh); return `<div class="kv">• เดือน ${esc(ST_MON[x.m])} (${esc(r.months.find(y => y.m === x.m).c.house)}): ${kd.length ? `วัน${kd.map(y => esc(ST_DAY[y.d])).join(" ")} <span class="us">(${kd.map(y => esc(y.c.house)).join(" · ")})</span>` : "ไม่พบวันเคราะห์เด่น"}</div>`; }).join("");
+  const head = opt.noH ? "" : `<h2>พยากรณ์ไส้เทียน <span>ขึ้นลงของดวง · เจ็บไข้ · เดือน/วันเคราะห์ · หน้า ๔๒๕–๔๒๘</span></h2>`;
+  return `<div class="card">${head}
+<div class="ubox lv" style="--lv:${col}"><div class="ut">${esc(r.sev.t)}</div><div class="us">${esc(r.sev.d)}</div><div class="us">อายุเต็ม ${TH(r.ageFull)} ปี · เศษ ${TH(r.rem7)} · ตก${esc(at.house)} ฐาน ${TH(at.sum)}</div></div>
+<div class="stv"><div><div class="stl">เล่มเทียน</div><div class="stc">${cnd}</div></div><div><div class="stl">รูปร่างตัวคน (เลข ${TH(r.landed)})</div>${fig}<div class="us" style="margin-top:4px">ช่องเน้น = แถวกลางแนวตั้ง ใช้รวมกำลัง</div></div></div>
+<div class="lab2">เดือนเคราะห์ <span class="us">(นับเดือนเกิด ${esc(ST_MON[r.m0])} ที่${esc(at.house)} แล้วไล่ไปทีละช่อง · สีแดง = เดือนเคราะห์ ชนเสียและฐานไม่ดี · เส้นประ = ข้ามไปปีถัดไป)</span></div>
+<div class="stm">${mm}</div>
+${khM.length ? `<div class="lab2">วันเคราะห์ในเดือนเคราะห์ <span class="us">(นับวันเกิด${esc(ST_DAY[r.d0])}ที่ตำแหน่งของเดือนนั้น)</span></div>${dd}` : `<div class="kv">ไม่พบเดือนเคราะห์ในรอบ ๑๒ เดือน</div>`}
+<details class="why"><summary>วิธีคิดไส้เทียน (①–⑦)</summary><div class="bec"><div class="bh">เพราะ</div><div class="s7c"><div class="s7h"><b>ไส้เทียน อายุเต็ม ${TH(r.ageFull)}</b><em>หน้า ๔๒๕–๔๒๗</em>${tgH(r.sev.lv > 0 ? 1 : r.sev.lv < 0 ? -1 : 0)}<span>${esc(r.sev.t)}</span></div>${steps}</div></div></details>
+${opt.link ? `<div class="sbb" style="margin-top:8px"><a class="sbt" href="satta7://extra3">🕯️ เปลี่ยนอายุเต็ม / ดูช่วงอื่น</a></div>` : ""}
+<div class="refonly">ใช้เมื่อมีเหตุเกิดขึ้น เช่น เจ็บป่วยเข้าโรงพยาบาล อุบัติเหตุกะทันหัน หรือตรวจดวงแล้วยังตัดสินไม่ได้ · ตำราให้พิจารณาให้รอบคอบก่อนออกคำพยากรณ์ · ไม่ใช่การวินิจฉัยทางการแพทย์ · ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๔๒๕–๔๒๘</div></div>`;
+}
+const stS4Card = ch => saiThianCard(ch, (!ch.synth && ch.born) ? Math.max(0, ageYang(ch.born, appNow()) - 1) : 24, { link: 1 });
 function extra3Card(ch, now) {
   const t = now || appNow();
   const hh = t.getHours(), mm = t.getMinutes(), dayIdx = t.getDay();
@@ -4333,11 +4391,9 @@ function extra3Card(ch, now) {
   const tmStr = `${TH(String(hh).padStart(2,"0"))}.${TH(String(mm).padStart(2,"0"))} น.`;
   return `<div class="card"><h2>วิชาเสริม ๓ ตัว (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) <span>หน้า ๔๒๐–๔๓๓</span></h2>
 <div class="kv">• <b>๑. ยามวิเศษ ๗ ตัว ๙ ฐาน</b> (เวลา ${esc(tmStr)} · ${esc(yw.layerName)} · ช่วง ${TH((yw.seg10+1)*10)} นาที) → ดาว ${TH(yw.targetNum)} (${esc(PNAME[yw.targetNum])}) ช่อง ${esc(yw.targetHouse)} ฐาน ${TH(yw.targetSum)}</div>
-<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี · ตกช่อง ${TH(st.rem9)} เลข ${TH(st.landed)} · อวัยวะ: ${esc(st.organ)}) → ผลคูณ ๓ หาร ๗ เศษ ${TH(st.rem7)} ${st.broken ? `<span class="r">(เศษ ๐ = เกณฑ์ขาดดวงชะตา!)</span>` : `<span class="g">(ไม่ขาดดวงชะตา)</span>`}</div>
+<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี) → เศษ ${TH(st.rem7)} ${st.broken ? `<span class="r">ขาดดวงชะตา</span>` : `ดาว${esc(PNAME[st.star])}`} · ดูการ์ดพยากรณ์ไส้เทียนด้านล่าง</div>
 <div class="kv">• <b>๓. ยามตัดสินดวง</b> (ยาม ${TH(yd.n)} ${esc(PNAME[yd.n])} · ${esc(yd.layerName)}) → คู่แนวตั้ง ${yd.pairNums.map(TH).join("-")} (${esc(yd.houses.join(" / "))}) ฐาน ${TH(yd.sum)}</div>
-<details><summary>รายละเอียดตารางไส้เทียน ๙ ช่อง &amp; วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
-เล่มเทียน ๙ ตัว: ${st.candle.map(TH).join(" · ")} | รูปร่าง ๗ ช่อง: ${st.body.map(TH).join(" · ")}<br>
-กำลังเทียน: ${TH(st.sumPower)} × ๓ = ${TH(st.sumPower * 3)} ÷ ๗ เศษ ${TH(st.rem7)}<br>
+<details><summary>วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
 ทักษายามวิเศษ (หน้า ๔๒๒): ๑|๒|๓ / ๖|−|๔ / ๘|๕|๗ (ตก ๘ ให้ใช้ ๔) · ต่างประเทศปรับเวลา ±๑ นาที/ชม. · เวลารอ −๑๐ นาที/ชม.
 </div></details><div class="sbb" style="margin-top:8px"><a class="sbt" href="satta7://extra3">🕒 ปรับเวลา / อายุเฉพาะกิจ (วิชาเสริม ๓ ตัว)</a></div></div>`;
 }
@@ -4393,13 +4449,12 @@ ${lk("satta7://extra3", "🔄 เวลาปัจจุบัน")}
 
 <div class="card"><h2>ผลคำนวณ ณ วัน${esc(dayTH)} · ${esc(dateTHs(t))} · ${esc(tmStr)}</h2>
 <div class="kv">• <b>๑. ยามวิเศษ ๗ ตัว ๙ ฐาน</b> (${esc(yw.layerName)} · ยาม ${TH(yw.n)} ${esc(PNAME[yw.n])} · ช่วง ${TH((yw.seg10 + 1) * 10)} นาที) → ดาว ${TH(yw.targetNum)} (${esc(PNAME[yw.targetNum])}) ช่อง ${esc(yw.targetHouse)} ฐาน ${TH(yw.targetSum)}</div>
-<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี · เศษหาร ๙ = ${TH(st.rem9)} · ตกเลข ${TH(st.landed)} · อวัยวะ: ${esc(st.organ)}) → กำลังเทียน ${TH(st.sumPower)} × ๓ = ${TH(st.sumPower * 3)} ÷ ๗ เศษ ${TH(st.rem7)} ${st.broken ? `<span class="r">(เศษ ๐ = เกณฑ์ขาดดวงชะตา!)</span>` : `<span class="g">(ไม่ขาดดวงชะตา)</span>`}</div>
+<div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี) → เศษ ${TH(st.rem7)} ${st.broken ? `<span class="r">ขาดดวงชะตา</span>` : `ดาว${esc(PNAME[st.star])}`} · รายละเอียดในการ์ดด้านล่าง</div>
 <div class="kv">• <b>๓. ยามตัดสินดวง</b> (ยาม ${TH(yd.n)} ${esc(PNAME[yd.n])} · ${esc(yd.layerName)}) → คู่แนวตั้ง ${yd.pairNums.map(TH).join("-")} (${esc(yd.houses.join(" / "))}) ฐาน ${TH(yd.sum)}</div>
-<details open><summary>ตารางไส้เทียน ๙ ช่อง &amp; วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
-เล่มเทียน ๙ ตัว: ${st.candle.map(TH).join(" · ")}<br>
-รูปร่าง ๗ ช่อง: ${st.body.map(TH).join(" · ")}<br>
+<details><summary>วิธีใช้ทักษายามวิเศษ</summary><div class="foot">
 ทักษายามวิเศษ (หน้า ๔๒๒): ๑|๒|๓ / ๖|−|๔ / ๘|๕|๗ (ตก ๘ ให้ใช้ ๔) · ต่างประเทศปรับเวลา ±๑ นาที/ชม. · เวลารอ −๑๐ นาที/ชม.
-</div></details></div>`;
+</div></details></div>
+${saiThianCard(ch, ageFull)}`;
 
   const js = `document.getElementById("e3go").addEventListener("click",function(){
 var i=document.getElementById("e3iso").value||"${esc(iso)}";
@@ -6573,7 +6628,7 @@ function natalCards0(ch) {
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), tqCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และตำรับโบราณ", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · พื้นดวงตำรับโบราณ · ยามเกิด · ดิถีกำเนิด", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), carCard(ch), pdCard(ch), yamCard(ch), dithiCard(ch), extra3Card(ch)] },
+      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), carCard(ch), pdCard(ch), yamCard(ch), dithiCard(ch), extra3Card(ch), stS4Card(ch)] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
     { id: "s5", ic: "☸", nav: "ปกิณกะ", n: "ปกิณกะ · สัตตาภิธรรมพยากรณ์ (ตำรารอง)", h: "ผังกำเนิด สัมพันธ์ภพ ภพ ๒๑ ปัจจัย ๑๙ · จุติ วิบาก ปฏิสนธิ พระพุทธรักษา ดาวเรียง คู่ดาว · ทักษาหลวง ตำหนิร่างกาย · ดาวเสวยอายุ ดาวแทรก · กรรมจักร เสาสิเนรุกำเนิด · ไม่คิดคะแนน", open: false,
       cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาตำรารอง</div></div>`]; })() }
@@ -7428,7 +7483,9 @@ function r43Check() {
     const yw = yamWisetCalc(4, 9, 35, 6);
     T(yw.n === 1 && yw.layer === 1 && yw.segCol === 3 && yw.targetNum === 1 && yw.targetHouse === "พันธุ" && yw.targetSum === 7, "R122 ยามวิเศษ น.๔๒๐–๔๒๒ (พฤหัส ๐๙:๓๕ น. เดือน ๖ → ยาม ๑ แถวกลาง ช่วง ๔๐ นาที พันธุ ฐาน ๗)");
     const st = saiThianCalc(chartOf(2, 6, 4), 24);
-    T(st.rem9 === 6 && st.landed === 6 && st.sumPower === 60 && st.rem7 === 5 && !st.broken, "R123 ไส้เทียน น.๔๒๕–๔๒๗ (ผัง ๒/๖/๔ อายุ ๒๔ → เศษ ๖, กำลัง ๖๐ × ๓ ÷ ๗ เศษ ๕)");
+    T(st.rem9 === 6 && st.landed === 6 && st.spine.join() === "6,1,4" && st.sumPower === 68 && st.rem7 === 1 && !st.broken, "R123 ไส้เทียน น.๔๒๕–๔๒๖ (ผัง ๒/๖/๔ อายุเต็ม ๒๔ → ตกกลางเทียน ๖ · ๒๔+๒๑+๖+๑๗ = ๖๘ × ๓ ÷ ๗ เศษ ๑ อาทิตย์)");
+    const stR = saiThianRead(chartOf(2, 6, 4), 24);
+    T(stR.at.house === "มัชฌิมา" && stR.at.sum === 9 && stR.months.filter(x => x.c.kh && !x.nx).map(x => x.m).join() === "7,11,12" && stR.days.find(x => x.m === 11).d.filter(y => y.c.kh).map(y => y.d).join() === "2,3,5", "R123b ไส้เทียน น.๔๒๖–๔๒๘ (เศษ ๑ ตกมัชฌิมา ฐาน ๙ · เดือนเคราะห์ ๗ ๑๑ ๑๒ · เดือน ๑๑ วันจันทร์ อังคาร พฤหัสบดี)");
     const yd = yamDecideCalc(chartOf(2, 6, 4), 0, 6, 15);
     T(yd.n === 1 && yd.layer === 0 && yd.sum === 9 && yd.houses[0] === "มัชฌิมา", "R124 ยามตัดสินดวง น.๔๒๙ (อาทิตย์ ๐๖:๑๕ น. ยามต้น → ดาว ๑ มัชฌิมา ฐาน ๙)"); }
   return { ok, fail, text: `ตรวจรอบ 43 ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
