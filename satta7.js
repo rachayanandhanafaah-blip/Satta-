@@ -551,6 +551,28 @@ function s9Test(ch, c) {
 const s9House = x => `${x.h}${is89(x.k) ? ` (${S9_ROWL[x.k]})` : ""}`;
 const s9Unlabel = t => t.replace(/^[ก-๙/–\- →]+:\s*/, "").trim();
 const s9DisplayText = t => secThai(String(t).trim().replace(/(?:;| · )\s*(?:ตัวอย่างในบท|แบบฝึก|คลิป|หลักใช้|วิธีอ่าน).*$/, ""));
+// แสดงเฉพาะคำที่ตรงกับเงื่อนไขดวง: ตัดหมายเหตุผู้สอน (ไม่ตี… ไม่ทาย… แยกจาก…) · เลือกฝั่ง «หรือ … ตามฐาน/เมื่อฐานเสีย» ตามฐานรองรับจริง · ตัดกรณีถามคดีหรือโจทย์เฉพาะ (พื้นดวงไม่ใช่การถาม) · ทาง A/B เลือกตามฐานเมื่อฝั่งหนึ่งดีอีกฝั่งเสีย
+const S9_NEG = /(เสีย|ขโมย|ติดขัด|พิพาท|สูญ|ร้อน|ขัดแย้ง|ปัญหา|หนี้|รั่ว|ทรุด|เสื่อม|อุปสรรค|แย่ง|ชำรุด|โรค|เจ็บ|อันตราย|ลำบาก|เดือดร้อน|หลอก|ผิดแบบ|ถูกฉวย|พราก|ดื้อ|น้อยใจ|ห้วน|ฝืน|หนัก|กดดัน|ผิดหวัง|ถูกเพ่ง)/;
+const s9Neg = t => S9_NEG.test(t);
+function s9Ctx(ch, n) {
+  const sp = supNatal(n, ch.rows), g = sp ? SUMGRP(sp.sum) : "mid", hv = linksOf(n, ch.rows, ch.B).some(x => BAD_HOUSE.includes(x.h));
+  return { bad: g === "bad" || (hv && g !== "good"), g };
+}
+function s9Fit(t, ctx) {
+  if (!t || !ctx) return t;
+  const pick = (a, b) => { const na = s9Neg(a), nb = s9Neg(b); return na === nb ? `${a} หรือ${b}` : (ctx.bad ? (na ? a : b) : (na ? b : a)); };
+  const NOTE = /^(?:แยกจาก|ในโจทย์|ในบท|ตัวอย่าง|หลักใช้|วิธีอ่าน)|(?:ในตัวอย่าง|เป็นตัวอย่าง[^;]*)$/;
+  let x = String(t).split(/;\s*/).filter((g, i) => !i || !NOTE.test(g.trim())).map(g => g.replace(/;?\s*“[^”]*”\s*เป็นตัวอย่าง\S*/g, "")).join("; ");
+  x = x.replace(/\s+(?:ไม่(?:ตี|ใช้|ทาย|ตัด|ผูก|ทอน|ฟันธง|เหมา|ใช่เตือน|ใช่การ(?!แพทย์))|แยกจาก)[^;·]*(?=;|$)/g, "");
+  x = x.replace(/\s*หรือ[^;·]*?(?:ถ้าถาม\S*|ในบางบท|ในบทเรียน)/g, "");
+  x = x.replace(/(\S[^;·]*?)\s*หรือ\s*([^;·]+?)\s*(?:เมื่อฐานเสีย|เมื่อกลับทิศ)/g, (m, a, b) => ctx.bad ? b : a);
+  x = x.replace(/(\S[^;·]*?)\s*หรือ\s*([^;·]+?)\s*ตามฐาน/g, (m, a, b) => pick(a, b));
+  x = x.replace(/\s*(?:ตามฐาน|ตามโจทย์|ตามสภาวะ|ในศัพท์ตำรา)(?=\s|$|[;·])/g, "").replace(/\s*ดูดาวและฐานประกบ/g, "");
+  x = x.split(" ").map(w => { if (!/[ก-ฮ\u0E30-\u0E4E]\/[ก-ฮ\u0E40-\u0E44]/.test(w) || /[๐-๙0-9]\/|\/[๐-๙0-9]/.test(w)) return w; const o = w.split("/"), ng = o.filter(s9Neg), ok = o.filter(v => !s9Neg(v)), short = o.every(v => [...v].length <= 14 && !/เกี่ยวกับ|หรือ/.test(v));
+    return short && ng.length && ok.length ? (ctx.bad ? ng : ok).join("หรือ") : o.join("หรือ"); }).join(" ");
+  x = x.replace(/\s{2,}/g, " ").replace(/\s+([;,])/g, "$1").replace(/[;,]\s*$/, "").trim();
+  return x.length >= 2 ? x : t;
+}
 function s9Readings(ch, c, r) {
   if (r.pr) return r.pr.flatMap(p => r.loc[p].map(({ k, h, col, a, b, pk, sumCol }) => {
     const note = (S9_PAIR_NOTES[c.id] || {})[p], extra = S9_PAIR_GUIDE[c.id] && S6B.pp.pg[p];
@@ -558,7 +580,7 @@ function s9Readings(ch, c, r) {
     const loc = pk === "sum" ? `โดยมี${s9Star(b)}เป็นดาวเจ้ากำลังฐานรองรับ ๑๒` : `สัมพันธ์กับ${s9Star(b)} บน${S9_ROWL[pk]} หลัก ${TH(col + 1)}`;
     const pos = `${s9Star(a)} ในภพ${h} ${loc}`;
     return { lead: `${pos} ส่งผลให้`, pos, pair: p, plain: c.id === "S9-P3-002" || c.id === "S9-P3-003" ? S9_PAIR_PLAIN[p] : null,
-      text: text && secThai(text), cells: [[k,h,col], [pk, "", sumCol ?? col]], sumCol, extra, n: a, other: b };
+      text: text && s9Fit(secThai(text), s9Ctx(ch, a)), cells: [[k,h,col], [pk, "", sumCol ?? col]], sumCol, extra, n: a, other: b };
   })).filter(x => x.text);
   return r.positions.flatMap(({ n, src, links, sp }) => {
     const dest = links[0], matches = a => a.some(([k,h]) => k === dest.k && (h == null || h === dest.h));
@@ -582,7 +604,7 @@ function s9Readings(ch, c, r) {
       const roles = { มาตา: "ประสานงานกับผู้ใหญ่", พันธุ: "ประสานงานหรือแบ่งหน้าที่กับคนในบ้าน", โภคสมบัติ: "เจรจาซื้อขายหรือจัดการเอกสารทรัพย์สิน", ญาติ: "ติดต่อประสานงานกับญาติ" };
       text += ` หากใช้ความหมายของพุธประกอบ งานอาจมีส่วนที่ต้อง${roles[dest.h]}`;
     }
-    return [{ lead, text: s9DisplayText(s9TasiText(c, dest, n, text)), n, src, dest, cells: (src ? [src,...links] : links).map(x => [x.k,x.h,x.c]), sumCol: sp ? sp.col : undefined }];
+    return [{ lead, text: s9Fit(s9DisplayText(s9TasiText(c, dest, n, text)), s9Ctx(ch, n)), n, src, dest, cells: (src ? [src,...links] : links).map(x => [x.k,x.h,x.c]), sumCol: sp ? sp.col : undefined }];
   });
 }
 const s9Rank = c => c.t === "pair" ? 2 : ["pin", "chon"].includes(c.t) ? 0 : 1;
@@ -1311,7 +1333,7 @@ body.big .s6c b{font-size:28px}body.big .s6c.m b{font-size:23px}body.big .s6c.t 
 .foot{font-size:13px;color:var(--tx3);line-height:1.7;margin-top:6px}
 .err{color:var(--bad);font-size:14.5px;margin-top:10px;min-height:19px}
 .lvm{font-size:.78em;letter-spacing:-1px;font-style:normal}
-.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.mc-m{font-size:12px;color:var(--sub);margin-bottom:4px}.mc-t{font-size:13px;color:var(--tx);line-height:1.55}
+.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.smiss{font-size:13.5px;color:var(--sub);line-height:1.55;margin:6px 0}.smiss .foot{font-size:11.5px}.seer-miss .sec-inline{font-size:13.5px;color:var(--sub)}.seer-miss .sec-inline b{font-weight:600}.mc-top>b{font-size:14.5px;line-height:1.4}body.big .mc-top>b{font-size:16px}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:12px;color:var(--sub);margin-bottom:4px}.mc-t{font-size:13px;color:var(--tx);line-height:1.55}
 .mc-h{display:flex;align-items:center;gap:9px}.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;padding:3px 6px;border-radius:8px;font-weight:600;line-height:1.05;font-size:13px;border:1px solid var(--line);background:var(--card)}.frac.g{color:var(--good);border-color:var(--good)}.frac.r{color:var(--bad);border-color:var(--bad)}.frac.b{color:var(--acc);border-color:var(--acc)}.frac .fline{display:block;width:100%;height:1.5px;background:currentColor;margin:2px 0;padding:0;border:0;border-radius:0;opacity:.75}.nlist{margin-top:4px}.nitem{padding:6px 0;border-bottom:1px solid var(--line);font-size:inherit;line-height:1.55}.nitem:last-child{border-bottom:0}.nihd{font-weight:600;color:var(--tx);margin-bottom:2px}.nsub{color:var(--sub)}.sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}.mc-nm b{display:block;font-size:13.5px;color:var(--tx)}.mc-nm span{display:block;font-size:11.5px;color:var(--sub)}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:13.5px;margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{color:var(--good)}.pill.b{color:var(--bad)}
@@ -3053,7 +3075,6 @@ function topicsCard(ch, tt) {
 <div class="tp-list">${TOPIC_LV5.map(([lv, lab, open, c]) => { const L = tt.list.filter(x => x.lv === lv);
   return L.length ? `<div class="lvg"><details class="grp lvh lvh-${c}${lv === TOPIC_LV5[0][0] || lv === TOPIC_LV5[TOPIC_LV5.length - 1][0] ? " lvx" : ""}"${open ? " open" : ""}><summary><span class="lvw">${esc(lab)}</span><span class="lvn">${TH(L.length)} เรื่อง</span></summary>${lvAdvice(lv, L)}${L.map(x => topicLine(x, ch, (NTOPIC_GRP.find(g => g.ks.includes(x.tp.k)) || {}).n, true)).join("")}</details></div>` : ""; }).join("")}</div>
 </div>
-<details class="grp"><summary>กฎที่ไม่เข้าเงื่อนไขในดวงนี้</summary><div class="foot"><div class="nlist">${NAT_RULE.filter(r => !tt.hits.some(x => x.rule.id === r.id)).map((r, i) => `<div class="nitem"><div class="nihd">${TH(i + 1)}. ${esc(r.n)}</div><div class="nsub">${esc(r.t)}</div></div>`).join("") || "—"}</div></div></details>
 <details><summary>คะแนนรายเรื่องคิดอย่างไร</summary><div class="foot">
 คะแนนรายเรื่องคิดแบบ "ดีต่อเจ้าชะตา" ต่างจากคะแนนรายเรือนที่เป็นกำลังของเลข — เรือนให้คุณใช้คะแนนเลขตรง ๆ · เรือนให้โทษกลับด้าน (เลขแรงในเรือนเสีย = เรื่องร้ายยิ่งสำแดง = ไม่ดีต่อเจ้าชะตา) โดยสะท้อนรอบ ๗๓ ซึ่งเป็นกลางของการกระจายคะแนนรายเรือนทั้ง ๑,๐๐๘ แบบ ไม่ใช่รอบ ๕๐ มิฉะนั้นเรื่องสุขภาพจะอ่านว่าร้ายแทบทุกดวง<br>
 เรือนหลักของเรื่องน้ำหนัก ๑ · เรือนประกอบจากฐาน ๘ ๙ น้ำหนัก ๐.๔ ยกเว้นเมื่อย้ำดาวเดียวกันและมีทิศเดียวกับเรือนหลัก (ภาค ๑ หน้า ๒๕–๒๖ ว่าฐาน ๘ ๙ ย้ำหรือตัดทอนเรื่องของเรือนนั้น) · เรื่องตามดาวใช้กำลังของเลขดาวจากทุกที่ที่เลขนั้นตั้งอยู่ (แถว ๑–๓ น้ำหนัก ๑ · ฐาน ๘ ๙ น้ำหนัก ๐.๔)<br>
@@ -3082,7 +3103,7 @@ function seerCard(ch, tt) {
   const phan = numAtH(ch,"month","พันธุ") === 5;
   const phanH = `<div class="kv sec-inline"><b>📗 ตำรารอง · ไม่คิดคะแนน</b><div>${readingLead("ดาวพฤหัสบดี (๕) อยู่ภพพันธุ", [cidH("month","พันธุ",ch)])} ${secGo([cidH("month","พันธุ",ch)])}</div><div class="refonly">เล่ม ๗ · เกร็ดการพยากรณ์ (R8-04) · หัวข้อกฎเกณฑ์ของคนร่างทรง</div><div>${phan ? "เกร็ดยกไว้เป็นอีกตำแหน่งในการอ่านเรื่องร่างทรงและการเรียนศาสตร์ลึกลับตามคติของเล่มนี้ ส่วนพฤหัสในสุภะ กัมมะ และลาภะซ้ำกับข้อ ๕ จึงไม่แสดงซ้ำ" : "ไม่เข้า: ภพพันธุไม่ได้เป็นดาวพฤหัสบดี"}</div></div>`;
   const li = c => { const h = hs.find(x => x.c.i === c.i);
-    return `<div class="kv"${hlA("se" + c.i, hlSeerItem(ch, c, h))}>${h ? "✓" : "✗"} <b>ข้อ ${TH(c.i)} ${esc(c.n)}</b><br>${h ? `<span class="hl">พบที่ ${esc(h.w.join(" · "))} — ${esc(c.t)}</span><br>` : ""}<span class="foot">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</span></div>`; };
+    return `<div class="kv smiss"${hlA("se" + c.i, hlSeerItem(ch, c, h))}>${h ? "✓" : "✗"} ข้อ ${TH(c.i)} ${esc(c.n)}<br>${h ? `<span class="hl">พบที่ ${esc(h.w.join(" · "))} — ${esc(c.t)}</span><br>` : ""}<span class="foot">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</span></div>`; };
   // รอบ ๑๒๕: ข้อที่เข้าเรียงเป็นขั้น (วงเลขข้อ) · หัวการ์ดเป็นกรอบผลรวมพร้อมแถบจำนวนข้อ
   const st = c => { const h = hs.find(x => x.c.i === c.i);
     return `<div class="stp"${hlA("se" + c.i, hlSeerItem(ch, c, h))}><span class="sn ok">${TH(c.i)}</span><div class="sx"><b>${esc(c.n)}</b><div class="us">พบที่ ${esc(h.w.join(" · "))}</div><div>${esc(c.t)}</div><div class="us">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</div></div></div>${c.i === 4 && ext.ok ? extra : ""}`; };
@@ -4245,12 +4266,12 @@ function specRulesCard(ch) {
     ? S.matched.map(x => `<div class="mc gold"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill b">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">${esc(x.pg)}</div><div class="mc-t">${esc(x.hitList.join(" · "))}</div></div>`).join("")
     : `<div class="kv">• ไม่เข้าเกณฑ์เฉพาะทางทั้ง ๑๕ หมวดตามเกณฑ์ขั้นต่ำ</div>`;
   const detIn = S.all.filter(x => x.ok), detOut = S.all.filter(x => !x.ok);
-  const detRow = x => `<div class="nitem"><div class="nihd">${x.ok ? "✓ " : "○ "}${esc(x.title)}</div><div class="nsub">เข้า ${TH(x.hitCount)}/${TH(x.total)} ข้อ · เกณฑ์ขั้นต่ำ ≥ ${TH(x.min)}${x.skipSex ? " · ข้ามตามเพศ" : ""}</div></div>`;
-  const det = `<div class="nlist">${detIn.length ? `<div class="nihd" style="margin:4px 0">๑. เข้าเกณฑ์ในดวงนี้ (${TH(detIn.length)} หมวด)</div>` + detIn.map(detRow).join("") : ""}<div class="nihd" style="margin:8px 0 4px">${detIn.length ? "๒. " : ""}ยังไม่เข้าเกณฑ์ / ข้ามตามเพศ (${TH(detOut.length)} หมวด)</div>${detOut.map(detRow).join("")}</div>`;
+  const detRow = x => `<div class="mc${x.ok ? " gold" : " off"}"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill${x.ok ? " b" : " n"}">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">เกณฑ์ขั้นต่ำ ≥ ${TH(x.min)} ข้อ${x.skipSex ? " · ข้ามตามเพศ" : ""}${x.pg ? ` · ${esc(x.pg)}` : ""}</div>${x.ok && x.hitList && x.hitList.length ? `<div class="mc-t">${esc(x.hitList.join(" · "))}</div>` : ""}</div>`;
+  const det = `${detIn.length ? `<div class="lab2">๑. เข้าเกณฑ์ในดวงนี้ (${TH(detIn.length)} หมวด)</div>` + detIn.map(detRow).join("") : ""}<div class="lab2">${detIn.length ? "๒. " : ""}ยังไม่เข้าเกณฑ์ / ข้ามตามเพศ (${TH(detOut.length)} หมวด)</div>${detOut.map(detRow).join("")}`;
   return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๔ หมวด &amp; กฎสูญสิบ <span>หน้า ๓๕๓–๔๑๓</span></h2>
 ${ssHtml}
 ${mHtml}
-<details><summary>ดูสรุปครบทั้ง ๑๕ หมวด</summary><div class="foot">${det}</div></details>
+<details><summary>ดูสรุปครบทั้ง ๑๕ หมวด</summary>${det}</details>
 <div class="kv" style="color:var(--tx3);font-size:11.5px">ใช้ประกอบการอ่านตามเกณฑ์สถิติของตำรา ไม่นำไปรวมคะแนนหลัก</div></div>`;
 }
 
