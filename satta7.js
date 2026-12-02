@@ -53,7 +53,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-02T22:00:00+07:00";
+const BUILD_AT = "2026-12-02T23:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -7392,7 +7392,8 @@ function r43Check() {
         L28.forEach((r, i) => { const ns = tt.list[i];
           if (r.how === "hit") { nHit++; if (r.score !== Q0.t.score || r.est) ok = false; }
           else if (r.how === "rep") { nRep++; if (r.score !== Q0.t.score || !r.est) ok = false; }
-          else { nNo++; if (r.score !== null || r.lv !== null || r.word !== "ตำราไม่ได้ให้ทาย" || tr28Pill(r).indexOf("ไม่เข้า") < 0) ok = false; }
+          else { nNo++; if (r.score !== Q0.t.score || r.lv !== TRV5(r.score) || r.word !== VW5[r.lv] || !r.est) ok = false; }
+          if (r.score !== Q0.t.score) ok = false;   // รอบ ๘: ทุกเรื่องใช้คุณภาพของจรที่จำลอง (ฐานบวก)
           if (r.how !== "no" && r.lv !== TRV5(r.score)) ok = false; });
         [0, 5, 16, 21, 27].forEach(i => { const h = mpRender(mpBuild(c87, at87, { m, q: String(i) }), { r: "tab", k: "s3", mode: m, y: 0 }, "s3"), a = h.indexOf('class="card simtq"'), b = h.indexOf('class="card simc"'), pn = h.indexOf('<div class="pane" id="pane"'), seg = h.slice(a, b);
           const cells = ((seg.match(/<div class="stl">[\s\S]*?<\/div>\n/) || [""])[0].match(/href="satta7:\/\/sim\?t=\d{4}-\d\d-\d\d&m=[a-z]+&q=\d+"/g) || []).length;
@@ -8551,7 +8552,7 @@ function simTqRow(ch, X) {   // เรื่องในรอบ X: { t: ดว
 // v5.2.6 รอบ ๔ (ผู้ใช้สั่ง): ดูรายเรื่องดวงจรแบบเดียวกับแท็บรายเรื่อง ๒๘ เรื่อง + อ่านละเอียดตามหัวใจการพยากรณ์จร (ภาค ๓ หน้า ๒๑๑–๒๒๗)
 // เข้า = เลขจรหรือเลขจับคู่ (ลากดิ่งฐาน ๕–๗) ไปตรงภพหลักของเรื่อง หรือเข้าเกณฑ์จรเจาะเรื่องของตำรา → ใช้ระดับของจร (ฐานรองรับ + ชนเสีย) ตามตำรา
 // ย้ำ = ไปตรงเฉพาะเรือนประกอบ ฐาน ๘ ๙ หรือเป็นดาวของเรื่องลักษณะตามดาว → ใช้ระดับของจร ติด ✎
-// ไม่เข้า = ตำราไม่ได้ให้ทาย → ไม่ให้คะแนนและระดับ · แสดงพื้นดวงเป็นข้อมูลประกอบ (รอบ ๗ ผู้ใช้สั่ง ๒ ธ.ค. ๒๕๖๙ · เดิมใช้พื้นดวงปรับด้วยจร ๑/๔)
+// ไม่เข้า = ภพของเรื่องไม่ตรงจร → ยังใช้คุณภาพของจรที่จำลองเป็นระดับ (รอบ ๘) · แสดงพื้นดวงเป็นข้อมูลประกอบ (รอบ ๗ ผู้ใช้สั่ง ๒ ธ.ค. ๒๕๖๙ · เดิมใช้พื้นดวงปรับด้วยจร ๑/๔)
 const TR28_TQ = { "เงิน ทรัพย์": ["เงินทอง", "เสียของ"], "ที่ดิน อสังหา": ["ที่ดิน"], "งาน อาชีพ": ["การงาน", "โยกย้าย"], "ชื่อเสียง ตำแหน่ง": ["การงาน"],
   "ความรัก คู่ครอง": ["คู่ครอง"], "บุตร เด็ก": ["บุตร"], "พี่น้อง ญาติ": ["ญาติและบ้าน"], "บ้าน ที่อยู่": ["ญาติและบ้าน", "โยกย้าย"],
   "เดินทาง ยานพาหนะ": ["ต่างประเทศ"], "สุขภาพ เจ็บป่วย": ["สุขภาพ"], "ป่วยหนัก สูญเสีย อุบัติเหตุ": ["สุขภาพ"], "อุปสรรค ศัตรู คดี หนี้": ["คดีความ", "ถูกหลอก"] };
@@ -8562,17 +8563,18 @@ function trTopic28(ch, t, ns, tqL) {   // ns = คะแนนพื้นดว
   const tq = (TR28_TQ[tp.k] || []).map(k => tqL.find(x => x.k === k)).filter(Boolean);
   const pls = tp.pls ? tp.pls.map(([n]) => n) : tp.pl ? [tp.pl] : [], plHit = pls.filter(n => n === t.n || n === t.pair);
   const how = core.some(c => c.hit.length) || tq.length ? "hit" : sup.some(c => c.hit.length) || plHit.length ? "rep" : "no";
-  let score, lv, est = how !== "hit", adj = 0;
-  if (how === "no") { score = null; lv = null; }   // v5.2.6 รอบ ๗: ตำราไม่ได้ให้ทาย → ไม่ให้คะแนนและระดับ (เดิมเอาพื้นดวงบวกจร ๑/๔)
-  else { score = t.score; lv = TRV5(t.score); }
-  return { tp, ns, t, how, core, sup, tq, pls, plHit, score, lv, word: how === "no" ? "ตำราไม่ได้ให้ทาย" : VW5[lv], est, adj };
+  // v5.2.6 รอบ ๘ (ผู้ใช้สั่ง): คุณภาพของทุกเรื่องมาจากฐานบวกของจรที่จำลอง (ปีจร → ฐานบวกปีจร · เดือนจร → ฐานบวกเดือนจร)
+  // ภพของเรื่องบอกเพียงว่าจรเข้าเรื่องนี้หรือไม่ (จร / ย้ำ / ไม่เข้า) ไม่ใช่เกณฑ์ให้มีคะแนนหรือไม่
+  const score = t.score, lv = TRV5(score);
+  const est = how !== "hit", adj = 0;
+  return { tp, ns, t, how, core, sup, tq, pls, plHit, score, lv, word: VW5[lv], est, adj };
 }
 function trTopics28(ch, t, tt) {
   tt = tt || natTopics(ch); const tqL = trTopics(ch, t);
   return tt.list.map(ns => trTopic28(ch, t, ns, tqL));
 }
 const TR28_HOW = { hit: "จรเข้า", rep: "ย้ำ", no: "ไม่เข้า" };
-const tr28Pill = r => r.how === "no" ? `<span class="pill n">ไม่เข้า</span>` : `<span class="pill ${SC_CLS[r.lv]}">${mkS(r.word)}${TH(r.score)}${r.est ? " ✎" : ""}</span>`;
+const tr28Pill = r => `<span class="pill ${SC_CLS[r.lv]}">${mkS(r.word)}${TH(r.score)}${r.est ? " ✎" : ""}</span>`;
 function trTopic28Detail(ch, r) {
   const t = r.t, who = t.age !== undefined ? "ปีจร" : "เดือนจร", nb = t.chon.heavy.length, row = TP_ROW[t.row] || "";
   const hx = L => L.map(x => `${esc(x.h)}${is89(x.k) ? ` (${B89TH[x.k]})` : ""} เลข ${TH(x.num)}`).join(" · ");
@@ -8593,10 +8595,9 @@ function trTopic28Detail(ch, r) {
   ].join("");
   const res = r.how === "hit" ? `${who}ไปตรงภพของเรื่อง${esc(r.tp.k)} ตำราให้ใช้ระดับของ${who}: ${mkW(t.word)} ${TH(t.score)} · ${esc(t.why || "")}`
     : r.how === "rep" ? `${who}ไม่ตกภพหลักของเรื่องนี้ แต่${r.plHit.length ? `เลขจรเป็นดาว${esc(P[r.plHit[0]].n)}ของเรื่อง` : "ไปย้ำเรือนประกอบ"} แอปจึงใช้ระดับของ${who} ${mkW(t.word)} ${TH(t.score)} ✎`
-    : `${who}และเลขจับคู่ไม่ไปตรงภพของเรื่อง${esc(r.tp.k)} ตำราจึงไม่ได้ให้ทายเรื่องนี้ในรอบนี้ · ให้ยึดภาพรวมของ${who} ${mkW(t.word)} ${TH(t.score)} เป็นกรอบ และอ่านพื้นดวงเรื่องนี้ (${mkW(r.ns.word)} ${TH(r.ns.score)}) ประกอบ <span class="sub">(หน้า ๒๐๙–๒๑๑ ยึดปีจรเป็นหลัก)</span>`;
+    : `${who}และเลขจับคู่ไม่ไปตรงภพของเรื่อง${esc(r.tp.k)} ตำราให้ยึดคุณภาพของ${who} (ฐานบวก) ${mkW(t.word)} ${TH(t.score)} เป็นกรอบ และอ่านพื้นดวงเรื่องนี้ (${mkW(r.ns.word)} ${TH(r.ns.score)}) ประกอบ <span class="sub">(หน้า ๒๐๙–๒๑๑ ยึดปีจรเป็นหลัก)</span>`;
   const tqH = r.tq.map(x => `<div class="lab2">${x.ic} จรเจาะเรื่อง${esc(x.label)} (ตามตำรา)</div>${tqTopicCard(t, x)}<div class="kv"><b>${esc(x.label)}</b> · ย้ำ ${TH(x.weight)} ที่</div>${x.why.map(w => `<div class="kv">• ${esc(w)}</div>`).join("")}<div class="foot">${esc(x.pg)}</div>`).join("");
-  const box = r.how === "no" ? `<div class="ubox lv tno" style="--lv:var(--line)"><div class="ut">${who}เรื่อง${esc(r.tp.k)} · ตำราไม่ได้ให้ทาย</div><div class="us">จรไม่เข้าภพของเรื่อง · ไม่มีคะแนนรอบนี้ · พื้นดวง ${mkW(r.ns.word)} ${TH(r.ns.score)} (อ่านประกอบ)</div></div>`
-    : `<div class="ubox lv" style="--lv:${lvColor(r.score)}"><div class="ut">${who}เรื่อง${esc(r.tp.k)} ${mkW(r.word)}</div><div class="us">${{ hit: "จรเข้าภพของเรื่อง", rep: "จรย้ำ ✎" }[r.how]} · พื้นดวง ${mkW(r.ns.word)} ${TH(r.ns.score)}</div><div class="um"><div class="uf" style="width:${Math.max(3, r.score)}%"></div></div><div class="us">ผลรวม ${TH(r.score)} จาก ๑๐๐${r.est ? " · ✎ แอปเรียบเรียง" : ""}</div></div>`;
+  const box = `<div class="ubox lv" style="--lv:${lvColor(r.score)}"><div class="ut">${who}เรื่อง${esc(r.tp.k)} ${mkW(r.word)}</div><div class="us">${{ hit: "จรเข้าภพของเรื่อง", rep: "จรย้ำ ✎", no: `${who}ไม่ตรงภพของเรื่อง · ใช้คุณภาพ${who} ✎` }[r.how]} · พื้นดวง ${mkW(r.ns.word)} ${TH(r.ns.score)}</div><div class="um"><div class="uf" style="width:${Math.max(3, r.score)}%"></div></div><div class="us">ผลรวม ${TH(r.score)} จาก ๑๐๐${r.est ? " · ✎ แอปเรียบเรียง" : ""}</div></div>`;
   return `${box}
 <div class="hl"><b>ส่งผลให้</b> ${res}</div>
 <div class="bec"><div class="bh">อ่านตามหัวใจเลข ๗ ตัว ๙ ฐานในการพยากรณ์จร</div><div class="s7c"><div class="s7h"><b>${who} · ภพ${esc(t.house)}</b>${tgH(sg1(t.lv))}<span>ฐานรองรับ ${TH(t.sum)} ${esc(sumName(t.sum))} · ${nb ? `ชนเสีย ${TH(nb)} ต่อ` : "ไม่ชนภพเสีย"}</span></div>${steps}</div></div>${tqH}`;
@@ -8609,22 +8610,21 @@ function simTq(M) {
   const list = trTopics28(ch, Q0.t, tt), cnt = k => list.filter(r => r.how === k).length;
   const chip = r => { const i = NTOPICS.indexOf(r.tp); return `<a${i === qi ? ' class="on"' : ""} href="satta7://sim?t=${t0}&m=${m}&q=${i}">${r.tp.ic} ${esc(r.tp.k)} ${tr28Pill(r)}${r.how === "hit" ? ' <i class="tg r">จร</i>' : ""}</a>`; };
   const grpH = (c, lab, L) => L.length ? `<div class="stg"><div class="stgh lvh-${c}"><b>${esc(lab)}</b> <span class="sub">${TH(L.length)} เรื่อง</span></div><div class="stq">${L.map(chip).join("")}</div></div>` : "";
-  const groups = TOPIC_LV5.map(([lv, lab, , c]) => grpH(c, lab, list.filter(r => r.how !== "no" && r.lv === lv).sort((a, b) => b.score - a.score))).join("")
-    + grpH("m", `${who}ไม่เข้า · ตำราไม่ได้ให้ทาย`, list.filter(r => r.how === "no"));
+  const groups = TOPIC_LV5.map(([lv, lab, , c]) => grpH(c, lab, list.filter(r => r.lv === lv).sort((a, b) => b.score - a.score))).join("");
   const head = `<div class="kv"><b>${who}รอบนี้ ${trPill(Q0.t)}</b> · จรเข้า ${TH(cnt("hit"))} เรื่อง · ย้ำ ${TH(cnt("rep"))} · ไม่เข้า ${TH(cnt("no"))}</div>
-<div class="kv sub">๒๘ เรื่องชุดเดียวกับแท็บรายเรื่อง · <i class="tg r">จร</i> = ${who}หรือเลขจับคู่ไปตรงภพของเรื่อง ตำราให้ทายตามระดับของจร · ✎ = แอปเรียบเรียง (ย้ำฐาน ๘ ๙ หรือดาวของเรื่อง) · ไม่เข้า = ตำราไม่ได้ให้ทาย จึงไม่มีคะแนน · แตะเรื่องเพื่ออ่านละเอียด</div>`;
+<div class="kv sub">๒๘ เรื่องชุดเดียวกับแท็บรายเรื่อง · <i class="tg r">จร</i> = ${who}หรือเลขจับคู่ไปตรงภพของเรื่อง ตำราให้ทายตามระดับของจร · ✎ = แอปเรียบเรียง (ย้ำฐาน ๘ ๙ หรือดาวของเรื่อง) · ไม่เข้า = ภพของเรื่องไม่ตรงจร ระดับยังใช้คุณภาพของ${who} ✎ · แตะเรื่องเพื่ออ่านละเอียด</div>`;
   let body = "";
   if (d) {
     const ns = tt.list[qi], Rs = []; let x = R0; for (let i = 0; i < SIM_TQN && x; i++) { Rs.push(x); x = simNext(ch, x); }
     const cells = Rs.map((X, i) => { const Q = simTqRow(ch, X), r = Q.t ? trTopic28(ch, Q.t, ns, Q.L) : null;
       const lab = m === "year" ? `อายุย่าง ${TH(X.age)}` : simMonTxt(X.L);
-      return { X, r, h: `<a class="${i === 0 ? "now" : ""}${r && r.how === "hit" ? "" : " no"}" href="satta7://sim?t=${simIso(X.start)}&m=${m}&q=${qi}"><b>${i === 0 ? "รอบนี้ · " : ""}${lab}</b>${simD(X.start)}<br>${r ? (r.how === "no" ? tr28Pill(r) : `${tr28Pill(r)} <small>${esc(TR28_HOW[r.how])}</small>`) : "—"}</a>` }; });
+      return { X, r, h: `<a class="${i === 0 ? "now" : ""}${r && r.how === "hit" ? "" : " no"}" href="satta7://sim?t=${simIso(X.start)}&m=${m}&q=${qi}"><b>${i === 0 ? "รอบนี้ · " : ""}${lab}</b>${simD(X.start)}<br>${r ? `${tr28Pill(r)} <small>${esc(TR28_HOW[r.how])}</small>` : "—"}</a>` }; });
     const on = cells.filter(c => c.r && c.r.how === "hit"), r0 = list[qi];
     body = `<div class="tqr"><div class="lab2">อ่านละเอียด <a class="x" href="satta7://sim?t=${t0}&m=${m}&q=">✕ กลับภาพรวม</a></div>
 ${trTopic28Detail(ch, r0)}
 <div class="lab2">เรื่อง${esc(d.k)} ${TH(SIM_TQN)} รอบ · จรเข้า ${TH(on.length)} ใน ${TH(cells.length)} รอบ</div>
 <div class="stl">${cells.map(c => c.h).join("")}</div>
-<div class="kv foot">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ไม่เข้า = ตำราไม่ได้ให้ทาย · ย้ำ = คะแนน ✎) · แตะช่องเพื่อไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div>`;
+<div class="kv foot">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ไม่เข้า = ภพไม่ตรง ใช้คุณภาพ${who} ✎ · ย้ำ = ใช้คุณภาพ${who} ✎) · แตะช่องเพื่อไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div>`;
   }
   return d ? `<div class="card simtq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>${who}รอบนี้ · ${m === "year" ? `อายุย่าง ${TH(R0.age)}` : simMonTxt(R0.L)}</span></h2>${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
     : `<div class="card simtq"><h2>🎯 ดูรายเรื่อง <span>${SIM_LAB[m]} · ๒๘ เรื่อง</span></h2>${head}${groups}</div>`;
