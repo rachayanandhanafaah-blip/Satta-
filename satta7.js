@@ -53,7 +53,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-02T17:00:00+07:00";
+const BUILD_AT = "2026-12-02T21:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1644,7 +1644,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .mtn{font-size:var(--fs5)}.mtg{font-size:var(--fs6);font-weight:600;color:var(--sub);margin:10px 0 4px}.mtl{position:relative;padding-left:18px}.mtl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.mtw{position:relative;padding:4px 0 10px}.mtw:before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mid)}.mtw.g:before{background:var(--good)}.mtw.b:before{background:var(--bad)}.mtw .mtt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--fs4)}.mtw .mt0{color:var(--sub);font-size:var(--fs6);line-height:1.5}.mtw .mtic{letter-spacing:1px}.mtw .mtv{color:var(--tx2);font-size:var(--fs6);line-height:1.55}.mtw .pill{margin-left:0}
 .stq{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .simgo{margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;padding:0 10px}.simgo .nrow{border:0}
-.tqr{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.tqr{margin-top:4px}.card.simtq>.lab2{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 .stg{margin-top:8px}.stgh{font-size:var(--fs5);margin-bottom:2px}.stgh.lvh-g b{color:var(--good)}.stgh.lvh-m b{color:var(--mid)}.stgh.lvh-b b{color:var(--bad)}.stq a .pill{margin-left:2px}.tqr .lab2 .x{float:right;font-weight:400;color:var(--sub);text-decoration:none}.stq a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs5)}
 .stq a.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.stq a.x{color:var(--sub)}
 .stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}.stl a{display:block;padding:7px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs6);line-height:1.45}
@@ -7005,7 +7005,8 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       let TN = null; try { TN = trNow(M.ch); } catch (er) { TN = null; }
       const tv = { yam: TN && TN.Ym, day: TN && TN.D, month: TN && TN.M, year: TN && TN.Y };   // รอบ 83 ข้อตัดสิน 102: คะแนนบนปุ่ม แทนการ์ด "ตอนนี้"
       const bar = `<div class="mode tmb" id="mode">${MP_TMODE.map(k => `<a${k === md ? ' class="on"' : ""} href="satta7://cmode?m=${k}">${MP_TLAB[k]}${tv[k] ? `<small class="${SC_CLS[TRV5(tv[k].score)]}">${mkW(tv[k].word)} ${TH(tv[k].score)}</small>` : ""}</a>`).join("")}</div>`;
-      const ch = mpChart(M, { mode: md, r, pane: r ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar });
+      const qSel = !!(M.sim && !simIsDY(M.sim.m) && M.sim.q !== "" && M.sim.q != null);   // v5.2.6 รอบ ๖: เลือกเรื่องแล้ว ไม่แสดงกล่องสรุปภาพรวม ให้คำอ่านเรื่องอยู่ใต้ตารางเลย
+      const ch = mpChart(M, { mode: md, r, pane: r && !qSel ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar });
       return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${!M.sim ? simIntoChart(ch, simEntry(M)) : ch}${M.sim ? foldSources(simTq(M)) + foldSources(simCard(M)) : ""}${tmPick(t.html, md)}</div>`, BAR_MAIN); }
     return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${MP_CHT[t.id] ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${t.html}</div>`, BAR_MAIN);
   }
@@ -7390,6 +7391,10 @@ function r43Check() {
           if (!(pn > 0 && a > pn && b > a && seg.includes('class="tqr"') && seg.includes(`เรื่อง${esc(NTOPICS[i].k)}`) && seg.includes("อ่านตามหัวใจเลข ๗ ตัว ๙ ฐาน") && cells === SIM_TQN && seg.includes(`class="on" href="satta7://sim?t=2026-11-22&m=${m}&q=${i}"`))) ok = false;
           if (/<script>(?!\/\*หน้านี้ไม่มีสคริปต์\*\/<\/script>)/.test(h.split(TOTOP_JS).join("")) || /undefined|NaN/.test(seg.replace(/<[^>]+>/g, ""))) ok = false; }); });
       T(ok && nHit > 0 && nNo > 0, `v5.2.6 ดูรายเรื่องดวงจร ๒๘ เรื่อง (ปีจร/เดือนจร): จรเข้า ${TH(nHit)} = ระดับของจรตามตำรา · ย้ำ ${TH(nRep)} ✎ · ไม่เข้า ${TH(nNo)} = พื้นดวงปรับด้วยจร ✎ · อยู่ใต้สรุปภาพรวม · แตะเรื่องได้คำอ่านละเอียด + เส้นเวลา ${TH(SIM_TQN)} รอบ`);
+      { const pv = h => (h.match(/<div class="pane" id="pane"[^>]*>/) || [""])[0], ok6 = ["year", "month"].every(m => { const hq = mpRender(mpBuild(c87, at87, { m, q: "3" }), { r: "tab", k: "s3", mode: m, y: 0 }, "s3"), hn = mpRender(mpBuild(c87, at87, { m }), { r: "tab", k: "s3", mode: m, y: 0 }, "s3");
+          const g = hq.indexOf('id="g"'), a = hq.indexOf('class="card simtq"'), mid = hq.slice(g, a);
+          return /display:none/.test(pv(hq)) && !/display:none/.test(pv(hn)) && mid.indexOf("⚙︎ กลไก") < 0 && a > g && hq.slice(a, a + 300).includes(`เรื่อง${esc(NTOPICS[3].k)}`) && hq.slice(a, a + 300).indexOf("🎯 ดูรายเรื่อง") < 0 && hn.indexOf("🎯 ดูรายเรื่อง") > 0; });
+        T(ok6, "v5.2.6 เลือกเรื่องแล้ว (ปีจร/เดือนจร): ไม่แสดงกล่องสรุปภาพรวม · คำอ่านเรื่องที่เลือกอยู่ใต้ตารางสัตตเลขเลย · ยังไม่เลือกเรื่องแสดงภาพรวมตามเดิม"); }
       const h0 = mpRender(mpBuild(c87, at87), { r: "tab", k: "s3", y: 0 }, "s3");
       T(h0.indexOf("🎯 ดูรายเรื่อง") < 0 && Object.values(TR28_TQ).flat().filter((k, i, A) => A.indexOf(k) === i).length === TQ.length && TQ.every(d => Object.values(TR28_TQ).some(L => L.includes(d.k))), "v5.2.6 จรเจาะเรื่อง ๑๒ เรื่องของตำราผูกอยู่ใน ๒๘ เรื่องครบทุกเรื่อง · หน้าเวลาจริงไม่มีการ์ดนี้"); }
     const ab = aboutHTML(null, {}, {}), i1 = ab.indexOf('class="dev"'), i2 = ab.indexOf("<h2>เกี่ยวกับแอป</h2>");
@@ -7434,9 +7439,9 @@ function r43Check() {
     T(okJ, "R98 ⏭ ของวันจร ยามจร ลงรอบระดับดีถัดไป หรือบอกว่าไม่พบภายใน ๗ วัน");
     const My = mpBuild(c98, r1.at, { m: "yam" }), s3 = mpRender(My, { r: "tab", k: "s3", y: 0 }, "s3"), Md = mpBuild(c98, simDay(a0), { m: "day" }), s3d = mpRender(Md, { r: "tab", k: "s3", y: 0 }, "s3");
     T(s3.indexOf("(เวลา ๐๑.๓๑ น. · ไม่ใช่วันนี้)") > 0 && /href="satta7:\/\/sim\?t=2026-11-23T01:31&m=yam&step=1"/.test(s3) && /href="satta7:\/\/sim\?t=2026-11-22&m=day"/.test(s3) && /href="satta7:\/\/share\?t=2026-11-23T01:31&m=yam"/.test(s3)
-      && s3.indexOf("ยามที่ ๖ (ยามกลางคืน) ของวันโหรอาทิตย์") > 0 && s3.includes("⚙︎ ระดับวัน</b>") && s3.includes("หน้า ๒๐๙") && (s3.match(/<b>⚙︎ กลไก<\/b>/g) || []).length === 4 && s3.indexOf("จรเจาะเรื่องระดับยาม</b> ตำราไม่ได้ให้") > 0 && s3.indexOf("&q=0") < 0
-      && s3d.indexOf("(เวลาเที่ยงวัน · ไม่ใช่วันนี้)") > 0 && s3d.indexOf("๐๖.๐๑ น. – ") > 0 && (s3d.match(/<b>⚙︎ กลไก<\/b>/g) || []).length === 3 && s3d.indexOf("จรเจาะเรื่องระดับวัน</b> ตำราไม่ได้ให้") > 0,
-      "R98 หน้าผังจำลองยามจร/วันจร: แถบบอกเวลา · ลิงก์มีเวลา · ปุ่ม 📤 · กลไกปี เดือน วัน (+ยาม) · ระดับวันหน้า ๒๐๙ · ดูรายเรื่องบอกว่าตำราไม่ได้ให้");
+      && s3.indexOf("ยามที่ ๖ (ยามกลางคืน) ของวันโหรอาทิตย์") > 0 && simOnly(s3, "ยามจร") && s3.indexOf("จรเจาะเรื่องระดับยาม</b> ตำราไม่ได้ให้") > 0 && s3.indexOf("&q=0") < 0
+      && s3d.indexOf("(เวลาเที่ยงวัน · ไม่ใช่วันนี้)") > 0 && s3d.indexOf("๐๖.๐๑ น. – ") > 0 && simOnly(s3d, "วันจร") && s3d.indexOf("จรเจาะเรื่องระดับวัน</b> ตำราไม่ได้ให้") > 0,
+      "R98 หน้าผังจำลองยามจร/วันจร: แถบบอกเวลา · ลิงก์มีเวลา · ปุ่ม 📤 · การ์ดรอบจรแสดงเฉพาะระดับที่เลือก ไม่มีกลไก (v5.2.6 รอบ ๕) · ดูรายเรื่องบอกว่าตำราไม่ได้ให้");
     const sh = ["year", "month", "day", "yam"].map(m => withSim(r1.at, () => simShareText(c98, { at: simAtOf(r1.at, m), m })));
     T(sh.every((x, i) => x.split("\n").length === 7 && x.indexOf("🧪 ผังจำลองชะตา · ทดสอบ") === 0 && x.indexOf(`${SIM_LAB[["year", "month", "day", "yam"][i]]}รอบนี้: `) > 0 && /\nรอบถัดไป: /.test(x) && /\n⚙︎ /.test(x) && !/<|&[a-z#0-9]+;/.test(x) && !/คลี่คลาย|จะดีขึ้น|จะหาย|จะแย่ลง|จะร้ายลง/.test(x))
       && sh[3].indexOf("เวลา ๐๑.๓๑ น.") > 0 && sh[3].indexOf("๐๑.๓๑–๐๓.๐๐ น.") > 0 && simShareText(natalChart({ iso: "2030-01-01", time: "", name: "x", sex: "" }), { at: a0, m: "year" }) === "",
@@ -8583,7 +8588,7 @@ function trTopic28Detail(ch, r) {
     : r.how === "rep" ? `${who}ไม่ตกภพหลักของเรื่องนี้ แต่${r.plHit.length ? `เลขจรเป็นดาว${esc(P[r.plHit[0]].n)}ของเรื่อง` : "ไปย้ำเรือนประกอบ"} แอปจึงใช้ระดับของ${who} ${mkW(t.word)} ${TH(t.score)} ✎`
     : `${who}ไม่ตกภพของเรื่องนี้ ตำราไม่ได้ให้ทาย · แอปใช้พื้นดวง ${TH(r.ns.score)} ปรับด้วยผลรวมของ${who} ${r.adj >= 0 ? "+" : "−"}${TH(Math.abs(r.adj))} = ${TH(r.score)} ${esc(r.word)} ✎`;
   const tqH = r.tq.map(x => `<div class="lab2">${x.ic} จรเจาะเรื่อง${esc(x.label)} (ตามตำรา)</div>${tqTopicCard(t, x)}<div class="kv"><b>${esc(x.label)}</b> · ย้ำ ${TH(x.weight)} ที่</div>${x.why.map(w => `<div class="kv">• ${esc(w)}</div>`).join("")}<div class="foot">${esc(x.pg)}</div>`).join("");
-  return `<div class="ubox lv" style="--lv:${lvColor(r.score)}"><div class="ut">${who}เรื่อง${esc(r.tp.k)} ${mkW(r.word)}</div><div class="us">${esc(TR28_HOW[r.how])} · พื้นดวง ${mkW(r.ns.word)} ${TH(r.ns.score)}</div><div class="um"><div class="uf" style="width:${Math.max(3, r.score)}%"></div></div><div class="us">ผลรวม ${TH(r.score)} จาก ๑๐๐${r.est ? " · ✎ แอปเรียบเรียง" : ""}</div></div>
+  return `<div class="ubox lv" style="--lv:${lvColor(r.score)}"><div class="ut">${who}เรื่อง${esc(r.tp.k)} ${mkW(r.word)}</div><div class="us">${{ hit: "จรเข้าภพของเรื่อง", rep: "จรย้ำ ✎", no: "จรไม่เข้า ✎" }[r.how]} · พื้นดวง ${mkW(r.ns.word)} ${TH(r.ns.score)}</div><div class="um"><div class="uf" style="width:${Math.max(3, r.score)}%"></div></div><div class="us">ผลรวม ${TH(r.score)} จาก ๑๐๐${r.est ? " · ✎ แอปเรียบเรียง" : ""}</div></div>
 <div class="hl"><b>ส่งผลให้</b> ${res}</div>
 <div class="bec"><div class="bh">อ่านตามหัวใจเลข ๗ ตัว ๙ ฐานในการพยากรณ์จร</div><div class="s7c"><div class="s7h"><b>${who} · ภพ${esc(t.house)}</b>${tgH(sg1(t.lv))}<span>ฐานรองรับ ${TH(t.sum)} ${esc(sumName(t.sum))} · ${nb ? `ชนเสีย ${TH(nb)} ต่อ` : "ไม่ชนภพเสีย"}</span></div>${steps}</div></div>${tqH}`;
 }
@@ -8605,29 +8610,28 @@ function simTq(M) {
       const lab = m === "year" ? `อายุย่าง ${TH(X.age)}` : simMonTxt(X.L);
       return { X, r, h: `<a class="${i === 0 ? "now" : ""}${r && r.how === "hit" ? "" : " no"}" href="satta7://sim?t=${simIso(X.start)}&m=${m}&q=${qi}"><b>${i === 0 ? "รอบนี้ · " : ""}${lab}</b>${simD(X.start)}<br>${r ? `${tr28Pill(r)} <small>${esc(TR28_HOW[r.how])}</small>` : "—"}</a>` }; });
     const on = cells.filter(c => c.r && c.r.how === "hit"), r0 = list[qi];
-    body = `<div class="tqr"><div class="lab2">${d.ic} อ่านละเอียด · เรื่อง${esc(d.k)} · ${who}รอบนี้ (${m === "year" ? `อายุย่าง ${TH(R0.age)}` : simMonTxt(R0.L)}) <a class="x" href="satta7://sim?t=${t0}&m=${m}&q=">✕ ปิด</a></div>
+    body = `<div class="tqr"><div class="lab2">อ่านละเอียด <a class="x" href="satta7://sim?t=${t0}&m=${m}&q=">✕ กลับภาพรวม</a></div>
 ${trTopic28Detail(ch, r0)}
 <div class="lab2">เรื่อง${esc(d.k)} ${TH(SIM_TQN)} รอบ · จรเข้า ${TH(on.length)} ใน ${TH(cells.length)} รอบ</div>
 <div class="stl">${cells.map(c => c.h).join("")}</div>
 <div class="kv foot">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (คะแนน ✎) · แตะช่องเพื่อไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div>`;
   }
-  return `<div class="card simtq"><h2>🎯 ดูรายเรื่อง <span>${SIM_LAB[m]} · ๒๘ เรื่อง</span></h2>${head}${body}${groups}</div>`;
+  return d ? `<div class="card simtq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>${who}รอบนี้ · ${m === "year" ? `อายุย่าง ${TH(R0.age)}` : simMonTxt(R0.L)}</span></h2>${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
+    : `<div class="card simtq"><h2>🎯 ดูรายเรื่อง <span>${SIM_LAB[m]} · ๒๘ เรื่อง</span></h2>${head}${groups}</div>`;
 }
 // การ์ดของแท็บดวงจรในโหมดจำลอง: ช่วงของรอบทั้งสี่ระดับ · ประโยคกลไก · รอบถัดไป ๖ รอบ (★ = ถึงระดับดี)
-function simCard(M) {
+function simCard(M) {   // v5.2.6 รอบ ๕ (ผู้ใช้สั่ง): แสดงเฉพาะระดับที่เลือก (ปีจร/เดือนจร/วันจร/ยามจร) · ไม่มีรายการ ๖ รอบถัดไป · ไม่แสดงบรรทัดกลไก
   const ch = M.ch, S = M.sim, m = S.m, R = simRound(ch, S.at, m); if (!R) return "";
-  const sp = simSpans(ch, S.at).map(x => `<div class="srw"><b>${x.lab}</b><br><span class="srl">รอบนี้</span>${x.now[0]} ${x.now[1]}<br><span class="srl">รอบถัดไป</span>${x.next ? `${x.next[0]} ${x.next[1]}` : "<small>นอกช่วงที่คำนวณได้</small>"}</div>`).join("");
-  const T = trNow(ch, S.at), mech = [T && T.Y ? simMech(T.Y, `ปีจร อายุย่าง ${TH(T.age)}`) : "", T && T.M ? simMech(T.M, `เดือนจร ${simMonTxt(T.Ln)}`) : "", R.m === "month" ? simMixMech(R) : (() => { const X = simRound(ch, S.at, "month"); return X ? simMixMech(X) : ""; })()].join("") + simDYMech(T, m);
-  const up = []; let x = R; for (let i = 0; i < 6; i++) { x = simNext(ch, x); if (!x) break; up.push(x); }
-  const ul = up.map(X => `<a class="nrow" href="satta7://sim?t=${simTP(X.start, m)}&m=${m}"><span><b>${simIsDY(m) ? simRng(X) : `${simD(X.start)} – ${simD(X.end)}`}</b><small>${simWho(X).replace(/<[^>]+>/g, "")}</small></span><span>${simPill(X)}${simStar(X)}</span></a>`).join("");
-  return `<div class="card simc"><h2>🧪 รอบจร ณ วันจำลอง <span>วันเริ่ม–วันจบ ของรอบนี้และรอบถัดไป</span></h2>${sp}
-<div class="srw">${mech}</div>
-<div class="srw"><b>${SIM_LAB[m]} ๖ รอบถัดไป</b> <small>★ = ถึงระดับดี · แตะเพื่อไปรอบนั้น</small></div>${ul || `<div class="kv sub">ไม่มีรอบถัดไปในช่วงที่คำนวณได้</div>`}
-<div class="kv foot">ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · วันโหรเริ่ม ๐๖.๐๑ น. · ผังจำลองยึดเวลาเที่ยงวัน · ในโหมดเดือนจร รอบถูกตัดที่วันเกิดด้วย เพราะระดับเดือนใช้ปีจรของช่วงนั้น ·
-★ และ ⏭ ใช้เกณฑ์ ปีจร = ระดับดี${SIM_G16 ? " (รวมฐาน ๑๖ ชนเสียที่ตำราให้ ๗๐–๗๕%)" : " (คะแนน ≥ ๗๕)"} · เดือนจร = ตารางผสมได้ ดี (ข้อตัดสิน 65 67 73) · แอปแสดงกลไกและระดับของแต่ละรอบ ให้อ่านจากผังเอง (ข้อตัดสิน 68)${simIsDY(m) ? `<br>วันจรเปลี่ยน ๐๖.๐๑ น. · ยามจรยามละ ๙๐ นาที (ยามกลางวัน ๑–๘ ตั้งแต่ ๐๖.๐๑ น. แล้วยามกลางคืน ๑–๘) · ★ และ ⏭ ของ${SIM_LAB[m]} = ระดับดี (คะแนน ≥ ๗๕) ค้นภายใน ๗ วันเพราะวนซ้ำทุกสัปดาห์ (ข้อตัดสิน 144)` : ""}</div></div>`;
+  const sp = simSpans(ch, S.at).filter(x => x.k === m).map(x => `<div class="srw"><b>${x.lab}</b><br><span class="srl">รอบนี้</span>${x.now[0]} ${x.now[1]}<br><span class="srl">รอบถัดไป</span>${x.next ? `${x.next[0]} ${x.next[1]}` : "<small>นอกช่วงที่คำนวณได้</small>"}</div>`).join("");
+  return `<div class="card simc"><h2>🧪 ${SIM_LAB[m]} ณ วันจำลอง <span>วันเริ่ม–วันจบ ของรอบนี้และรอบถัดไป</span></h2>${sp}
+<div class="kv foot">${{ year: "ปีจรเปลี่ยนวันเกิด", month: "เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · รอบถูกตัดที่วันเกิดด้วย เพราะระดับเดือนใช้ปีจรของช่วงนั้น", day: "วันจรเปลี่ยน ๐๖.๐๑ น.", yam: "ยามจรยามละ ๙๐ นาที (ยามกลางวัน ๑–๘ ตั้งแต่ ๐๖.๐๑ น. แล้วยามกลางคืน ๑–๘)" }[m]} · ผังจำลองยึดเวลาเที่ยงวัน · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div>`;
 }
 // v5.2.6 วางปุ่มจำลองในการ์ดตาราง ถัดจากตัวตาราง ก่อนกล่องสรุปภาพรวม (pane)
 function simIntoChart(ch, go) { if (!go) return ch; const k = ch.indexOf('<div class="pane" id="pane"'); return k < 0 ? ch + go : ch.slice(0, k) + go + ch.slice(k); }
+// ข้อตรวจ: การ์ดรอบจรของหน้า h มีเฉพาะระดับ lab · ไม่มีกลไกและ ๖ รอบถัดไป
+function simOnly(h, lab) { const a = h.indexOf('<div class="card simc">'); if (a < 0) return false; const c = h.slice(a, h.indexOf('<div class="kv foot">', a));
+  const labs = (c.match(/<div class="srw"><b>([^<]+)<\/b>/g) || []).map(x => x.replace(/<[^>]+>/g, ""));
+  return labs.length === 1 && labs[0] === lab && c.indexOf("⚙︎") < 0 && c.indexOf("รอบถัดไป</b>") < 0 && c.indexOf('class="nrow"') < 0 && c.includes(`🧪 ${lab} ณ วันจำลอง`); }
 // ทางเข้าโหมดจำลอง (แท็บดวงจร เวลาจริง)
 function simEntry(M) {
   let T = null; try { T = trNow(M.ch); } catch (e) { T = null; }
@@ -8701,9 +8705,9 @@ function sim2Check() {
   const ym = sp.find(x => x.k === "yam");
   T(ym.now[0].indexOf("ยามที่ ๔") >= 0 && ym.next[0].indexOf("ยามที่ ๕") >= 0 && ym.next[0].indexOf("๑๒.๐๑–๑๓.๓๐") > 0, "ยามจรเที่ยงวัน = ยามที่ ๔ · รอบถัดไป ยามที่ ๕ ๑๒.๐๑–๑๓.๓๐ น.");
   const Tn = trNow(c, simDay(at));
-  T(s3y.indexOf(`${mkW(Tn.Y.word)} ${TH(Tn.Y.score)}</b></div>`) > 0 && s3y.indexOf("⚙︎ ระดับเดือน") > 0 && /satta7:\/\/term\?k=sup/.test(s3y) && /satta7:\/\/term\?k=sim/.test(s3y), "ประโยคกลไกของปีจร เดือนจร และระดับเดือน ลงท้ายด้วยสัญลักษณ์ + คำผล · มีลิงก์ศัพท์");
-  const pills = []; all.forEach(h => (h.match(/<div class="simb"[\s\S]*?<\/div><\/div>|<div class="card simc">[\s\S]*?<div class="kv foot">/g) || []).forEach(b => (b.match(/<span class="pill[^"]*">[\s\S]*?<\/span><\/span>|<span class="pill[^"]*">[^<]*<\/span>/g) || []).forEach(p => pills.push(p))));
-  T(pills.length > 20 && pills.every(p => /class="lvm"/.test(p)), `ป้ายระดับในแถบและการ์ดจำลองมีสัญลักษณ์ครบ (${TH(pills.length)} ป้าย · ข้อตัดสิน 71–72)`);
+  T(simOnly(s3y, "ปีจร") && simOnly(mpRender(mpBuild(c, simDay(at), { m: "month" }), { r: "tab", k: "s3", mode: "month", y: 0 }, "s3"), "เดือนจร"), "v5.2.6 การ์ดรอบจร ณ วันจำลอง แสดงเฉพาะระดับที่เลือก (ปีจร/เดือนจร) · ไม่มีรายการ ๖ รอบถัดไป · ไม่มีบรรทัดกลไก");
+  const pills = []; [...all, s3y].forEach(h => (h.match(/<div class="simb"[\s\S]*?<\/div><\/div>|<div class="card simc">[\s\S]*?<div class="kv foot">/g) || []).forEach(b => (b.match(/<span class="pill[^"]*">(?:<span class="lvm">[^<]*<\/span>)?[^<]*<\/span>/g) || []).forEach(p => pills.push(p))));
+  T(pills.length >= 2 && pills.every(p => /class="lvm"/.test(p)), `ป้ายระดับในแถบและการ์ดจำลองมีสัญลักษณ์ครบ (${TH(pills.length)} ป้าย · ข้อตัดสิน 71–72)`);
   const star = all.map(h => (h.match(/<div class="simb"[\s\S]*?<div class="sbb">/) || [""])[0]).every(b => (b.match(/★/g) || []).length === ((simRound(c, simDay(at), /class="smd on"[^>]*>เดือนจร/.test(b) ? "month" : "year") || {}).good ? 1 : 0) + ((simNext(c, simRound(c, simDay(at), /class="smd on"[^>]*>เดือนจร/.test(b) ? "month" : "year")) || {}).good ? 1 : 0));
   T(star, "★ ขึ้นเฉพาะรอบที่ถึงระดับดี");
   T(all.every(h => !/คลี่คลาย|จะดีขึ้น|จะหาย|จะแย่ลง|จะร้ายลง/.test(h.replace(/<[^>]+>/g, ""))), "ไม่มีคำตัดสินว่าเรื่องจะคลี่คลาย/ดีขึ้นเมื่อใด (ข้อตัดสิน 68)");
