@@ -53,7 +53,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-01T22:00:00+07:00";
+const BUILD_AT = "2026-12-01T23:30:00+07:00";
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
 //   js   = ลิงก์ raw ของ satta7.js (Scriptable ใช้ดาวน์โหลดตอนกดอัปเดต · ถ้าไม่มี meta จะอ่าน BUILD_AT จากไฟล์นี้แทน)
@@ -713,7 +713,7 @@ function s9NatCard(ch) {
   const selfItems = s9Sections((byGrp.self || []).slice(0, 4));
   const s7Items = sec.s7.slice(0, 6).map(id => s7Line(ch, id)).filter(Boolean).join("");
   return `<!--s9-nat--><div class="card"><h2>📗 มุมมองตำรารองในพื้นดวง <span>แต้มเสริมเฉพาะเกณฑ์ที่ระบุ</span></h2>
-<div class="kv sub" style="font-size:12.5px">ตรวจพบ <b>${TH(sec.total)}</b> ข้อที่ตรงกับผังนี้จากชุดตำรารองทั้งหมด${chips ? ` · แยกตามหมวดเด่น: ${esc(chips)}` : ""}</div>
+<div class="kv sub" style="font-size:var(--fs6)">ตรวจพบ <b>${TH(sec.total)}</b> ข้อที่ตรงกับผังนี้จากชุดตำรารองทั้งหมด${chips ? ` · แยกตามหมวดเด่น: ${esc(chips)}` : ""}</div>
 ${selfItems ? `<details class="grp"><summary>จุดเด่นคู่ดาวและตัวตนที่ตรงผัง (${TH((byGrp.self || []).length)} ข้อ · ดูทั้งหมดในแท็บรายเรื่อง)</summary>${selfItems}</details>` : ""}
 ${s7Items ? `<details class="grp"><summary>เกร็ดและข้อสังเกตที่ตรงผังนี้ (${TH(sec.s7.length)} ข้อ)</summary>${s7Items}</details>` : ""}
 ${refIndexBox()}
@@ -728,7 +728,7 @@ function s9Card(ch) {
     return `<div class="s9h" style="margin-top:10px">${esc(lab)} (${TH(arr.length)} ข้อ)</div>` + arr.map(x => s9RenderItem(x.c, x.lines)).join("");
   }).join("");
   return `<!--s9--><div class="card"><h2>มุมมองตำรารอง <span>เล่ม ๙ คู่มือพยากรณ์ระดับสูง · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">ภพสัมพันธ์ คู่ดาว และสมการเรือนต่อเรือนของตำรารองเล่ม ๙ · แสดงเฉพาะข้อที่เงื่อนไขตรงผังนี้พร้อมพิกัดผัง (${TH(nHit)} จาก ${TH(nTotal)} ข้อที่ตรวจอัตโนมัติได้) · คะแนนและคำทายหลักยึดตำราหลักทั้งหมด</div>
+<div class="kv sub" style="font-size:var(--fs6)">ภพสัมพันธ์ คู่ดาว และสมการเรือนต่อเรือนของตำรารองเล่ม ๙ · แสดงเฉพาะข้อที่เงื่อนไขตรงผังนี้พร้อมพิกัดผัง (${TH(nHit)} จาก ${TH(nTotal)} ข้อที่ตรวจอัตโนมัติได้) · คะแนนและคำทายหลักยึดตำราหลักทั้งหมด</div>
 ${body || `<div class="kv">ไม่มีข้อของตำรารองเล่ม ๙ ที่เข้าเงื่อนไขในดวงนี้</div>`}
 <details><summary>ที่มาของตำรารองเล่ม ๙</summary><div class="foot">คัมภีร์คู่มือพยากรณ์ระดับสูง — เลข ๗ ตัว ๙ ฐาน ฉบับสมบูรณ์ · KB mp30 · คำอ่านคู่ดาวประกอบด้วยสัตตาภิธรรมพยากรณ์ (S6-PP, S6-PG) · แสดงเฉพาะคำอ่านที่เข้ากับผัง</div></details></div><!--/s9-->`;
 }
@@ -794,7 +794,7 @@ function s9TrCard(ch, T) {
 ${hitHtml || `<div class="kv sub">ไม่มีข้อดาวจรหรือฐานรองรับของตำรารองที่ตรงรอบนี้</div>`}
 ${refIndexBox()}</div><!--/s9-tr-->`;
 }
-const s8Line = (e, tp) => `<div class="kv sub" style="font-size:12px">📗 <b>${esc(SEC_BADGE(e.b) || "ตำรารองเล่ม ๘")}</b>${tp ? ` · ${esc(tp)}` : ""} <small>${e.l === "C" ? "ไม่คิดคะแนน · คะแนนยึดตำราหลัก" : ["S8-PJT-001","S8-PJT-005"].includes(e.id) ? "ใช้ประกอบคะแนนเรื่องเจรจาเท่านั้น" : "ไม่คิดคะแนน"}</small>: ${esc(e.t)} ${refTag("S8")}</div>`;
+const s8Line = (e, tp) => `<div class="kv sub" style="font-size:var(--fs6)">📗 <b>${esc(SEC_BADGE(e.b) || "ตำรารองเล่ม ๘")}</b>${tp ? ` · ${esc(tp)}` : ""} <small>${e.l === "C" ? "ไม่คิดคะแนน · คะแนนยึดตำราหลัก" : ["S8-PJT-001","S8-PJT-005"].includes(e.id) ? "ใช้ประกอบคะแนนเรื่องเจรจาเท่านั้น" : "ไม่คิดคะแนน"}</small>: ${esc(e.t)} ${refTag("S8")}</div>`;
 const s8Pak = (keyT, n) => { const e = (PAK_S8[keyT] || {})[n]; return !e ? "" : e.parts ? e.parts.map(x => s8Line(x, x.topic)).join("") : s8Line(e); };   // รอบ 97 ข้อ 130.1: parts = แยกส่วน B/C
 const NAKSAT = ["ชวด","ฉลู","ขาล","เถาะ","มะโรง","มะเส็ง","มะเมีย","มะแม","วอก","ระกา","จอ","กุน"];
 const MONTH_LABEL = { 1:"อ้าย", 2:"ยี่", 3:"สาม", 4:"สี่", 5:"ห้า", 6:"หก", 7:"เจ็ด", 8:"แปด", 9:"เก้า", 10:"สิบ", 11:"สิบเอ็ด", 12:"สิบสอง" };
@@ -1127,10 +1127,10 @@ function validProfile(o) {
 // ================= หน้าแอป =================
 const esc = s => String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `
-.updb{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:var(--acc2);color:var(--tx)}.updb .updm{flex:1;min-width:0;text-decoration:none;color:var(--tx);font-size:14px;line-height:1.45}.updb .updm b{color:var(--acc)}.updb .updm small{display:block;font-size:12.5px;color:var(--tx3)}.updb .updx{flex:none;font-size:12.5px;color:var(--tx3);text-decoration:none;padding:4px 6px}
-.variant-btn.off{opacity:.42;cursor:not-allowed}.variant-cap{margin:2px 0 6px;font-size:12.5px}.hlgo{display:inline-block;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}.s9-sat{margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-inline-start:4px solid var(--acc)}.s9-sat-lb{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.2px;margin-bottom:3px}.s9-sat-tx{font-size:14px;line-height:1.6;color:var(--tx)}.s9-sat-rf{margin-top:2px}.sec-jump{color:inherit;text-decoration:none}.sec-jump b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}.sec-jump span{color:var(--acc);white-space:nowrap}.sec-inline{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-block:8px}.sec-inline>small{display:block;color:var(--sub)}
+.updb{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:var(--acc2);color:var(--tx)}.updb .updm{flex:1;min-width:0;text-decoration:none;color:var(--tx);font-size:var(--fs5);line-height:1.45}.updb .updm b{color:var(--acc)}.updb .updm small{display:block;font-size:var(--fs6);color:var(--tx3)}.updb .updx{flex:none;font-size:var(--fs6);color:var(--tx3);text-decoration:none;padding:4px 6px}
+.variant-btn.off{opacity:.42;cursor:not-allowed}.variant-cap{margin:2px 0 6px;font-size:var(--fs6)}.hlgo{display:inline-block;margin:4px 0 0;font-size:var(--fs6);font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}.s9-sat{margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-inline-start:4px solid var(--acc)}.s9-sat-lb{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);letter-spacing:.2px;margin-bottom:3px}.s9-sat-tx{font-size:var(--fs4);line-height:1.6;color:var(--tx)}.s9-sat-rf{margin-top:2px}.sec-jump{color:inherit;text-decoration:none}.sec-jump b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}.sec-jump span{color:var(--acc);white-space:nowrap}.sec-inline{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-block:8px}.sec-inline>small{display:block;color:var(--sub)}
 .star-lead{display:block;color:var(--tx)}.reading-position{font-weight:400;color:inherit}.src-inline{margin-top:7px}.src-inline>summary{color:var(--acc);font-size:.875em;cursor:pointer}.src-inline[open]{border-top:1px solid var(--line);padding-top:5px}.src-note{margin-top:6px}.variant-bar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.variant-btn{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--sub);text-decoration:none;font-size:.85em}.variant-btn.on{background:var(--acc);color:var(--onacc)}.tr-sri,.tkc .tr-sri{color:var(--good)}.tr-kali,.tkc .tr-kali{color:var(--bad)}
-.transit-mark{display:inline-grid;place-items:center;min-width:15px;height:15px;padding-inline:2px;border-radius:4px;border:1px solid currentColor;font:700 10px/1 system-ui;color:var(--sub);background:var(--card);box-sizing:border-box}.tkc{position:relative}.transit-stack,.tkc>.transit-mark{position:absolute;inset:2px auto auto 3px;z-index:1;pointer-events:none}.transit-stack{display:flex;gap:2px}.transit-stack .transit-mark{min-width:12px;height:12px;padding:0;font-size:9px}.transit-mark.tr-Y{color:var(--onacc);background:var(--acc);border-color:var(--acc);border-radius:50%}.tkc>.transit-mark.tr-Y{inset:auto 5px 5px auto;min-width:17px;height:17px;font-size:11px}.transit-mark.tr-M{color:var(--good)}.transit-mark.tr-D{color:var(--tx)}.transit-legend{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--sub);font-size:12px;margin:6px 0}.tw-check{display:flex!important;align-items:center;gap:8px}.tw-check input{width:20px;height:20px;margin:0;accent-color:var(--acc)}#twin-fields:not([hidden]){margin-top:8px}
+.transit-mark{display:inline-grid;place-items:center;min-width:15px;height:15px;padding-inline:2px;border-radius:4px;border:1px solid currentColor;font:700 calc(var(--k)*10px)/1 system-ui;color:var(--sub);background:var(--card);box-sizing:border-box}.tkc{position:relative}.transit-stack,.tkc>.transit-mark{position:absolute;inset:2px auto auto 3px;z-index:1;pointer-events:none}.transit-stack{display:flex;gap:2px}.transit-stack .transit-mark{min-width:12px;height:12px;padding:0;font-size:calc(var(--k)*9px)}.transit-mark.tr-Y{color:var(--onacc);background:var(--acc);border-color:var(--acc);border-radius:50%}.tkc>.transit-mark.tr-Y{inset:auto 5px 5px auto;min-width:17px;height:17px;font-size:calc(var(--k)*11px)}.transit-mark.tr-M{color:var(--good)}.transit-mark.tr-D{color:var(--tx)}.transit-legend{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--sub);font-size:var(--fs6);margin:6px 0}.tw-check{display:flex!important;align-items:center;gap:8px}.tw-check input{width:20px;height:20px;margin:0;accent-color:var(--acc)}#twin-fields:not([hidden]){margin-top:8px}
 
 :root{color-scheme:dark;--tx:#e7ecf7;--sub:#bac4dc;--tx3:#93a0c2;--card:#17213a;--tile:#222f4f;--tile2:#2e3d64;--line:rgba(150,180,255,.22);
 --good:#7ccaa3;--mid:#dcb765;--bad:#e8776f;--bg1:#0b1222;--bg2:#0d1627;--bg3:#0a1020;--acc:#e9c98b;--acc2:rgba(233,201,139,.16);--hl:rgba(233,201,139,.24);--onacc:#1b1407;--barbg:rgba(10,16,32,.93);
@@ -1143,95 +1143,101 @@ body.lt{color-scheme:light;--tx:#211f1a;--sub:#55514a;--tx3:#6b665a;--card:#fffd
 --p1:#c23b2e;--p2:#7d6d0e;--p3:#c9507c;--p4:#1b7c43;--p5:#b8660a;--p6:#2a79b0;--p7:#6a5bc9;--p8:#6b7280;--pp:#7a4fd6;--onpp:#ffffff;--cy:#0f8fa6;--ln:#8d8676;--onpc:#fff;--mixw:#000}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}b,strong{font-weight:700}
-body{color:var(--tx);font:400 16px/1.6 -apple-system,"Thonburi","Sarabun",sans-serif;-webkit-text-size-adjust:100%;
+/* ===== 5.2.6 ระบบตัวอักษร ๗ ชั้น (mockup ที่ผู้ใช้อนุมัติ ๑ ธ.ค. ๒๕๖๙) =====
+   P0 ผลตัดสิน/คะแนน 26 · P1 ชื่อดวง 22 · P2 หัวหมวด 18 · P3 หัวการ์ด 16.5 · P4 เนื้อหา 15.5 · P5 เหตุผล 14 · P6 ที่มา/ป้าย 12.5 · ผัง 17/700
+   ทุกขนาดคูณ --k ตัวเดียว: เล็ก .9 · ปกติ 1 · ใหญ่ 1.125 (แทนกฎ body.big ทีละจุดและ regex ย่อขนาดโหมดเล็ก)
+   ข้อยกเว้น: ตัวเลข/ชื่อภพในช่องผัง ๙ ฐาน ผังสัตตาภิธรรม และป้ายจรในช่อง ใช้ calc(var(--k)*Npx) เพราะผูกกับขนาดช่อง */
+body{--k:1;--fs0:calc(var(--k)*26px);--fs1:calc(var(--k)*22px);--fs2:calc(var(--k)*18px);--fs3:calc(var(--k)*16.5px);--fs4:calc(var(--k)*15.5px);--fs5:calc(var(--k)*14px);--fs6:calc(var(--k)*12.5px);--fsg:calc(var(--k)*17px)}
+body.fs-s{--k:.9}body.big{--k:1.125}
+body{color:var(--tx);font:400 var(--fs4)/1.6 -apple-system,"Thonburi","Sarabun",sans-serif;-webkit-text-size-adjust:100%;
 background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 340px,var(--bg3) 900px) no-repeat var(--bg3);background-size:100% 900px;overflow-x:hidden}
 .wrap{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 28px)}
 .wrap.nb{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
 /* ---- หัวหน้า (v2.0 ชื่อซ้าย ปุ่มตัวใหญ่ขวา) ---- */
 .top{margin:0 0 10px}
 .toph{display:flex;gap:10px;align-items:flex-start}.toph .tt{flex:1;min-width:0}
-.fsb{flex:none;font-size:14px;font-weight:700;text-decoration:none;color:var(--tx);background:var(--tile);padding:6px 10px;border-radius:10px;white-space:nowrap}
+.fsb{flex:none;font-size:var(--fs5);font-weight:700;text-decoration:none;color:var(--tx);background:var(--tile);padding:6px 10px;border-radius:10px;white-space:nowrap}
 /* ---- แท็บ ๔ ช่องติดหัวจอ (v2.0 แทนแถบลัดที่เลื่อนข้าง) ---- */
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 0 8px;margin:0 0 4px;background:var(--bg2)}
-.tab{display:block;text-align:center;padding:7px 2px 6px;border-radius:12px;background:var(--tile);font-size:12.5px;font-weight:600;line-height:1.25;color:var(--sub);text-decoration:none;cursor:pointer;min-width:0;overflow:hidden}
-.tab i{display:block;font-style:normal;font-size:17px;line-height:1.2}
+.tab{display:block;text-align:center;padding:7px 2px 6px;border-radius:12px;background:var(--tile);font-size:var(--fs6);font-weight:600;line-height:1.25;color:var(--sub);text-decoration:none;cursor:pointer;min-width:0;overflow:hidden}
+.tab i{display:block;font-style:normal;font-size:var(--fs2);line-height:1.2}
 .tab.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .tpane{display:none}.tpane.on{display:block}
-.tph2{font-size:13px;color:var(--tx3);line-height:1.5;margin:2px 2px 9px}
+.tph2{font-size:var(--fs6);color:var(--tx3);line-height:1.5;margin:2px 2px 9px}
 /* ---- แถวชื่อซ้าย ป้ายขวา (ป้ายไม่ตกบรรทัดกลางประโยค) ---- */
 .lr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
-.lr:last-child{border-bottom:0}.lr .lx{flex:1;min-width:0}.lr .lx b{font-size:15.5px}.lr .lx .lm2{font-size:14px;color:var(--sub);line-height:1.5}
+.lr:last-child{border-bottom:0}.lr .lx{flex:1;min-width:0}.lr .lx b{font-size:var(--fs4)}.lr .lx .lm2{font-size:var(--fs5);color:var(--sub);line-height:1.5}
 .lr .pill{margin-left:0;flex:none}
-.hn2{display:flex;gap:8px;align-items:baseline;font-size:15.5px;font-weight:700;line-height:1.5}.hn2 .nm{flex:1;min-width:0}.hn2 .pill{flex:none;margin-left:0}
+.hn2{display:flex;gap:8px;align-items:baseline;font-size:var(--fs4);font-weight:700;line-height:1.5}.hn2 .nm{flex:1;min-width:0}.hn2 .pill{flex:none;margin-left:0}
 .st2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 6px}
-.stt{background:var(--tile);border-radius:11px;padding:8px 10px;min-width:0}.stt small{display:block;font-size:12.5px;color:var(--tx3)}.stt b{font-size:19px;font-variant-numeric:tabular-nums}.stt em{font-style:normal;font-size:13px;margin-left:5px}.stt em.g,.lr .g{color:var(--good)}.stt em.b{color:var(--bad)}
-h1{font-size:23px;font-weight:700;margin:0 0 3px;line-height:1.28;letter-spacing:.01em}
-.ts{font-size:14.5px;color:var(--sub);line-height:1.5}
+.stt{background:var(--tile);border-radius:11px;padding:8px 10px;min-width:0}.stt small{display:block;font-size:var(--fs6);color:var(--tx3)}.stt b{font-size:var(--fs0);font-variant-numeric:tabular-nums}.stt em{font-style:normal;font-size:var(--fs6);margin-left:5px}.stt em.g,.lr .g{color:var(--good)}.stt em.b{color:var(--bad)}
+h1{font-size:var(--fs1);font-weight:700;margin:0 0 3px;line-height:1.28;letter-spacing:.01em}
+.ts{font-size:var(--fs6);color:var(--sub);line-height:1.5}
 .tm{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.mchip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--tile);color:var(--sub);white-space:nowrap}
-.sub{font-size:14.5px;color:var(--sub);line-height:1.65;margin:0 0 14px}
+.mchip{font-size:var(--fs6);padding:3px 10px;border-radius:99px;background:var(--tile);color:var(--sub);white-space:nowrap}
+.sub{font-size:var(--fs6);color:var(--sub);line-height:1.65;margin:0 0 14px}
 /* ---- แถบลัดหมวด ---- */
 .nav{display:flex;gap:8px;overflow-x:auto;padding:0 14px 13px;margin:0 -14px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nc{flex:none;font-size:14px;font-weight:700;text-decoration:none;color:var(--tx);background:var(--tile);padding:9px 15px;border-radius:99px}
+.nc{flex:none;font-size:var(--fs5);font-weight:700;text-decoration:none;color:var(--tx);background:var(--tile);padding:9px 15px;border-radius:99px}
 .nc:active{background:var(--acc2);color:var(--acc)}
 /* ---- หมวดพับเก็บได้ ---- */
 details.sec{margin:0 0 13px;scroll-margin-top:calc(env(safe-area-inset-top) + 8px)}
 details.sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 2px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;cursor:pointer}
 details.sec>summary::-webkit-details-marker{display:none}
-details.sec .si{font-size:20px;line-height:1;flex:none}
+details.sec .si{font-size:var(--fs2);line-height:1;flex:none}
 details.sec .sx{min-width:0;flex:1}
-details.sec .sx b{display:block;font-size:17px;font-weight:700;color:var(--acc);line-height:1.35}
-details.sec .sx small{display:block;font-size:12.5px;color:var(--tx3);line-height:1.45;margin-top:2px}
-details.sec .sv{flex:none;font-style:normal;font-size:12px;color:var(--tx3);white-space:nowrap}
+details.sec .sx b{display:block;font-size:var(--fs2);font-weight:700;color:var(--acc);line-height:1.35}
+details.sec .sx small{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.45;margin-top:2px}
+details.sec .sv{flex:none;font-style:normal;font-size:var(--fs6);color:var(--tx3);white-space:nowrap}
 details.sec[open]>summary{border-radius:0}
 details.sec[open] .sv:after{content:" ▾"}
 details.sec:not([open]) .sv:after{content:" ▸"}
 .secb{border:0;padding:0;background:none}
 /* ---- v2.1.2 หัวจอ วันนี้ + ดวงกำเนิด (แบบ A) ---- */
 .dA{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.toph+.dA{margin-top:8px}
-.dAl{flex:none;width:52px;font-size:12.5px;font-weight:600;color:var(--acc);line-height:1.3;padding-top:3px}
-.dAr{min-width:0;flex:1}.d1{font-size:16px;font-weight:700;line-height:1.4}.d2{font-size:14px;color:var(--sub);line-height:1.5}
-.d3{font-size:13.5px;color:var(--sub);line-height:1.5}.d3 b{color:var(--tx);font-weight:600}.d4{font-size:12px;color:var(--tx3);line-height:1.5;margin-top:2px}
+.dAl{flex:none;width:52px;font-size:var(--fs6);font-weight:600;color:var(--acc);line-height:1.3;padding-top:3px}
+.dAr{min-width:0;flex:1}.d1{font-size:var(--fs3);font-weight:700;line-height:1.4}.d2{font-size:var(--fs5);color:var(--sub);line-height:1.5}
+.d3{font-size:var(--fs5);color:var(--sub);line-height:1.5}.d3 b{color:var(--tx);font-weight:600}.d4{font-size:var(--fs6);color:var(--tx3);line-height:1.5;margin-top:2px}
 .dA .g{color:var(--good)}.dA .b{color:var(--bad)}.dA .m{color:var(--mid)}
-body.big .d1{font-size:17.5px}body.big .d2{font-size:15.5px}body.big .d3{font-size:15px}body.big .dAl{font-size:13.5px;width:58px}
+body.big .dAl{width:58px}
 /* ---- v2.1.2 หน้าเกี่ยวกับและอ้างอิง ---- */
-.srcl{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--acc);text-decoration:none}
-.ckr,details.ck>summary{display:flex;align-items:center;gap:8px;padding:11px 0;list-style:none;color:var(--tx);font-size:15px;text-decoration:none;border-top:1px solid var(--line)}
+.srcl{display:inline-block;margin-top:10px;font-size:var(--fs5);color:var(--acc);text-decoration:none}
+.ckr,details.ck>summary{display:flex;align-items:center;gap:8px;padding:11px 0;list-style:none;color:var(--tx);font-size:var(--fs4);text-decoration:none;border-top:1px solid var(--line)}
 details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px;text-align:center}.cn{flex:1;min-width:0}
-.cv{flex:none;font-size:13px;font-weight:600;color:var(--tx3)}.cv.g{color:var(--good)}.cv.b{color:var(--bad)}.cv.go{color:var(--acc)}
-.ct{font-size:13px;color:var(--sub);line-height:1.6;padding:0 0 10px 30px;overflow-wrap:anywhere}
+.cv{flex:none;font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cv.g{color:var(--good)}.cv.b{color:var(--bad)}.cv.go{color:var(--acc)}
+.ct{font-size:var(--fs5);color:var(--sub);line-height:1.6;padding:0 0 10px 30px;overflow-wrap:anywhere}
 .btn.pri2{background:var(--acc);color:var(--onacc);font-weight:700;margin:2px 0 10px}
-.hint2{font-size:12px;color:var(--tx3);margin-top:8px;line-height:1.5}
+.hint2{font-size:var(--fs6);color:var(--tx3);margin-top:8px;line-height:1.5}
 .srcg{border-top:1px solid var(--line);padding:10px 0 4px;scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
-.srcg .sgt{font-size:15px;font-weight:700;margin-bottom:2px}.srch{font-size:14px;font-weight:700;color:var(--acc);margin:14px 0 2px}
+.srcg .sgt{font-size:var(--fs4);font-weight:700;margin-bottom:2px}.srch{font-size:var(--fs4);font-weight:700;color:var(--acc);margin:14px 0 2px}
 .srcg details>summary{padding:4px 0}
-body.big .ckr,body.big details.ck>summary{font-size:16.5px}body.big .ct{font-size:14.5px}
+
 /* ---- การ์ด ---- */
 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 2px 16px;margin:0;overflow:hidden}
 .tph2+.card,.wrap>.card:first-child,.hd+.card,.card.first{border-top:0}
-.card h2{font-size:16.5px;margin:0 0 11px;font-weight:700;line-height:1.35}
-.card h2 span{font-weight:400;color:var(--tx3);font-size:13px}
+.card h2{font-size:var(--fs3);margin:0 0 11px;font-weight:700;line-height:1.35}
+.card h2 span{display:block;margin-top:2px;font-weight:400;color:var(--tx3);font-size:var(--fs6);line-height:1.5}
 /* ---- ผัง ๙ ฐาน (v2.0 แตะแล้วชิ่งแบบแอปจับยาม) ---- */
 .mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;margin:0 0 9px}
-.mode a{display:block;text-align:center;font-size:13px;font-weight:600;padding:7px 1px;border-radius:10px;background:var(--tile);color:var(--sub);cursor:pointer;white-space:nowrap;overflow:hidden}
+.mode a{display:block;text-align:center;font-size:var(--fs6);font-weight:600;padding:7px 1px;border-radius:10px;background:var(--tile);color:var(--sub);cursor:pointer;white-space:nowrap;overflow:hidden}
 .mode a.on{background:var(--acc2);color:var(--acc);border-color:var(--acc)}
 .card.chc{overflow:visible}
 .chb{margin:0 -8px}
 .chb .mode{margin:0 8px 10px}
 .t7{display:flex;gap:2px}
 .rn{position:relative;width:16px;flex:none}
-.rn span{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--sub)}
+.rn span{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--k)*12px);font-weight:600;color:var(--sub)}
 .grid{position:relative;flex:1;min-width:0}
 .crow{position:absolute;z-index:1;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:6px}
 .cl{position:absolute;background:var(--ln);border-radius:1px;pointer-events:none;z-index:0;opacity:.85}
 .cl.v{width:2px;margin-left:-1px}.cl.h{height:2px;margin-top:-1px}
 .cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:13px;background:var(--tile);color:var(--tx);cursor:pointer;padding:0;transition:opacity .15s,background .15s}
-.cell b{font:800 25px/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0 0 3px 1px;border-radius:50%;text-align:center}
-.cell.sm b{width:auto;min-width:36px;border-radius:99px;font-size:23px}
-.cell .chn{display:block;max-width:100%;padding:0;font-size:10px;line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
-.cell .chn.n8{font-size:9px;letter-spacing:-.4px}.cell .chn.n9{font-size:8.5px;letter-spacing:-.45px}.cell .chn.n10{font-size:8px;letter-spacing:-.5px}
-.cell .tki{position:absolute;top:-8px;right:-5px;font-size:14px;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.cell b{font:800 calc(var(--k)*25px)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0 0 3px 1px;border-radius:50%;text-align:center}
+.cell.sm b{width:auto;min-width:36px;border-radius:99px;font-size:calc(var(--k)*23px)}
+.cell .chn{display:block;max-width:100%;padding:0;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
+.cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
+.cell .tki{position:absolute;top:-8px;right:-5px;font-size:calc(var(--k)*14px);line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 .cell.sm{background:var(--tile)}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
@@ -1256,181 +1262,181 @@ body.big .ckr,body.big details.ck>summary{font-size:16.5px}body.big .ct{font-siz
 .cell.rpf,.cell.rpf.rb,.cell.rpf.rpc{background:var(--pc);box-shadow:none}
 .cell.rpf .chn,.cell.rpf.rb .chn,.cell.rpf.rpc .chn{color:var(--onpc)}
 .cell.rs{box-shadow:inset 0 0 0 2.5px var(--acc)}
-.leg2{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--tx3);margin-top:8px;line-height:1.5}
+.leg2{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:var(--fs6);color:var(--tx3);margin-top:8px;line-height:1.5}
 .leg2 i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .pane{margin:12px 0 0;padding:14px 2px 10px;border-radius:0;background:none;color:var(--tx);border:0;border-top:1px solid var(--line);scroll-margin-top:8px}
 .pane .lad{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 2px}
-.pane .lad span{font-size:13.5px;padding:0;border-radius:0;background:none;line-height:1.5}
+.pane .lad span{font-size:var(--fs5);padding:0;border-radius:0;background:none;line-height:1.5}
 .pane .lad span.ar{background:none;padding:3px 0;color:var(--tx3)}
 .bar5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bar5 span{padding:5px 2px;border-radius:0;text-align:center;font-size:12.5px;line-height:1.3;background:none;overflow:hidden;min-width:0}
+.bar5 span{padding:5px 2px;border-radius:0;text-align:center;font-size:var(--fs6);line-height:1.3;background:none;overflow:hidden;min-width:0}
 .bar5 span+span{border-left:1px solid var(--line)}
-.bar5 em{display:block;font-style:normal;font-size:10px;color:var(--tx3)}
+.bar5 em{display:block;font-style:normal;font-size:var(--fs6);color:var(--tx3)}
 .bar5 .good{color:var(--good);font-weight:700}.bar5 .bad{color:var(--bad);font-weight:700}
 .scope{margin-top:9px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--cy) 45%,transparent)}
-.scope .sh{font-size:14px;font-weight:700;color:var(--cy)}
-.hx{display:inline-block;font-size:13px;padding:0;border-radius:0;background:none;margin:2px 9px 0 0;white-space:nowrap}
-.hx em{font-style:normal;font-size:10px;color:var(--tx3);margin-left:2px}
-.cgrp{margin-top:5px;font-size:13.5px;line-height:1.55}.cgrp b{margin-right:4px}
-.say{margin-top:10px;padding:0 0 0 10px;border-radius:0;background:none;border-left:3px solid var(--acc);color:var(--tx);font-size:14.5px;line-height:1.65}
-.say .lb{font-size:12px;font-weight:600;color:var(--acc);display:block;margin-bottom:2px}
+.scope .sh{font-size:var(--fs4);font-weight:700;color:var(--cy)}
+.hx{display:inline-block;font-size:var(--fs6);padding:0;border-radius:0;background:none;margin:2px 9px 0 0;white-space:nowrap}
+.hx em{font-style:normal;font-size:var(--fs6);color:var(--tx3);margin-left:2px}
+.cgrp{margin-top:5px;font-size:var(--fs5);line-height:1.55}.cgrp b{margin-right:4px}
+.say{margin-top:10px;padding:0 0 0 10px;border-radius:0;background:none;border-left:3px solid var(--acc);color:var(--tx);font-size:var(--fs4);line-height:1.65}
+.say .lb{font-size:var(--fs6);font-weight:600;color:var(--acc);display:block;margin-bottom:2px}
 .say .sv,.hl.hsay .sv{margin:2px 0 6px}.say .sl,.hl.hsay .sl{margin:0;padding-left:18px}.say .sl li,.hl.hsay .sl li{margin:3px 0}.say .sl li.b>b,.hl.hsay .sl li.b>b{color:var(--bad)}.say .sl li.g>b,.hl.hsay .sl li.g>b{color:var(--good)}
-.pe{font-size:12px;color:var(--tx3);margin-top:7px;line-height:1.5}
-.pane .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:700}
-.pane .tag{font-size:12.5px;font-weight:600;padding:0;border-radius:0;background:none;color:var(--acc)}
+.pe{font-size:var(--fs6);color:var(--tx3);margin-top:7px;line-height:1.5}
+.pane .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs3);font-weight:700}
+.pane .tag{font-size:var(--fs6);font-weight:600;padding:0;border-radius:0;background:none;color:var(--acc)}
 .pane .tag.good{color:var(--good)}.pane .tag.mid{color:var(--mid)}.pane .tag.bad{color:var(--bad)}
-.pane .pl{font-size:14.5px;color:var(--sub);margin-top:7px;line-height:1.6}
-.pane .pr{margin-top:10px;font-size:15.5px;line-height:1.5}
-.pane .pk{font-size:12.5px;color:var(--tx3)}
-.pane .pm{font-size:14px;color:var(--sub);line-height:1.5;margin-top:1px}
+.pane .pl{font-size:var(--fs5);color:var(--sub);margin-top:7px;line-height:1.6}
+.pane .pr{margin-top:10px;font-size:var(--fs4);line-height:1.5}
+.pane .pk{font-size:var(--fs6);color:var(--tx3)}
+.pane .pm{font-size:var(--fs5);color:var(--sub);line-height:1.5;margin-top:1px}
 .pane .px{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
 .pane .g,.cgrp .g,.say .g{color:var(--good)}.pane .m,.cgrp .m{color:var(--mid)}.pane .b,.cgrp .b{color:var(--bad)}.pane i.g,.pane i.m,.pane i.b{font-style:normal}
 .pane .ph .pk{font-weight:400}
 /* ---- v2.0 ตารางแปลงเป็นแถวซ้อน (.stk) หรือช่อง (.tiles) — ไม่มีอะไรเลื่อนข้าง ---- */
 .stk{margin:4px 0}
 .stk .sr{padding:7px 0;border-bottom:1px solid var(--line)}.stk .sr:last-child{border-bottom:0}
-.stk .s1{font-size:14.5px;font-weight:700;color:var(--tx);line-height:1.45}
-.stk .sd{font-size:13.5px;color:var(--sub);line-height:1.55;margin-top:1px}
-.stk .sl{color:var(--tx3);font-size:12.5px;margin-right:4px}
+.stk .s1{font-size:var(--fs4);font-weight:700;color:var(--tx);line-height:1.45}
+.stk .sd{font-size:var(--fs5);color:var(--sub);line-height:1.55;margin-top:1px}
+.stk .sl{color:var(--tx3);font-size:var(--fs6);margin-right:4px}
 .stk .sr.hb .s1{color:var(--acc)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0}
 .tiles.t7{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.tl{border-radius:9px;background:var(--tile);color:var(--tx);text-align:center;padding:5px 1px;font-size:11.5px;line-height:1.35;min-width:0;overflow:hidden}
-.tl .th{display:block;color:var(--tx3);font-size:11px}
-.tl .tv{display:block;font-size:12.5px}
-.tl b{display:block;font-size:15px;line-height:1.2}
+.tl{border-radius:9px;background:var(--tile);color:var(--tx);text-align:center;padding:5px 1px;font-size:var(--fs6);line-height:1.35;min-width:0;overflow:hidden}
+.tl .th{display:block;color:var(--tx3);font-size:var(--fs6)}
+.tl .tv{display:block;font-size:var(--fs6)}
+.tl b{display:block;font-size:var(--fsg);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
 .tl .g,.stk .g{color:var(--good)}.tl .b,.stk .b{color:var(--bad)}.tl .m,.stk .m{color:var(--mid)}
 .tl.tg{background:color-mix(in srgb,var(--good) 22%,var(--card))}.tl.tb{background:color-mix(in srgb,var(--bad) 22%,var(--card))}
 /* ---- ตารางทั่วไป (ถ้ายังเหลือ ให้เลื่อนในกรอบตัวเอง ไม่ดันหน้า) ---- */
 .tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2px -5px;padding:0 5px}
-table.tb{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.tb{width:100%;border-collapse:collapse;font-size:var(--fs6);font-variant-numeric:tabular-nums}
 table.tb th,table.tb td{border:1px solid var(--line);padding:6px 7px;text-align:center;line-height:1.45}
 table.tb th{color:var(--tx3);font-weight:600;white-space:nowrap}
 table.tb td:first-child,table.tb th:first-child{text-align:right;color:var(--tx3);white-space:nowrap}
 /* ---- เนื้อความ ---- */
-.lg{font-size:13px;color:var(--tx3);margin-top:10px;line-height:1.7}
-.kv{font-size:15.5px;line-height:1.65}
+.lg{font-size:var(--fs6);color:var(--tx3);margin-top:10px;line-height:1.7}
+.kv{font-size:var(--fs4);line-height:1.65}
 .kv b{font-weight:700}
 .kv .g{color:var(--good)}.kv .m{color:var(--mid)}.kv .b{color:var(--bad)}
-.hn{font-size:15.5px;font-weight:700;line-height:1.55}
-.hn span.w{font-weight:400;color:var(--tx3);font-size:13px}
-.hl{font-size:14.5px;color:var(--tx);line-height:1.65;margin-top:3px}.hl.sub,.hl .sub,.hl .us{color:var(--sub)}
+.hn{font-size:var(--fs4);font-weight:700;line-height:1.55}
+.hn span.w{font-weight:400;color:var(--tx3);font-size:var(--fs6)}
+.hl{font-size:var(--fs4);color:var(--tx);line-height:1.65;margin-top:3px}.hl.sub,.hl .sub,.hl .us{color:var(--sub)}
 /* ===== มาตรฐานการแสดงผลกลาง (รอบ ๑๒๒): กล่องสรุป · ตารางข้อเท็จจริง · ข้อความตำรา · ป้าย — ใช้ร่วมกันทุกแท็บ ===== */
-body .ubox,body .say,body .say.tqe,body .say.tqc{margin:9px 0 7px;padding:9px 12px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:6px;color:var(--tx);font-size:15px;line-height:1.65}
+body .ubox,body .say,body .say.tqe,body .say.tqc{margin:9px 0 7px;padding:9px 12px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:6px;color:var(--tx);font-size:var(--fs4);line-height:1.65}
 body .ubox.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 11%,transparent)}body .ubox.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}body .ubox.w{border-left-color:var(--acc)}
 body .say.tqc{border-left-color:var(--tx3);background:color-mix(in srgb,var(--tx3) 8%,transparent)}
-body .say .lb{font-size:13px;font-weight:600;color:var(--sub);display:block;margin-bottom:2px}
-.ubox .ut{font-size:17px;font-weight:700;line-height:1.4}.us{font-size:13px;color:var(--sub);line-height:1.55}
+body .say .lb{font-size:var(--fs6);font-weight:600;color:var(--sub);display:block;margin-bottom:2px}
+.ubox .ut{font-size:var(--fs0);font-weight:700;line-height:1.4}.us{font-size:var(--fs5);color:var(--sub);line-height:1.55}
 .um{height:7px;border-radius:4px;background:var(--line);margin:8px 0 4px;overflow:hidden}.um .uf{height:100%;border-radius:4px;background:var(--tx3)}
 body .ubox.lv{border-left-color:var(--lv);background:color-mix(in srgb,var(--lv) 12%,transparent)}.ubox.lv .uf{background:var(--lv)}.ubox.g .uf{background:var(--good)}.ubox.b .uf{background:var(--bad)}.ubox.w .uf{background:var(--acc)}
 .pill.lvp{background:color-mix(in srgb,var(--lv) 16%,transparent);border:1px solid var(--lv);color:var(--tx);font-weight:700}.pill.n{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
-.fg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0;align-items:baseline}.fg .fk{font-size:13px;color:var(--tx3);line-height:1.55;white-space:nowrap}.fg .fv{font-size:15px;color:var(--tx);line-height:1.55;min-width:0}
+.fg{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0;align-items:baseline}.fg .fk{font-size:var(--fs6);color:var(--tx3);line-height:1.55;white-space:nowrap}.fg .fv{font-size:var(--fs4);color:var(--tx);line-height:1.55;min-width:0}
 .stw{position:relative;margin:10px 0 6px;padding-left:34px}.stw:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.stp{position:relative;margin-bottom:10px}.stp .sn{position:absolute;left:-34px;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--bg2);color:var(--tx);border:2px solid var(--card)}.stp .sn.r{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
-.stp .sx{font-size:14.5px;line-height:1.6;color:var(--tx)}.lab2{font-size:13px;font-weight:600;color:var(--sub);margin-top:12px}
-details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}details.why summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub)}.hl.rl{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.stp{position:relative;margin-bottom:10px}.stp .sn{position:absolute;left:-34px;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs6);font-weight:600;background:var(--bg2);color:var(--tx);border:2px solid var(--card)}.stp .sn.r{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
+.stp .sx{font-size:var(--fs4);line-height:1.6;color:var(--tx)}.lab2{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-top:12px}
+details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}details.why summary{cursor:pointer;font-size:var(--fs5);font-weight:700;color:var(--sub)}.hl.rl{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 
-.s6h{font-size:16px;font-weight:700;color:var(--acc);line-height:1.4;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
-.s6h3{font-size:14px;font-weight:700;color:var(--tx);line-height:1.4;margin:14px 0 4px;padding-left:8px;border-left:3px solid var(--acc)}
-body.big .s6h{font-size:17.5px}body.big .s6h3{font-size:15.5px}
-.s6c{min-width:0;background:var(--tile);color:var(--tx);border-radius:13px;padding:8px 2px 7px;font-size:14px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
-.s6c b{font:800 25px/1.1 -apple-system,"Thonburi",sans-serif}.s6c.m b{font-size:21px}.s6c.t b{font-size:17px}.s6c.x b{font-size:15px}
+.s6h{font-size:var(--fs3);font-weight:700;color:var(--acc);line-height:1.4;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.s6h3{font-size:var(--fs4);font-weight:700;color:var(--tx);line-height:1.4;margin:14px 0 4px;padding-left:8px;border-left:3px solid var(--acc)}
+
+.s6c{min-width:0;background:var(--tile);color:var(--tx);border-radius:13px;padding:8px 2px 7px;font-size:calc(var(--k)*14px);line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.s6c b{font:800 calc(var(--k)*25px)/1.1 -apple-system,"Thonburi",sans-serif}.s6c.m b{font-size:calc(var(--k)*21px)}.s6c.t b{font-size:calc(var(--k)*17px)}.s6c.x b{font-size:calc(var(--k)*15px)}
 .s6c.a{background:var(--hl)}.s6c.g{box-shadow:inset 0 0 0 2.5px var(--good)}.s6c.b{box-shadow:inset 0 0 0 2.5px var(--bad)}.s6c.w{box-shadow:inset 0 0 0 2.5px var(--acc)}
-.s6l{display:block;max-width:100%;font-size:10px;line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:3px}.s6l.n8{font-size:9px;letter-spacing:-.4px}.s6l.n9{font-size:8.5px;letter-spacing:-.45px}
-.s6t{font-size:12.5px;color:var(--sub);line-height:1.35}
-body.big .s6c b{font-size:28px}body.big .s6c.m b{font-size:23px}body.big .s6c.t b{font-size:18.5px}body.big .s6c.x b{font-size:16px}body.big .s6l{font-size:10.5px}body.big .s6t{font-size:13.5px}
-.foot{font-size:13px;color:var(--tx3);line-height:1.7;margin-top:6px}
-.err{color:var(--bad);font-size:14.5px;margin-top:10px;min-height:19px}
+.s6l{display:block;max-width:100%;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:3px}.s6l.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.s6l.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}
+.s6t{font-size:var(--fs6);color:var(--sub);line-height:1.35}
+
+.foot{font-size:var(--fs6);color:var(--tx3);line-height:1.7;margin-top:6px}
+.err{color:var(--bad);font-size:var(--fs5);margin-top:10px;min-height:19px}
 .lvm{font-size:.78em;letter-spacing:-1px;font-style:normal}
-.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.smiss{font-size:13.5px;color:var(--sub);line-height:1.55;margin:6px 0}.smiss .foot{font-size:11.5px}.seer-miss .sec-inline{font-size:13.5px;color:var(--sub)}.seer-miss .sec-inline b{font-weight:600}.mc-top>b{font-size:14.5px;line-height:1.4}body.big .mc-top>b{font-size:16px}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:12px;color:var(--sub);margin-bottom:4px}.mc-t{font-size:13px;color:var(--tx);line-height:1.55}
-.mc-h{display:flex;align-items:center;gap:9px}.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;padding:3px 6px;border-radius:8px;font-weight:600;line-height:1.05;font-size:13px;border:1px solid var(--line);background:var(--card)}.frac.g{color:var(--good);border-color:var(--good)}.frac.r{color:var(--bad);border-color:var(--bad)}.frac.b{color:var(--acc);border-color:var(--acc)}.frac .fline{display:block;width:100%;height:1.5px;background:currentColor;margin:2px 0;padding:0;border:0;border-radius:0;opacity:.75}.nlist{margin-top:4px}.nitem{padding:6px 0;border-bottom:1px solid var(--line);font-size:inherit;line-height:1.55}.nitem:last-child{border-bottom:0}.nihd{font-weight:600;color:var(--tx);margin-bottom:2px}.nsub{color:var(--sub)}.sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}.mc-nm b{display:block;font-size:13.5px;color:var(--tx)}.mc-nm span{display:block;font-size:11.5px;color:var(--sub)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:13.5px;margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.smiss{font-size:var(--fs5);color:var(--sub);line-height:1.55;margin:6px 0}.smiss .foot{font-size:var(--fs6)}.seer-miss .sec-inline{font-size:var(--fs5);color:var(--sub)}.seer-miss .sec-inline b{font-weight:600}.mc-top>b{font-size:var(--fs4);line-height:1.4}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:var(--fs6);color:var(--sub);margin-bottom:4px}.mc-t{font-size:var(--fs5);color:var(--tx);line-height:1.55}
+.mc-h{display:flex;align-items:center;gap:9px}.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:34px;padding:3px 6px;border-radius:8px;font-weight:600;line-height:1.05;font-size:var(--fs6);border:1px solid var(--line);background:var(--card)}.frac.g{color:var(--good);border-color:var(--good)}.frac.r{color:var(--bad);border-color:var(--bad)}.frac.b{color:var(--acc);border-color:var(--acc)}.frac .fline{display:block;width:100%;height:1.5px;background:currentColor;margin:2px 0;padding:0;border:0;border-radius:0;opacity:.75}.nlist{margin-top:4px}.nitem{padding:6px 0;border-bottom:1px solid var(--line);font-size:inherit;line-height:1.55}.nitem:last-child{border-bottom:0}.nihd{font-weight:600;color:var(--tx);margin-bottom:2px}.nsub{color:var(--sub)}.sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}.mc-nm b{display:block;font-size:var(--fs5);color:var(--tx)}.mc-nm span{display:block;font-size:var(--fs6);color:var(--sub)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:var(--fs6);margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{color:var(--good)}.pill.b{color:var(--bad)}
-.chip{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--tile2);font-size:14px;margin:3px 5px 3px 0;white-space:nowrap}
+.chip{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--tile2);font-size:var(--fs5);margin:3px 5px 3px 0;white-space:nowrap}
 .chip.g{color:var(--good)}.chip.b{color:var(--bad)}
 .tot{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
-.tot b{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.tot i{font-style:normal;font-size:14px;color:var(--tx3)}
+.tot b{font-size:var(--fs0);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.tot i{font-style:normal;font-size:var(--fs5);color:var(--tx3)}
 .hr{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
 .hr.first{border-top:0;margin-top:0;padding-top:0}
 details{margin-top:11px}
-summary{font-size:14.5px;color:var(--sub);cursor:pointer;line-height:1.5}
-.pds{font-size:14.5px;color:var(--sub);line-height:1.5;margin-top:6px}body.big .pds{font-size:17px}
-details.tp>summary{padding:7px 0;font-size:15.5px;color:var(--tx)}details.tp .ti{margin-right:4px}
-details.grp>summary{font-weight:700;margin-top:6px;font-size:15.5px;color:var(--tx)}
-.pane details.s9{margin-top:9px;border-top:1px dashed var(--ln,#ccc);padding-top:6px}.pane details.s9>summary{font-size:13.5px;font-weight:700;color:var(--sub)}.s9h{font-size:13px;font-weight:600;margin-top:8px;color:var(--tx)}.s9l b.g{color:var(--gd,#2e7d32)}.s9l b.b{color:var(--bd,#c62828)}.s9c{margin-top:8px}
-summary .sm2{font-weight:400;font-size:13px;color:var(--tx3);margin-left:6px}
+summary{font-size:var(--fs5);color:var(--sub);cursor:pointer;line-height:1.5}
+.pds{font-size:var(--fs5);color:var(--sub);line-height:1.5;margin-top:6px}
+details.tp>summary{padding:7px 0;font-size:var(--fs4);color:var(--tx)}details.tp .ti{margin-right:4px}
+details.grp>summary{font-weight:700;margin-top:6px;font-size:var(--fs4);color:var(--tx)}
+.pane details.s9{margin-top:9px;border-top:1px dashed var(--ln,#ccc);padding-top:6px}.pane details.s9>summary{font-size:var(--fs5);font-weight:700;color:var(--sub)}.s9h{font-size:var(--fs6);font-weight:600;margin-top:8px;color:var(--tx)}.s9l b.g{color:var(--gd,#2e7d32)}.s9l b.b{color:var(--bd,#c62828)}.s9c{margin-top:8px}
+summary .sm2{font-weight:400;font-size:var(--fs6);color:var(--tx3);margin-left:6px}
 details .foot{margin-top:8px}
 a.nl{text-decoration:none;color:inherit}
 /* ---- ปุ่มและแถบล่าง ---- */
-.btn{display:inline-block;padding:12px 17px;border-radius:13px;background:var(--tile2);color:var(--tx);text-decoration:none;font-size:15px;font-weight:600;margin:5px 7px 0 0}
+.btn{display:inline-block;padding:12px 17px;border-radius:13px;background:var(--tile2);color:var(--tx);text-decoration:none;font-size:var(--fs4);font-weight:600;margin:5px 7px 0 0}
 .btn:active{background:var(--tile)}
-.btn.sm{font-size:14px;padding:9px 14px}
+.btn.sm{font-size:var(--fs5);padding:9px 14px}
 .btn.pri{background:var(--acc);color:var(--onacc);font-weight:700}
 .btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
 .bar{display:flex;gap:5px;padding:5px;margin:0 0 10px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px}
 .bar.bot{margin:16px 0 0}
-.bb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:19px;line-height:1;text-decoration:none;color:var(--tx);padding:7px 2px;border-radius:12px}
-.bb span{font-size:11.5px;font-weight:600;color:var(--sub)}
+.bb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--fs2);line-height:1;text-decoration:none;color:var(--tx);padding:7px 2px;border-radius:12px}
+.bb span{font-size:var(--fs6);font-weight:600;color:var(--sub)}
 .bb:active{background:var(--tile2)}
 .bb.pri{background:var(--acc)}
 .bb.pri,.bb.pri span{color:var(--onacc)}
 /* ---- ฟอร์ม ---- */
 .f{margin:0 0 16px;min-width:0}
-.f label{display:block;font-size:15px;font-weight:700;color:var(--tx);margin:0 0 3px}
-.f .hint{font-size:13px;color:var(--tx3);line-height:1.5;margin:0 0 8px}
-input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;font-family:inherit;font-size:17px;font-weight:600;line-height:1.3;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile);color:var(--tx);-webkit-appearance:none;appearance:none}
+.f label{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin:0 0 3px}
+.f .hint{font-size:var(--fs6);color:var(--tx3);line-height:1.5;margin:0 0 8px}
+input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;font-family:inherit;font-size:var(--fs2);font-weight:600;line-height:1.3;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile);color:var(--tx);-webkit-appearance:none;appearance:none}
 input[type=date],input[type=time]{text-align:left}
 .seg{display:flex;gap:7px}
-.sg{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 4px;border-radius:12px;background:var(--tile);cursor:pointer}
+.sg{flex:1;text-align:center;font-size:var(--fs4);font-weight:700;padding:13px 4px;border-radius:12px;background:var(--tile);cursor:pointer}
 .sg.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 /* ---- รายการดวง ---- */
 .lrow{display:flex;align-items:center;gap:11px;padding:14px 13px;border-radius:13px;background:var(--tile);text-decoration:none;color:var(--tx);margin-bottom:9px}
 .lrow:active{background:var(--tile2)}
 .lrow .ld{flex:1;min-width:0}
-.lrow .ln{font-size:16.5px;font-weight:700;line-height:1.35}
-.lrow .lm{font-size:13.5px;color:var(--tx3);margin-top:2px}
-.lrow .lk{flex:none;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc2);padding:3px 10px;border-radius:99px}
-.lrow .lg2{flex:none;font-size:19px;color:var(--tx3)}
+.lrow .ln{font-size:var(--fs3);font-weight:700;line-height:1.35}
+.lrow .lm{font-size:var(--fs5);color:var(--tx3);margin-top:2px}
+.lrow .lk{flex:none;font-size:var(--fs6);font-weight:600;color:var(--acc);background:var(--acc2);padding:3px 10px;border-radius:99px}
+.lrow .lg2{flex:none;font-size:var(--fs2);color:var(--tx3)}
 .lrow a.ld{display:block;text-decoration:none;color:var(--tx)}.lrow .ld .ln,.lrow .ld .lm{display:block}.lrow .ln .lk{display:inline-block;vertical-align:2px;margin-left:4px}
-.lrow .le{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--card);color:var(--sub);text-decoration:none;font-size:18px;border:1px solid var(--line)}
+.lrow .le{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--card);color:var(--sub);text-decoration:none;font-size:var(--fs2);border:1px solid var(--line)}
 .lrow .le.del{color:var(--bad)}.lrow .le:active{background:var(--tile2)}
-/* ---- โหมดตัวอักษรใหญ่ (ปุ่ม 🔠 ในแถบลัด) ---- */
-body.big{font-size:17.5px}
-body.big h1{font-size:25px}
-body.big .ts,body.big .sub{font-size:16px}
-body.big .mchip,body.big .chip{font-size:15px}
-body.big .card h2{font-size:18px}
-body.big .card h2 span{font-size:14px}
-body.big .kv,body.big .hn,body.big .pane .pr{font-size:17px}
-body.big .hl,body.big .pane .pl,body.big .pane .pm{font-size:16px}
-body.big .foot,body.big .lg,body.big table.tb{font-size:14.5px}
-body.big summary,body.big details.tp>summary,body.big details.grp>summary{font-size:17px}
-body.big .pill{font-size:15px}
-body.big details.sec .sx b{font-size:18.5px}
-body.big details.sec .sx small{font-size:13.5px}
+/* ---- โหมดตัวอักษรใหญ่: ขนาดตัวอักษรมาจาก --k แล้ว เหลือเฉพาะขนาดช่องที่ไม่ใช่ตัวอักษร ---- */
 
 
 
 
-body.big .lr .lx b,body.big .hn2{font-size:17px}body.big .lr .lx .lm2,body.big .cgrp,body.big .say,body.big .stk .sd{font-size:15.5px}body.big .stk .s1{font-size:16px}body.big .tab{font-size:13.5px}body.big .tl{font-size:12.5px}
 
 
-body.big .btn{font-size:16px}
-body.big .f label{font-size:16.5px}
-body.big .f .hint{font-size:14px}
-body.big input,body.big select{font-size:18px}
-body.big .cell b{font-size:28px;width:40px;height:40px}body.big .cell.sm b{font-size:26px;width:auto;min-width:40px}body.big .cell .chn{font-size:10.5px}body.big .cell .chn.n8{font-size:9.5px}body.big .cell .chn.n9{font-size:9px}body.big .cell .chn.n10{font-size:8.5px}body.big .crow{column-gap:5px}body.big .rn span{font-size:13px}
-body.big .lrow .ln{font-size:18px}
-body.big .lrow .lm{font-size:14.5px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body.big .cell b{width:40px;height:40px}body.big .cell.sm b{width:auto;min-width:40px}body.big .crow{column-gap:5px}
+
+
 /* v2.3.0 แถบแท็บติดหัวจออย่างเดียว · ผังเต็มย้ายตามแท็บ (ไม่ติดหัวจอ) */
 .dock{margin:0 0 4px}
 .dock .tabs{margin:0}
 .tph2+.chslot>.card{border-top:0}
-.hcap{display:none;font-size:13px;line-height:1.5;color:var(--sub);margin:-2px 0 8px}
+.hcap{display:none;font-size:var(--fs6);line-height:1.5;color:var(--sub);margin:-2px 0 8px}
 .hcap b{color:var(--tx);font-weight:700}
 .hback,.tgo{display:inline-block;color:var(--acc);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
-.tgo{margin:10px 0 4px;font-size:13.5px}
+.tgo{margin:10px 0 4px;font-size:var(--fs5)}
 /* รายการที่แตะแล้วไฮไลต์บนผัง */
 [data-hl]{cursor:pointer}
 .hlx{border-radius:10px}
@@ -1439,73 +1445,73 @@ body.big .lrow .lm{font-size:14.5px}
 details.hlon{background:none;box-shadow:none;border-radius:0}
 .chip.hlon{box-shadow:inset 0 0 0 1.5px var(--acc)}
 /* v2.3.0 รายละเอียดรายเรื่องแบบ yam7 */
-.rbn{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:4px;color:var(--sub);background:var(--tile);vertical-align:2px}
-.ans{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:var(--tile);color:var(--tx);font-size:14px;line-height:1.55}
-.ans .sub{color:var(--sub);font-size:12.5px;margin:4px 0 0}
+.rbn{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 7px;border-radius:99px;margin-left:4px;color:var(--sub);background:var(--tile);vertical-align:2px}
+.ans{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:var(--tile);color:var(--tx);font-size:var(--fs4);line-height:1.55}
+.ans .sub{color:var(--sub);font-size:var(--fs6);margin:4px 0 0}
 .ans .say{margin:6px 0 2px;color:var(--tx)}
 .aw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.aw b{font-size:20px;font-weight:700}
+.aw b{font-size:var(--fs0);font-weight:700}
 .ans.good .aw b{color:var(--good)}.ans.bad .aw b{color:var(--bad)}
-.bdg{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
-.arow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:start;margin:6px 0 0;font-size:14px;line-height:1.55}
-.al{font-size:11.5px;font-weight:600;color:var(--sub);padding-top:2px}
+.bdg{font-size:var(--fs6);font-weight:600;padding:3px 9px;border-radius:99px;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.arow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:start;margin:6px 0 0;font-size:var(--fs4);line-height:1.55}
+.al{font-size:var(--fs6);font-weight:600;color:var(--sub);padding-top:2px}
 .al.goodt{color:var(--good)}.al.badt{color:var(--bad)}
 .kbx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px;margin:8px 0 0}
-.kb{padding:7px 9px;border-radius:10px;background:var(--tile2);color:var(--tx);font-size:13.5px;line-height:1.5;box-shadow:inset 3px 0 0 var(--line)}
+.kb{padding:7px 9px;border-radius:10px;background:var(--tile2);color:var(--tx);font-size:var(--fs5);line-height:1.5;box-shadow:inset 3px 0 0 var(--line)}
 .kb.g{box-shadow:inset 3px 0 0 var(--good)}.kb.b{box-shadow:inset 3px 0 0 var(--bad)}
-.kb span{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin:0 0 2px}
+.kb span{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin:0 0 2px}
 .kb p{margin:0}
-.stv{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 4px}.stl{font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:4px}.stc{display:flex;flex-direction:column;gap:3px;width:78px}.stc em{font-style:normal;font-size:11px;color:var(--tx3);margin-top:3px}.stc i{display:flex;justify-content:space-between;align-items:center;font-style:normal;font-size:16px;padding:3px 9px;border-radius:7px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stc i small{font-size:10px;color:var(--tx3)}.stc i.on{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stb{display:grid;grid-template-columns:repeat(3,38px);gap:4px}.stb i{display:grid;place-items:center;height:36px;font-style:normal;font-size:16px;border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stb i.sp{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:6px 0 4px}.stm i{display:flex;flex-direction:column;align-items:center;font-style:normal;padding:5px 2px;border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line);min-width:0}.stm i b{font-size:14px;font-weight:600}.stm i small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.stm i.nx{border-style:dashed}.stm i.kh{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.stv{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 4px}.stl{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:4px}.stc{display:flex;flex-direction:column;gap:3px;width:78px}.stc em{font-style:normal;font-size:var(--fs6);color:var(--tx3);margin-top:3px}.stc i{display:flex;justify-content:space-between;align-items:center;font-style:normal;font-size:calc(var(--k)*16px);padding:3px 9px;border-radius:7px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stc i small{font-size:calc(var(--k)*10px);color:var(--tx3)}.stc i.on{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stb{display:grid;grid-template-columns:repeat(3,38px);gap:4px}.stb i{display:grid;place-items:center;height:36px;font-style:normal;font-size:calc(var(--k)*16px);border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.stb i.sp{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);font-weight:700}.stm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:6px 0 4px}.stm i{display:flex;flex-direction:column;align-items:center;font-style:normal;padding:5px 2px;border-radius:8px;background:var(--tile);color:var(--tx);border:1px solid var(--line);min-width:0}.stm i b{font-size:calc(var(--k)*14px);font-weight:600}.stm i small{font-size:calc(var(--k)*10.5px);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.stm i.nx{border-style:dashed}.stm i.kh{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
 .bec{margin-top:10px}
-.bec .bh{font-size:12.5px;font-weight:600;color:var(--tx3);letter-spacing:.3px;margin:0 2px 2px}
+.bec .bh{font-size:var(--fs6);font-weight:600;color:var(--tx3);letter-spacing:.3px;margin:0 2px 2px}
 .s7c{margin-top:8px;padding:10px 12px 4px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);color:var(--tx)}
 .s7c.sup{opacity:.92}
-.s7h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:15px;line-height:1.5}
-.s7h em{font-style:normal;font-size:11.5px;color:var(--tx3)}
-.s7h span{color:var(--sub);font-size:13px;flex-basis:100%;line-height:1.55;margin-bottom:2px}
-.s7{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.s7h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:var(--fs4);line-height:1.5}
+.s7h em{font-style:normal;font-size:var(--fs6);color:var(--tx3)}
+.s7h span{color:var(--sub);font-size:var(--fs6);flex-basis:100%;line-height:1.55;margin-bottom:2px}
+.s7{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0;border-top:1px solid var(--line);font-size:var(--fs4);line-height:1.55}
 /* ---- v5.3.0 เฟส A: รู้จักเจ้าชะตา (knowCard) + ระบบ Ref ตำรารอง ---- */
-.reftag{display:inline-block;font-size:10.5px;font-weight:600;color:var(--tx3);background:color-mix(in srgb,var(--tile2) 70%,transparent);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px;letter-spacing:.2px;white-space:nowrap}
+.reftag{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--tx3);background:color-mix(in srgb,var(--tile2) 70%,transparent);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px;letter-spacing:.2px;white-space:nowrap}
 .reflist{padding:6px 0 2px}
-.refrow{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.5}
+.refrow{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:var(--fs5);line-height:1.5}
 .refrow:last-of-type{border-bottom:0}
 .refrow .reftag{flex:none;margin:2px 0 0;min-width:30px;text-align:center}
 .refinfo{flex:1;min-width:0}
-.refinfo b{font-size:13.5px;color:var(--tx)}
-.refsc{font-size:12px;color:var(--sub);margin-top:1px}
+.refinfo b{font-size:var(--fs5);color:var(--tx)}
+.refsc{font-size:var(--fs6);color:var(--sub);margin-top:1px}
 .kn-hero{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));margin:2px 0 10px}
 .kn-hero.g{background:color-mix(in srgb,var(--good) 11%,var(--tile));border-color:color-mix(in srgb,var(--good) 32%,var(--line))}
 .kn-hero.b{background:color-mix(in srgb,var(--bad) 11%,var(--tile));border-color:color-mix(in srgb,var(--bad) 32%,var(--line))}
 .kn-htxt{flex:1;min-width:0}
-.kn-hlb{font-size:11.5px;font-weight:600;color:var(--acc);letter-spacing:.3px;margin-bottom:3px}
+.kn-hlb{font-size:var(--fs6);font-weight:600;color:var(--acc);letter-spacing:.3px;margin-bottom:3px}
 .kn-hero.g .kn-hlb{color:var(--good)}.kn-hero.b .kn-hlb{color:var(--bad)}
-.kn-hsum{font-size:15px;font-weight:700;line-height:1.5;color:var(--tx)}
-.kn-hsub{font-size:12px;color:var(--tx3);margin-top:4px;line-height:1.45}
-.kn-gauge{flex:none;width:96px;text-align:center;padding:8px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
-.kn-gnum{font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tx)}
-.kn-gnum small{font-size:11.5px;font-weight:600;color:var(--tx3)}
-.kn-gw{font-size:11.5px;font-weight:600;margin-top:3px;color:var(--mid)}
+.kn-hsum{font-size:var(--fs4);font-weight:700;line-height:1.5;color:var(--tx)}
+.kn-hsub{font-size:var(--fs6);color:var(--tx3);margin-top:4px;line-height:1.45}
+.kn-gauge{flex:none;min-width:96px;text-align:center;padding:8px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.kn-gnum{font-size:var(--fs0);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tx)}
+.kn-gnum small{font-size:var(--fs6);font-weight:600;color:var(--tx3)}
+.kn-gw{font-size:var(--fs6);font-weight:600;margin-top:3px;color:var(--mid)}
 .kn-gw.g{color:var(--good)}.kn-gw.b{color:var(--bad)}
 .kn-gbar{height:5px;border-radius:99px;background:var(--tile2);overflow:hidden;margin-top:5px}
 .kn-gbar i{display:block;height:100%;border-radius:99px;background:var(--mid)}
 .kn-gbar.g i{background:var(--good)}.kn-gbar.b i{background:var(--bad)}
 .kn-dim3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .kn-d{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
-.kn-dl{font-size:11.5px;font-weight:600;color:var(--tx3);line-height:1.3;margin-bottom:3px}
-.kn-dv{font-size:14px;font-weight:700;line-height:1.3;color:var(--tx)}
+.kn-dl{font-size:var(--fs6);font-weight:600;color:var(--tx3);line-height:1.3;margin-bottom:3px}
+.kn-dv{font-size:var(--fs4);font-weight:700;line-height:1.3;color:var(--tx)}
 .kn-dv.g{color:var(--good)}.kn-dv.b{color:var(--bad)}.kn-dv.m{color:var(--mid)}
-.kn-ds{font-size:11px;color:var(--sub);line-height:1.35;margin-top:2px}
-.kn-sec{font-size:13px;font-weight:600;color:var(--tx3);margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.kn-ds{font-size:var(--fs6);color:var(--sub);line-height:1.35;margin-top:2px}
+.kn-sec{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .kn-tp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
 .kn-tpc{background:var(--tile);border-radius:12px;padding:9px 9px 7px;min-width:0;border:1px solid var(--line)}
-.kn-tph{font-size:12.5px;font-weight:600;margin:0 0 6px;line-height:1.3}
+.kn-tph{font-size:var(--fs6);font-weight:600;margin:0 0 6px;line-height:1.3}
 .kn-tph.g{color:var(--good)}.kn-tph.b{color:var(--bad)}
 a.kn-tpi{display:block;text-decoration:none;color:var(--tx);padding:7px 2px 8px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
 a.kn-tpi:last-child{border-bottom:0;padding-bottom:2px}
 a.kn-tpi:active{opacity:.7}
-.kn-tpr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;line-height:1.35}
+.kn-tpr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:var(--fs5);line-height:1.35}
 .kn-tpn{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kn-tps{flex:none;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.kn-tps{flex:none;font-size:var(--fs6);font-weight:600;font-variant-numeric:tabular-nums}
 .kn-tps.g{color:var(--good)}.kn-tps.b{color:var(--bad)}.kn-tps.m{color:var(--mid)}
 .kn-tpb{height:4px;border-radius:99px;background:var(--tile2);overflow:hidden;margin-top:4px}
 .kn-tpb i{display:block;height:100%;border-radius:99px;background:var(--mid)}
@@ -1516,86 +1522,86 @@ input.kn-r{display:none !important;width:0;height:0;margin:0;padding:0;border:0}
 .kn-stc.is-g{background:color-mix(in srgb,var(--good) 9%,var(--tile));border-left-color:var(--good)}
 .kn-stc.is-b{background:color-mix(in srgb,var(--bad) 9%,var(--tile));border-left-color:var(--bad)}
 .kn-sth{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
-.kn-sth .chip{margin:0;padding:2px 9px;font-size:13px}
-.kn-stlv{font-size:11.5px;font-weight:600;color:var(--tx3)}
+.kn-sth .chip{margin:0;padding:2px 9px;font-size:var(--fs6)}
+.kn-stlv{font-size:var(--fs6);font-weight:600;color:var(--tx3)}
 .kn-stc.is-g .kn-stlv{color:var(--good)}.kn-stc.is-b .kn-stlv{color:var(--bad)}
-.kn-stx{font-size:13.5px;color:var(--sub);line-height:1.5}
-.kn-empty{font-size:13px;color:var(--tx3);padding:8px 10px;border-radius:10px;background:var(--tile)}
+.kn-stx{font-size:var(--fs5);color:var(--sub);line-height:1.5}
+.kn-empty{font-size:var(--fs6);color:var(--tx3);padding:8px 10px;border-radius:10px;background:var(--tile)}
 .kn-subt{display:grid;gap:6px;margin:8px 0 6px}
 /* รอบ ๑๒๕: ภพและดาว เด่น/ต้องระวัง · เกณฑ์หมอดู · ธาตุเสีย — แบบเรียบ ใช้มาตรฐานกลาง (แถบสีซ้าย · ตารางข้อเท็จจริง · ขั้น) */
 body .kn-signals{grid-template-columns:1fr;gap:12px}
 body .kn-sig-col{background:transparent;border:0;border-left:4px solid var(--line);border-radius:0;padding:2px 0 2px 12px}
 body .kn-sig-col.g{border-left-color:var(--good)}body .kn-sig-col.b{border-left-color:var(--bad)}body .kn-sig-mid{border-left-color:var(--tx3)}
-body .kn-sig-col h3{font-size:17px;font-weight:700;margin:0 0 4px}body .kn-sig-col.g h3{color:var(--good)}body .kn-sig-col.b h3{color:var(--bad)}
-body .kn-sig-col h4{border-top:0;padding-top:0;margin:10px 0 2px;font-size:12px;font-weight:600;color:var(--tx3);letter-spacing:.04em}
+body .kn-sig-col h3{font-size:var(--fs3);font-weight:700;margin:0 0 4px}body .kn-sig-col.g h3{color:var(--good)}body .kn-sig-col.b h3{color:var(--bad)}
+body .kn-sig-col h4{border-top:0;padding-top:0;margin:10px 0 2px;font-size:var(--fs6);font-weight:600;color:var(--tx3);letter-spacing:.04em}
 body .kn-sig-col li,body .kn-sig-star{padding:7px 0;border-bottom:1px solid var(--line)}
-body .kn-sig-label{align-items:center;gap:6px}body .kn-sig-label b{font-size:16px}body .kn-sig-label small{color:var(--tx3);font-size:12.5px}
-body .kn-sig-col li .kn-sig-text{color:var(--sub);font-size:14px;margin-top:2px}
+body .kn-sig-label{align-items:center;gap:6px}body .kn-sig-label b{font-size:var(--fs4)}body .kn-sig-label small{color:var(--tx3);font-size:var(--fs6)}
+body .kn-sig-col li .kn-sig-text{color:var(--sub);font-size:var(--fs4);margin-top:2px}
 body .kn-sig-midlist{display:flex;flex-wrap:wrap;gap:6px 14px}body .kn-sig-midlist .kn-sig-star{border-bottom:0;padding:3px 0}
-.sx2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sx2 b{font-size:15.5px}
+.sx2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sx2 b{font-size:var(--fs4)}
 .stp .sn.ok{background:color-mix(in srgb,var(--good) 22%,var(--card));color:var(--tx);border-color:var(--good)}
-.elb{padding:9px 0 10px;border-bottom:1px solid var(--line)}.elb:last-of-type{border-bottom:0}.elh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.elh b{font-size:16px}
-.nlab{font-size:12px;font-weight:600;color:var(--tx3);letter-spacing:.04em;margin:12px 0 2px}
+.elb{padding:9px 0 10px;border-bottom:1px solid var(--line)}.elb:last-of-type{border-bottom:0}.elh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.elh b{font-size:var(--fs4)}
+.nlab{font-size:var(--fs6);font-weight:600;color:var(--tx3);letter-spacing:.04em;margin:12px 0 2px}
 /* รอบ ๑๒๗ แบบ ข: ภพและดาว — กล่องสรุป + แถวสั้น + ชิปดาว */
 .kn-sum2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
 .kn-st{padding:10px 11px;border-radius:10px;color:var(--tx);min-width:0}.kn-st.g{background:color-mix(in srgb,var(--good) 13%,var(--card))}.kn-st.b{background:color-mix(in srgb,var(--bad) 12%,var(--card))}
-.kn-st h4{margin:0 0 4px;font-size:14.5px;font-weight:700}.kn-st.g h4{color:var(--good)}.kn-st.b h4{color:var(--bad)}
-.kn-st .k{font-size:11.5px;font-weight:600;color:var(--tx3);margin-top:5px}.kn-st .x{font-size:15px;font-weight:700;line-height:1.45;color:var(--tx)}
+.kn-st h4{margin:0 0 4px;font-size:var(--fs4);font-weight:700}.kn-st.g h4{color:var(--good)}.kn-st.b h4{color:var(--bad)}
+.kn-st .k{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-top:5px}.kn-st .x{font-size:var(--fs4);font-weight:700;line-height:1.45;color:var(--tx)}
 .kn-rows .kn-hrow,.kn-rows a.nrow{display:block;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;text-decoration:none}
 .kn-rows #kn-stars-weak .kn-hrow:last-child{border-bottom:0}
-.kn-hrow>summary,.kn-hrow>.s7s,.kn-rows a.nrow>.s7s{display:flex;align-items:center;gap:8px;list-style:none;font-size:14px}
+.kn-hrow>summary,.kn-hrow>.s7s,.kn-rows a.nrow>.s7s{display:flex;align-items:center;gap:8px;list-style:none;font-size:var(--fs4)}
 .kn-hrow>summary::-webkit-details-marker{display:none}.kn-hrow>summary:before,.kn-hrow>.s7s:before,.kn-rows a.nrow>.s7s:before,.kn-chips .s7s:before{display:none!important}
-.kn-rows .s7s:after{content:"›";color:var(--tx3);font-size:16px;margin-left:2px}
+.kn-rows .s7s:after{content:"›";color:var(--tx3);font-size:var(--fs3);margin-left:2px}
 .kdot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--tx3)}.kdot.g{background:var(--good)}.kdot.b{background:var(--bad)}
-.kn-rows b{font-size:15.5px}.kt{flex:1;min-width:0;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kp{font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}.kp.g{color:var(--good)}.kp.b{color:var(--bad)}
+.kn-rows b{font-size:var(--fs4)}.kt{flex:1;min-width:0;color:var(--sub);font-size:var(--fs5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp{font-weight:700;font-size:var(--fs4);font-variant-numeric:tabular-nums}.kp.g{color:var(--good)}.kp.b{color:var(--bad)}
 .kn-chips,.kn-midw{display:flex;flex-wrap:wrap;gap:6px}.kn-midw{display:contents}
 .kn-chips .kn-sig-star,.kn-chips a.nrow{display:inline-flex;border:0;padding:4px 11px 4px 4px;border-radius:99px;background:var(--tile);color:var(--tx);text-decoration:none}
-.kn-chips summary,.kn-chips .s7s{display:inline-flex;align-items:center;gap:6px;list-style:none;font-size:13.5px}.kn-chips summary::-webkit-details-marker{display:none}
-.kn-chips b{font-size:14px}.kn-chips small{color:var(--tx3);font-size:11.5px}
-.kci{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--tx);background:color-mix(in srgb,var(--tx3) 22%,var(--card))}
+.kn-chips summary,.kn-chips .s7s{display:inline-flex;align-items:center;gap:6px;list-style:none;font-size:var(--fs5)}.kn-chips summary::-webkit-details-marker{display:none}
+.kn-chips b{font-size:var(--fs5)}.kn-chips small{color:var(--tx3);font-size:var(--fs6)}
+.kci{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--k)*12px);color:var(--tx);background:color-mix(in srgb,var(--tx3) 22%,var(--card))}
 .kn-sig-star.g .kci{background:color-mix(in srgb,var(--good) 28%,var(--card))}.kn-sig-star.b .kci{background:color-mix(in srgb,var(--bad) 26%,var(--card))}
-.kn-tpan{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--tx)}
-.kn-tpan .sub{display:block;font-size:12px;color:var(--tx3);margin-top:4px;margin-bottom:0}
-.kn-tpan h3,.kn-stlist h3{margin:0 0 3px;font-size:14px}
-body.big .kn-hsum{font-size:16.5px}body.big .kn-dv{font-size:15.5px}body.big .kn-tpr{font-size:14.5px}body.big .kn-stx,body.big .kn-tpan{font-size:15.5px}
-.s9-section{margin:10px 0}.s9-section h3{margin:0 0 5px;font-size:15px;color:var(--acc)}.s9-pair{padding:7px 0;border-bottom:1px solid var(--line)}.s9-why,.s9-other{margin:4px 0 0 8px;color:var(--sub);font-size:13px}.s9-other ul{padding-inline-start:20px;margin-top:3px}
-.kn-sig-mid{margin-top:8px}.kn-sig-mid h3{margin-bottom:5px}.kn-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}.kn-sig-col{min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:11px;padding:8px 10px}.kn-sig-col h3,.kn-sig-col h4{margin:3px 0 5px}.kn-sig-col h4{color:var(--tx);border-top:1px solid var(--line);padding-top:5px;font-size:13.5px}.kn-sig-col ul{list-style:none;padding:0;margin:0}.kn-sig-col li,.kn-sig-star{padding:4px 0;border-bottom:1px solid var(--line)}.kn-sig-col li:last-child,.kn-sig-star:last-child{border-bottom:0}.kn-sig-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px;color:var(--tx)}.kn-sig-label small,.kn-sig-text{color:var(--sub);font-size:13px;line-height:1.55}.kn-sig-star summary{color:var(--tx);cursor:pointer;font-size:14px}.kn-sig-star .chip{display:inline-block;margin-top:5px}.kn-sig-mid{margin-top:5px}.kn-sig-text.sub{margin:4px 0}body.big .kn-sig-text,body.big .s9-why,body.big .s9-other{font-size:15px}
+.kn-tpan{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs4);line-height:1.6;color:var(--tx)}
+.kn-tpan .sub{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:4px;margin-bottom:0}
+.kn-tpan h3,.kn-stlist h3{margin:0 0 3px;font-size:var(--fs4)}
+
+.s9-section{margin:10px 0}.s9-section h3{margin:0 0 5px;font-size:var(--fs4);color:var(--acc)}.s9-pair{padding:7px 0;border-bottom:1px solid var(--line)}.s9-why,.s9-other{margin:4px 0 0 8px;color:var(--sub);font-size:var(--fs5)}.s9-other ul{padding-inline-start:20px;margin-top:3px}
+.kn-sig-mid{margin-top:8px}.kn-sig-mid h3{margin-bottom:5px}.kn-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}.kn-sig-col{min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:11px;padding:8px 10px}.kn-sig-col h3,.kn-sig-col h4{margin:3px 0 5px}.kn-sig-col h4{color:var(--tx);border-top:1px solid var(--line);padding-top:5px;font-size:var(--fs5)}.kn-sig-col ul{list-style:none;padding:0;margin:0}.kn-sig-col li,.kn-sig-star{padding:4px 0;border-bottom:1px solid var(--line)}.kn-sig-col li:last-child,.kn-sig-star:last-child{border-bottom:0}.kn-sig-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px;color:var(--tx)}.kn-sig-label small,.kn-sig-text{color:var(--sub);font-size:var(--fs6);line-height:1.55}.kn-sig-star summary{color:var(--tx);cursor:pointer;font-size:var(--fs4)}.kn-sig-star .chip{display:inline-block;margin-top:5px}.kn-sig-mid{margin-top:5px}.kn-sig-text.sub{margin:4px 0}
 /* ---- v5.3.0 เฟส B: แท็บดวงจร s3 (ไทม์ไลน์ ๓ จังหวะ · ปฏิทินจร ๑๒ เดือน · ป้ายตรงตำรารอง) ---- */
 .tr-tl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 11px}
 a.tr-tlc,.tr-tlc{display:block;text-decoration:none;color:var(--tx);background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--mid);border-radius:12px;padding:8px 8px 7px;min-width:0}
 .tr-tlc.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}
 .tr-tlc.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}
 a.tr-tlc:active{background:var(--tile2)}
-.tr-tlk{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px;font-weight:600;color:var(--tx3)}
-.tr-tlk em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-tlsc{font-size:16px;font-weight:700;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--mid)}
+.tr-tlk{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:var(--fs6);font-weight:600;color:var(--tx3)}
+.tr-tlk em{font-style:normal;font-size:var(--fs6);font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-tlsc{font-size:var(--fs3);font-weight:700;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--mid)}
 .tr-tlc.g .tr-tlsc{color:var(--good)}.tr-tlc.b .tr-tlsc{color:var(--bad)}
-.tr-tlw{font-size:11px;font-weight:600;color:var(--sub);margin-left:3px}
-.tr-tlh{font-size:11.5px;color:var(--sub);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-s9b{display:inline-block;font-size:10.5px;font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--card));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));border-radius:99px;padding:1px 6px;margin-top:4px;line-height:1.35;white-space:nowrap}
+.tr-tlw{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-left:3px}
+.tr-tlh{font-size:var(--fs6);color:var(--sub);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-s9b{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--card));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));border-radius:99px;padding:1px 6px;margin-top:4px;line-height:1.35;white-space:nowrap}
 .tr-hmw{margin:10px 0 8px}
 .tr-hmgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:5px 0 7px}
 .tr-hmc{display:block;border-radius:10px;background:var(--tile);color:var(--tx);border:1px solid var(--line);text-align:center;padding:6px 2px 5px;cursor:pointer;user-select:none;min-width:0}
 .tr-hmc.tg{background:color-mix(in srgb,var(--good) 20%,var(--card));border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
 .tr-hmc.tb{background:color-mix(in srgb,var(--bad) 20%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
 .tr-hmc.cur{box-shadow:inset 0 0 0 1.5px var(--acc)}
-.tr-hmc .th{display:block;font-size:11px;color:var(--tx3);line-height:1.2}
-.tr-hmc b{display:block;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
-.tr-hmc .tv{display:block;font-size:10.5px;line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-hmc .th{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.2}
+.tr-hmc b{display:block;font-size:var(--fs3);line-height:1.25;font-variant-numeric:tabular-nums}
+.tr-hmc .tv{display:block;font-size:var(--fs6);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-hmc.tg .tv{color:var(--good)}.tr-hmc.tb .tv{color:var(--bad)}
 #trhm-1:checked~.tr-hmgrid label[for="trhm-1"],#trhm-2:checked~.tr-hmgrid label[for="trhm-2"],#trhm-3:checked~.tr-hmgrid label[for="trhm-3"],#trhm-4:checked~.tr-hmgrid label[for="trhm-4"],#trhm-5:checked~.tr-hmgrid label[for="trhm-5"],#trhm-6:checked~.tr-hmgrid label[for="trhm-6"],#trhm-7:checked~.tr-hmgrid label[for="trhm-7"],#trhm-8:checked~.tr-hmgrid label[for="trhm-8"],#trhm-9:checked~.tr-hmgrid label[for="trhm-9"],#trhm-10:checked~.tr-hmgrid label[for="trhm-10"],#trhm-11:checked~.tr-hmgrid label[for="trhm-11"],#trhm-12:checked~.tr-hmgrid label[for="trhm-12"]{box-shadow:0 0 0 2px var(--acc);border-color:var(--acc);transform:translateY(-1px)}
-.tr-hmd{display:none;padding:10px 0 0;border-radius:0;background:none;border:0;font-size:13.5px;line-height:1.55}
+.tr-hmd{display:none;padding:10px 0 0;border-radius:0;background:none;border:0;font-size:var(--fs5);line-height:1.55}
 #trhm-1:checked~.tr-hmdets .tr-m1,#trhm-2:checked~.tr-hmdets .tr-m2,#trhm-3:checked~.tr-hmdets .tr-m3,#trhm-4:checked~.tr-hmdets .tr-m4,#trhm-5:checked~.tr-hmdets .tr-m5,#trhm-6:checked~.tr-hmdets .tr-m6,#trhm-7:checked~.tr-hmdets .tr-m7,#trhm-8:checked~.tr-hmdets .tr-m8,#trhm-9:checked~.tr-hmdets .tr-m9,#trhm-10:checked~.tr-hmdets .tr-m10,#trhm-11:checked~.tr-hmdets .tr-m11,#trhm-12:checked~.tr-hmdets .tr-m12{display:block}
 .tr-hmdh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.tr-hmdh b{font-size:14.5px}
-body.big .tr-tlsc{font-size:17.5px}body.big .tr-tlh{font-size:13px}body.big .tr-hmd{font-size:15px}body.big .tr-hmc b{font-size:17.5px}
+.tr-hmdh b{font-size:var(--fs4)}
+
 /* ---- v5.3.0 เฟส C: แท็บรายเรื่อง s2 (แถบกรองหมวดเรื่อง + การ์ดรวมมุมมองตำรารอง) ---- */
 .tp-fbar{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 6px}
-.tp-fb{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+.tp-fb{flex:0 0 auto;font-size:var(--fs6);font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
 #tpc-all:checked~.tp-fbar label[for="tpc-all"],#tpc-love:checked~.tp-fbar label[for="tpc-love"],#tpc-work:checked~.tp-fbar label[for="tpc-work"],#tpc-money:checked~.tp-fbar label[for="tpc-money"],#tpc-family:checked~.tp-fbar label[for="tpc-family"],#tpc-health:checked~.tp-fbar label[for="tpc-health"],#tpc-other:checked~.tp-fbar label[for="tpc-other"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #tpc-love:checked~.tp-list .tp-it:not(.tp-c-love){display:none}#tpc-work:checked~.tp-list .tp-it:not(.tp-c-work){display:none}#tpc-money:checked~.tp-list .tp-it:not(.tp-c-money){display:none}#tpc-family:checked~.tp-list .tp-it:not(.tp-c-family){display:none}#tpc-health:checked~.tp-list .tp-it:not(.tp-c-health){display:none}#tpc-other:checked~.tp-list .tp-it:not(.tp-c-other){display:none}
-body.big .tp-fb{font-size:14px}
+
 /* ---- v5.3.0 เฟส D: แท็บ s4 (ทักษา ๘ ภูมิเด่นชัด · ยามเกิด+Ref) และ s5 (ปกิณกะจัดกลุ่มสะอาดตา) ---- */
 .tk-keybar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 10px}
 .tk-k{background:var(--tile);border:1px solid var(--line);border-left:3.5px solid var(--line);border-radius:11px;padding:7px 9px;min-width:0}
@@ -1603,54 +1609,54 @@ body.big .tp-fb{font-size:14px}
 .tk-k.m{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--tile))}
 .tk-k.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--tile))}
 .tk-k.n{border-left-color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
-.tk-kl{font-size:11px;font-weight:600;color:var(--tx3);line-height:1.25}
+.tk-kl{font-size:var(--fs6);font-weight:600;color:var(--tx3);line-height:1.25}
 .tk-k.g .tk-kl{color:var(--good)}.tk-k.b .tk-kl{color:var(--bad)}.tk-k.m .tk-kl,.tk-k.n .tk-kl{color:var(--acc)}
-.tk-kv{font-size:13.5px;font-weight:700;color:var(--tx);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-kv{font-size:var(--fs5);font-weight:700;color:var(--tx);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkc.tkd{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 .s5-nav{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
-.s5-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}
-.s5-pill em{font-style:normal;font-size:11px;font-weight:600;color:var(--acc)}
-body.big .tk-kv{font-size:15px}body.big .s5-pill{font-size:13.5px}
-.s7>span{font-size:11.5px;font-weight:600;color:var(--tx3)}
+.s5-pill{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs6);font-weight:600;padding:4px 9px;border-radius:99px;background:var(--tile);color:var(--tx);border:1px solid var(--line)}
+.s5-pill em{font-style:normal;font-size:var(--fs6);font-weight:600;color:var(--acc)}
+
+.s7>span{font-size:var(--fs6);font-weight:600;color:var(--tx3)}
 .s7 p{margin:0}
-.s7 .sub{color:var(--sub);font-size:12px}
-.tg{display:inline-block;font-style:normal;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:6px;margin-right:3px;color:var(--tx);background:var(--tile2);vertical-align:1px}
+.s7 .sub{color:var(--sub);font-size:var(--fs6)}
+.tg{display:inline-block;font-style:normal;font-size:var(--fs6);font-weight:600;padding:0 6px;border-radius:6px;margin-right:3px;color:var(--tx);background:var(--tile2);vertical-align:1px}
 .tg.good{background:color-mix(in srgb,var(--good) 26%,transparent)}
 .tg.bad{background:color-mix(in srgb,var(--bad) 28%,transparent)}
 .tg.mid{background:color-mix(in srgb,var(--mid) 22%,transparent)}
 .tg.sc{color:var(--sub)}.tg.r{background:rgba(120,170,255,.22)}
-.s7 .hx{display:inline-block;padding:0 6px;margin:1px 0;border-radius:6px;background:var(--tile2);color:var(--tx);font-size:12px}
-.s7 .hx em{font-style:normal;color:var(--sub);font-size:10px;margin-left:3px}
+.s7 .hx{display:inline-block;padding:0 6px;margin:1px 0;border-radius:6px;background:var(--tile2);color:var(--tx);font-size:var(--fs6)}
+.s7 .hx em{font-style:normal;color:var(--sub);font-size:var(--fs6);margin-left:3px}
 .s7 .hx.good{background:color-mix(in srgb,var(--good) 22%,transparent)}
 .s7 .hx.bad{background:color-mix(in srgb,var(--bad) 24%,transparent)}
 .s7 .hx.mid{background:color-mix(in srgb,var(--mid) 20%,transparent)}
 .s7c .kv.ruk{padding:7px 0;border-top:1px solid var(--line);margin:0}
-.akd{margin-top:10px;font-size:13.5px}
+.akd{margin-top:10px;font-size:var(--fs5)}
 .akd>summary{color:var(--acc);cursor:pointer;font-weight:700}
-body.big .ans,body.big .s7,body.big .arow{font-size:15.5px}body.big .s7h{font-size:16.5px}body.big .s7h span{font-size:14.5px}body.big .s7>span,body.big .al{font-size:12.5px}body.big .hcap{font-size:14px}
+
 /* รอบ 87 ข้อตัดสิน 112–114 */
 .dev{display:flex;align-items:center;gap:14px;padding:16px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--acc2),transparent 70%),var(--card);color:var(--tx)}
-.dev .dvm{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--onacc);font-size:24px;font-weight:700}
-.dev .dvt{min-width:0}.dev .dvl{font-size:12px;letter-spacing:.06em;color:var(--sub)}.dev .dvn{font-size:20px;font-weight:700;line-height:1.35;color:var(--tx)}.dev .dvs{font-size:12.5px;color:var(--tx3);margin-top:2px}
-.mte{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--acc2);color:var(--tx)}.mte .mth{font-size:15px;line-height:1.5}.mte .pill{margin-left:4px}
-.mtr{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.mtr:first-of-type{border-top:0}.mtr .mti{flex:none;width:22px;text-align:center}.mtr .g{color:var(--good)}.mtr .b{color:var(--bad)}
-.mtn{font-size:13.5px}.mtg{font-size:13px;font-weight:600;color:var(--sub);margin:10px 0 4px}.mtl{position:relative;padding-left:18px}.mtl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.mtw{position:relative;padding:4px 0 10px}.mtw:before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mid)}.mtw.g:before{background:var(--good)}.mtw.b:before{background:var(--bad)}.mtw .mtt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14.5px}.mtw .mt0{color:var(--sub);font-size:12.5px;line-height:1.5}.mtw .mtic{letter-spacing:1px}.mtw .mtv{color:var(--tx2);font-size:13px;line-height:1.55}.mtw .pill{margin-left:0}
-.stq{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.stq a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--tx);background:var(--card);font-size:13.5px}
+.dev .dvm{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--onacc);font-size:calc(var(--k)*24px);font-weight:700}
+.dev .dvt{min-width:0}.dev .dvl{font-size:var(--fs6);letter-spacing:.06em;color:var(--sub)}.dev .dvn{font-size:var(--fs1);font-weight:700;line-height:1.35;color:var(--tx)}.dev .dvs{font-size:var(--fs6);color:var(--tx3);margin-top:2px}
+.mte{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:var(--acc2);color:var(--tx)}.mte .mth{font-size:var(--fs4);line-height:1.5}.mte .pill{margin-left:4px}
+.mtr{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:var(--fs4);line-height:1.5}.mtr:first-of-type{border-top:0}.mtr .mti{flex:none;width:22px;text-align:center}.mtr .g{color:var(--good)}.mtr .b{color:var(--bad)}
+.mtn{font-size:var(--fs5)}.mtg{font-size:var(--fs6);font-weight:600;color:var(--sub);margin:10px 0 4px}.mtl{position:relative;padding-left:18px}.mtl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.mtw{position:relative;padding:4px 0 10px}.mtw:before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mid)}.mtw.g:before{background:var(--good)}.mtw.b:before{background:var(--bad)}.mtw .mtt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--fs4)}.mtw .mt0{color:var(--sub);font-size:var(--fs6);line-height:1.5}.mtw .mtic{letter-spacing:1px}.mtw .mtv{color:var(--tx2);font-size:var(--fs6);line-height:1.55}.mtw .pill{margin-left:0}
+.stq{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.stq a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs5)}
 .stq a.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.stq a.x{color:var(--sub)}
-.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}.stl a{display:block;padding:7px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx);background:var(--card);font-size:12.5px;line-height:1.45}
-.stl a.now{border:2px solid var(--acc)}.stl a.no{color:var(--tx3);background:transparent}.stl a b{display:block;font-size:13px}.stl .pill{margin-left:0;font-size:12px;padding:1px 7px}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}.stl a{display:block;padding:7px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs6);line-height:1.45}
+.stl a.now{border:2px solid var(--acc)}.stl a.no{color:var(--tx3);background:transparent}.stl a b{display:block;font-size:var(--fs6)}.stl .pill{margin-left:0;font-size:var(--fs6);padding:1px 7px}
 /* ===== v5.2.12 มาตรฐานตัวอักษรและระยะห่างทั้งแอป ===== */
 /* ตัวอ่านหลัก 15px/1.65 · ตัวรอง 13px/1.6 · ช่วงระหว่างบล็อก 8px · ช่วงก่อนหัวพับ 12px · ขอบบน-ล่างการ์ด 16px */
-body .kv,body .hl,body .say,body .say.tqe,body .say.tqc,body .s9-sat-tx,body .kn-sig-text,body .sec-reading{font-size:15px;line-height:1.65}
-body .sub,body .foot,body .lg,body .pe,body .hint2,body .tph2,body .variant-cap,body .reading-position{font-size:13px;line-height:1.6}
+body .kv,body .hl,body .say,body .say.tqe,body .say.tqc,body .s9-sat-tx,body .kn-sig-text,body .sec-reading{font-size:var(--fs4);line-height:1.7}
+body .sub,body .foot,body .lg,body .pe,body .hint2,body .tph2,body .variant-cap,body .reading-position{font-size:var(--fs6);line-height:1.6}
 body .kv+.kv,body .kv+.say,body .say+.kv,body .say+.say,body .kv+.hl,body .hl+.kv,body .s9-pair+.s9-pair,body .sec-reading+.sec-reading,body .s9-sat+.sec-reading{margin-top:8px}
 body .say{margin-top:8px;margin-bottom:0}
 body .s9-pair{padding:8px 0}
 body details{margin-top:12px}
 body .card{padding-top:16px;padding-bottom:16px}
 body .card h2{margin:0 0 12px}
-body.big .kv,body.big .hl,body.big .say,body.big .say.tqe,body.big .say.tqc,body.big .s9-sat-tx,body.big .kn-sig-text,body.big .sec-reading{font-size:16.5px}
-body.big .sub,body.big .foot,body.big .lg,body.big .pe,body.big .hint2,body.big .tph2,body.big .variant-cap,body.big .reading-position{font-size:14.5px}
+
+
 `;
 const FONT_MODES = [["small", "เล็ก"], ["normal", "ปกติ"], ["large", "ใหญ่"]];
 const fontMode = st => FONT_MODES.some(([k]) => k === st.font) ? st.font : st.big ? "large" : "normal";
@@ -1658,7 +1664,7 @@ const fontOn = () => { try { return fontMode(stateGet()); } catch (e) { return "
 const bigOn = () => fontOn() === "large";
 const fontPick = m => { if (FONT_MODES.some(([k]) => k === m)) writeJSON(F_STATE, { ...stateGet(), font: m, big: m === "large" }); };
 const fontSelect = () => `<span class="font-select" role="group" aria-label="ขนาดตัวอักษร">${FONT_MODES.map(([m, lab]) => `<a href="satta7://fs?m=${m}" class="font-${m}" title="${lab}" aria-label="ขนาดตัวอักษร${lab}"${m === fontOn() ? ' aria-current="true"' : ""}>ก</a>`).join("")}</span>`;
-const fontCSS = css => fontOn() === "small" ? css.replace(/(font-size\s*:\s*)(\d+(?:\.\d+)?)px/g, (_, p, n) => p + Math.round(+n * 9) / 10 + "px") : css;
+const fontCSS = css => css;   // 5.2.6 ระบบ ๗ ชั้น: โหมดเล็กใช้ body.fs-s (--k .9) ไม่ต้องย่อขนาดด้วย regex แล้ว
 
 const themeOn = () => { try { const t = stateGet().theme; return t === "dark" || t === "light" ? t : ""; } catch (e) { return ""; } };   // รอบ 82: "" = ตามระบบ
 const themeCls = () => ({ dark: "dk", light: "lt" })[themeOn()] || "";   // v1.1.0 โหมดตัวอักษรใหญ่
@@ -1682,12 +1688,12 @@ function tbFlat(html) {
 const BAR_PIN = true;
 const BAR_PIN_CSS = `.bar.bot{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;z-index:5;border-width:1px 0 0;border-radius:16px 16px 0 0;padding:4px max(8px, calc((100% - 600px) / 2)) max(4px, calc(env(safe-area-inset-bottom) - 20px));box-shadow:0 -4px 16px rgba(0,0,0,.28)}body.pin .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}`;
 // รอบ 92 ข้อ 124: ปุ่ม ↑ กลับด้านบน แสดงเมื่อเลื่อนเกิน ๑ หน้าจอ (สคริปต์สลับคลาสปุ่มอย่างเดียว ไม่แตะเนื้อหา) · แตะ = satta7://top
-const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2 + 12px));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:23px;font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(env(safe-area-inset-bottom) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}`;
+const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2 + 12px));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:var(--fs2);font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(env(safe-area-inset-bottom) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}`;
 const TOTOP_HTML = `<a class="totop" id="s7top" href="satta7://top" title="กลับด้านบน" aria-label="กลับด้านบน">↑</a>`;
 const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(!b)return;var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();})();`;
 const page = (title, body, script, bar) => thaiHTML(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, shrink-to-fit=no, viewport-fit=cover">
-<title>${esc(title)}</title><style>${fontCSS(CSS)}${BAR_PIN && bar ? BAR_PIN_CSS : ""}${TOTOP_CSS}</style></head><body class="${[bigOn() ? "big" : "", themeCls(), BAR_PIN && bar ? "pin" : ""].filter(Boolean).join(" ")}"><div class="wrap">${tbFlat(body)}${bar ? bar.replace('<div class="bar">', '<div class="bar bot">') : ""}</div>${TOTOP_HTML}<script>${script || "/*หน้านี้ไม่มีสคริปต์*/"}${TOTOP_JS}</script></body></html>`);
+<title>${esc(title)}</title><style>${fontCSS(CSS)}${BAR_PIN && bar ? BAR_PIN_CSS : ""}${TOTOP_CSS}</style></head><body class="${[bigOn() ? "big" : fontOn() === "small" ? "fs-s" : "", themeCls(), BAR_PIN && bar ? "pin" : ""].filter(Boolean).join(" ")}"><div class="wrap">${tbFlat(body)}${bar ? bar.replace('<div class="bar">', '<div class="bar bot">') : ""}</div>${TOTOP_HTML}<script>${script || "/*หน้านี้ไม่มีสคริปต์*/"}${TOTOP_JS}</script></body></html>`);
 // แปลงเลขอาหรับเป็นเลขไทยในชิ้นส่วน HTML (ใช้กับข้อความที่ฝังในสคริปต์ ซึ่ง thaiHTML ไม่แตะ)
 const thaiFrag = h => String(h).replace(/>([^<]+)</g, (m, t) => ">" + thaiNum(t) + "<");
 // แถบปุ่มติดขอบล่าง (ทุกหน้าหลัก) — ไม่ต้องเลื่อนไปท้ายหน้าเพื่อกดปุ่ม
@@ -2112,7 +2118,7 @@ function trPane(t) {
     row("เกี่ยวข้อง", inn.length ? lk(inn) : ""),
     row("คู่ดาวฐาน", esc((pb => pb ? `คู่ดาว ${P[t.n].n} ${TH(t.n)} กับฐาน ${TH(t.sum)}: ${pb.type}${pb.nick ? ` (${pb.nick})` : ""}${pb.flip ? " เพราะดาวตกเรือนเสีย จึงกลับเป็นคู่นี้" : ""}${pb.mix ? ` · ${pb.mix}` : ""}` : "")(pairBase(t.n, t.sum, g, t.chon.bad)))),
     row("ดาว", `${star(t.n)}${t.same ? " · จับคู่กับตัวเอง" : `<br>เลขคู่ ${star(t.pair)}`} <span class="us">(ฐาน ${TH(ki + 1)} → ${TH(ki + 5)})</span>`)].join("");
-  const mech = `<div class="mech" style="font-size:13px;line-height:1.6;margin:6px 0 2px;color:var(--sub)"><b class="mk">⚙︎ กลไก</b> ตกภพ${esc(t.house)} เลข ${TH(t.n)} (${esc(P[t.n].n)}) <span class="mj">+</span> ฐานรองรับ ${TH(t.sum)} ${esc(gTH)} <span class="mj">+</span> ${t.chon.bad ? `ชนเสีย ${TH(t.chon.heavy.length)} ภพ` : "ไม่ชนเสีย"} <span class="mj">→</span> <b>${mkW(t.word)} ${TH(gd)}</b></div>`;
+  const mech = `<div class="mech" style="font-size:var(--fs5);line-height:1.6;margin:6px 0 2px;color:var(--sub)"><b class="mk">⚙︎ กลไก</b> ตกภพ${esc(t.house)} เลข ${TH(t.n)} (${esc(P[t.n].n)}) <span class="mj">+</span> ฐานรองรับ ${TH(t.sum)} ${esc(gTH)} <span class="mj">+</span> ${t.chon.bad ? `ชนเสีย ${TH(t.chon.heavy.length)} ภพ` : "ไม่ชนเสีย"} <span class="mj">→</span> <b>${mkW(t.word)} ${TH(gd)}</b></div>`;
   const same = t.L1.filter(x => !(x.k === t.row && x.c === t.col)), x89 = [...t.L1, ...t.L2].filter(x => is89(x.k));
   const slots = [
     { lab: "เรื่อง", t: "n", txt: `${t.house} – ${meanOf(t.house, t.row) || "-"}`, pre: same.length ? "เลขเดียวกันที่" : "", chips: same },
@@ -2200,7 +2206,7 @@ function extrasCard(ch) {
 ${line("ฤกษ์วันเกิด", rerkTxt(e), e.stars ? "g" : e.bad.length ? "b" : "")}
 ${line("สถานะวัน", e.stat + (e.note.length ? ` (${e.note.join(" · ")})` : ""), DSTAT_CLS[e.stat])}
 ${line("ทิศพระกาฬจร", e.kala, "")}
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ทิศพระกาฬจรของวันเกิด = ทิศที่ตำราห้ามเดินทางหรือเริ่มการมงคลในวันนั้น ใช้ดูวันต่อวัน ไม่ใช่ลักษณะประจำดวง</div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ทิศพระกาฬจรของวันเกิด = ทิศที่ตำราห้ามเดินทางหรือเริ่มการมงคลในวันนั้น ใช้ดูวันต่อวัน ไม่ใช่ลักษณะประจำดวง</div>
 
 <details><summary>ที่มาและข้อควรระวัง</summary><div class="foot">
 ตารางฤกษ์ สถานะวัน และทิศพระกาฬจร เป็นฟังก์ชันของ (วันในสัปดาห์ × ดิถี) เท่านั้น ไม่ขึ้นกับเดือนหรือปี — สกัดจากปฏิทินจันทรคติไทยที่ผู้ใช้ส่ง ๔๔,๑๙๕ วัน ขัดกันเอง ๐ ครั้ง<br>
@@ -2247,7 +2253,7 @@ ${extra ? `<div class="kn-sig-text"><b>เสริม · ไม่คิดค�
 <div class="kn-sig-label"><span><b>${esc(x.h)}</b>${x.also?.length ? ` <small>+ ${esc(x.also.join(" · "))}</small>` : ""}</span>${hPill(x)}</div><div class="kn-sig-text">${esc(shortMean(x.h, x.key) || x.mean)}${warn ? ` — ${esc(rd.warnWhy(x))}` : ""}</div></details>`;
   const nm = L => L.length ? L.map(esc).join(" · ") : "–";
   const tile = (cls, lab, hs, ss) => `<div class="kn-st ${cls}"><h4>${lab}</h4><div class="k">ภพ</div><div class="x">${nm(hs.map(x => x.h))}</div><div class="k">ดาว</div><div class="x">${nm(ss.map(x => P[x.n].n))}</div></div>`;
-  return `<section id="kn-signals"><div class="kn-sec"><span>ภพและดาว · เด่น / ต้องระวัง</span><span class="sub" style="margin:0;font-size:11.5px">แตะแถวเพื่ออ่าน</span></div>
+  return `<section id="kn-signals"><div class="kn-sec"><span>ภพและดาว · เด่น / ต้องระวัง</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะแถวเพื่ออ่าน</span></div>
 <div class="kn-sum2">${tile("g", "▲ เด่น", rd.top, hi)}${tile("b", "▼ ต้องระวัง", rd.warn, lo)}</div>
 <div class="nlab">รายละเอียด</div>
 <div class="kn-rows" id="kn-stars-strong">${rd.top.map(x => hrow(x, "g", false)).join("") || `<div class="kn-sig-text sub">ไม่มีภพเด่นที่เข้าเกณฑ์</div>`}</div>
@@ -2267,7 +2273,7 @@ function relLines(rel) {
 function pakRelH(lab, rel) {
   const G = [];
   rel.forEach(r => { const g = G.find(x => x.t === r.t); if (g) { if (!g.h.includes(r.h)) g.h.push(r.h); } else G.push({ t: r.t, h: [r.h] }); });
-  return `<div class="kv sub" style="font-size:12px;margin-top:6px">ภพสัมพันธ์ของ${esc(lab)} (เลขเดียวกันที่ไปตกภพอื่น)</div>` + G.map(g => `<div class="hl"><b>${esc(lab)}เป็น${esc(g.h.join(" · "))}</b> ทายว่า ${esc(g.t)}</div>`).join("");
+  return `<div class="kv sub" style="font-size:var(--fs6);margin-top:6px">ภพสัมพันธ์ของ${esc(lab)} (เลขเดียวกันที่ไปตกภพอื่น)</div>` + G.map(g => `<div class="hl"><b>${esc(lab)}เป็น${esc(g.h.join(" · "))}</b> ทายว่า ${esc(g.t)}</div>`).join("");
 }
 // สีไล่ตามระดับ "ฝั่งดี" ๐–๑๐๐: เขียว (≥๗๐) → เหลือง (~๔๐) → แดง (≤๑๐) ใช้ร่วมกันทุกการ์ด
 const lvColor = gd => gd >= 70 ? "var(--good)" : gd >= 40 ? `color-mix(in srgb,var(--good) ${Math.round((gd - 40) / 30 * 100)}%,var(--acc))` : gd >= 10 ? `color-mix(in srgb,var(--acc) ${Math.round((gd - 10) / 30 * 100)}%,var(--bad))` : "var(--bad)";
@@ -2355,7 +2361,7 @@ const bpName = (g, v) => (g.h.split(" หรือ ").find(x => x.indexOf(`(${TH
 function basePowerH(ch) {
   // รอบ ๑๓๒: ระบุเฉพาะฐานของเจ้าชะตา · เกณฑ์ทั้งชุดย้ายไปส่วนอ้างอิง · เพิ่มตำแหน่งกลาง ท้าย ตามกฎ M1-B-022 (ภาค ๑ น.๔๕–๔๘)
   const b = basePowerOf(ch), front = ch.rows.sum[0], g = BASEPW.find(e => e.s.includes(front));
-  const head = `<div class="kv sub" style="font-size:12.5px;margin-bottom:6px">ฐานบวก ${b.at.map(a => `${esc(a.lab)} ${TH(a.v)} ${esc(sumName(a.v))}`).join(" · ")}</div>`;
+  const head = `<div class="kv sub" style="font-size:var(--fs6);margin-bottom:6px">ฐานบวก ${b.at.map(a => `${esc(a.lab)} ${TH(a.v)} ${esc(sumName(a.v))}`).join(" · ")}</div>`;
   const kind = v => BASEPW_BAD.includes(v) ? "บาปพระเคราะห์" : [9, 11, 13, 14, 16, 18].includes(v) ? "กำลังพิเศษ" : "ศุภพระเคราะห์";
   const badL = a => BASEPW_BAD.includes(a.v) ? `<div class="hl">▸ ${esc(BASEPW_BADPOS[a.c].split(" · ")[1])}</div>` : "";
   const lead = b.lead
@@ -2376,9 +2382,9 @@ function selfCard(ch, rd) {
     : nGood === 2 ? "สมปเคราะห์ ๒ บาปเคราะห์ ๑ (ดี ๒ เสีย ๑) · ทายโน้มไปทางดี"
     : nBad === 2 ? "บาปเคราะห์ ๒ สมปเคราะห์ ๑ (ดี–เสียปะปนกัน) · ทายปานกลางค่อนไปทางต้องระวัง"
     : "บาปเคราะห์ครบทั้ง ๓ ฐาน · ควรระวังอารมณ์ คำพูด และความไม่นิ่งเป็นพิเศษ";
-  const pakSumBox = `<div class="kv sub" style="font-size:12.5px;margin-bottom:6px">⚖️ <b>น้ำหนักรวม ปาก–ใจ–ที่นั่ง:</b> ${esc(pakBal)} · ${esc(pakLead)}</div>`;
+  const pakSumBox = `<div class="kv sub" style="font-size:var(--fs6);margin-bottom:6px">⚖️ <b>น้ำหนักรวม ปาก–ใจ–ที่นั่ง:</b> ${esc(pakBal)} · ${esc(pakLead)}</div>`;
   const pkLine = p => {
-    const grpTag = isBap(p.n) ? `<span class="b" style="font-size:11.5px">บาปเคราะห์</span>` : `<span class="g" style="font-size:11.5px">สมปเคราะห์</span>`;
+    const grpTag = isBap(p.n) ? `<span class="b" style="font-size:var(--fs6)">บาปเคราะห์</span>` : `<span class="g" style="font-size:var(--fs6)">สมปเคราะห์</span>`;
     const s8 = s8Pak(p.keyT, p.n);
     const s8Fold = s8 ? `<details class="s9" style="margin-top:4px"><summary>เทียบถ้อยคำเดิม ตำรารองเล่ม ๘</summary>${s8}</details>` : "";
     return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${vPill(verdictOf(p.n, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day", p.sc))}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
@@ -3125,14 +3131,14 @@ function lvAdvice(lv, L) {
   const a = [];
   if (n.length) a.push(`${c.length ? "<span>เรื่องทั่วไป: </span>" : ""}<span>${esc(g(ADV_N[lv]))}</span>`);
   if (c.length) a.push(`<span>เรื่องจากเรือนเสีย (${c.map(x => esc(x.tp.k)).join(" · ")}): </span><span>${esc(ADV_C[lv])}</span>`);
-  return `<div class="kv lvadv" style="font-size:12.5px"><b>ควรทำ ✎</b> ${a.join("<br>")}</div>`;
+  return `<div class="kv lvadv" style="font-size:var(--fs6)"><b>ควรทำ ✎</b> ${a.join("<br>")}</div>`;
 }
 function topicsCard(ch, tt) {
   const chip = (s, warn) => `<span class="chip ${warn ? "b" : "g"}"${HLREG ? ` data-hl="tp${NTOPICS.indexOf(s.tp)}"` : ""}>${s.tp.ic} ${esc(s.tp.k)} ${mkS(VW5[s.lv])}${TH(s.score)}</span>`;
   return `<div class="card"><h2>๒๘ เรื่องตามพื้นดวง <span>เรือนของเรื่อง ภาค ๑ หน้า ๑๑๓–๑๑๕</span></h2>
 <div class="kv"><b>เด่น</b> ${tt.good.length ? tt.good.map(s => chip(s, false)).join(" ") : "ไม่มีเรื่องที่ถึงระดับดี"}</div>
 <div class="kv"><b>ระวัง</b> ${tt.bad.length ? tt.bad.map(s => chip(s, true)).join(" ") : "ไม่มีเรื่องที่ต้องระวังเป็นพิเศษ"}</div>
-<div class="kv" style="color:var(--tx3);font-size:11.5px"><span>ช่อง ✎ = แอปเรียบเรียงจากผลรวม ไม่ใช่คำตำราคำต่อคำ</span><span> · ใช้กับทุกเรื่องด้านล่าง</span></div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)"><span>ช่อง ✎ = แอปเรียบเรียงจากผลรวม ไม่ใช่คำตำราคำต่อคำ</span><span> · ใช้กับทุกเรื่องด้านล่าง</span></div>
 <div class="kv"><b>กฎเฉพาะ</b> เข้าเงื่อนไข ${TH(tt.hits.length)} จาก ${TH(NAT_RULE.length)} กฎ · อยู่ในรายละเอียดของเรื่องที่เกี่ยวข้อง (ป้าย <span class="rbn">กฎ</span>)</div>
 <div class="tp-wrap">
 <input type="radio" name="tpcat" id="tpc-all" class="kn-r" checked>${TP_CATS.map(c => `<input type="radio" name="tpcat" id="tpc-${c.id}" class="kn-r">`).join("")}
@@ -3216,7 +3222,7 @@ function numHTML(ch, n) {
 <div class="card"><h2>เลขนี้ตั้งอยู่ ${TH(L.length)} ที่</h2>${L.map(block).join("")}
 <div class="kv">ฐานรองรับ: ${sup ? `${TH(sup.sum)} ${esc(sumName(sup.sum))} (${esc(GRP_TH[["bad", "mid", "good"].indexOf(sc.grp)])})` : "ไม่พบเลขนี้ในแถวปี จึงไม่มีฐานรองรับ"}</div>
 <div class="kv">${esc(chonTxt(sc.cn))}</div>
-${NAT_BB_WIDE(sc.cn) ? `<div class="kv" style="color:var(--tx3);font-size:11.5px">ข้อสังเกต: เลขนี้ไปตั้งในภพเสียหลายภพพร้อมกัน (${esc(sc.cn.heavy.join(" "))}) ตำราภาค ๑ มีคำอ่านว่าความเสียลดทอนกันเอง "ชั่ว + ชั่ว กลับกลายเป็นดี" — เป็นข้อสังเกตประกอบ ไม่ได้คิดคะแนน และไม่ใช่เกณฑ์ชั่วบวกชั่วของพื้นดวงซึ่งต้องเป็นมรณะกับหินะหรืออริ</div>` : ""}
+${NAT_BB_WIDE(sc.cn) ? `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ข้อสังเกต: เลขนี้ไปตั้งในภพเสียหลายภพพร้อมกัน (${esc(sc.cn.heavy.join(" "))}) ตำราภาค ๑ มีคำอ่านว่าความเสียลดทอนกันเอง "ชั่ว + ชั่ว กลับกลายเป็นดี" — เป็นข้อสังเกตประกอบ ไม่ได้คิดคะแนน และไม่ใช่เกณฑ์ชั่วบวกชั่วของพื้นดวงซึ่งต้องเป็นมรณะกับหินะหรืออริ</div>` : ""}
 <details><summary>คะแนนของเลขนี้คิดมาอย่างไร</summary><div class="foot">${sc.parts.map(p => `${p.d ? sgn(p.d) + " · " : ""}${esc(p.why)}`).join("<br>")}</div></details></div>
 ${chingH}
 ${rel.length ? `<div class="card"><h2>เรือนที่เลขนี้โยงถึงกัน</h2><div class="hl">${rel.map(esc).join("<br>")}</div>
@@ -3382,7 +3388,7 @@ ${R.yp ? `ปี${esc(NAKSAT[R.y - 1])} ลงเลขที่<b>เรือ�
         : `ปี${esc(NAKSAT[R.y - 1])} ไม่มีปีคู่ — ตำราจับคู่ไว้ ๕ คู่ (ชวด–มะแม ฉลู–วอก ขาล–ระกา เถาะ–จอ มะโรง–กุน) ปีมะเส็งและมะเมียจึงลงเลขเรือนมรณะไม่ซ้ำปีใด`}<br>
 ตรวจกับผังที่แอปสร้างแล้ว ครบทั้ง ๕ คู่เดือนและ ๕ คู่ปี
 </div></details>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ตำรับโบราณแบ่งคนเป็นแบบกว้าง ๆ (วัน ๗ · เดือน ๑๒ · ปี ๑๒) ตำราให้ใช้ประกอบกับฐานกำลังพระเคราะห์และเรือนชะตา ไม่ใช้ตัดสินแทนผัง ส่วนนี้จึงไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ตำรับโบราณแบ่งคนเป็นแบบกว้าง ๆ (วัน ๗ · เดือน ๑๒ · ปี ๑๒) ตำราให้ใช้ประกอบกับฐานกำลังพระเคราะห์และเรือนชะตา ไม่ใช้ตัดสินแทนผัง ส่วนนี้จึงไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
 }
 function yamCard(ch) {
   const Y = yamRead(ch);
@@ -3393,7 +3399,7 @@ function yamCard(ch) {
 <div class="kv">• <b>คำทำนาย</b> ${esc(Y.text)}</div>
 <details><summary>ทั้ง ๘ ยามของวัน${esc(DAYS[ch.dayIdx])} ยาม${esc(Y.halfTxt)}</summary><div class="foot">${list}</div></details>
 
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ยามใช้วันโหรเช่นเดียวกับผัง เกิด ๐๐:๐๐–๐๖:๐๐ จึงนับเป็นยามกลางคืนของวันก่อนหน้า · ตำรานับยามกลางวัน ๐๖.๐๑–๑๘.๐๐ และยามกลางคืน ๑๘.๐๑–๐๖.๐๐</div></div>`;
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ยามใช้วันโหรเช่นเดียวกับผัง เกิด ๐๐:๐๐–๐๖:๐๐ จึงนับเป็นยามกลางคืนของวันก่อนหน้า · ตำรานับยามกลางวัน ๐๖.๐๑–๑๘.๐๐ และยามกลางคืน ๑๘.๐๑–๐๖.๐๐</div></div>`;
 }
 function dithiCard(ch) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
@@ -3642,12 +3648,12 @@ function trWhy(t) {
 }
 const trSameCell = (a, b) => !!(a && b && a.row === b.row && a.col === b.col);
 // v3.9.18 บรรทัดสั้นแทนคำอ่านชุดเดิม เมื่อจรสองชนิดตกช่องเดียวกัน
-const trEcho = (t, d, lab) => `<div class="kv">• <b>${esc(t.kind)}</b> ตกช่องเดียวกับ${esc(lab)} (ภพ${esc(t.house)} · เลข ${TH(t.n)} · ฐานรองรับ ${TH(t.sum)}) ${trPill(t)}<br><span style="color:var(--tx3);font-size:11.5px">คำอ่านเหมือน${esc(lab)}ด้านบน</span></div>`;
+const trEcho = (t, d, lab) => `<div class="kv">• <b>${esc(t.kind)}</b> ตกช่องเดียวกับ${esc(lab)} (ภพ${esc(t.house)} · เลข ${TH(t.n)} · ฐานรองรับ ${TH(t.sum)}) ${trPill(t)}<br><span style="color:var(--tx3);font-size:var(--fs6)">คำอ่านเหมือน${esc(lab)}ด้านบน</span></div>`;
 function trLine(t) {
   const pairTxt = t.same ? `เลข ${TH(t.n)} จับคู่กับตัวเอง` : `เลข ${TH(t.n)} จับคู่กับเลข ${TH(t.pair)}`;
   return `<div class="kv">• <b>${esc(t.kind)}</b> ตกภพ${esc(t.house)} · ${pairTxt} · ฐานรองรับ ${TH(t.sum)} ${trPill(t)}<br>
 <span style="color:var(--tx2)">${esc(t.sumTxt || "")}</span><br>
-<span style="color:var(--tx3);font-size:11.5px">${esc(t.chon.bad ? `ชนเสีย ${t.chon.heavy.join(" ")}` : "ไม่ชนเสีย")}${t.chon.light.length ? ` · เสียน้อย ${esc(t.chon.light.join(" "))}` : ""}${t.chon.mid ? " · มีมัชฌิมา" : ""}${trWhy(t)}</span></div>`;
+<span style="color:var(--tx3);font-size:var(--fs6)">${esc(t.chon.bad ? `ชนเสีย ${t.chon.heavy.join(" ")}` : "ไม่ชนเสีย")}${t.chon.light.length ? ` · เสียน้อย ${esc(t.chon.light.join(" "))}` : ""}${t.chon.mid ? " · มีมัชฌิมา" : ""}${trWhy(t)}</span></div>`;
 }
 function trStories(t) {
   const row = (lab, L) => `<b>เลข ${TH(lab)}</b> → ${L.map(x => `${esc(x.h)}${is89(x.k) ? `(${B89TH[x.k]})` : ""} <span style="color:var(--tx3)">${esc(shortMean(x.h, x.k))}</span>`).join(" · ")}`;
@@ -3678,12 +3684,12 @@ function trCard(ch, nowIn, Tin) {
   const tl3H = `<div class="tr-tl3">${tlCard("year", "ปีจร", `อายุ ${TH(age)}`, Y, s9t.bySlot.year)}${tlCard("month", "เดือนจร", M ? `เดือน ${TH(M.lmon)}` : "นอกช่วง", M, s9t.bySlot.month)}${tlCard("day", "วันจร", `วัน${DAYS[astroNow.getDay()]}`, D, s9t.bySlot.day)}</div>`;
   const curMon = Ln && Ln.month >= 1 && Ln.month <= 12 ? Ln.month : 1;
   const sec = (mode,t) => t ? secInline(secTrPlace(ch,t,mode).misc.join(""), "อ่านตามช่วงจรนี้ · ไม่ผูกกับเรื่องใดโดยเฉพาะ") : "";
-  const hmH = `<div class="tr-hmw"><div class="kn-sec" style="margin-top:8px"><span>ปฏิทินจร ๑๒ เดือน</span><span class="sub" style="margin:0;font-size:11.5px">แตะช่องเดือนเพื่อดูรายละเอียด</span></div>
+  const hmH = `<div class="tr-hmw"><div class="kn-sec" style="margin-top:8px"><span>ปฏิทินจร ๑๒ เดือน</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะช่องเดือนเพื่อดูรายละเอียด</span></div>
 ${months.map(m => `<input type="radio" name="trhm" id="trhm-${m.lmon}" class="kn-r"${m.lmon === curMon ? " checked" : ""}>`).join("")}
 <div class="tr-hmgrid">${months.map(m => `<label for="trhm-${m.lmon}" class="tr-hmc ${TR_TL[m.lv]}${Ln && Ln.month === m.lmon ? " cur" : ""}"><span class="th">เดือน ${TH(m.lmon)}${Ln && Ln.month === m.lmon ? " ●" : ""}</span><b>${TH(m.sum)}</b><span class="tv">${mkW(m.word)} ${TH(m.score)}</span></label>`).join("")}</div>
 <div class="tr-hmdets">${months.map(m => `<div class="tr-hmd tr-m${m.lmon}"><div class="tr-hmdh"><b>เดือนจันทรคติที่ ${TH(m.lmon)}${Ln && Ln.month === m.lmon ? " · เดือนนี้" : ""}</b><span class="pill ${SC_CLS[TRV5(m.score)]}">${mkW(m.word)} ${TH(m.score)}</span></div><div class="hl" style="margin-top:0">ภพ${esc(m.house)} เลข ${TH(m.n)} ${esc(P[m.n].n)} · ${m.same ? "คู่กับตัวเอง" : `คู่ ${TH(m.pair)} ${esc(P[m.pair].n)}`} · ฐานรองรับ ${TH(m.sum)}</div>${trSay(m)}</div>`).join("")}</div></div>`;
   return `<div class="card"><h2>ดวงจร <span>ตำรา ภาค ๒ หน้า ๑๙๘–๒๒๖</span></h2>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">${esc(dateTH(now))}${Ln ? ` · ${esc(lunarLabel(Ln))}` : ""} · วันจรเปลี่ยนเวลา ๐๖:๐๐ ตามตำรา</div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">${esc(dateTH(now))}${Ln ? ` · ${esc(lunarLabel(Ln))}` : ""} · วันจรเปลี่ยนเวลา ๐๖:๐๐ ตามตำรา</div>
 ${tl3H}
 ${TM("year", hlWrap("trY", hlTr(Y), trLine(Y) + trSay(Y) + scoringHTML(Y.secondary)) + sec("year",Y))}
 ${TM("month", M ? hlWrap("trM", hlTr(M), trLine(M) + trSay(M) + scoringHTML(M.secondary)) + sec("month",M) : `<div class="kv">• <b>เดือนจร</b> วันนี้อยู่นอกช่วงปฏิทินในตัว — ข้ามส่วนนี้</div>`)}
@@ -4048,16 +4054,16 @@ function tqCard(ch, nowIn) {
   const sumT = `<div class="kv sumk"><b>ปีนี้ในประโยคเดียว</b> ตกภพ${esc(Y.house)} ${esc(Y.word)}${top2.length ? ` · ${lead}${top2.map(x => ` ${x.ic} ${esc(x.k)}`).join(" และ")}` : ""} <span class="sub">✎ สรุปจากรายการด้านล่าง ไม่คิดคะแนน</span></div>`;
   const noTx = (lab, why) => `<div class="kv"><b>จรเจาะเรื่องระดับ${lab}</b> ตำราไม่ได้ให้<br><span class="sub">เหตุผล: ${why} · กดปุ่มปีจรหรือเดือนจรเพื่อดูเรื่องที่ตำราให้เจาะ</span></div>`;
   return `<div class="card"><h2>จรเจาะเรื่อง <span>ตำรา ภาค ๒ หน้า ๒๒๘–๒๘๘</span></h2>
-${TM("year", `<div class="kv" style="color:var(--tx3);font-size:11.5px">ปีจรอายุย่าง ${TH(age)}</div>
+${TM("year", `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ปีจรอายุย่าง ${TH(age)}</div>
 ${sumT}
 <div class="kv"${hlA("trY", hlTr(Y))}>ปีจรตกภพ<b>${esc(Y.house)}</b> · เลข ${TH(Y.n)}${Y.same ? " จับคู่กับตัวเอง" : ` จับคู่กับเลข ${TH(Y.pair)}`} · ฐานรองรับ ${TH(Y.sum)} ${trPill(Y)}<br>
-<span style="color:var(--tx3);font-size:11.5px">${esc(Y.chon.bad ? `ชนเสีย ${Y.chon.heavy.join(" ")}` : "ไม่ชนเสีย")} · เรื่องที่ตำราให้ดูคือภพที่เลขทั้งคู่ไปตรง ${TH([...Y.L1, ...Y.L2].length)} ที่</span></div>
+<span style="color:var(--tx3);font-size:var(--fs6)">${esc(Y.chon.bad ? `ชนเสีย ${Y.chon.heavy.join(" ")}` : "ไม่ชนเสีย")} · เรื่องที่ตำราให้ดูคือภพที่เลขทั้งคู่ไปตรง ${TH([...Y.L1, ...Y.L2].length)} ที่</span></div>
 ${TQ_ELEM[`${Math.min(Y.n, Y.pair)}/${Math.max(Y.n, Y.pair)}`] && !Y.chon.bad ? `<div class="kv g">${esc(TQ_ELEM[`${Math.min(Y.n, Y.pair)}/${Math.max(Y.n, Y.pair)}`])}</div>` : ""}
 ${bp && bp.poor ? `<div class="kv b"><b>เสียพื้นปี</b> — ลากเลข ${TH(Y.n)} ลงมาตามแนวดิ่งทุกตัว ตกฐาน ${bp.sums.map(TH).join(" ")} เสียหมด ตำราว่าปีนั้นไม่ต้องถามเรื่องอื่น เสียทุกอย่าง โดยเฉพาะสุขภาพจิต (หน้า ๒๗๑)</div>` : ""}
 ${tqBlock(ch, Y, 8, "tqY")}
 <details class="grp"${hlA("trY2", hlTr(Y2, "ปีหน้า"))}><summary>🔭 ปีหน้า (อายุย่าง ${TH(age + 1)}) ตกภพ${esc(Y2.house)} ฐาน ${TH(Y2.sum)} ${trPill(Y2)}</summary>${tqBlock(ch, Y2, 5, "tqY2")}</details>`)}
 ${TM("month", M ? `<div class="kv"${hlA("trM", hlTr(M))}>เดือนจรเดือน ${TH(M.lmon)} ตกภพ<b>${esc(M.house)}</b> · เลข ${TH(M.n)}${M.same ? " จับคู่กับตัวเอง" : ` จับคู่กับเลข ${TH(M.pair)}`} · ฐานรองรับ ${TH(M.sum)} ${trPill(M)}<br>
-<span style="color:var(--tx3);font-size:11.5px">${esc(M.chon.bad ? `ชนเสีย ${M.chon.heavy.join(" ")}` : "ไม่ชนเสีย")}</span></div>
+<span style="color:var(--tx3);font-size:var(--fs6)">${esc(M.chon.bad ? `ชนเสีย ${M.chon.heavy.join(" ")}` : "ไม่ชนเสีย")}</span></div>
 <div class="kv">ปีจรเป็นเครื่องตัดสินหลัก: ${esc(TR_MIX[`${Y.lv}/${M.lv}`] || "")} <span class="sub">(หน้า ๒๐๘–๒๐๙ ๒๑๕)</span></div>
 ${tqBlock(ch, M, 8, "tqM")}` : `<div class="kv">วันนี้อยู่นอกช่วงปฏิทินในตัว — ยังไม่ทราบเดือนจร</div>`)}
 ${TM("day", noTx("วัน", "เกณฑ์เจาะเรื่องในเล่มเขียนไว้กับปีจร บางเรื่องใช้เดือนจรประกอบ (หน้า ๒๒๘–๒๘๘) · ตำราให้ปีจรเป็นเครื่องตัดสินหลัก (หน้า ๒๑๕) และใช้วันจรเป็นส่วนประกอบเฉพาะเมื่อต้องเจาะจงถึงวัน (หน้า ๒๐๘–๒๐๙)"))}
@@ -4127,8 +4133,8 @@ function bbLevelCard(ch, rd) {
   return `<div class="card"><h2>ระดับพื้นดวง สูง กลาง ต่ำ</h2>
 <div class="kv">• ระดับของพื้นดวงนี้ = <b class="${BB_LVCLS[L.lv]}">ระดับ${esc(L.lv)}</b> <span class="pill">วัดจาก ๑,๐๐๘ ผัง: สูง ๓% · กลาง ๔๔% · ต่ำ ๕๓%</span></div>
 <div class="kv"><span class="hl">${esc(BB_LVTXT[L.lv])}</span></div>
-${rd && rd.self ? `<div class="kv" style="font-size:12.5px;color:var(--sub)">ⓘ ระดับนี้วัดต้นทุนชีวิต (เลขเกิดทั้งสามไปตกภพเสียหรือไม่ และฐานบวกที่รองรับ) · คนละเรื่องกับคะแนนตัวเจ้าชะตา ${TH(rd.self.total)}/${TH(200)} ${esc(rd.self.word)} ในการ์ดภาพรวมซึ่งวัดกำลังของอัตตะกับตนุ ผลสองอย่างจึงต่างกันได้ ให้อ่านคู่กัน: ตัวตนเป็นอย่างไร กับต้องออกแรงแค่ไหน</div>` : ""}
-${L.why.map(w => `<div class="kv" style="font-size:12.5px">• ${esc(w)}</div>`).join("")}
+${rd && rd.self ? `<div class="kv" style="font-size:var(--fs6);color:var(--sub)">ⓘ ระดับนี้วัดต้นทุนชีวิต (เลขเกิดทั้งสามไปตกภพเสียหรือไม่ และฐานบวกที่รองรับ) · คนละเรื่องกับคะแนนตัวเจ้าชะตา ${TH(rd.self.total)}/${TH(200)} ${esc(rd.self.word)} ในการ์ดภาพรวมซึ่งวัดกำลังของอัตตะกับตนุ ผลสองอย่างจึงต่างกันได้ ให้อ่านคู่กัน: ตัวตนเป็นอย่างไร กับต้องออกแรงแค่ไหน</div>` : ""}
+${L.why.map(w => `<div class="kv" style="font-size:var(--fs6)">• ${esc(w)}</div>`).join("")}
 <details><summary>เลขเกิดทั้งสามตัวไปตั้งที่ภพใด</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>เลขเกิด</th><th>ไปตั้งที่ภพ (ไม่นับที่นั่งของตัวเอง)</th><th>ฐานบวกที่รองรับ</th></tr>${L.rows.map(row).join("")}</table></div>
 <br>✗ = ภพเสียในวิธีนี้ ได้แก่ หินะ อริ มรณะ พยายะ (นับเฉพาะ ๒๑ ภพใน ๓ แถว ไม่รวมฐาน ๘–๙ และไม่นับทาสาเป็นภพเสีย)
@@ -4337,7 +4343,7 @@ function specRulesCard(ch) {
 ${ssHtml}
 ${mHtml}
 <details><summary>ดูสรุปครบทั้ง ๑๕ หมวด</summary>${det}</details>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ใช้ประกอบการอ่านตามเกณฑ์สถิติของตำรา ไม่นำไปรวมคะแนนหลัก</div></div>`;
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ใช้ประกอบการอ่านตามเกณฑ์สถิติของตำรา ไม่นำไปรวมคะแนนหลัก</div></div>`;
 }
 
 // ---- วิชาเสริม ๓ ตัว (หน้า ๔๒๐–๔๓๓) ----
@@ -4642,7 +4648,7 @@ function twCard(ch) {
 ${tw ? `<details><summary>ภพสำคัญของผังฝาแฝดนี้ (คลอด${tw === 1 ? "ก่อน" : "หลัง"})</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ภพ</th><th>เลข</th><th>ฐานรองรับ</th><th>ชนเสีย</th></tr>${twRows}</table></div>
 </div></details>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ดวงวันเกิดจริง ตำราเรียกว่า <b>ดวงส่วนกลาง</b> อีกคนเอาไปใช้ร่วมได้บางเรื่องเหมือนแผนที่ชีวิตที่คล้ายกัน แต่ไม่มากนัก (หน้า ๒๕๖)</div>` : ""}
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ดวงวันเกิดจริง ตำราเรียกว่า <b>ดวงส่วนกลาง</b> อีกคนเอาไปใช้ร่วมได้บางเรื่องเหมือนแผนที่ชีวิตที่คล้ายกัน แต่ไม่มากนัก (หน้า ๒๕๖)</div>` : ""}
 <div class="kv" style="margin-top:7px">• <b>นามกำเนิด</b> (ลูกคนที่เท่าไรของพ่อแม่) ตำราใช้แยกคนที่เกิดวัน เดือน ปีเดียวกันแต่ต่างพ่อแม่ ให้ดูว่าเลขลำดับนั้นอยู่ที่ไหนในดวง แล้วเขียนดวงใหม่โดยใช้เลขนั้นเป็นวันเกิด (หน้า ๒๖๒)${ord ? ` — ดวงนี้เป็นลูกคนที่ ${TH(ord)} ใช้เลข ${TH(mod7(ord))} วัน${esc(DAYS[mod7(ord) - 1])}${nD.length ? ` ผังจึงต่างจากผังวันเกิดจริง — เลขในภพเปลี่ยนที่ ${nD.filter(x => x.dn).map(x => esc(x.h)).join(" ") || "ไม่มี"}` : " ซึ่งตรงกับวันเกิดจริงพอดี ผังจึงไม่เปลี่ยน"}` : " — ดวงนี้ยังไม่ได้กรอกว่าเป็นลูกคนที่เท่าไร"}</div>
 ${ord ? `<details><summary>นามกำเนิดลูกคนที่ ${TH(ord)} ในผังนี้</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ลูกคนที่</th><th>ดาว</th><th>อยู่ภพ</th><th>ฐานรองรับ</th><th>ชนเสีย</th></tr>${namRows}</table></div>
@@ -4698,9 +4704,9 @@ function tsLine(r) {
   if (!r) return "";
   return `<div class="kv">• <b>${esc(r.kind)}</b> ${r.pair ? "เลขคู่ " : ""}ดาว${esc(P[r.n].n)} กระทบฐานบวก ${TH(r.sum)} <span class="pill ${TS_CLS[r.tone]}">${esc(r.key.replace("/", "/"))} ${esc(TS_TONE_TH[r.tone])}</span><br>
 <span style="color:var(--tx2)">${esc(r.txt)}</span><br>
-<span style="color:var(--tx3);font-size:11.5px">${esc(r.mod.why)} → ${esc(r.emph)}</span>${r.x ? `<br><span class="b" style="font-size:11.5px">ข้อยกเว้นในตำรา: ${esc(r.x)} — แอปแสดงเป็นคำเตือนให้ดูแลใจตัวเอง ไม่ใช่คำชี้ชะตา ถ้ารู้สึกสิ้นหวังควรคุยกับคนใกล้ชิดหรือสายด่วนสุขภาพจิต ๑๓๒๓</span>` : ""}</div>`;
+<span style="color:var(--tx3);font-size:var(--fs6)">${esc(r.mod.why)} → ${esc(r.emph)}</span>${r.x ? `<br><span class="b" style="font-size:var(--fs6)">ข้อยกเว้นในตำรา: ${esc(r.x)} — แอปแสดงเป็นคำเตือนให้ดูแลใจตัวเอง ไม่ใช่คำชี้ชะตา ถ้ารู้สึกสิ้นหวังควรคุยกับคนใกล้ชิดหรือสายด่วนสุขภาพจิต ๑๓๒๓</span>` : ""}</div>`;
 }
-const tsEcho = (r, lab) => `<div class="kv">• <b>${esc(r.kind)}</b> ดาว${esc(P[r.n].n)} กระทบฐานบวก ${TH(r.sum)} <span class="pill ${TS_CLS[r.tone]}">${esc(r.key)} ${esc(TS_TONE_TH[r.tone])}</span><br><span style="color:var(--tx3);font-size:11.5px">ตกช่องเดียวกับ${esc(lab)} · คำอ่านเหมือน${esc(lab)}ด้านบน</span></div>`;
+const tsEcho = (r, lab) => `<div class="kv">• <b>${esc(r.kind)}</b> ดาว${esc(P[r.n].n)} กระทบฐานบวก ${TH(r.sum)} <span class="pill ${TS_CLS[r.tone]}">${esc(r.key)} ${esc(TS_TONE_TH[r.tone])}</span><br><span style="color:var(--tx3);font-size:var(--fs6)">ตกช่องเดียวกับ${esc(lab)} · คำอ่านเหมือน${esc(lab)}ด้านบน</span></div>`;
 function starBaseCard(ch, mode) {
   if (!ch || !ch.rows) return "";
   const isS2 = mode === "s2";
@@ -4890,13 +4896,13 @@ function mtCard(ch, nowIn) {
   return `<div class="card"><h2>มหาทักษา ดาวเสวยอายุ <span>ตำรา ภาค ๒ หน้า ๓๐๑–๓๐๙</span></h2>
 <div class="mte"${hlA("mtM", hlPl(ch, c.m, c.sub, "มหาทักษา · ดาวเสวย " + P[c.m].n + " แทรก " + P[c.sub].n))}><div class="mth">ช่วงนี้ ✎ <b>${esc(P[c.m].n)}เสวย ${esc(P[c.sub].n)}แทรก</b> ${mtPill(K(c))}</div>
 <div class="kv sub" style="margin:2px 0 6px">${esc(dOf(c.from))} ถึง ${esc(dOf(c.to))} · เหลืออีก ${mtSpan(A.left)}</div>${topRows(K(c))}
-<div class="kv sub" style="font-size:12px;margin-top:6px">${prTxt}</div><div class="refonly">ป้ายและการแยกเรื่องแอปจัดจากถ้อยคำทำนายของตำรา</div></div>
+<div class="kv sub" style="font-size:var(--fs6);margin-top:6px">${prTxt}</div><div class="refonly">ป้ายและการแยกเรื่องแอปจัดจากถ้อยคำทำนายของตำรา</div></div>
 <div class="kv">• <b>ช่วงดีถัดไป</b> ${nG ? nx(nG) : "ไม่พบใน ๖๔ ช่วงข้างหน้า"}<br>• <b>ช่วงระวังถัดไป</b> ${nB ? nx(nB) : "ไม่พบใน ๖๔ ช่วงข้างหน้า"}</div>
 <div class="kv"${hlA("mtN", hlPl(ch, A.nx.m, A.nx.sub, "มหาทักษา ช่วงถัดไป · เสวย " + P[A.nx.m].n + " แทรก " + P[A.nx.sub].n))}><b>๘ ช่วงถัดไป</b></div>
 <div class="mtn">${strip}</div>
 <div class="kv"${hlA("mtS", hlPl(ch, c.sub, null, "มหาทักษา · ดาวแทรก " + P[c.sub].n))}>• <b>ดาวเสวยอายุ</b> ${esc(P[c.m].n)} (กำลัง ${TH(MT_PWR[c.m])} ปี) ช่วงอายุ ${mtAgeTxt(c.mFrom)} ถึง ${mtAgeTxt(c.mTo)}<br>
 <span style="color:var(--tx2)">${esc(P[c.m].tay)}</span></div>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">อายุที่ใช้คืออายุจริง ${TH(Math.floor(A.ageY))} ปีเศษ (ไม่ใช่อายุย่าง) นับจากวันเกิดตามที่ตำราวางตารางไว้${A.cyc ? ` · ครบ ๑๐๘ ปีแล้ว ${TH(A.cyc)} รอบ จึงวนนับใหม่` : ""}</div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">อายุที่ใช้คืออายุจริง ${TH(Math.floor(A.ageY))} ปีเศษ (ไม่ใช่อายุย่าง) นับจากวันเกิดตามที่ตำราวางตารางไว้${A.cyc ? ` · ครบ ๑๐๘ ปีแล้ว ${TH(A.cyc)} รอบ จึงวนนับใหม่` : ""}</div>
 <details><summary>ดาวแทรกทั้ง ๘ ช่วงในรอบ${esc(P[c.m].n)}</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ดาวแทรก</th><th>ยาว</th><th>เริ่มเมื่ออายุ</th><th>ตำราว่า</th></tr>${A.subs.map(row).join("")}</table></div>
 </div></details>
@@ -4940,11 +4946,11 @@ function taksaGridCard(ch, nowIn) {
     const isDej = role === "เดช";
     return `<div class="tkc ${g > 0 ? "tkg" : g < 0 ? "tkb" : ""}${isDej ? " tkd" : ""}${now1 ? " tkn" : ""}">${TK_ICON[role] ? `<span class="tkx">${TK_ICON[role]}</span>` : ""}<b>${TH(st)}</b><small>${esc(P[st].n)}</small><i>${esc(role)}</i>${now1 ? `<span class="transit-mark tr-Y" title="ปีจร (ทักษาจรปีนี้)" aria-label="ปีจร (ทักษาจรปีนี้)">ป</span>` : ""}${st === todayStar ? `<span class="transit-mark tr-D" title="ดาวประจำวันจร" aria-label="ดาวประจำวันจร">ว</span>` : st === daily.sri ? `<span class="transit-mark tr-sri" title="ศรีจรประจำวัน" aria-label="ศรีจรประจำวัน">ศ</span>` : st === daily.kali ? `<span class="transit-mark tr-kali" title="กาลกิณีจรประจำวัน" aria-label="กาลกิณีจรประจำวัน">ก</span>` : ""}</div>`;
   };
-  const night = lord === 8 ? `<div class="kv" style="color:var(--tx3);font-size:11.5px">เกิดวันพุธกลางคืน ตำราให้ราหู (๘) เป็นบริวาร</div>` : "";
+  const night = lord === 8 ? `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">เกิดวันพุธกลางคืน ตำราให้ราหู (๘) เป็นบริวาร</div>` : "";
   return `<div class="card"><h2>ตารางทักษา ๘ ภูมิ <span>คนเกิดวัน${esc(DAYS[ch.dayIdx])} · ตำรา ภาค ๒ หน้า ๓๑๐–๓๑๑</span></h2>
 ${keyBar}
 <div class="tkgrid">${TK_GRID.map(cell).join("")}</div>${night}
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ว วันจร · <span class="tr-sri">ศ ศรีจร</span> · <span class="tr-kali">ก กาลกิณีจร</span> (นับจาก ๐๖:๐๐ · พุธกลางคืนใช้ราหู) · <span class="transit-mark tr-Y">ป</span> ปีจร = ทักษาจรปีนี้${cur ? ` (อายุย่าง ${TH(cur.age)} ภูมิ${esc(cur.role)})` : ""} · รายละเอียดและคำทำนายอยู่ในการ์ดภูมิทักษาด้านล่าง</div></div>`;
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ว วันจร · <span class="tr-sri">ศ ศรีจร</span> · <span class="tr-kali">ก กาลกิณีจร</span> (นับจาก ๐๖:๐๐ · พุธกลางคืนใช้ราหู) · <span class="transit-mark tr-Y">ป</span> ปีจร = ทักษาจรปีนี้${cur ? ` (อายุย่าง ${TH(cur.age)} ภูมิ${esc(cur.role)})` : ""} · รายละเอียดและคำทำนายอยู่ในการ์ดภูมิทักษาด้านล่าง</div></div>`;
 }
 // ---- ภูมิทักษา: พื้นดวงและจร ----
 function tkTransit(ch, age) {   // หน้า ๓๒๐: อายุย่างหาร ๘ เศษนับจากภูมิวันเกิด (เศษ ๐ = ภูมิที่ ๘ กาลกิณี)
@@ -4971,7 +4977,7 @@ function tkCard(ch, nowIn) {
 <div class="kv"${hlA("tkL", hlPl(ch, lord, null, "ภูมิทักษา · ดาวประจำวันเกิด " + P[lord].n))}>• <b>ดาวประจำวันเกิด</b> ${esc(P[lord].n)} (${TH(lord)}) เป็นบริวาร${lord === 8 ? " — เกิดวันพุธกลางคืน ตำราให้ใช้ราหูเป็นเจ้าเรือนทักษา" : ""} · <b>ศรี</b> = เลข ${TH(stars[3])} · <b>กาลกิณี</b> = เลข ${TH(stars[7])}</div>
 <div class="kv"${hlA("tkY", hlPl(ch, T.star, null, "ทักษาจรปีนี้ · ภูมิ" + T.role + " ดาว" + P[T.star].n))}>• <b>ทักษาจรปีนี้</b> อายุย่าง ${TH(age)} ปี ตกภูมิ<b>${esc(T.role)}</b> ดาว${esc(P[T.star].n)} <span class="pill ${TK_GRP_CLS[T.grp]}">${esc(TAKSA_GRP_TH[T.grp])}</span><br>
 <span style="color:var(--tx2)">${esc(T.txt)}</span></div>
-${agree ? `<div class="kv" style="color:var(--tx3);font-size:11.5px">${agree}</div>` : ""}
+${agree ? `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">${agree}</div>` : ""}
 <div class="kv"${hlA("tkN", hlPl(ch, N.star, null, "ทักษาจรปีหน้า · ภูมิ" + N.role + " ดาว" + P[N.star].n))}>• <b>ปีหน้า</b> อายุย่าง ${TH(N.age)} ตกภูมิ${esc(N.role)} ดาว${esc(P[N.star].n)} (${esc(TAKSA_GRP_TH[N.grp])})</div>
 <details><summary>พื้นทักษา ๘ ภูมิของคนเกิดวัน${esc(DAYS[ch.dayIdx])}</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ภูมิ</th><th>ดาว</th><th>ฝ่าย</th><th>${printed !== null ? "คำทำนายในตำรา" : "ความหมายภูมิ"}</th></tr>${stars.map(nrow).join("")}</table></div>
@@ -5031,10 +5037,10 @@ function carCard(ch, nowIn) {
 <div class="kv">• <b>วันดี</b> วัน${esc(CAR_DAY(c.sri))} (ศรีของคนเกิดวัน${esc(DAYS[ch.dayIdx])}) <span class="pill g">⭐ ศรี</span><br>
 <span style="color:var(--tx2)">ถัดไป: ${c.next.map(dS).join(" · ")}${c.sri === 8 ? " (ช่วงกลางคืน)" : ""}</span></div>
 <div class="kv">• <b>วันที่ควรเลี่ยง</b> วัน${esc(CAR_DAY(c.kal))} (กาลกิณีของวันเกิด) <span class="pill b">🔥 กาลกิณี</span></div>
-<div class="kv">• <b>ภพนาวังในดวง</b> ${verdict}<br><span style="color:var(--tx3);font-size:11.5px">${nvTxt}</span></div>
-${c.mrn ? `<div class="kv" style="color:var(--tx3);font-size:11.5px">ดวงนี้เข้าเกณฑ์นาวังเป็นมรณะ (ภาค ๒ หน้า ๒๖๙) อีกข้อหนึ่งด้วย วิธีแก้ของเกณฑ์นั้นดูได้ที่แท็บดวงจร หัวข้อจรเจาะเรื่อง</div>` : ""}
-<div class="kv">• <b>ผลตามวิธีนับจากแถววันเกิด</b> ${bLine(c.b, "ปีนี้")}<br><span style="color:var(--tx3);font-size:11.5px">${bLine(c.b1, "ปีหน้า")}</span></div>
-<div class="kv" style="color:var(--tx3);font-size:11.5px">ตัวอย่าง: ตกภพมาตา อริ ทาสี แล้วทำนายว่ารถที่ซื้อปีนั้นจะเกิดอุบัติเหตุแต่ไม่ถึงตาย ส่วนการเลือกเดือนและวันที่จะซื้อ ตำราอ่านเป็นรายดวงและไม่ได้ให้กฎตายตัว แอปจึงแสดงเฉพาะภพที่ตก</div>
+<div class="kv">• <b>ภพนาวังในดวง</b> ${verdict}<br><span style="color:var(--tx3);font-size:var(--fs6)">${nvTxt}</span></div>
+${c.mrn ? `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ดวงนี้เข้าเกณฑ์นาวังเป็นมรณะ (ภาค ๒ หน้า ๒๖๙) อีกข้อหนึ่งด้วย วิธีแก้ของเกณฑ์นั้นดูได้ที่แท็บดวงจร หัวข้อจรเจาะเรื่อง</div>` : ""}
+<div class="kv">• <b>ผลตามวิธีนับจากแถววันเกิด</b> ${bLine(c.b, "ปีนี้")}<br><span style="color:var(--tx3);font-size:var(--fs6)">${bLine(c.b1, "ปีหน้า")}</span></div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ตัวอย่าง: ตกภพมาตา อริ ทาสี แล้วทำนายว่ารถที่ซื้อปีนั้นจะเกิดอุบัติเหตุแต่ไม่ถึงตาย ส่วนการเลือกเดือนและวันที่จะซื้อ ตำราอ่านเป็นรายดวงและไม่ได้ให้กฎตายตัว แอปจึงแสดงเฉพาะภพที่ตก</div>
 <details><summary>วิธีนับและที่มา</summary><div class="foot">
 <b>ภาค ๑ หน้า ๑๖๓</b> เอารถออกมาใช้ให้หาวันดี คือวันที่เป็นศรีของวันเกิด และเลี่ยงวันกาลกิณีของวันเกิด (ดูตารางทักษาด้านบน) · นาวังดีประกอบกับธนังและโภคาดี ได้รถหรูราคาแพง · นาวังเป็นเลขบาปพระเคราะห์ (๑ ๓ ๗) ชนเสีย (หินะ อริ มรณะ พยายะ มหาอุบาทว์) และฐานรองรับอยู่กลุ่มไม่ดี (๓ ๗ ๘ ๑๐ ๑๒ ๑๓ ๒๐) ต้องระวังอุบัติเหตุ · นาวังไม่ดีให้แก้เคล็ดโดยใส่ชื่อคนอื่นเป็นเจ้าของ<br>
 แอปถือว่าภพ "ดี" เมื่อไม่ชนเสียและฐานรองรับอยู่กลุ่มดี<br>
@@ -5424,7 +5430,7 @@ function knowCard(ch, rd, tt) {
       const w = clamp(Math.round(x.s.score), 0, 100);
       return `<a class="kn-tpi" href="satta7://tp?k=tp${NTOPICS.indexOf(x.s.tp)}"><div class="kn-tpr"><span class="kn-tpn">${x.s.tp.ic} ${esc(x.s.tp.k)}</span><span class="kn-tps ${c}">${mkS(VW5[x.s.lv])}${TH(x.s.score)}</span></div><div class="kn-tpb ${c}"><i style="width:${w}%"></i></div></a>`;
     };
-    tpH = `<div class="kn-sec"><span>เรื่องเด่น vs. เรื่องที่ต้องระวัง</span><span class="sub" style="margin:0;font-size:11.5px">แตะเพื่อดูรายละเอียด</span></div>
+    tpH = `<div class="kn-sec"><span>เรื่องเด่น vs. เรื่องที่ต้องระวัง</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะเพื่อดูรายละเอียด</span></div>
 <div class="kn-tp2">
 <div class="kn-tpc"><div class="kn-tph g">▲ เรื่องเด่น (๓ อันดับ)</div>${top.map(tpItem).join("")}</div>
 <div class="kn-tpc"><div class="kn-tph b">▼ ต้องระวัง (๓ อันดับ)</div>${low.map(tpItem).join("")}</div>
@@ -5453,7 +5459,7 @@ ${dim3H}
 ${tpH}
 ${starSecH}
 ${subTabH}
-<div class="kv" style="color:var(--tx3);font-size:11.5px;margin-top:6px">✎ แต่ละหัวข้อมาจากคนละส่วนของตำรา ถ้าพูดต่างกัน ให้อ่านเป็นคนละด้านของคนเดียวกัน · ไม่คิดคะแนน</div>
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6);margin-top:6px">✎ แต่ละหัวข้อมาจากคนละส่วนของตำรา ถ้าพูดต่างกัน ให้อ่านเป็นคนละด้านของคนเดียวกัน · ไม่คิดคะแนน</div>
 ${refIndexBox()}
 <details><summary>ที่มาและวิธีเรียบเรียง</summary><div class="foot">
 ภาพรวมดวงชะตาและตัวตน = คะแนนอัตตะ + ตนุ เต็ม ๒๐๐ (ภาค ๒ หน้า ๑๘๒–๑๘๓) กับเพศดาวของอัตตะ ตนุ (ภาค ๑ หน้า ๓๙–๔๐) · ประโยคระดับตัวตนแอปเรียบเรียงเอง ✎<br>
@@ -5564,7 +5570,7 @@ function s7Card(ch, nowIn) {
   const hits = s7Hits(ch, Y), bg = s7Badges(ch);
   const lines = hits.map(id => s7Line(ch, id, Y)).filter(Boolean).join("");
   return `<div class="card"><h2>มุมมองตำรารอง <span>เล่ม ๗ เกร็ดการพยากรณ์ · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">คะแนนและคำทายหลักยึดตำราหลักทั้งหมด · ข้อที่ขึ้นป้าย "ตำรารองต่างจากตำราหลัก" คือจุดที่สองตำราพูดไม่ตรงกัน ให้อ่านเป็นอีกมุมหนึ่ง</div>
+<div class="kv sub" style="font-size:var(--fs6)">คะแนนและคำทายหลักยึดตำราหลักทั้งหมด · ข้อที่ขึ้นป้าย "ตำรารองต่างจากตำราหลัก" คือจุดที่สองตำราพูดไม่ตรงกัน ให้อ่านเป็นอีกมุมหนึ่ง</div>
 ${lines || `<div class="kv">ไม่มีข้อของตำรารองเล่ม ๗ ที่เข้าเงื่อนไขในดวงนี้</div>`}
 ${bg.length ? `<div class="kv g"><b>ตำรารองยืนยันตำราหลัก</b> ${bg.map(x => esc(s7BgLine(x))).join(" · ")}</div>` : ""}
 <details><summary>ที่มาของตำรารองเล่ม ๗</summary><div class="foot">เกร็ดการพยากรณ์ · KB mp12 · แสดงเฉพาะคำอ่านที่เข้ากับผัง · เกณฑ์ดาวเสาร์แสดงในเรื่องความรักและคู่ครอง</div></details></div>`;
@@ -5750,10 +5756,10 @@ function rl3Card(ch, force) {
   if (!G) return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>ตำรารอง สัตตาภิธรรม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const a = G.R.day[0], t = G.R.month[0];
   const li = k => { const e = RL3[k.key], hs = k.key.split("|").join(" – ");
-    return `<div class="kv${e && e.h ? " b" : ""}"><b>ชุด${k.set} (ดาว ${TH(k.n)}): ${esc(hs)}</b>${e && !e.v ? ` <span class="pill">ยังไม่ตรวจภาพต้นฉบับ</span>` : ""}<br>${e ? `<span class="hl">${esc(e.t)}</span>` : `<span class="sub">ตำราไม่ได้ให้คำอ่านชุดนี้ไว้</span><br><span class="sub" style="font-size:12px">เหตุผล: ชุดตนุในเล่ม (น.๑๐๙–๑๑๕ · S6-RL-013–017) มีเพียง ๕ หมวด คือ ตนุ มรณะ · ตนุ สุภะ · ตนุ กัมมะ · ตนุ ลาภะ · ตนุ พยายะ (ฐานปีหลัก ๑–๕) ไม่มีหมวดตนุ วินาศ และตนุ ทาสี/ทาสา ต่างจากชุดอัตตะที่เล่มให้ครบทั้ง ๗ หมวด (น.๑๐๐–๑๐๙)</span>`}</div>`; };
+    return `<div class="kv${e && e.h ? " b" : ""}"><b>ชุด${k.set} (ดาว ${TH(k.n)}): ${esc(hs)}</b>${e && !e.v ? ` <span class="pill">ยังไม่ตรวจภาพต้นฉบับ</span>` : ""}<br>${e ? `<span class="hl">${esc(e.t)}</span>` : `<span class="sub">ตำราไม่ได้ให้คำอ่านชุดนี้ไว้</span><br><span class="sub" style="font-size:var(--fs6)">เหตุผล: ชุดตนุในเล่ม (น.๑๐๙–๑๑๕ · S6-RL-013–017) มีเพียง ๕ หมวด คือ ตนุ มรณะ · ตนุ สุภะ · ตนุ กัมมะ · ตนุ ลาภะ · ตนุ พยายะ (ฐานปีหลัก ๑–๕) ไม่มีหมวดตนุ วินาศ และตนุ ทาสี/ทาสา ต่างจากชุดอัตตะที่เล่มให้ครบทั้ง ๗ หมวด (น.๑๐๐–๑๐๙)</span>`}</div>`; };
   return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>ตำรารอง สัตตาภิธรรม · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">อ่านเรือนทั้งสามฐานที่มีดาวเลขเดียวกับอัตตะ และกับตนุ ในผังสัตตาภิธรรมกำเนิด</div>
-${s6ChartH(G, { mark: n => n === a ? "a" : n === t ? "g" : "" })}<div class="kv sub" style="font-size:11.5px">${s6Lg("a", `ดาว ${TH(a)} ของอัตตะ`)} ${a !== t ? s6Lg("g", `ดาว ${TH(t)} ของตนุ`) : ""}</div>
+<div class="kv sub" style="font-size:var(--fs6)">อ่านเรือนทั้งสามฐานที่มีดาวเลขเดียวกับอัตตะ และกับตนุ ในผังสัตตาภิธรรมกำเนิด</div>
+${s6ChartH(G, { mark: n => n === a ? "a" : n === t ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", `ดาว ${TH(a)} ของอัตตะ`)} ${a !== t ? s6Lg("g", `ดาว ${TH(t)} ของตนุ`) : ""}</div>
 ${ks.map(li).join("") || `<div class="kv">ไม่พบชุดสัมพันธ์ภพในดวงนี้</div>`}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรม น.๙๙–๑๑๕ (KB S6-RL-002..017 · ตรวจภาพต้นฉบับครบ · KB mp13) · ผังและภพตามตำรารอง (ข้อตัดสิน 87) · เรียบเรียงสำนวนใหม่ ตัดคำตัดสินเด็ดขาดเรื่องความตาย โรค และการมีบุตร · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
@@ -5876,17 +5882,17 @@ function s6Card(ch, force, now) {
   const DR = s6On2() ? s6Dr(ch) : null, M4 = DR && DR[3], kd = S6B.dr.kind;
   const drh = !M4 ? "" : `<div class="s6h3">ดาวเรียง: อุ้ม ฉุด เหยียบ บีบ</div>`
     + (M4.k === "กลาง" ? `<div class="kv"><b>ไม่เข้า ๔ แบบ</b><br><span class="sub">${esc(s6DrGl(M4))}</span></div>` : kv(`ดวง${M4.k} · เศียร ${TH(M4.a)} ${S6_CLT[s6Cls(M4.a)]} · บาท ${TH(M4.b)} ${S6_CLT[s6Cls(M4.b)]}`, kd[M4.k]))
-    + `<div class="kv sub" style="font-size:12px">${esc(S6B.dr.pot.t)}</div>` + kv("ศุภเคราะห์และบาปเคราะห์", S6L4.supa.s6, sub("แอปจัดดาวเรียงตามตำรารอง: ศุภเคราะห์ ๒ ๔ ๕ ๖ · บาปเคราะห์ ๓ ๗ ๘ · กลาง ๆ ๑ ๙ · ไม่คิดคะแนน"))
+    + `<div class="kv sub" style="font-size:var(--fs6)">${esc(S6B.dr.pot.t)}</div>` + kv("ศุภเคราะห์และบาปเคราะห์", S6L4.supa.s6, sub("แอปจัดดาวเรียงตามตำรารอง: ศุภเคราะห์ ๒ ๔ ๕ ๖ · บาปเคราะห์ ๓ ๗ ๘ · กลาง ๆ ๑ ๙ · ไม่คิดคะแนน"))
     + `<details><summary>ดาวเรียงหลักอื่น (รายละเอียด)</summary><div class="foot">${DR.filter(x => x.c !== 3).map(x => `หลักที่ ${TH(x.c + 1)} (${esc(x.hs.join(" "))}): <b>${x.k === "กลาง" ? "ไม่เข้า ๔ แบบ (มีดาวกลาง ๆ บนหรือล่าง ตำราไม่ได้ให้คำอ่าน)" : `ดวง${esc(x.k)}`}</b> · ${esc(s6DrRow(x))}`).join("<br>")}<br><br>${Object.keys(kd).map(k => esc(kd[k].t)).join("<br>")}</div></details>`;
   const th = !X.G.B ? `<div class="kv sub">ทักษาหลวงต้องใช้ข้างขึ้นแรมของวันเกิด</div>` : s6ThH(X) + X.TH.map(x => kv(`${x.h} ดาว${PNAME[x.n]} (${TH(x.n)}) · ภูมิ${x.role}`, x.e)).join("");
   const B = S6.body, hits = X.BD.filter(x => x.mark);
-  const bd = `<div class="kv sub" style="font-size:12px">ดูดาวในภพหลัก ๓–๕ ของทั้งสามฐาน · ภพใดมีดาวบาปเคราะห์ (อังคาร ๓ หรือเสาร์ ๗) อาจมีไฝ ปาน หรือแผลเป็น · ภพใดมีดาวอาทิตย์ (๑ ดาวอัพยากฤต) อาจมีตำหนิสีแดงหรือแดงอ่อน ๆ</div>` + s6BdH(X)
+  const bd = `<div class="kv sub" style="font-size:var(--fs6)">ดูดาวในภพหลัก ๓–๕ ของทั้งสามฐาน · ภพใดมีดาวบาปเคราะห์ (อังคาร ๓ หรือเสาร์ ๗) อาจมีไฝ ปาน หรือแผลเป็น · ภพใดมีดาวอาทิตย์ (๑ ดาวอัพยากฤต) อาจมีตำหนิสีแดงหรือแดงอ่อน ๆ</div>` + s6BdH(X)
     + (hits.length ? hits.map(x => { const e = x.mark === "mal" ? B.mal_t : B.red_t; return kv(`ภพ${x.h} · ดาว${PNAME[x.n]} (${TH(x.n)})`, e, "", `${e.t} บริเวณ${x.part}`); }).join("") : `<div class="kv sub">ภพทั้ง ๙ ไม่มีดาวอังคาร เสาร์ หรืออาทิตย์ ตำราจึงไม่ได้ชี้ตำหนิ</div>`)
     ;
   return `<div class="card"><h2>สัตตาภิธรรม <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">มุมมองเสริมจากตำรารอง สัตตาภิธรรมพยากรณ์ · อ่านประกอบ ไม่ใช่คำตัดสิน · ไม่มีผลต่อคะแนนของแอป</div>
-<div class="s6h">จุติและวิบาก</div>${s6ChartH(X.G, { mark: n => n === X.J.star ? "g" : "" })}<div class="kv sub" style="font-size:11.5px">${s6Lg("g", `ดาวจุติ ${TH(X.J.star)} ในผังกำเนิด`)}</div>${jt}
-<div class="s6h">พระพุทธรักษา</div>${s6PrH(X.PR, per)}${pr}<div class="kv sub" style="font-size:12px">${esc(S6.pr_age.t)}${X.age === null ? "" : ` · เจ้าชะตาอายุ ${TH(X.age)} ปี`}</div>${drh}
+<div class="kv sub" style="font-size:var(--fs6)">มุมมองเสริมจากตำรารอง สัตตาภิธรรมพยากรณ์ · อ่านประกอบ ไม่ใช่คำตัดสิน · ไม่มีผลต่อคะแนนของแอป</div>
+<div class="s6h">จุติและวิบาก</div>${s6ChartH(X.G, { mark: n => n === X.J.star ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("g", `ดาวจุติ ${TH(X.J.star)} ในผังกำเนิด`)}</div>${jt}
+<div class="s6h">พระพุทธรักษา</div>${s6PrH(X.PR, per)}${pr}<div class="kv sub" style="font-size:var(--fs6)">${esc(S6.pr_age.t)}${X.age === null ? "" : ` · เจ้าชะตาอายุ ${TH(X.age)} ปี`}</div>${drh}
 <div class="s6h">ทักษาหลวง (๘ ภพในหลัก ๓–๕ × ภูมิทักษากำเนิด)</div>${th}
 <div class="s6h">ตำหนิร่างกายตามภพ</div>${bd}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เกณฑ์ตั้งดวง น.๘๖ · ทักษาหลวง น.๑๑๖–๑๒๓ (S6-TH) · จุติ น.๑๒๖–๑๓๕ (S6-JT) · วิบาก น.๑๔๒–๑๔๕ (S6-VB) · พระพุทธรักษา น.๑๕๒–๑๖๒ (S6-PR) · ตำหนิร่างกาย น.๑๒๔ (S6-TH-019) · KB mp16<br>
@@ -6124,7 +6130,7 @@ const s6sub = t => `<br><span class="sub">${esc(t)}</span>`;
 // ข้อตัดสิน 96: ช่องผังใช้ class .s6c ขนาดเดียวกับผังสัตตเลข · k = a/g/b/w (สี) + m/t/x (ขนาดเลข)
 const S6_CX = (k, ex) => { const c = String(k || "").trim(); return `class="s6c${c ? " " + c : ""}"${ex ? ` style="${ex}"` : ""}`; };
 const s6L = t => `<span class="s6l${t.length >= 9 ? " n9" : t.length >= 7 ? " n8" : ""}">${esc(t)}</span>`;
-const s6Lg = (k, t) => `<span ${S6_CX(k, "display:inline-block;padding:2px 8px;font-size:12px;border-radius:9px")}>${esc(t)}</span>`;
+const s6Lg = (k, t) => `<span ${S6_CX(k, "display:inline-block;padding:2px 8px;font-size:var(--fs6);border-radius:9px")}>${esc(t)}</span>`;
 function s6ChartH(G, o) {     // ผังสัตตาภิธรรมกำเนิด ๓ ฐาน × ๗ หลัก · ฐานบวก · หักเจ็ด (น.๘๖) · ข้อตัดสิน 96: ไม่มีคอลัมน์ป้าย
   o = o || {}; const R = G.R, hl = o.hl || [], k = (n, r, c) => (o.mark && o.mark(n, r, c)) || (hl.includes(c) ? "a" : "");
   const line = `<div style="grid-column:1/-1;border-top:1px solid var(--line);margin:1px 0"></div>`;
@@ -6132,8 +6138,8 @@ function s6ChartH(G, o) {     // ผังสัตตาภิธรรมก�
     + R.day.map((_, c) => `<div class="s6t" style="text-align:center">${TH(c + 1)}</div>`).join("")
     + ["day", "month", "year"].map(r => R[r].map((n, c) => `<div ${S6_CX(k(n, r, c))}><b>${TH(n)}</b>${s6L(S6_HS[r][c])}</div>`).join("")).join("")
     + line + R.sum.map((v, c) => `<div ${S6_CX((hl.includes(c) ? "a" : "") + " m", "padding:6px 2px")}><b>${TH(v)}</b></div>`).join("")
-    + R.res.map(v => `<div class="s6t" style="text-align:center;font-size:14px;font-weight:700">${TH(v)}</div>`).join("")
-    + (o.bh8 ? `<div class="s6t" style="grid-column:1/-1">คู่จุติ (เทียบดาวจุติ ${TH(o.bh8[0].j)})</div>` + o.bh8.map(b => `<div ${S6_CX(b.ty.includes("มิตร") || b.ty.includes("ธาตุ") ? "g" : b.ty.includes("ศัตรู") ? "b" : b.ty.includes("สมพล") ? "w" : "", "font-size:12px;letter-spacing:-.3px;padding:6px 1px")}>${esc(b.lab)}</div>`).join("") : "")
+    + R.res.map(v => `<div class="s6t" style="text-align:center;font-size:calc(var(--k)*14px);font-weight:700">${TH(v)}</div>`).join("")
+    + (o.bh8 ? `<div class="s6t" style="grid-column:1/-1">คู่จุติ (เทียบดาวจุติ ${TH(o.bh8[0].j)})</div>` + o.bh8.map(b => `<div ${S6_CX(b.ty.includes("มิตร") || b.ty.includes("ธาตุ") ? "g" : b.ty.includes("ศัตรู") ? "b" : b.ty.includes("สมพล") ? "w" : "", "font-size:var(--fs6);letter-spacing:-.3px;padding:6px 1px")}>${esc(b.lab)}</div>`).join("") : "")
     + `</div><div class="s6t">แถว ๑–๓ = ฐาน ๑ วัน · ฐาน ๒ เดือน · ฐาน ๓ ปี · ใต้เส้น ฐานบวก / หักเจ็ด</div>`;
 }
 const S6_W = "display:grid;gap:6px;width:100%;box-sizing:border-box;margin:8px 0";   // ข้อตัดสิน 90: ผังทุกอันเต็มความกว้างการ์ด
@@ -6146,8 +6152,8 @@ function s6BhH(B, role, hi, noHd) {  // ภูมิทักษา ๓×๓ (S6
 const S6_POT = { "เศียร": "ฝา", "องค์": "ในหม้อ", "บาท": "เตาไฟ" }, S6_CLT = { s: "ศุภเคราะห์", b: "บาปเคราะห์", g: "กลาง ๆ" };
 function s6PrH(PR, per) {      // องค์พระพุทธรักษา: เศียร (ปิตา) องค์ (พันธุ) บาท (ลาภะ) ของหลักที่ ๔ (S6-PR)
   return `<div style="${S6_W};grid-template-columns:minmax(0,1fr)">` + PR.map((p, i) =>
-    `<div ${S6_CX((per === p.k ? "a" : "") + " t", "padding:9px 8px")}><b>${esc(p.k)}พระ ${TH(p.n)}</b> · ดาว${PNAME[p.n]}<br><span style="font-size:13px;color:var(--sub)">ภพ${esc(p.P.house)} · ${esc(p.P.means)}</span><br><span class="s6t">หม้อดิน: ${S6_POT[p.k]} · ${S6_CLT[s6Cls(p.n)]}</span></div>`).join("")
-    + `</div>${per ? `<div class="kv sub" style="font-size:11.5px">${s6Lg("a", `ช่วงวัยปัจจุบัน: ${per}พระ`)}</div>` : ""}`;
+    `<div ${S6_CX((per === p.k ? "a" : "") + " t", "padding:9px 8px")}><b>${esc(p.k)}พระ ${TH(p.n)}</b> · ดาว${PNAME[p.n]}<br><span style="font-size:var(--fs6);color:var(--sub)">ภพ${esc(p.P.house)} · ${esc(p.P.means)}</span><br><span class="s6t">หม้อดิน: ${S6_POT[p.k]} · ${S6_CLT[s6Cls(p.n)]}</span></div>`).join("")
+    + `</div>${per ? `<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", `ช่วงวัยปัจจุบัน: ${per}พระ`)}</div>` : ""}`;
 }
 const S6_TH9 = [["ธนัง", "ปิตา", "มาตา"], ["สหัชชะ", "พันธุ", "ปุตตะ"], ["กัมมะ", "ลาภะ", "พยายะ"]];
 function s6ThH(X) {            // ทักษาหลวง: ๘ ภพในหลัก ๓–๕ วางตามผังในเล่ม (S6-TH-001) · ช่องกลางว่าง
@@ -6155,13 +6161,13 @@ function s6ThH(X) {            // ทักษาหลวง: ๘ ภพใน�
   return `<div style="${S6_W};grid-template-columns:repeat(3,minmax(0,1fr))">` + S6_TH9.flat().map(h => {
     const t = m[h]; if (!t) return `<div ${S6_CX("", "opacity:.55;display:flex;align-items:center;justify-content:center")}><span class="s6t">ภูมิทักษา<br>${X.G.night ? "กลางคืน" : "กลางวัน"}</span></div>`;
     return `<div ${S6_CX(t.role === "ศรี" || t.role === "เดช" ? "g" : t.role === "กาลกิณี" ? "b" : "")}><span class="s6t">${esc(h)}</span><br><b>${TH(t.n)}</b>${s6L(t.role || "")}</div>`; }).join("")
-    + `</div><div class="kv sub" style="font-size:11.5px">${s6Lg("g", "ศรี เดช")} ${s6Lg("b", "กาลกิณี")}</div>`;
+    + `</div><div class="kv sub" style="font-size:var(--fs6)">${s6Lg("g", "ศรี เดช")} ${s6Lg("b", "กาลกิณี")}</div>`;
 }
 function s6BdH(X) {            // ภพกับส่วนของร่างกาย ๙ ภพ (น.๑๒๔) · แดง = ๓ ๗ · ทอง = ๑
   const m = {}; X.BD.forEach(b => { m[b.h] = b; });
   return `<div style="${S6_W};grid-template-columns:repeat(3,minmax(0,1fr))">` + S6_TH9.flat().map(h => { const b = m[h];
     return `<div ${S6_CX(b.mark === "mal" ? "b" : b.mark === "red" ? "w" : "")}><span class="s6t">${esc(h)}</span><br><b>${TH(b.n)}</b>${s6L(b.mark === "mal" ? "ไฝ ปาน แผล" : b.mark === "red" ? "ตำหนิแดง" : " ")}</div>`; }).join("")
-    + `</div><div class="kv sub" style="font-size:11.5px">${s6Lg("b", "อังคาร เสาร์: ไฝ ปาน แผลเป็น")} ${s6Lg("w", "อาทิตย์: ตำหนิสีแดง")}</div>`;
+    + `</div><div class="kv sub" style="font-size:var(--fs6)">${s6Lg("b", "อังคาร เสาร์: ไฝ ปาน แผลเป็น")} ${s6Lg("w", "อาทิตย์: ตำหนิสีแดง")}</div>`;
 }
 function s6DsH(X) {            // วงดาวเสวยอายุ ๙ ปี เริ่มอายุย่างปีนี้ (S6-DS-002 004)
   return `<div style="${S6_W};gap:3px;grid-template-columns:repeat(9,minmax(0,1fr))">` + X.next.map((y, i) =>
@@ -6170,12 +6176,12 @@ function s6DsH(X) {            // วงดาวเสวยอายุ ๙ �
 function s6TlH(X) {            // ตารางดาวเดินของปีนี้ ความยาวตามจำนวนวัน (S6-DS-007)
   const tot = X.P.reduce((a, p) => a + S6B.ds.days[p.s], 0);
   return `<div style="display:flex;gap:2px;width:100%;margin:6px 0">` + X.P.map(p => `<div ${S6_CX(p === X.cur ? "a" : p.s === X.star ? "w" : "", `flex:${S6B.ds.days[p.s] / tot};min-width:0;padding:6px 0;border-radius:9px`).replace('class="s6c', 'class="s6c x')}><b>${TH(p.s)}</b></div>`).join("") + `</div>`
-    + `<div class="kv sub" style="font-size:11.5px">${s6Lg("w", "ดาวเสวย")} ${s6Lg("a", "ช่วงปัจจุบัน")} · ความกว้างตามจำนวนวัน</div>`;
+    + `<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("w", "ดาวเสวย")} ${s6Lg("a", "ช่วงปัจจุบัน")} · ความกว้างตามจำนวนวัน</div>`;
 }
 function s6SnH(X, C, jt) {         // เสาสิเนรุ ๘ ตำแหน่ง บนลงล่าง (S6-SN-001) · ๓ ช่องบน = หัวเสา
   return `<div style="${S6_W};gap:3px;grid-template-columns:minmax(0,1fr)">` + C.pos.map(([p], k) => { const n = X.col[k];
-    return `<div ${S6_CX(jt && jt.k === k ? "g" : k === 0 ? "a" : k < 3 ? "w" : "", "display:flex;justify-content:space-between;align-items:center;padding:8px 12px").replace('class="s6c', 'class="s6c t')}><span style="font-size:14px">${esc(p)}</span><span><b>${TH(n)}</b> <span style="font-size:13px;color:var(--sub)">${s6Pn(n)} · ${esc(X.B.role[n] || "")}</span></span></div>`; }).join("")
-    + `</div><div class="kv sub" style="font-size:11.5px">${s6Lg("a", "ตุสิตัง (ลัคนาในเสา)")} ${s6Lg("w", "หัวเสา")}${jt ? " " + s6Lg("g", `ดาวจุติ ${TH(jt.j)}`) : ""}</div>`;
+    return `<div ${S6_CX(jt && jt.k === k ? "g" : k === 0 ? "a" : k < 3 ? "w" : "", "display:flex;justify-content:space-between;align-items:center;padding:8px 12px").replace('class="s6c', 'class="s6c t')}><span style="font-size:var(--fs5)">${esc(p)}</span><span><b>${TH(n)}</b> <span style="font-size:var(--fs6);color:var(--sub)">${s6Pn(n)} · ${esc(X.B.role[n] || "")}</span></span></div>`; }).join("")
+    + `</div><div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", "ตุสิตัง (ลัคนาในเสา)")} ${s6Lg("w", "หัวเสา")}${jt ? " " + s6Lg("g", `ดาวจุติ ${TH(jt.j)}`) : ""}</div>`;
 }
 const s6Pn = n => n === 8 ? "ราหู" : n === 9 ? "เกตุ" : PNAME[n];
 const s6dS = d => `${TH(d.getDate())} ${TH_MON[d.getMonth()]} ${TH(d.getFullYear() + 543)}`;
@@ -6186,7 +6192,7 @@ function s6PairCard(ch) {
   const PART = { "เศียร": "ความคิด", "องค์": "ความรู้สึก", "บาท": "การกระทำ" };
   const pr = !P ? `<div class="kv sub">คู่ดาวต้องใช้ดาวจุติ ซึ่งคิดจากวันเกิดจริง (วัน เดือน พ.ศ.)</div>`
     : P.map(p => p.same
-      ? `<div class="kv"><b>จุติ ดาว${PNAME[p.j]} กับ${p.part}พระ (${PART[p.part]}) ดาวเดียวกัน</b><br><span class="sub">ตำราไม่ได้ให้คำอ่านไว้</span><br><span class="sub" style="font-size:12px">เหตุผล: คู่ดาวในเล่ม (น.๓๔–๔๖ · S6-PG-001–033) จับคู่ดาวสองดวงที่ต่างกันเท่านั้น ไม่มีคู่ดาวกับตัวเอง เมื่อดาวจุติเป็นดาวเดียวกับดาวใน${p.part}พระ จึงไม่เกิดคู่ให้อ่าน</span></div>`
+      ? `<div class="kv"><b>จุติ ดาว${PNAME[p.j]} กับ${p.part}พระ (${PART[p.part]}) ดาวเดียวกัน</b><br><span class="sub">ตำราไม่ได้ให้คำอ่านไว้</span><br><span class="sub" style="font-size:var(--fs6)">เหตุผล: คู่ดาวในเล่ม (น.๓๔–๔๖ · S6-PG-001–033) จับคู่ดาวสองดวงที่ต่างกันเท่านั้น ไม่มีคู่ดาวกับตัวเอง เมื่อดาวจุติเป็นดาวเดียวกับดาวใน${p.part}พระ จึงไม่เกิดคู่ให้อ่าน</span></div>`
       : s6kv(`จุติ ดาว${PNAME[p.j]} (${TH(p.j)}) คู่${p.part}พระ ดาว${PNAME[p.n]} (${TH(p.n)}) · ${PART[p.part]}${p.ty.length ? " · คู่" + p.ty.join(" และคู่") : ""}`, p.e,
           p.ty.map(t => s6sub(S6B.pp.type[t].t)).join(""))).join("");
   return `<div class="card"><h2>คู่ดาว <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
@@ -6203,7 +6209,7 @@ function s6DsCard(ch, now) {
   const hs = st <= 7 ? (() => { const w = X.G.where(st); return `ดาว${PNAME[st]}ตกภพ${w.day} (ฐานวัน) · ${w.month} (ฐานเดือน) · ${w.year} (ฐานปี) ในผังกำเนิด`; })() : `${s6Pn(st)}ไม่มีในผังกำเนิด ๗ ดาว`;
   const pk = c.s !== st ? S6B.pp.pg[s6Pk(c.s, st)] : null;   // ข้อตัดสิน 91.2: รวมคู่ราหู/เกตุ
   return `<div class="card"><h2>ดาวเสวยอายุและดาวแทรก <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">${esc(N.note.intro.t)}</div>
+<div class="kv sub" style="font-size:var(--fs6)">${esc(N.note.intro.t)}</div>
 ${s6DsH(X)}
 ${s6kv(`ปีนี้ อายุย่าง ${TH(X.age)} ปี (${s6dS(X.y0)} – ${s6dS(new Date(X.y1.getFullYear(), X.y1.getMonth(), X.y1.getDate() - 1))}): ${s6Pn(st)} (${TH(st)}) เสวยอายุ`, N.star[st], s6sub(hs) + s6sub(N.note.house.t))}
 ${c.s === st ? `<div class="kv"><b>ตอนนี้ (${s6dS(c.a)} – ${s6dS(c.z)}): ${s6Pn(st)}เสวยเต็มช่วงแรก ยังไม่มีดาวแทรก</b></div>`
@@ -6230,9 +6236,9 @@ function s6KjCard(ch) {
   const lag = K.lag === null ? `<div class="kv sub">ดวงนี้บันทึกไว้โดยไม่มีเวลาเกิด จึงยังหาลัคนาไม่ได้ · แก้ดวงแล้วบันทึกใหม่ แอปจะใช้เวลาตอนบันทึกเป็นเวลาเกิด (ข้อตัดสิน 46–47)</div>`
     : s6kv(`ลัคนาอยู่ราศี${RS[K.lag]} (ราศีธาตุ${el})${ch.p && ch.p.tAuto ? " · จากเวลาบันทึกดวง" : ""}`, S6B.kj.lag[K.lag], s6sub(S6B.kj.elt[el].t) + s6sub(`ยามใหญ่ที่ ${TH(K.yr.no)} ${K.yr.halfTxt} = ${TH(K.yamN)} · นับจากบุพเกณฑ์ไป ${TH(K.yamN)} ราศี`));
   return `<div class="card"><h2>กรรมจักร <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">ผูกดวงจากเกณฑ์ตั้งดวงของตำรารอง วางดาวลงราศีทั้ง ๑๒ · (๗) = เสาร์สลักเพชร · ๙ = บุพเกณฑ์ · ○ = ญาณทัศนะ · x = ตนุเศษ · ลั. = ลัคนา</div>
+<div class="kv sub" style="font-size:var(--fs6)">ผูกดวงจากเกณฑ์ตั้งดวงของตำรารอง วางดาวลงราศีทั้ง ๑๒ · (๗) = เสาร์สลักเพชร · ๙ = บุพเกณฑ์ · ○ = ญาณทัศนะ · x = ตนุเศษ · ลั. = ลัคนา</div>
 ${grid}${tb}
-<div class="kv sub" style="font-size:12px">${K.lock === 9 ? "✓ " : "✗ "}${esc(MK.lock.t)}</div>
+<div class="kv sub" style="font-size:var(--fs6)">${K.lock === 9 ? "✓ " : "✗ "}${esc(MK.lock.t)}</div>
 ${lag}
 ${s6kv(`ญาณทัศนะอยู่ราศี${RS[K.nana]}`, MK.nana, s6NxH(K.nana))}${s6kv(`ตนุเศษอยู่ราศี${RS[K.tanu]}`, MK.tanu)}${s6kv(`บุพเกณฑ์อยู่ราศี${RS[K.bup]}`, MK.bup)}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · กรรมจักรราศีสนธิชาตา น.๒๓๒–๒๔๑ (S6-KJ-001–016) · ตัวอย่างดวง น.๒๓๓–๒๓๕ ตรงทุกตำแหน่ง (ชุดตรวจ ☸²)<br>
@@ -6278,10 +6284,10 @@ function s6BaseCard(ch) {
   if (!G) return `<div class="card">${hd}<div class="kv sub">ผังสัตตาภิธรรมต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const x = G.x, tm = G.noTime ? "ไม่มีเวลาเกิด แอปใช้ภูมิกลางวัน" : `เกิด ${TH(String(ch.born.getHours()).padStart(2, "0"))}.${TH(String(ch.born.getMinutes()).padStart(2, "0"))} น. = ${G.night ? "กลางคืน" : "กลางวัน"}`;
   return `<div class="card">${hd}
-<div class="kv sub" style="font-size:12px">ทุกการ์ดในแท็บนี้ใช้ผังและภูมิทักษาชุดนี้ตามตำรารอง จึงต่างจากผังในแท็บอื่น · แสดงผังครั้งเดียวที่การ์ดนี้</div>
-<div class="kv sub" style="font-size:12px">ฐาน ๑ สัตตเกณฑ์ วัน${esc(DAYS[ch.dayIdx])} = ${TH(x.a)} · ฐาน ๒ มาสเกณฑ์ เดือน${esc(S6_MON[G.m - 1])} = ${TH(x.b)} · ฐาน ๓ ศักราชเกณฑ์ พ.ศ. ${TH(G.be)} = ${TH(x.c)} · ตั้งหลักแรกแล้วนับเพิ่มหลักละ ๑</div>
-${s6ChartH(G, { hl: [0, 3], bh8: s6Bh8(G) })}<div class="kv sub" style="font-size:11.5px">${s6Lg("a", "หลัก ๑ จุติ · หลัก ๔ ปฏิสนธิ พระพุทธรักษา")} คู่จุติ: ${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>
-${G.B ? s6BhH(G.B, null, [G.B.bor]) + `<div class="kv sub" style="font-size:12px">${tm} · ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ · นับดิถีจากอาทิตย์ บริวาร = ${s6Pn(G.B.bor)} (${TH(G.B.bor)})</div>` : `<div class="kv sub">ภูมิทักษาต้องใช้ข้างขึ้นแรมของวันเกิด</div>`}
+<div class="kv sub" style="font-size:var(--fs6)">ทุกการ์ดในแท็บนี้ใช้ผังและภูมิทักษาชุดนี้ตามตำรารอง จึงต่างจากผังในแท็บอื่น · แสดงผังครั้งเดียวที่การ์ดนี้</div>
+<div class="kv sub" style="font-size:var(--fs6)">ฐาน ๑ สัตตเกณฑ์ วัน${esc(DAYS[ch.dayIdx])} = ${TH(x.a)} · ฐาน ๒ มาสเกณฑ์ เดือน${esc(S6_MON[G.m - 1])} = ${TH(x.b)} · ฐาน ๓ ศักราชเกณฑ์ พ.ศ. ${TH(G.be)} = ${TH(x.c)} · ตั้งหลักแรกแล้วนับเพิ่มหลักละ ๑</div>
+${s6ChartH(G, { hl: [0, 3], bh8: s6Bh8(G) })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", "หลัก ๑ จุติ · หลัก ๔ ปฏิสนธิ พระพุทธรักษา")} คู่จุติ: ${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>
+${G.B ? s6BhH(G.B, null, [G.B.bor]) + `<div class="kv sub" style="font-size:var(--fs6)">${tm} · ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ · นับดิถีจากอาทิตย์ บริวาร = ${s6Pn(G.B.bor)} (${TH(G.B.bor)})</div>` : `<div class="kv sub">ภูมิทักษาต้องใช้ข้างขึ้นแรมของวันเกิด</div>`}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เกณฑ์ตั้งดวง น.๘๖ (S6-SYS-002 · ตรวจภาพ 086.jpg) · ตัวอย่างผัง S6-SYS-001 BH-001 DS-004 · ภพ ๒๑ น.๙๐–๙๘ · ภูมิกลางวัน/กลางคืน S6-TK-004 · การนับดิถี S6-TK-014 015<br>
 ข้อตัดสิน 87: สัตตาภิธรรมแยกจากตำราหลักทั้งหมด · ข้อตัดสิน 89: แท็บนี้เก็บเฉพาะศาสตร์ที่ใช้วันเดือนปีเกิดและเวลาเกิด ศาสตร์ตามเวลาถามอยู่ในแอป Yam7<br>
 กลางวัน ๐๖.๐๐.๐๑–๑๘.๐๐.๐๐ น. ตามบทยาม น.๗๔ (แอปนับเป็นนาที จึงเป็น ๐๖.๐๑–๑๘.๐๐) · วันใช้วันโหร (เริ่ม ๐๖:๐๐ น. ตามการเปลี่ยนวันทางพระพุทธศาสนา น.๗๔) · ข้างขึ้นแรมตามปฏิทินจันทรคติของแอป (ข้อตัดสิน 93)</div></details></div>`;
@@ -6293,8 +6299,8 @@ function s6PsCard(ch) {
   const pk = [["day", "ฐานที่ ๑"], ["month", "ฐานที่ ๒"]].map(([r, n]) => s6kv(`ปฏิสนธิปกรณ์ ${n}: ดาวปฏิสนธิอยู่ภพ${X.at[r]}`, C.pk[X.at[r]])).join("")
     + `<div class="kv sub">ฐานที่ ๓ (ภพ${esc(X.at.year)}): ${esc(C.no3.t)}</div>`;
   return `<div class="card">${s6Hd("ปฏิสนธิ")}
-<div class="kv sub" style="font-size:12px">${esc(C.intro.t)}</div>
-${s6ChartH(X.G, { hl: [3], mark: n => n === X.star ? "g" : "" })}<div class="kv sub" style="font-size:11.5px">${s6Lg("a", "หลักที่ ๔")} ${s6Lg("g", `ดาวปฏิสนธิ ${TH(X.star)}`)}</div>
+<div class="kv sub" style="font-size:var(--fs6)">${esc(C.intro.t)}</div>
+${s6ChartH(X.G, { hl: [3], mark: n => n === X.star ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", "หลักที่ ๔")} ${s6Lg("g", `ดาวปฏิสนธิ ${TH(X.star)}`)}</div>
 ${s6kv(`ดาวปฏิสนธิ ${PNAME[X.star]} (${TH(X.star)}) · ภาพลักษณ์ที่คนอื่นเห็น`, C.star[X.star])}${pk}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ปฏิสนธิ น.๑๖๓–๑๖๗ (S6-PS-001–011)<br>
 ใช้ผังสัตตาภิธรรมกำเนิด (ข้อตัดสิน 87) · ปฏิสนธิปกรณ์ใช้ภพที่ดาวปฏิสนธิอยู่ในผังกำเนิด แบบเดียวกับจุติปกรณ์ · เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
@@ -6306,12 +6312,12 @@ function s6SnCard(ch) {
   const t = X.small, hf = X.night ? "กลางคืน" : "กลางวัน", JT = s6SnJt(ch, X);
   const rows = C.pos.map(([p, e], k) => { const n = X.col[k]; return `<div class="kv${k < 3 ? "" : " sub"}"><b>${esc(p)}</b> ดาว${s6Pn(n)} (${TH(n)}) · ภูมิ${esc(X.B.role[n])}<br><span class="sub">${esc(e.t)} · ดาว${s6Pn(n)}ในเสา: ${esc(C.star[n].t)}</span></div>`; }).join("");
   return `<div class="card">${hd}
-<div class="kv sub" style="font-size:12px">${esc(C.intro.t)}</div>
-<div class="kv sub" style="font-size:12px">ยามใหญ่ที่ ${TH(X.i + 1)} ${hf} = ${TH(X.big)} · ยามย่อยที่ ${TH(X.j + 1)} = <b>${TH(t)}</b>${ch.p && ch.p.tAuto ? " · จากเวลาบันทึกดวง" : ""} · ภูมิทักษา${hf} ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ</div>
+<div class="kv sub" style="font-size:var(--fs6)">${esc(C.intro.t)}</div>
+<div class="kv sub" style="font-size:var(--fs6)">ยามใหญ่ที่ ${TH(X.i + 1)} ${hf} = ${TH(X.big)} · ยามย่อยที่ ${TH(X.j + 1)} = <b>${TH(t)}</b>${ch.p && ch.p.tAuto ? " · จากเวลาบันทึกดวง" : ""} · ภูมิทักษา${hf} ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ</div>
 ${s6kv(`ตุสิตัง (ลัคนาในเสา) ดาว${s6Pn(t)} (${TH(t)}) · ภูมิ${X.B.role[t]}`, C.tus[t])}
 ${s6SnH(X, C, JT)}
 ${JT ? s6kv(`ดาวจุติ ${s6Pn(JT.j)} (${TH(JT.j)}) อยู่ตำแหน่ง${JT.pos} · ภูมิ${JT.role}`, JT.warn ? C.jt : C.jt0) : ""}
-<details><summary>เสาทั้ง ๘ ตำแหน่ง (คำทายเฉพาะตุสิตัง)</summary><div class="kv sub" style="font-size:12px">${esc(C.no7.t)}</div>${rows}</details>
+<details><summary>เสาทั้ง ๘ ตำแหน่ง (คำทายเฉพาะตุสิตัง)</summary><div class="kv sub" style="font-size:var(--fs6)">${esc(C.no7.t)}</div>${rows}</details>
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เสาสิเนรุ น.๗๗–๘๓ (S6-SN-001–013)<br>
 ยามใหญ่และยามย่อยตามตารางยามอัฐกาล น.๗๔–๗๖ (ตรวจภาพแล้ว · ข้อตัดสิน 93) · ภูมิทักษานับแบบตำรารองเหมือนดาวเสวยอายุ (ข้อตัดสิน 44) · เล่มให้คำทายเฉพาะตุสิตัง ตำแหน่งอื่นแสดงความหมายตำแหน่งกับความหมายพิเศษของดาว<br>
 เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
@@ -6328,16 +6334,16 @@ function s6RefCard(ch) {
   const RO = G.B ? G.B.role : {};
   const tk = TAKSA_ROLE.map(role => { const n = Object.keys(RO).map(Number).find(k => RO[k] === role); return s6kv(`${role}${n ? ` ดาว${s6Pn(n)} (${TH(n)})` : ""}`, C.tk[role]); }).join("");
   return `<div class="card"><h2>ความหมายจากตำรารอง <span>ภพ ๒๑ · ปัจจัย ๑๙ · ภูมิทักษา · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12px">คำอธิบายของตำรารองสำหรับภพ ฐานบวก และภูมิทักษา ในผังสัตตาภิธรรมกำเนิด (การ์ดแรกของแท็บ)</div>
-<div class="s6h">เทียบผลรวมหลักกับจุติ</div>${s6ChartH(G, { bh8: B8 })}<div class="kv sub" style="font-size:11.5px">${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>${s6kv("วิธีอ่าน (S6-BH-008)", C.pj.bh8)}
-<details><summary>ปัจจัย ๑๙ · ฐานบวกทั้ง ๗ หลัก</summary><div class="kv sub" style="font-size:12px">${esc(C.pj.intro.t)}</div>${pj}</details>
+<div class="kv sub" style="font-size:var(--fs6)">คำอธิบายของตำรารองสำหรับภพ ฐานบวก และภูมิทักษา ในผังสัตตาภิธรรมกำเนิด (การ์ดแรกของแท็บ)</div>
+<div class="s6h">เทียบผลรวมหลักกับจุติ</div>${s6ChartH(G, { bh8: B8 })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>${s6kv("วิธีอ่าน (S6-BH-008)", C.pj.bh8)}
+<details><summary>ปัจจัย ๑๙ · ฐานบวกทั้ง ๗ หลัก</summary><div class="kv sub" style="font-size:var(--fs6)">${esc(C.pj.intro.t)}</div>${pj}</details>
 <details><summary>ภพ ๒๑ · ดาวในแต่ละภพ</summary>${bh}</details>
 <details><summary>ภูมิทักษา · ความหมายของภูมิทั้ง ๘</summary>${tk}</details>
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ภพ ๒๑ น.๙๐–๙๘ (S6-BH) · ปัจจัย ๑๙ น.๑๔๖–๑๔๙ (S6-PJ) · ภูมิทักษา น.๕๘–๖๕ (S6-TK)<br>
 ผัง ภพ ฐานบวก และภูมิทักษากำเนิดตามตำรารอง (ข้อตัดสิน 87)${G.noTime ? " · ดวงนี้ไม่มีเวลาเกิด แอปใช้ภูมิกลางวัน" : ""} · เทียบผลรวมหลักกับจุติตาม S6-BH-008 ใช้ตารางประเภทคู่ดาว S6-PP (ข้อตัดสิน 91.3) · เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
 // ===== ข้อตัดสิน 97: รวมการ์ด · ตัดหัวการ์ด ผังกำเนิดซ้ำ และที่มา ออกจากการ์ดย่อย แล้วต่อเป็นหัวข้อในการ์ดเดียว =====
-const S6_GRID_RE = /<div style="display:grid;gap:6px;width:100%;box-sizing:border-box;margin:8px 0;gap:6px 5px;grid-template-columns:repeat\(7,minmax\(0,1fr\)\)">[\s\S]*?<div class="s6t">แถว ๑–๓ = [^<]*<\/div>(?:<div class="kv sub" style="font-size:11\.5px">(?:(?!<\/div>)[\s\S])*<\/div>)?/g;
+const S6_GRID_RE = /<div style="display:grid;gap:6px;width:100%;box-sizing:border-box;margin:8px 0;gap:6px 5px;grid-template-columns:repeat\(7,minmax\(0,1fr\)\)">[\s\S]*?<div class="s6t">แถว ๑–๓ = [^<]*<\/div>(?:<div class="kv sub" style="font-size:var\(--fs6\)">(?:(?!<\/div>)[\s\S])*<\/div>)?/g;
 function s6Part(html, grid) {
   if (!html) return { b: "", src: "" };
   let h = html.replace(/^<div class="card"><h2>[\s\S]*?<\/h2>\n?/, "").replace(/<\/div>$/, "");
@@ -6353,18 +6359,18 @@ function s6Tab(ch) {
   if (!s6G(ch)) return [`<div class="card">${s6Hd("ผังสัตตาภิธรรมกำเนิด")}${base.b}</div>`];
   const P = (h, n) => Object.assign(s6Part(h), { n }), sec = t => `<div class="s6h">${t}</div>`;
   const rl = P(rl3Card(ch), "สัมพันธ์ภพ"), rf = P(s6RefCard(ch), "ภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษา");
-  rf.b = rf.b.replace(/^<div class="kv sub" style="font-size:12px">คำอธิบายของตำรารอง[^<]*<\/div>/, "").replace('<div class="s6h">เทียบผลรวมหลักกับจุติ</div>', sec("เทียบผลรวมหลักกับจุติ") + `<div class="kv sub" style="font-size:12px">ดูแถวคู่จุติใต้ผังกำเนิดด้านบน</div>`);
+  rf.b = rf.b.replace(/^<div class="kv sub" style="font-size:var\(--fs6\)">คำอธิบายของตำรารอง[^<]*<\/div>/, "").replace('<div class="s6h">เทียบผลรวมหลักกับจุติ</div>', sec("เทียบผลรวมหลักกับจุติ") + `<div class="kv sub" style="font-size:var(--fs6)">ดูแถวคู่จุติใต้ผังกำเนิดด้านบน</div>`);
   const c1 = s6Box("ผังสัตตาภิธรรมกำเนิด", [Object.assign(base, { n: "ผังกำเนิด" }), Object.assign(rl, { b: sec("สัมพันธ์ภพ ๓ ภพ") + rl.b }), rf]);
   const M = P(s6Card(ch), "จุติ วิบาก พระพุทธรักษา ทักษาหลวง ตำหนิร่างกาย"), iP = M.b.indexOf('<div class="s6h">พระพุทธรักษา</div>'), iT = M.b.indexOf('<div class="s6h">ทักษาหลวง');
   const ps = P(s6PsCard(ch), "ปฏิสนธิ"), pr = P(s6PairCard(ch), "คู่ดาว");
   pr.b = pr.b.replace('<div class="s6h">ดาวจุติกับพระพุทธรักษา</div>', '<div class="s6h3">คู่ดาว: ดาวจุติกับพระพุทธรักษา</div>');
-  const head = M.b.slice(0, iP).replace(/^<div class="kv sub" style="font-size:12px">มุมมองเสริมจากตำรารอง[^<]*<\/div>\n?/, "");
+  const head = M.b.slice(0, iP).replace(/^<div class="kv sub" style="font-size:var\(--fs6\)">มุมมองเสริมจากตำรารอง[^<]*<\/div>\n?/, "");
   const c2 = s6Box("จุติ ปฏิสนธิ พระพุทธรักษา", [{ b: head, src: M.src, n: M.n }, Object.assign(ps, { b: sec("ปฏิสนธิ") + ps.b }), { b: M.b.slice(iP, iT), src: "" }, pr]);
   const c3 = s6Box("ทักษาหลวงและตำหนิร่างกาย", [{ b: M.b.slice(iT).replace(/^<div class="s6h">ทักษาหลวง/, '<div class="s6h" style="margin-top:4px;padding-top:0;border-top:0">ทักษาหลวง'), src: "ดูที่มาในการ์ดจุติ ปฏิสนธิ พระพุทธรักษา (S6-TH · S6-TH-019)" }]);
   const kj = P(s6KjCard(ch), "กรรมจักร"), sn = P(s6SnCard(ch), "เสาสิเนรุกำเนิด");
   const c5 = s6Box("กรรมจักรและเสาสิเนรุกำเนิด", [Object.assign(kj, { b: sec("กรรมจักร") + kj.b }), Object.assign(sn, { b: sec("เสาสิเนรุกำเนิด") + sn.b })]);
   const s5Intro = `<div class="card"><h2>☸ ปกิณกะ · สัตตาภิธรรมพยากรณ์ <span>มุมมองตำรารอง · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:12.5px">รวมผังและศาสตร์ประกอบสายสัตตาภิธรรม แบ่งเป็น ๕ หมวดหลักด้านล่าง · คะแนนหลักของแอปยึดตำราหลักทั้งหมด ${refTag("S6")}</div>
+<div class="kv sub" style="font-size:var(--fs6)">รวมผังและศาสตร์ประกอบสายสัตตาภิธรรม แบ่งเป็น ๕ หมวดหลักด้านล่าง · คะแนนหลักของแอปยึดตำราหลักทั้งหมด ${refTag("S6")}</div>
 <div class="s5-nav"><span class="s5-pill"><em>๑</em> ผังกำเนิด · สัมพันธ์ภพ · ภพ ๒๑</span><span class="s5-pill"><em>๒</em> จุติ · ปฏิสนธิ · พระพุทธรักษา</span><span class="s5-pill"><em>๓</em> ทักษาหลวง · ตำหนิร่างกาย</span><span class="s5-pill"><em>๔</em> ดาวเสวยอายุ · ดาวแทรก</span><span class="s5-pill"><em>๕</em> กรรมจักร · เสาสิเนรุกำเนิด</span></div>
 ${refIndexBox(["S6"])}</div>`;
   return [s5Intro, c1, c2, c3, s6DsCard(ch), c5].filter(Boolean);
@@ -6442,12 +6448,12 @@ function s6Dy(now, ch) {
 }
 // การ์ดดวงตามเวลาถาม · เวลาถาม = เวลาระบบตอนเปิดแท็บ · ปุ่ม ⟳ ตั้งดวงใหม่ตามเวลานี้ (satta7://asknow)
 const s6Clock = t => `${TH(String(t.getHours()).padStart(2, "0"))}.${TH(String(t.getMinutes()).padStart(2, "0"))} น.`;
-const s6Grid7 = (rows, names) => `<div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:3px;font-size:12px;text-align:center">`
+const s6Grid7 = (rows, names) => `<div style="display:grid;grid-template-columns:auto repeat(7,1fr);gap:3px;font-size:calc(var(--k)*12px);text-align:center">`
   + rows.map(([lab, r]) => `<div class="sub" style="text-align:left">${esc(lab)}</div>` + r.map(n => `<div ${S6_CELL}>${TH(n)}</div>`).join("")).join("")
-  + (names ? `<div></div>` + names.map(h => `<div class="sub" style="font-size:10px">${esc(h)}</div>`).join("") : "") + `</div>`;
+  + (names ? `<div></div>` + names.map(h => `<div class="sub" style="font-size:calc(var(--k)*10px)">${esc(h)}</div>`).join("") : "") + `</div>`;
 const s6Lay = (X, B) => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">` + X.lay.map((l, k) => {
     const G = S6_GRID[B.night ? "n" : "d"];
-    return `<div><div class="sub" style="font-size:12px;text-align:center">ชั้นที่ ${TH(k + 1)}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">${G.flat().map(n => `<div ${S6_CELL}${n === l.bor ? ' data-x="1"' : ""}><b>${TH(n)}</b>${n === 9 ? "" : `<br><span style="font-size:10px">${esc(l.role[n] || "")}${n === l.bor ? " ✕" : ""}</span>`}</div>`).join("")}</div></div>`; }).join("") + `</div>`;
+    return `<div><div class="sub" style="font-size:var(--fs6);text-align:center">ชั้นที่ ${TH(k + 1)}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">${G.flat().map(n => `<div ${S6_CELL}${n === l.bor ? ' data-x="1"' : ""}><b>${TH(n)}</b>${n === 9 ? "" : `<br><span style="font-size:calc(var(--k)*10px)">${esc(l.role[n] || "")}${n === l.bor ? " ✕" : ""}</span>`}</div>`).join("")}</div></div>`; }).join("") + `</div>`;
 function s6AskCard(ch, now) {
   if (!s6On4()) return "";
   const X = s6Yu(now), C = S6L4, hd = `<h2>ดวงตามเวลาถาม <span>ตำรารอง · เวลาระบบ · ไม่คิดคะแนน</span></h2>`;
@@ -6456,7 +6462,7 @@ function s6AskCard(ch, now) {
   const head = `<div class="kv"><b>เวลาถาม ${esc(DAYS[A.dayIdx])} ${TH(A.t.getDate())} ${esc(S6_MON[A.t.getMonth()])} ${TH(A.t.getFullYear() + 543)} · ${s6Clock(A.t)}</b><br><span class="sub">วันโหร${esc(DAYS[A.dayIdx])} · ${esc(A.L.phase)} ${TH(A.L.kham)} ค่ำ · ยามใหญ่ที่ ${TH(X.Y.i + 1)} ${hf} = ${TH(X.big)} · ยามย่อยที่ ${TH(X.Y.j + 1)} = ${TH(X.small)}</span><br>
 <a class="bb pri" href="${SCHEME}asknow" style="display:inline-block;margin-top:6px">⟳ <span>ตั้งดวงใหม่ตามเวลานี้</span></a></div>`;
   const names = HOUSES.day.map((_, c) => `${HOUSES.day[c]}`);
-  const yu = `<div class="kv"><b>ยามอุบัติกาล</b></div><div class="kv sub" style="font-size:12px">${esc(C.yu.intro.t)}</div>`
+  const yu = `<div class="kv"><b>ยามอุบัติกาล</b></div><div class="kv sub" style="font-size:var(--fs6)">${esc(C.yu.intro.t)}</div>`
     + s6Grid7([["ฐาน ๑", X.r1], ["ฐาน ๒", X.r2], ["ฐาน ๓", X.r3], ["ฐานบวก", X.sum]], names)
     + s6kv(`จุติของเวลาถาม ดาว${PNAME[X.jati]} (${TH(X.jati)})`, S6.jati[X.jr])
     + s6kv(`ปฏิสนธิของเวลาถาม ดาว${PNAME[X.ps]} (${TH(X.ps)})`, S6C.ps.star[X.ps])
@@ -6465,17 +6471,17 @@ function s6AskCard(ch, now) {
   const ds = s6kv(`ดาวเสวยอายุของปีนี้ (ยามอุบัติกาล) ดาว${s6Pn(X.ds)} (${TH(X.ds)})`, S6B.ds.star[X.ds], s6sub(C.yu.ds.t))
     + s6kv(`ดาวแทรกดวงแรก ${s6Pn(X.ins)} (${TH(X.ins)}) แทรก${s6Pn(X.ds)}`, yk || S6B.ds.tr[`${X.ins}>${X.ds}`],
       (yk ? s6sub(S6K9.label) + s6sub(`เกตุทับดาว${PNAME[yk.on]} (${TH(yk.on)}) → ${yk.h ? "ระวัง" : "หนุน"} · ${S6K9.intro}`) : "") + s6sub(s6TubLine(X.ins, yT, X)));
-  const chq = `<div class="kv"><b>ฉัตรสามชั้น</b></div><div class="kv sub" style="font-size:12px">${esc(C.ch.intro.t)}</div>${s6Lay(X, X.B)}`
-    + `<div class="kv sub" style="font-size:12px">${esc(C.ch.l1.t)}<br>${esc(C.ch.l2.t)}<br>${esc(C.ch.l3.t)}</div>`
+  const chq = `<div class="kv"><b>ฉัตรสามชั้น</b></div><div class="kv sub" style="font-size:var(--fs6)">${esc(C.ch.intro.t)}</div>${s6Lay(X, X.B)}`
+    + `<div class="kv sub" style="font-size:var(--fs6)">${esc(C.ch.l1.t)}<br>${esc(C.ch.l2.t)}<br>${esc(C.ch.l3.t)}</div>`
     + `<details><summary>ดาวแต่ละดวงผ่านสามชั้นอย่างไร</summary><div class="foot">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `ดาว${s6Pn(n)} (${TH(n)}): ${X.lay.map(l => l.role[n]).join(" → ")}`).join("<br>")}<br><br>${esc(C.ch.ex.t)}</div></details>`;
   const sn = X.sn, snq = `<div class="kv"><b>เสาสิเนรุตามเวลาถาม</b></div>`
     + s6kv(`ตุสิตัง ดาว${s6Pn(sn.small)} (${TH(sn.small)}) · ภูมิ${sn.B.role[sn.small]}`, S6C.sn.tus[sn.small], s6sub(C.snq.q.t))
-    + `<div class="kv sub" style="font-size:12px">เสาทั้ง ๘ ตำแหน่ง: ${sn.col.map((n, k) => `${esc(S6C.sn.pos[k][0])} ${TH(n)}`).join(" · ")}</div>`;
+    + `<div class="kv sub" style="font-size:var(--fs6)">เสาทั้ง ๘ ตำแหน่ง: ${sn.col.map((n, k) => `${esc(S6C.sn.pos[k][0])} ${TH(n)}`).join(" · ")}</div>`;
   let dy = "";
   if (D) {
-    dy = `<div class="kv"><b>สัตตาภิธรรมวันและยามใหญ่</b></div><div class="kv sub" style="font-size:12px">${esc(C.dy.intro.t)}</div>`
-      + `<div class="kv sub" style="font-size:12px">สัตตาภิธรรมวัน</div>` + s6Grid7([["ฐาน ๑", D.day.r1], ["ฐาน ๒", D.day.r2], ["ฐาน ๓", D.day.r3], ["ฐานบวก", D.day.sum]], names)
-      + `<div class="kv sub" style="font-size:12px">สัตตาภิธรรมยามใหญ่ (ยามที่ ${TH(D.Y.i + 1)} ${hf} = ${TH(D.yam.big)})</div>` + s6Grid7([["ฐาน ๑", D.yam.r1], ["ฐาน ๒", D.yam.r2], ["ฐาน ๓", D.yam.r3], ["ฐานบวก", D.yam.sum]], names)
+    dy = `<div class="kv"><b>สัตตาภิธรรมวันและยามใหญ่</b></div><div class="kv sub" style="font-size:var(--fs6)">${esc(C.dy.intro.t)}</div>`
+      + `<div class="kv sub" style="font-size:var(--fs6)">สัตตาภิธรรมวัน</div>` + s6Grid7([["ฐาน ๑", D.day.r1], ["ฐาน ๒", D.day.r2], ["ฐาน ๓", D.day.r3], ["ฐานบวก", D.day.sum]], names)
+      + `<div class="kv sub" style="font-size:var(--fs6)">สัตตาภิธรรมยามใหญ่ (ยามที่ ${TH(D.Y.i + 1)} ${hf} = ${TH(D.yam.big)})</div>` + s6Grid7([["ฐาน ๑", D.yam.r1], ["ฐาน ๒", D.yam.r2], ["ฐาน ๓", D.yam.r3], ["ฐานบวก", D.yam.sum]], names)
       + s6kv(`ดาวเสวยอายุของยามนี้ ดาว${s6Pn(D.yam.ds)} (${TH(D.yam.ds)}) · ดาวอายุ ${TH(D.yam.ins)}`, C.dy.yam)
       + s6kv(`ดาวแทรกของยามนี้ = ดาวอายุ ${s6Pn(D.yam.ins)} (${TH(D.yam.ins)}) แทรก${s6Pn(D.yam.ds)}`, S6B.ds.tr[`${D.yam.ins}>${D.yam.ds}`], s6sub(s6TubLine(D.yam.ins, s6Tub(D.yam, D.B.night, D.yam.ins), D.yam)))
       ;
@@ -6778,16 +6784,16 @@ const MP_TRM = { trY: "year", trM: "month", trD: "day", trYm: "yam" };
 let MP_DTC = null;
 const mpCSS = () => MP_DTC || (MP_DTC = dtCSS(CSS) + `
 .tr1{display:flex;align-items:center;gap:4px;flex-shrink:0}.tr1 .font-select{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.tr1 .font-select a{margin:0;display:grid;place-items:center;min-width:25px;min-height:26px;padding:0;line-height:1;border-radius:0;border:0;border-inline-end:1px solid var(--line);background:var(--tile);color:var(--tx);font-weight:700}.tr1 .font-select a:last-child{border:0}.tr1 .font-select [aria-current="true"]{background:var(--acc);color:var(--card)}.tr1 .font-select .font-small{font-size:11px}.tr1 .font-select .font-normal{font-size:13px}.tr1 .font-select .font-large{font-size:16px}@media(max-width:350px){.top1{flex-wrap:wrap}}
-.top1{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 8px}.top1 a{color:inherit;text-decoration:none}.tl1 b{display:block;font-size:17px}.tl1 small{display:block;color:var(--tx3);font-size:12px}.tr1 a{display:inline-block;padding:4px 7px;font-size:16px;color:var(--tx2,inherit)}a.dsum{display:flex;align-items:center;gap:8px}a.dsum span.dsl{float:none;flex:1;min-width:0;color:inherit;line-height:1.5}a.dsum span.dsm{float:none;flex:none;white-space:nowrap;color:var(--tx3)}.tkgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:92px;gap:6px;margin:6px 0 8px}.tkc{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;background:var(--tile);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 4px 6px;text-align:center;line-height:1.3;overflow:hidden}.tkc b{display:block;font-size:22px}.tkc small{display:block;color:var(--sub);font-size:12px}.tkc i{display:block;font-style:normal;font-size:12.5px;font-weight:600}.tkc.tkg i{color:#5fc48a}.tkc.tkb i{color:#e8756a}.tkc.tk0{background:transparent;color:var(--tx3)}.tkc.tk0 i{color:var(--tx3);font-weight:400;font-size:11px}.tkc.tkn{border-color:#e3c27a;box-shadow:inset 0 0 0 1.5px #e3c27a}.tkx{position:absolute;top:5px;right:7px;font-size:17px;line-height:1}.tcat{color:var(--tx3);font-size:11.5px;margin-left:4px}.lvg{border-top:1px solid var(--line);margin-top:8px;padding-top:2px}.lvg{border-top:0;margin-top:20px;padding-top:0}.lvg .lvh>.s7s,.lvg .lvh>summary{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;padding:0 2px 6px;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;font-size:21px;font-weight:700;line-height:1.3}.lvg .lvh>.s7s:before,.lvg .lvh>summary:before{display:none !important}.lvg .lvh>summary::-webkit-details-marker{display:none}.lvg .lvh>.s7s:after,.lvg .lvh>summary:after{content:"›";margin-left:auto;color:var(--tx3);font-size:17px;font-weight:400}.lvg .lvh.s7o>.s7s:after,.lvg .lvh[open]>summary:after{content:"▾"}.lvg .lvh-g>.s7s,.lvg .lvh-g>summary{color:var(--good)}.lvg .lvh-m>.s7s,.lvg .lvh-m>summary{color:var(--mid)}.lvg .lvh-b>.s7s,.lvg .lvh-b>summary{color:var(--bad)}.lvg .lvn{font-size:13px;font-weight:400;color:var(--tx3)}.lvg .lvh>.s7b{padding-left:0}.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--tx3)}.ldot-g{background:var(--good)}.ldot-m{background:var(--mid)}.ldot-b{background:var(--bad)}.dsum{display:block;padding:10px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:13.5px}.dsum span{float:right;color:var(--tx3)}
+.top1{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 8px}.top1 a{color:inherit;text-decoration:none}.tl1 b{display:block;font-size:var(--fs1)}.tl1 small{display:block;color:var(--tx3);font-size:var(--fs6)}.tr1 a{display:inline-block;padding:4px 7px;font-size:var(--fs3);color:var(--tx2,inherit)}a.dsum{display:flex;align-items:center;gap:8px}a.dsum span.dsl{float:none;flex:1;min-width:0;color:inherit;line-height:1.5}a.dsum span.dsm{float:none;flex:none;white-space:nowrap;color:var(--tx3)}.tkgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:92px;gap:6px;margin:6px 0 8px}.tkc{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;background:var(--tile);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 4px 6px;text-align:center;line-height:1.3;overflow:hidden}.tkc b{display:block;font-size:var(--fsg);font-weight:700;font-variant-numeric:tabular-nums}.tkc small{display:block;color:var(--sub);font-size:var(--fs6)}.tkc i{display:block;font-style:normal;font-size:var(--fs6);font-weight:600}.tkc.tkg i{color:#5fc48a}.tkc.tkb i{color:#e8756a}.tkc.tk0{background:transparent;color:var(--tx3)}.tkc.tk0 i{color:var(--tx3);font-weight:400;font-size:var(--fs6)}.tkc.tkn{border-color:#e3c27a;box-shadow:inset 0 0 0 1.5px #e3c27a}.tkx{position:absolute;top:5px;right:7px;font-size:var(--fs3);line-height:1}.tcat{color:var(--tx3);font-size:var(--fs6);margin-left:4px}.lvg{border-top:1px solid var(--line);margin-top:8px;padding-top:2px}.lvg{border-top:0;margin-top:20px;padding-top:0}.lvg .lvh>.s7s,.lvg .lvh>summary{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;padding:0 2px 6px;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;font-size:var(--fs2);font-weight:700;line-height:1.3}.lvg .lvh>.s7s:before,.lvg .lvh>summary:before{display:none !important}.lvg .lvh>summary::-webkit-details-marker{display:none}.lvg .lvh>.s7s:after,.lvg .lvh>summary:after{content:"›";margin-left:auto;color:var(--tx3);font-size:var(--fs3);font-weight:400}.lvg .lvh.s7o>.s7s:after,.lvg .lvh[open]>summary:after{content:"▾"}.lvg .lvh-g>.s7s,.lvg .lvh-g>summary{color:var(--good)}.lvg .lvh-m>.s7s,.lvg .lvh-m>summary{color:var(--mid)}.lvg .lvh-b>.s7s,.lvg .lvh-b>summary{color:var(--bad)}.lvg .lvn{font-size:var(--fs6);font-weight:400;color:var(--tx3)}.lvg .lvh>.s7b{padding-left:0}.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--tx3)}.ldot-g{background:var(--good)}.ldot-m{background:var(--mid)}.ldot-b{background:var(--bad)}.dsum{display:block;padding:10px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:var(--fs5)}.dsum span{float:right;color:var(--tx3)}
 a.nrow{display:block;color:inherit;text-decoration:none}
-.tmb a small{display:block;font-size:10.5px;font-weight:600;margin-top:1px;color:var(--tx3)}.tmb a small.g{color:var(--good)}.tmb a small.b{color:var(--bad)}
-.say.tqe{margin:2px 0 6px;font-size:14px}.say.tqc{margin:8px 0 6px;font-size:13.5px;border-left-color:var(--tx3)}
+.tmb a small{display:block;font-size:var(--fs6);font-weight:600;margin-top:1px;color:var(--tx3)}.tmb a small.g{color:var(--good)}.tmb a small.b{color:var(--bad)}
+.say.tqe{margin:2px 0 6px;font-size:var(--fs4)}.say.tqc{margin:8px 0 6px;font-size:var(--fs5);border-left-color:var(--tx3)}
 a.cell{color:inherit;text-decoration:none}
 a.tab{color:var(--sub)}a.tab.on{color:var(--onacc)}
 .mode a{text-decoration:none}
 .nhead>.s7s:before{display:none}
-.crumb{font-size:13px;line-height:1.5;color:var(--sub);margin:0 2px 8px}.crumb a{color:var(--sub);text-decoration:none}
-.hlgo{display:inline-block;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+.crumb{font-size:var(--fs6);line-height:1.5;color:var(--sub);margin:0 2px 8px}.crumb a{color:var(--sub);text-decoration:none}
+.hlgo{display:inline-block;margin:4px 0 0;font-size:var(--fs6);font-weight:600;color:var(--acc);text-decoration:none}
 a.chip{text-decoration:none}`);
 const mpAttr = (at, n) => { const m = new RegExp("\\s" + n + "=\"([^\"]*)\"").exec(at); return m ? m[1] : null; };
 // หาแท็กปิดคู่ของแท็กเปิดที่ตำแหน่ง i (นับซ้อน) · คืนตำแหน่งหลังแท็กปิด หรือ -1
@@ -7389,7 +7395,7 @@ function r43Check() {
     T(!bad.length && ok === 60 && Object.values(PAK_S8).every(o => Object.keys(o).length === 7) && PAK_S8.nang[4].l === "C" && PAK_S8.nang[5].l === "C", "R91 ปาก ใจ ที่นั่ง มีป้ายตำรารองเล่ม ๘ ใต้คำตำราหลัก ครบ " + ok + "/60 · ตาราง ๒๑ ข้อ · ที่นั่ง ๔ ๕ ชั้น C (ข้อตัดสิน 120)" + (bad.length ? " ขาด " + bad.slice(0, 5) : "")); } }
   { const lead = Object.keys(MT_READ).reduce((a, k) => a + MT_READ[k].filter(x => /^(และ|แต่|แล้ว)/.test(x[0])).length, 0);
     const c97 = natalChart({ id: "r97", iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }); let shown = 0, left = 0;
-    for (let d = 0; d < 64 * 3; d++) { const h = mtCard(c97, new Date(2026, 0, 1 + d * 600, 12, 0)), b = (h.match(/<div class="mtr">[\s\S]*?(?=<div class="kv sub" style="font-size:12px;margin-top:6px">)/) || [""])[0];
+    for (let d = 0; d < 64 * 3; d++) { const h = mtCard(c97, new Date(2026, 0, 1 + d * 600, 12, 0)), b = (h.match(/<div class="mtr">[\s\S]*?(?=<div class="kv sub" style="font-size:var\(--fs6\);margin-top:6px">)/) || [""])[0];
       if (/<div class="mtr">/.test(b)) { shown++; if (/<\/span> (และ|แต่|แล้ว)/.test(b)) left++; } }
     T(lead === 12 && mtTrim("แล้วภายหลังจะเกิดเจ็บป่วย") === "ภายหลังจะเกิดเจ็บป่วย" && mtTrim("และลูกเมีย") === "ลูกเมีย" && mtTrim("แต่ภายหลังจะเดือดร้อน") === "ภายหลังจะเดือดร้อน" && mtTrim("จะได้ลาภ") === "จะได้ลาภ"
       && MT_READ["1/5"][1][0] === "และลูกเมีย" && shown > 20 && !left, `R97 มหาทักษาแยกตามเรื่องตัดคำเชื่อมนำหน้า ๑๒ วลี · ตารางไม่เปลี่ยน · ตรวจ ${TH(shown)} หน้า ไม่เหลือคำเชื่อม (ข้อ 142)`);
@@ -8235,7 +8241,7 @@ function termHTML(ch, id) {
 ${row("ภาษาคน", esc(glossPlain(x)))}${row("ในดวงคุณ", mine.map(esc).join("<br>"))}${row("ใช้อย่างไรในแอป", esc(glossUse(x)))}${row("ที่มา", "📚 " + esc(glossSrc(x)))}</div>`;
   return page(`${APP} · ${x.t}`, body, "", MP_BAR_X).replace("</style>", GLOSS_CSS + "</style>");
 }
-const GLOSS_CSS = `.gtr{padding:8px 0;border-top:1px solid var(--line)}.gtr:first-of-type{border-top:0}.gth{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:2px}.gll{line-height:2}`;
+const GLOSS_CSS = `.gtr{padding:8px 0;border-top:1px solid var(--line)}.gtr:first-of-type{border-top:0}.gth{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.gll{line-height:2}`;
 function glossCheck() {
   const L = []; let ok = 0, fail = 0; const T = (c, m) => { if (c) ok++; else fail++; L.push(`${c ? "✓" : "✗"} ${m}`); };
   const G = glossAll(), ids = G.map(x => x.id);
@@ -8274,7 +8280,7 @@ function mechParts(s) {
 }
 function mechLine(ch, s) {
   const a = mechParts(s); if (!a.length) return "";
-  return `<div class="mech" style="font-size:13px;line-height:1.6;margin:6px 0 2px;color:var(--sub)"><b>⚙︎ กลไก</b> ${a.map(esc).join(" <span class=\"mj\">+</span> ")} <span class="mj">→</span> <b>${mkW(s.word)} ${TH(s.score)}</b></div>`;
+  return `<div class="mech" style="font-size:var(--fs5);line-height:1.6;margin:6px 0 2px;color:var(--sub)"><b>⚙︎ กลไก</b> ${a.map(esc).join(" <span class=\"mj\">+</span> ")} <span class="mj">→</span> <b>${mkW(s.word)} ${TH(s.score)}</b></div>`;
 }
 function mechCheck() {
   const L = []; let ok = 0, fail = 0; const T = (c, m) => { if (c) ok++; else fail++; L.push(`${c ? "✓" : "✗"} ${m}`); };
@@ -8352,7 +8358,7 @@ function simRoundDY(ch, at, m) {
 }
 function simDYMech(T, m) {   // กลไกวันจร (+ ตารางหน้า ๒๐๙) และยามจร · ค่าเดิมจาก trNow ไม่คิดใหม่
   if (!T || !simIsDY(m) || !T.D) return "";
-  const mix = T.M ? `<div class="mech" style="font-size:13px;line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ ระดับวัน</b> ตำราหน้า ๒๐๙: ${esc(trDayMix(T.Y.lv, T.M.lv, T.D.lv))}</div>` : "";
+  const mix = T.M ? `<div class="mech" style="font-size:var(--fs5);line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ ระดับวัน</b> ตำราหน้า ๒๐๙: ${esc(trDayMix(T.Y.lv, T.M.lv, T.D.lv))}</div>` : "";
   return simMech(T.D, esc(T.D.kind)) + mix + (m === "yam" && T.Ym ? simMech(T.Ym, esc(T.Ym.kind)) : "");
 }
 function simTqDY(M) {
@@ -8454,9 +8460,9 @@ function simWho(X) {
   const cut = X.cutS || X.cutE ? ` · ช่วงนี้${X.cutS ? "เริ่ม" : "จบ"}ที่วันเกิด (ปีจรเปลี่ยน)` : "";
   return `${simT("tr")}เดือนจร</a> ${simMonTxt(X.L)} · ปีจร ${simT("age")}อายุย่าง</a> ${TH(X.age)}${cut}`;
 }
-const SIM_CSS = `.simb{margin:2px 0 10px;padding:10px 12px;border:2px dashed var(--acc);border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--tx);font-size:13.5px;line-height:1.55}
-.simb a{color:var(--acc)}.sbh b{font-size:15px}.sbm{margin:6px 0 4px}.smd{display:inline-block;padding:3px 12px;margin-right:6px;border:1px solid var(--line);border-radius:999px;text-decoration:none}.smd.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-.simb .smd.on{color:var(--onacc)}.srw{padding:5px 0;border-top:1px solid var(--line)}.srl{color:var(--sub);font-size:12.5px;margin-right:4px}.srw small{color:var(--sub)}.sgd{color:#e3c27a;font-weight:700}
+const SIM_CSS = `.simb{margin:2px 0 10px;padding:10px 12px;border:2px dashed var(--acc);border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--tx);font-size:var(--fs5);line-height:1.55}
+.simb a{color:var(--acc)}.sbh b{font-size:var(--fs4)}.sbm{margin:6px 0 4px}.smd{display:inline-block;padding:3px 12px;margin-right:6px;border:1px solid var(--line);border-radius:999px;text-decoration:none}.smd.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.simb .smd.on{color:var(--onacc)}.srw{padding:5px 0;border-top:1px solid var(--line)}.srl{color:var(--sub);font-size:var(--fs6);margin-right:4px}.srw small{color:var(--sub)}.sgd{color:#e3c27a;font-weight:700}
 .sbb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.simb a.sbt{flex:1 1 auto;text-align:center;padding:7px 6px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;background:var(--card);color:var(--tx)}.simb a.sbt.off{color:var(--sub);font-weight:400}
 .sbn{margin-top:6px;color:var(--mid)}.simc .srw b{font-weight:600}.simc .mech a,.simb .mech a{color:inherit;text-decoration:underline dotted}`;
 // แถบบนสุดของทุกหน้าในโหมดจำลอง · S = { at, m, msg }
@@ -8486,10 +8492,10 @@ function simMech(t, lab) {
     `${simT("sup")}ฐานรองรับ</a> ${TH(t.sum)} ${MECH_GRP[g]}`,
     cn.bad ? `${simT("chon")}ชนเสีย</a> ${esc(cn.heavy.join(" "))}` : cn.light.length ? `${simT("light")}ชนภพ</a> ${esc(cn.light.join(" "))}` : "ไม่ชนเสีย"];
   if (t.tk && t.tk.d) a.push(`${simT("tk")}ภูมิทักษา</a>จรของปี ${t.tk.d > 0 ? "+" : "−"}${TH(Math.abs(t.tk.d))}`);
-  return `<div class="mech" style="font-size:13px;line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ กลไก</b> ${a.join(' <span class="mj">+</span> ')} <span class="mj">→</span> <b>${mkW(t.word)} ${TH(t.score)}</b></div>`;
+  return `<div class="mech" style="font-size:var(--fs5);line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ กลไก</b> ${a.join(' <span class="mj">+</span> ')} <span class="mj">→</span> <b>${mkW(t.word)} ${TH(t.score)}</b></div>`;
 }
 function simMixMech(X) {
-  return `<div class="mech" style="font-size:13px;line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ ระดับเดือน</b> ตารางผสมปีจร × เดือนจร (หน้า ๒๐๘): ปีจรระดับ${SIM_LV3[X.Y.lv]} × เดือนจรระดับ${SIM_LV3[X.Mo.lv]} <span class="mj">→</span> <b>${mkW(X.word)}</b> · ${esc(TR_MIX[`${X.Y.lv}/${X.Mo.lv}`])} <span class="pk">(คำตำรา)</span></div>`;
+  return `<div class="mech" style="font-size:var(--fs5);line-height:1.6;margin:4px 0 2px;color:var(--sub)"><b>⚙︎ ระดับเดือน</b> ตารางผสมปีจร × เดือนจร (หน้า ๒๐๘): ปีจรระดับ${SIM_LV3[X.Y.lv]} × เดือนจรระดับ${SIM_LV3[X.Mo.lv]} <span class="mj">→</span> <b>${mkW(X.word)}</b> · ${esc(TR_MIX[`${X.Y.lv}/${X.Mo.lv}`])} <span class="pk">(คำตำรา)</span></div>`;
 }
 // ช่วงของรอบจรทั้งสี่ระดับ ณ วันจำลอง (ข้อตัดสิน 69): วันเริ่ม–วันจบของรอบนี้และรอบถัดไป
 function simSpans(ch, at) {
