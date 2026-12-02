@@ -18,6 +18,45 @@
     return String(html).replace(/location\.href\s*=\s*(?=["'`]satta7:\/\/)/g, "__s7loc=");
   }
 
+  // ---------- ๒ ธ.ค. ๒๕๖๙ แจ้งรุ่นใหม่อัตโนมัติแบบ Yam7 · กดอัปเดต = ล้างแคช คุกกี้ ข้อมูลแอป · เก็บไว้แค่ดวง ----------
+  const F_PROF = "/Documents/satta7/profiles.json", F_ST = "/Documents/satta7/state.json";
+  function keysOf(st) {
+    if (typeof st.keys === "function") return [...st.keys()];
+    const out = []; if (typeof st.length === "number" && typeof st.key === "function") for (let i = 0; i < st.length; i++) out.push(st.key(i));
+    return out;
+  }
+  // ลบข้อมูลแอปใน localStorage ทุกคีย์ ยกเว้น profiles.json (ดวงทั้งหมด) · state.json เหลือแค่ curId (ดวงที่เปิดอยู่)
+  // แตะเฉพาะคีย์ s7fs:/s7dir: ของ Satta7 ไม่กระทบแอปอื่นที่อยู่โดเมนเดียวกัน (เช่น Yam7)
+  function keepOnlyCharts(st) {
+    let cur = null; try { cur = (JSON.parse(st.getItem(KEY + F_ST) || "{}") || {}).curId || null; } catch (e) {}
+    const gone = keysOf(st).filter(k => k && (k.indexOf(KEY) === 0 || k.indexOf(DKEY) === 0) && k !== KEY + F_PROF);
+    gone.forEach(k => st.removeItem(k));
+    if (st.getItem(KEY + F_PROF) !== null) st.setItem(DKEY + "/Documents/satta7", "1");
+    if (cur) st.setItem(KEY + F_ST, JSON.stringify({ curId: cur }));
+    return gone.length;
+  }
+  // อ่านเลขรุ่นจากไฟล์แอป satta7.js (const BUILD_AT = "…" อยู่ช่วงต้นไฟล์) หรือ version.json ({"build": ISO}) · คืน null ถ้าไฟล์ผิด (เช่นหน้า 404)
+  function parseVer(t) {
+    const x = String(t || "");
+    const m = /const BUILD_AT = "([^"]+)"/.exec(x); if (m && !isNaN(Date.parse(m[1]))) return { build: m[1], note: "" };
+    try { const j = JSON.parse(x); if (j && typeof j.build === "string" && !isNaN(Date.parse(j.build))) return { build: j.build, note: typeof j.note === "string" ? j.note : "" }; } catch (e) {}
+    return null;
+  }
+  const buildNewer = (b, cur) => !!(b && cur && Date.parse(b) > Date.parse(cur));
+  // ตรวจรุ่นใหม่ 1 ครั้ง จากไฟล์แอป satta7.js บนเว็บ (อัปโหลดไฟล์แอปไฟล์เดียวก็แจ้งได้ แบบ Yam7)
+  // E = { cur(): BUILD_AT ที่ใช้อยู่, get(url): ข้อความ, show(info), hidden: Set ของ build ที่กดปิด, last, every }
+  // ต่อเน็ตไม่ได้หรือไฟล์ผิด = เงียบ · ไม่ตรวจถี่กว่า E.every (ยกเว้น force)
+  async function checkUpdate(E, force) {
+    const now = E.now ? E.now() : Date.now();
+    if (!force && E.last && now - E.last < (E.every || 0)) return null;
+    E.last = now;
+    const cur = E.cur && E.cur(); if (!cur) return null;
+    let r = null; try { r = parseVer(await E.get("satta7.js?t=" + now.toString(36))); } catch (e) { return null; }
+    if (!r || !buildNewer(r.build, cur) || (E.hidden && E.hidden.has(r.build))) return null;
+    if (E.show) E.show(r);
+    return r;
+  }
+
   function createHost(A) {   // A = adapter: store · render(html) · evalPage(code) · dialog({title,message,actions,cancel}) · onBoot
     const st = A.store;
     // ---------- FileManager ----------
@@ -105,16 +144,19 @@
           const r = importData(t);
           await A.dialog({ title: r.ok ? "นำเข้าแล้ว" : "นำเข้าไม่ได้", message: r.ok ? `นำเข้า ${r.n} ดวง · รวมทั้งหมด ${r.total} ดวง${r.cut ? " (เก็บได้สูงสุด ๓๐ ดวง)" : ""}` : r.msg, actions: ["ตกลง"], cancel: null });
           if (r.ok) A.reload(); } },
-      // รอบ 92 ข้อ 122: ล้างแคชของแอปแล้วโหลดรุ่นล่าสุด · ไม่แตะ localStorage จึงไม่ลบดวง (แอปไม่ใช้ cookies)
-      { label: "🔄 อัปเดตแอป (ล้างแคช · ดวงไม่หาย)", run: async () => {
-          const i = await A.dialog({ title: "อัปเดตแอป", message: "ล้างไฟล์แอปที่เบราว์เซอร์เก็บไว้ แล้วโหลดรุ่นล่าสุดจากเว็บ\nดวงที่บันทึกไว้ไม่หาย · ต้องต่อเน็ตอยู่", actions: ["🔄 อัปเดตเลย"], cancel: "ยกเลิก" });
-          if (i !== 0) return;
+      // รอบ 92 ข้อ 122 · ๒ ธ.ค. ๒๕๖๙: ล้างแคช คุกกี้ และข้อมูลแอป เก็บไว้แค่ดวง แล้วโหลดรุ่นล่าสุด · run(true) = ไม่ถาม (ปุ่มอัปเดตบนแถบลอย)
+      { label: "🔄 อัปเดตแอป (ล้างแคช · ดวงไม่หาย)", run: async (now) => {
+          if (now !== true) {
+            const i = await A.dialog({ title: "อัปเดตแอป", message: "ล้างแคช คุกกี้ และข้อมูลแอปที่เบราว์เซอร์เก็บไว้ แล้วโหลดรุ่นล่าสุดจากเว็บ\nเก็บไว้แค่ดวงที่บันทึกไว้ · ธีมและขนาดตัวอักษรกลับเป็นค่าเริ่มต้น · ต้องต่อเน็ตอยู่", actions: ["🔄 อัปเดตเลย"], cancel: "ยกเลิก" });
+            if (i !== 0) return;
+          }
+          keepOnlyCharts(st);
           if (A.refresh) await A.refresh(); else A.reload(); } },
     ];
     return { globals: { FileManager, Timer, Script, Alert, WebView, ShareSheet }, nav, back, waitNext, html: () => HTML, exportData, importData, _menu: HOST_MENU };
   }
 
-  const API = { createHost, backTarget, rewritePage };
+  const API = { createHost, backTarget, rewritePage, keepOnlyCharts, parseVer, buildNewer, checkUpdate };
   if (typeof module !== "undefined" && module.exports && typeof window === "undefined") { module.exports = API; return; }
 
   // ================= adapter ฝั่งเบราว์เซอร์ =================
@@ -164,8 +206,21 @@
     });
   }
   // รอบ 92 ข้อ 122: ยกเลิก service worker · ลบแคช satta7-web-* · ดึงไฟล์แอปใหม่ข้ามแคชเบราว์เซอร์ · โหลดใหม่ (localStorage คงเดิม)
+  // ๒ ธ.ค. ๒๕๖๙: ยกเลิกเฉพาะ service worker ของโฟลเดอร์ Satta7 (ไม่แตะของ Yam7 ที่อยู่โดเมนเดียวกัน) · ลบคุกกี้ที่หน้านี้เห็น · ล้าง sessionStorage
+  function clearCookies() {
+    try {
+      const parts = G.location.pathname.split("/"), paths = [];
+      for (let i = parts.length; i > 0; i--) paths.push(parts.slice(0, i).join("/") || "/");
+      String(D.cookie || "").split(";").map(c => c.split("=")[0].trim()).filter(Boolean).forEach(n => {
+        paths.concat(["/"]).forEach(p => { D.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=" + p; });
+      });
+    } catch (e) {}
+    try { G.sessionStorage && G.sessionStorage.clear(); } catch (e) {}
+  }
   async function refreshApp() {
-    try { const sw = G.navigator.serviceWorker; if (sw && sw.getRegistrations) { const rs = await sw.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } } catch (e) {}
+    clearCookies();
+    try { const sw = G.navigator.serviceWorker, here = new URL("./", G.location.href).href;
+      if (sw && sw.getRegistrations) { const rs = await sw.getRegistrations(); await Promise.all(rs.filter(r => !r.scope || r.scope.indexOf(here) === 0).map(r => r.unregister())); } } catch (e) {}
     try { if (G.caches) { const ks = await G.caches.keys(); await Promise.all(ks.filter(k => /^satta7-web/.test(k)).map(k => G.caches.delete(k))); } } catch (e) {}
     try { await Promise.all(["./", "index.html", "host.js", "satta7.js", "sw.js"].map(f => G.fetch(f, { cache: "reload" }).catch(() => null))); } catch (e) {}
     try { const u = new URL(G.location.href); u.searchParams.set("u", Date.now().toString(36)); G.location.replace(u.toString()); } catch (e) { G.location.reload(); }
@@ -217,5 +272,24 @@
   Object.assign(G, H.globals);
   G.S7HOST = H;
   if (G.__S7_NOSTORE) G.addEventListener("load", () => dialog({ title: "บันทึกดวงไม่ได้", message: "เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล (เช่นโหมดไม่ระบุตัวตน) ดวงที่บันทึกจะหายเมื่อปิดหน้า", actions: ["ตกลง"], cancel: null }));
+  // ๒ ธ.ค. ๒๕๖๙ แถบลอย "มีรุ่นใหม่ของแอป · อัปเดต" แบบ Yam7 · อ่าน BUILD_AT จาก satta7.js บนเว็บ · ตรวจตอนเปิดแอป ตอนกลับมาที่แอป และทุก ๓๐ นาที
+  const UPD = { every: 10 * 60e3, hidden: new Set(), last: 0,
+    cur: () => { if (G.S7_BUILD_AT) return G.S7_BUILD_AT; try { return (0, G.eval)("typeof BUILD_AT !== 'undefined' ? BUILD_AT : ''"); } catch (e) { return ""; } },
+    // ขอแค่ ๓๒ KB แรกของ satta7.js (BUILD_AT อยู่ราวไบต์ ๑๔,๐๐๐) · เซิร์ฟเวอร์ที่ไม่รองรับ Range จะส่งทั้งไฟล์มา ก็ยังอ่านได้
+    get: async u => { const r = await G.fetch(u, { cache: "no-store", headers: { Range: "bytes=0-32767" } }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.text(); },
+    show: r => {
+      if (D.getElementById("s7upd")) return;
+      const css = el("style", {}, ["#s7upd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 86px);transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:18px;background:#e9edf7;color:#141a2b;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 16px/1.3 -apple-system,'Thonburi','Sarabun',sans-serif}#s7upd button{border:0;border-radius:12px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}#s7upd .go{background:#141a2b;color:#fff;padding:11px 16px}#s7upd .x{background:transparent;color:#55607a;padding:8px 6px;font-size:18px}@media (prefers-reduced-motion:no-preference){#s7upd{animation:s7u .25s ease}@keyframes s7u{from{opacity:0;transform:translate(-50%,12px)}}}"]);
+      const go = el("button", { className: "go", onclick: async () => { go.disabled = true; go.textContent = "กำลังอัปเดต…"; const it = H._menu.find(x => /อัปเดตแอป/.test(x.label)); if (it) await it.run(true); else await refreshApp(); } }, ["อัปเดต"]);
+      const x = el("button", { className: "x", title: "ไว้ทีหลัง", onclick: () => { UPD.hidden.add(r.build); bar.remove(); } }, ["✕"]);
+      const bar = el("div", { id: "s7upd", role: "status" }, [el("span", {}, ["มีรุ่นใหม่ของแอป"]), go, x]);
+      if (!D.getElementById("s7updcss")) { css.id = "s7updcss"; D.head.appendChild(css); }
+      D.body.appendChild(bar);
+    } };
+  if (/^https?:$/.test(G.location.protocol)) {
+    G.addEventListener("load", () => { setTimeout(() => checkUpdate(UPD, true), 1500); });
+    D.addEventListener("visibilitychange", () => { if (D.visibilityState === "visible") checkUpdate(UPD); });
+    setInterval(() => checkUpdate(UPD), 30 * 60e3);
+  }
   if ("serviceWorker" in G.navigator && /^https?:$/.test(G.location.protocol)) G.addEventListener("load", () => { G.navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}); });
 })(typeof window !== "undefined" ? window : globalThis);
