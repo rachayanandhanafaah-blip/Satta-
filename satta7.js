@@ -1,45 +1,8 @@
-// v5.2.6 (ล็อกเลขรุ่น · ๒๙ พ.ย. ๒๕๖๙): คงเลขรุ่น 5.2.6 ตามผู้ใช้สั่ง · เพิ่มข้อตรวจ R115 · เนื้อหาอื่นเหมือนฐาน 5.2.15 ทุกประการ
-// v5.2.15: ภพสัมพันธ์ของปาก ใจ ที่นั่ง แยกบรรทัด "ปากเป็นสหัชชะ ทายว่า…" · เปลี่ยน ศุภะ → สุภะ ทั้งแอป · R114
-// v5.2.14: คู่สมพล ๔ คู่ (รวมกำลัง ๒๗) แสดงผล+เหตุผลแบบเดียวกับคู่ธาตุ · เติมลักษณะธาตุและหลักรวมจาก KB · R113
-// v5.2.13: เดชใช้ ♦️ · กาลกิณีใช้ 🔥 (เหมือนเดิม) ทั้งแอป · อ้างอิงตำรา (รหัส S?-XX-nnn · ข้อตัดสิน) ในเนื้อหาย้ายไป «ที่มาและวิธีคิด» ของการ์ดนั้น · วิธีนับบุพเกณฑ์ย้ายไปที่มา · เส้นตั้งผังสัตตเลขเว้นระยะจากเส้นนอน
-// v5.2.12: ปุ่มผังจำลองย้ายไปใต้ตารางสัตตเลขแท็บดวงจร · ดาวระดับกลางแสดงปกติ · มุมมองสัตตาภิธรรมแยกเป็นกล่อง · มาตรฐานตัวอักษรและระยะห่าง · เติมคำอ่านตำรารองที่ขาดบริบท · ตารางทักษาช่องเท่ากัน + สัญลักษณ์ปีจรใหม่ · ย้ายหมายเหตุวิธีคิดไป "ที่มาและวิธีคิด" · ปุ่ม 🔍 ดูบนผัง › แบบเดียวกัน · นามกำเนิด/ฝาแฝดคำนวณเฉพาะที่กรอก
-// v5.2.11: ทบทวนคะแนนพื้นดวงและจร · แยกคะแนนหลัก แต้มรอง และที่มารายข้อ
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║  Satta7 · สัตตเลขชาตา — ดูดวงเลข ๗ ตัว ๙ ฐาน จากวันเดือนปีเกิด (Scriptable) ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
-// v5.2.7: รวมคะแนนตัวตนและสรุปภพ–ดาว · จัดกลุ่มตำรารอง · ขนาดอักษร ๓ ระดับ
-// v5.2.6 (๒๘ พ.ย. ๒๕๖๙): หน้าแรกเรียงแนวตั้ง · ตำรารองแสดงเฉพาะคำอ่านที่ตรงผัง · เพิ่มคำอ่านคู่ธาตุและคู่สมพล
-// v3.9.51 รอบ 99 (ไม่เปลี่ยนเลขรุ่น): ตำรารองเล่ม ๙ (S9) ในกล่องอ่านช่องเลขบนผัง และการ์ดมุมมองตำรารองเล่ม ๙ ในหมวดรายเรื่อง (ข้อตัดสิน 145)
-// v3.9.51 รอบ 98 (ไม่เปลี่ยนเลขรุ่น): ผังจำลองเพิ่มวันจร ยามจร · ปุ่ม 📤 แชร์สรุป (ShareSheet · ข้อตัดสิน 144 · UX_PLAN ข้อ 8)
-// v3.9.51 รอบ 97 (ไม่เปลี่ยนเลขรุ่น): มหาทักษาแยกตามเรื่องตัดคำเชื่อมนำหน้าวลี (ข้อ 142) · ที่นั่ง ๔ ๕ ตำรารองเล่ม ๘ แยก B/C (ข้อ 130.1)
-// v3.9.51 รอบ 92 (ไม่เปลี่ยนเลขรุ่น): หน้ารายชื่อแก้/ลบดวง · "ชิ่ง" เป็น "เลขจับคู่" · ปุ่ม ↑ กลับด้านบน (ข้อตัดสิน 121 123 124 · เว็บ 122 อยู่ใน host.js sw.js)
-// v3.9.51 รอบ 91 (ไม่เปลี่ยนเลขรุ่น): ปาก ใจ ที่นั่ง ติดป้ายตำรารองเล่ม ๘ (PAK_S8 · KB mp27 · ข้อตัดสิน 118–120)
-// v3.9.51 รอบ 90 (ไม่เปลี่ยนเลขรุ่น): หัวการ์ด "ดวงจรวันนี้" เป็น "ดวงจร" (ข้อตัดสิน 117)
-// v3.9.51 รอบ 89 (ไม่เปลี่ยนเลขรุ่น): เส้นคั่นช่วงข้างหน้าของมหาทักษาตรงกันทั้งแถว (ข้อตัดสิน 116)
-// v3.9.51 รอบ 88 (ไม่เปลี่ยนเลขรุ่น): เครดิตผู้สร้างและพัฒนาในหัวเมนู 🔮 (ข้อตัดสิน 115)
-// v3.9.51 รอบ 87 (ไม่เปลี่ยนเลขรุ่น): ผังจำลองดูรายเรื่อง (ชิป + เส้นเวลา) · การ์ดมหาทักษาอ่านง่าย ป้ายช่วงดี/ระวัง คำอ่านรายเรื่อง · เครดิตผู้พัฒนา (ข้อตัดสิน 112–114)
-// v3.9.51 รอบ 85 (ไม่เปลี่ยนเลขรุ่น): ปุ่มดวงจรเรียง ปี เดือน วัน ยาม · คำแสดงตำแหน่งตำหนิธนังเรียงเหมือนมาตา (ข้อตัดสิน 107–108)
-// v3.9.51 รอบ 84 (ไม่เปลี่ยนเลขรุ่น): กล่องสายดาวในหน้าเรื่องจรเจาะเรื่อง · ตาราง TQ_PLAIN คำภาษาง่าย (ข้อตัดสิน 105–106)
-// v3.9.51 รอบ 83 (ไม่เปลี่ยนเลขรุ่น): แท็บดวงจรกรองตามปุ่ม ยาม/วัน/เดือน/ปี · เปิดที่ปีจร · กล่องอ่านง่ายในจรเจาะเรื่อง (ข้อตัดสิน 102–104)
-// v3.9.51 รอบ 82 (ไม่เปลี่ยนเลขรุ่น): คืนคำทำนายปัตนิ–ทาสา/ทาสีให้ครบ · ตัดบรรทัดคู่เรือนซ้ำในหน้าเลข · ปุ่มโหมดมืด/สว่าง (ข้อตัดสิน 98–100)
-// v3.9.51 รอบ 81 (ไม่เปลี่ยนเลขรุ่น): ตำหนิบอกตำแหน่งในคำทำนาย · ไม่มี • หน้าหัวข้อย่อย · รวมการ์ด ๙ → ๕ (ข้อตัดสิน 97)
-// v3.9.51 (๒๓ พ.ย. ๒๕๖๙ · รอบ 80): ผังขนาดแบบสัตตเลข · ตัดป้ายฐาน · ตำหนิไม่ระบุอวัยวะ · แท็บปกิณกะ (ข้อตัดสิน 96)
-// v3.9.50 (๒๓ พ.ย. ๒๕๖๙ · รอบ 79): ยาม S6 น.๗๔–๗๖ · ดาวเรียงใต้พระพุทธรักษา · หัวข้อสองระดับ (ข้อตัดสิน 93–95)
-// v3.9.49 (๒๓ พ.ย. ๒๕๖๙ · รอบ 78): เหตุผลของจุดที่ตำราไม่ได้ให้คำอ่าน (ข้อตัดสิน 92)
-// v3.9.48 (๒๓ พ.ย. ๒๕๖๙ · รอบ 77): เกตุแทรก · คู่ดาวราหู/เกตุ ๑๕ คู่ · เทียบผลรวมหลักกับจุติ · จุติในเสาสิเนรุ (ข้อตัดสิน 91)
-// v3.9.47 (๒๓ พ.ย. ๒๕๖๙ · รอบ 76): ผังสัตตาภิธรรมทุกอันเต็มความกว้างการ์ด ช่องแบบเดียวกัน (ข้อตัดสิน 90) · ตัดผังภูมิกำเนิดซ้ำในดาวเสวยอายุ
-// v3.9.46 (๒๓ พ.ย. ๒๕๖๙ · รอบ 75): สัตตาภิธรรมแยกจากตำราหลักทั้งหมด (ข้อตัดสิน 87–89) · ผังกำเนิด ภพ ภูมิทักษา ศุภ/บาปตามตำรารอง · ผังประกอบทุกศาสตร์ · การ์ดดวงตามเวลาถามออกจากแท็บ (อยู่ใน Yam7)
-// v3.9.45 (๒๒ พ.ย. ๒๕๖๙ · รอบ 74): S6 ส่วนขยาย ยกภูมิทักษาทับผัง · ดาวแทรกยามใหญ่ · ดาวแทรกยามอุบัติกาล + เกตุแทรก · คำอ่านดาวแทรกปีเกตุ (S6-YX-002–008 010 · ข้อตัดสิน 85) · ชุดตรวจ ☸⁵
-// v3.9.44 (๒๒ พ.ย. ๒๕๖๙ · รอบ 73): ป้ายดี/ระวังดาวแทรก ๔ คู่ ๒>๑ ๒>๕ ๔>๗ ๕>๘ (S6-YX-005 · APP_GUIDE_r72 ข้อ 5)
-// v3.9.43 (๒๒ พ.ย. ๒๕๖๙ · รอบ 71): ภาคผนวก S6 ญาณทัศนะ ๑๒ ราศี ใต้บรรทัด "ญาณทัศนะอยู่ราศี…" (ข้อตัดสิน 77–79)
-// v3.9.42 (๒๒ พ.ย. ๒๕๖๙ · รอบ 70): หน้าเรื่องสองชั้น (📜 ดูตามตำรา ›) · ตัวช่วย/ต้องระวังเป็นภาษาคน · สัญลักษณ์ ▲ △ ◐ ▽ ▼ ◇ · ตัวปรับ + / −
-// v3.9.41 (๒๒ พ.ย. ๒๕๖๙ · รอบ 69): ผังจำลองชะตารุ่นแรก ปีจร เดือนจร · satta7://sim · ชุดตรวจ sim2
-// v3.9.40 (๒๒ พ.ย. ๒๕๖๙ · รอบ 68): สัญลักษณ์ระดับผล ▲▲ ▲ ◐ ▼ ▼▼ ◇ หน้าคำผล (คงสีเดิม) · ชุดตรวจ mk
-// v3.9.39 (๒๒ พ.ย. ๒๕๖๙ · รอบ 67): ประโยคกลไกใต้คะแนนของหน้าเรื่อง · ชุดตรวจ mech
-// v3.9.38 (๒๒ พ.ย. ๒๕๖๙ · รอบ 66): ศัพท์สองชั้น หน้าศัพท์ satta7://term · การ์ดศัพท์ในหน้าเรื่องย่อย · ชุดตรวจ gloss
-// v3.9.37 (๒๒ พ.ย. ๒๕๖๙ · รอบ 65): ทางเข้าเวลาจำลอง appNow() · mpBuild(ch, at) · ยังไม่มีหน้าใหม่ ผลเหมือนเดิม
-// v3.9.36 (๒๒ พ.ย. ๒๕๖๙ · รอบ 64): ตารางข้อความ ๑๖ ก้อนย้ายเข้า satta7Data() ท้ายไฟล์ · ต้นทาง satta7_kb_v1913_data/tables · ผลเหมือนเดิม
-// ประวัติรุ่นทั้งหมดอยู่ใน CHANGELOG_APP.md · patch รอบถัดไปให้ยึดบรรทัด const VERSION แทนบรรทัดบันทึกรุ่น
+// เลขรุ่นและวันที่ออกรุ่นดูที่ VERSION / BUILD / BUILD_AT ด้านล่าง
+// ประวัติรุ่นทั้งหมดอยู่ใน CHANGES_5.2.6.md (ไม่บันทึกประวัติรุ่นในหัวไฟล์นี้อีก · บันทึกเหตุผลเฉพาะจุดไว้ข้างโค้ดได้ตามเดิม)
 //
 // แกนวิชาที่ต่างจากแอปจับยาม (สำคัญ)
 // • แถว ๑–๓ มาจาก วันเกิด / เดือนจันทรคติเกิด / ปีนักษัตรเกิด (ไม่ใช่เวลาปัจจุบัน)
@@ -51,15 +14,11 @@
 // 🔒 ล็อกเลขรุ่น: ผู้ใช้สั่งให้คงที่ 5.2.6 ห้ามเปลี่ยนจนกว่าผู้ใช้จะสั่งเอง (ข้อตรวจ R115 จะไม่ผ่านถ้าเลขรุ่นไม่ตรง)
 const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
-const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
+const BUILD = "๒ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-02)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T00:00:00+07:00";
+const BUILD_AT = "2026-12-03T03:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
-// ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
-//   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
-//   js   = ลิงก์ raw ของ satta7.js (Scriptable ใช้ดาวน์โหลดตอนกดอัปเดต · ถ้าไม่มี meta จะอ่าน BUILD_AT จากไฟล์นี้แทน)
-//   บนเว็บ meta ใช้ทางสัมพัทธ์ได้ เช่น "version.json" · ปุ่มอัปเดตบนเว็บใช้ "🔄 อัปเดตแอป" ของ host.js (ล้างแคช ดวงไม่หาย)
-const UPDATE = { meta: "", js: "", every: 6 * 3600e3 };
+// รุ่นใหม่บนเว็บ: host.js อ่าน BUILD_AT จากช่วงต้นไฟล์นี้ (ห้ามย้ายลงท้ายไฟล์) · version.json ใช้ build ค่าเดียวกัน
 const APP = "Satta7 · สัตตเลขชาตา";
 const APPV = "\u2063Satta7\u2063 · สัตตเลขชาตา";   // v2.4.1 ชื่อแอปในเนื้อหน้า: กันตัวแปลงเลขไทยเปลี่ยน 7 เป็น ๗
 const SCHEME = "satta7://";   // ลิงก์ภายในหน้า · ใช้ SCHEME.length ทุกที่ ห้ามเขียนตัวเลขเอง
@@ -999,19 +958,25 @@ function naksatFor(astroDate, lunarMonth, be) {
 // ================= ไฟล์ =================
 const fm = NODE ? null : FileManager.local();
 const DIR = NODE ? "" : fm.joinPath(fm.documentsDirectory(), "satta7");
-// v1.0.0 เปลี่ยนชื่อโฟลเดอร์จาก yam7_natal → satta7 · ถ้าของเดิมมีอยู่ให้ย้ายดวงที่บันทึกไว้มาให้ครบ
 if (!NODE) {
-  const OLD = fm.joinPath(fm.documentsDirectory(), "yam7_natal");
-  if (!fm.fileExists(DIR)) {
-    fm.createDirectory(DIR, true);
-    if (fm.fileExists(OLD)) ["profiles.json", "state.json"].forEach(f => {
-      const a = fm.joinPath(OLD, f); if (fm.fileExists(a)) { try { fm.copy(a, fm.joinPath(DIR, f)); } catch (e) {} } });
-  }
+  if (!fm.fileExists(DIR)) fm.createDirectory(DIR, true);   // รอบ ๑๒: ตัดการย้ายโฟลเดอร์ yam7_natal ของ Scriptable รุ่นแรก
 }
 const F_PROFILES = NODE ? "" : fm.joinPath(DIR, "profiles.json");
 const F_STATE    = NODE ? "" : fm.joinPath(DIR, "state.json");
-const readJSON = f => { try { return (!NODE && fm.fileExists(f)) ? JSON.parse(fm.readString(f)) : null; } catch (e) { return null; } };
-const writeJSON = (f, o) => { if (!NODE) fm.writeString(f, JSON.stringify(o)); };
+const readJSON = f => {
+  if (NODE || !fm.fileExists(f)) return null;
+  try { return JSON.parse(fm.readString(f)); } catch (e) {}
+  // ไฟล์เสีย: เก็บไฟล์เสียไว้ดู (.corrupt) แล้วกู้จากสำเนาล่าสุดที่อ่านได้ (.bak) ไม่ให้แอปเห็นเป็นไม่มีดวงเลย
+  try { const c = f + ".corrupt"; if (fm.fileExists(c)) fm.remove(c); fm.copy(f, c); } catch (e2) {}
+  try { const b = f + ".bak"; if (fm.fileExists(b)) return JSON.parse(fm.readString(b)); } catch (e3) {}
+  return null;
+};
+const writeJSON = (f, o) => {
+  if (NODE) return;
+  // เก็บสำเนา (.bak) ของไฟล์ที่อ่านได้ปกติก่อนเขียนทับ · ถ้าไฟล์เดิมเสียอยู่ จะไม่ทับสำเนาดี
+  try { if (fm.fileExists(f)) { JSON.parse(fm.readString(f)); const b = f + ".bak"; if (fm.fileExists(b)) fm.remove(b); fm.copy(f, b); } } catch (e) {}
+  fm.writeString(f, JSON.stringify(o));
+};
 
 // ================= ปี พ.ศ. และเดือนสุริยคติ =================
 const TH_MON   = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
@@ -1128,9 +1093,8 @@ function validProfile(o) {
 // ================= หน้าแอป =================
 const esc = s => String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `
-.updb{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:var(--acc2);color:var(--tx)}.updb .updm{flex:1;min-width:0;text-decoration:none;color:var(--tx);font-size:var(--fs5);line-height:1.45}.updb .updm b{color:var(--acc)}.updb .updm small{display:block;font-size:var(--fs6);color:var(--tx3)}.updb .updx{flex:none;font-size:var(--fs6);color:var(--tx3);text-decoration:none;padding:4px 6px}
 .variant-btn.off{opacity:.42;cursor:not-allowed}.variant-cap{margin:2px 0 6px;font-size:var(--fs6)}.hlgo{display:inline-block;margin:4px 0 0;font-size:var(--fs6);font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}.s9-sat{margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-inline-start:4px solid var(--acc)}.s9-sat-lb{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);letter-spacing:.2px;margin-bottom:3px}.s9-sat-tx{font-size:var(--fs4);line-height:1.6;color:var(--tx)}.s9-sat-rf{margin-top:2px}.sec-jump{color:inherit;text-decoration:none}.sec-jump b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}.sec-jump span{color:var(--acc);white-space:nowrap}.sec-inline{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-block:8px}.sec-inline>small{display:block;color:var(--sub)}
-.star-lead{display:block;color:var(--tx)}.reading-position{font-weight:400;color:inherit}.src-inline{margin-top:7px}.src-inline>summary{color:var(--acc);font-size:.875em;cursor:pointer}.src-inline[open]{border-top:1px solid var(--line);padding-top:5px}.src-note{margin-top:6px}.variant-bar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.variant-btn{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--sub);text-decoration:none;font-size:.85em}.variant-btn.on{background:var(--acc);color:var(--onacc)}.tr-sri,.tkc .tr-sri{color:var(--good)}.tr-kali,.tkc .tr-kali{color:var(--bad)}
+.star-lead{display:block;color:var(--tx)}.reading-position{font-weight:400;color:inherit}.src-inline{margin-top:7px}.src-inline>summary{color:var(--acc);font-size:var(--fs5);cursor:pointer}.src-inline[open]{border-top:1px solid var(--line);padding-top:5px}.src-note{margin-top:6px}.variant-bar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.variant-btn{display:inline-block;border:1px solid var(--line);border-radius:var(--rchip);padding:4px 12px;color:var(--sub);text-decoration:none;font-size:var(--fs6);font-weight:600}.variant-btn.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.tr-sri,.tkc .tr-sri{color:var(--good)}.tr-kali,.tkc .tr-kali{color:var(--bad)}
 .transit-mark{display:inline-grid;place-items:center;min-width:15px;height:15px;padding-inline:2px;border-radius:4px;border:1px solid currentColor;font:700 calc(var(--k)*10px)/1 system-ui;color:var(--sub);background:var(--card);box-sizing:border-box}.tkc{position:relative}.transit-stack,.tkc>.transit-mark{position:absolute;inset:2px auto auto 3px;z-index:1;pointer-events:none}.transit-stack{display:flex;gap:2px}.transit-stack .transit-mark{min-width:12px;height:12px;padding:0;font-size:calc(var(--k)*9px)}.transit-mark.tr-Y{color:var(--onacc);background:var(--acc);border-color:var(--acc);border-radius:50%}.tkc>.transit-mark.tr-Y{inset:auto 5px 5px auto;min-width:17px;height:17px;font-size:calc(var(--k)*11px)}.transit-mark.tr-M{color:var(--good)}.transit-mark.tr-D{color:var(--tx)}.transit-legend{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--sub);font-size:var(--fs6);margin:6px 0}.tw-check{display:flex!important;align-items:center;gap:8px}.tw-check input{width:20px;height:20px;margin:0;accent-color:var(--acc)}#twin-fields:not([hidden]){margin-top:8px}
 
 :root{color-scheme:dark;--tx:#e7ecf7;--sub:#bac4dc;--tx3:#93a0c2;--card:#17213a;--tile:#222f4f;--tile2:#2e3d64;--line:rgba(150,180,255,.22);
@@ -1148,7 +1112,7 @@ html,body{margin:0;padding:0}b,strong{font-weight:700}
    P0 ผลตัดสิน/คะแนน 26 · P1 ชื่อดวง 22 · P2 หัวหมวด 18 · P3 หัวการ์ด 16.5 · P4 เนื้อหา 15.5 · P5 เหตุผล 14 · P6 ที่มา/ป้าย 12.5 · ผัง 17/700
    ทุกขนาดคูณ --k ตัวเดียว: เล็ก .9 · ปกติ 1 · ใหญ่ 1.125 (แทนกฎ body.big ทีละจุดและ regex ย่อขนาดโหมดเล็ก)
    ข้อยกเว้น: ตัวเลข/ชื่อภพในช่องผัง ๙ ฐาน ผังสัตตาภิธรรม และป้ายจรในช่อง ใช้ calc(var(--k)*Npx) เพราะผูกกับขนาดช่อง */
-body{--k:1;--fs0:calc(var(--k)*26px);--fs1:calc(var(--k)*22px);--fs2:calc(var(--k)*18px);--fs3:calc(var(--k)*16.5px);--fs4:calc(var(--k)*15.5px);--fs5:calc(var(--k)*14px);--fs6:calc(var(--k)*12.5px);--fsg:calc(var(--k)*17px)}
+body{--k:1;--rbtn:12px;--rchip:99px;--fs0:calc(var(--k)*26px);--fs1:calc(var(--k)*22px);--fs2:calc(var(--k)*18px);--fs3:calc(var(--k)*16.5px);--fs4:calc(var(--k)*15.5px);--fs5:calc(var(--k)*14px);--fs6:calc(var(--k)*12.5px);--fsg:calc(var(--k)*17px)}
 body.fs-s{--k:.9}body.big{--k:1.125}
 body{color:var(--tx);font:400 var(--fs4)/1.6 -apple-system,"Thonburi","Sarabun",sans-serif;-webkit-text-size-adjust:100%;
 background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 340px,var(--bg3) 900px) no-repeat var(--bg3);background-size:100% 900px;overflow-x:hidden}
@@ -1370,10 +1334,11 @@ summary .sm2{font-weight:400;font-size:var(--fs6);color:var(--tx3);margin-left:6
 details .foot{margin-top:8px}
 a.nl{text-decoration:none;color:inherit}
 /* ---- ปุ่มและแถบล่าง ---- */
-.btn{display:inline-block;padding:12px 17px;border-radius:13px;background:var(--tile2);color:var(--tx);text-decoration:none;font-size:var(--fs4);font-weight:600;margin:5px 7px 0 0}
+.btn{display:inline-block;padding:12px 17px;border-radius:var(--rbtn);background:var(--tile2);color:var(--tx);text-decoration:none;font-size:var(--fs4);font-weight:600;margin:5px 7px 0 0}
 .btn:active{background:var(--tile)}
 .btn.sm{font-size:var(--fs5);padding:9px 14px}
 .btn.pri{background:var(--acc);color:var(--onacc);font-weight:700}
+.sbt{display:inline-block;text-align:center;padding:9px 8px;border:1px solid var(--line);border-radius:var(--rbtn);text-decoration:none;font:inherit;font-size:var(--fs5);font-weight:600;background:var(--card);color:var(--tx);cursor:pointer}
 .btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
 .bar{display:flex;gap:5px;padding:5px;margin:0 0 10px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px}
 .bar.bot{margin:16px 0 0}
@@ -1644,7 +1609,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .mtn{font-size:var(--fs5)}.mtg{font-size:var(--fs6);font-weight:600;color:var(--sub);margin:10px 0 4px}.mtl{position:relative;padding-left:18px}.mtl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.mtw{position:relative;padding:4px 0 10px}.mtw:before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mid)}.mtw.g:before{background:var(--good)}.mtw.b:before{background:var(--bad)}.mtw .mtt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--fs4)}.mtw .mt0{color:var(--sub);font-size:var(--fs6);line-height:1.5}.mtw .mtic{letter-spacing:1px}.mtw .mtv{color:var(--tx2);font-size:var(--fs6);line-height:1.55}.mtw .pill{margin-left:0}
 .stq{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .simgo{margin:8px 0 6px;border:1px solid var(--line);border-radius:12px;padding:0 10px}.simgo .nrow{border:0}
-.tqr{margin-top:4px}.sbt.pri{background:var(--acc);color:var(--card);font-weight:700}.sbt.bk{display:block;margin:6px 0}.tcard .tcs{margin:9px 0;padding:9px 12px;border-radius:10px;background:var(--tile2);color:var(--tx);font-size:var(--fs4);line-height:1.6}.tcard .tch{font-weight:700;margin-bottom:4px}.tcard .tcs ul{margin:6px 0 0;padding-left:18px}.tcard .tcs li{margin:3px 0}.tcard .s7{font-size:var(--fs6)}.card.simtq>.lab2{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+.tqr{margin-top:4px}.sbt.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.sbt.bk{display:block;margin:6px 0}.tcard .tcs{margin:9px 0;padding:9px 12px;border-radius:10px;background:var(--tile2);color:var(--tx);font-size:var(--fs4);line-height:1.6}.tcard .tch{font-weight:700;margin-bottom:4px}.tcard .tcs ul{margin:6px 0 0;padding-left:18px}.tcard .tcs li{margin:3px 0}.tcard .s7{font-size:var(--fs6)}.card.simtq>.lab2{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 .stg{margin-top:8px}.stgh{font-size:var(--fs5);margin-bottom:2px}.stgh.lvh-g b{color:var(--good)}.stgh.lvh-m b{color:var(--mid)}.stgh.lvh-b b{color:var(--bad)}.stq a .pill{margin-left:2px}.tqr .lab2 .x{float:right;font-weight:400;color:var(--sub);text-decoration:none}.stq a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs5)}
 .stq a.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.stq a.x{color:var(--sub)}
 .stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}.stl a{display:block;padding:7px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--tx);background:var(--card);font-size:var(--fs6);line-height:1.45}
@@ -1701,61 +1666,13 @@ const page = (title, body, script, bar) => thaiHTML(`<!DOCTYPE html><html lang="
 // แปลงเลขอาหรับเป็นเลขไทยในชิ้นส่วน HTML (ใช้กับข้อความที่ฝังในสคริปต์ ซึ่ง thaiHTML ไม่แตะ)
 const thaiFrag = h => String(h).replace(/>([^<]+)</g, (m, t) => ">" + thaiNum(t) + "<");
 // แถบปุ่มติดขอบล่าง (ทุกหน้าหลัก) — ไม่ต้องเลื่อนไปท้ายหน้าเพื่อกดปุ่ม
-// ===== 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙) · ตรวจเบื้องหลังไม่เกินทุก UPDATE.every · ผลเก็บใน state.json คีย์ upd =====
+// ===== อัปเดตแอป (รอบ ๑๒ · เว็บอย่างเดียว): host.js ตรวจรุ่นใหม่เอง (อ่าน BUILD_AT จาก satta7.js บนเว็บ · แถบลอย "มีรุ่นใหม่ของแอป")
+//   ในแอปเหลือแค่ปุ่มเรียก "🔄 อัปเดตแอป" ของ host.js (ล้างแคช ดวงไม่หาย) · ตัดตัวตรวจในแอป (UPDATE/updCheck/แถบ 🔔) และตัวอัปเดตแบบ Scriptable ที่เขียนทับไฟล์ตัวเองออกแล้ว
 const updTH = iso => { const d = new Date(iso); if (isNaN(d)) return String(iso || "-"); const z = n => String(n).padStart(2, "0"); return `${dateTH(d)} ${z(d.getHours())}:${z(d.getMinutes())} น.`; };
-const updNewer = r => !!(r && r.build && Date.parse(r.build) > Date.parse(BUILD_AT));
-function updParse(t) {
-  const x = String(t || "");
-  try { const o = JSON.parse(x); if (o && o.build && !isNaN(Date.parse(o.build))) return { build: String(o.build), version: String(o.version || ""), js: String(o.js || ""), note: String(o.note || "").slice(0, 140) }; } catch (e) {}
-  const m = /const BUILD_AT = "([^"]+)"/.exec(x), v = /const VERSION = "([^"]+)"/.exec(x);
-  return m && !isNaN(Date.parse(m[1])) ? { build: m[1], version: v ? v[1] : "", js: "", note: "" } : null;
-}
-const updBust = u => u + (u.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
-async function updFetch(url) {
-  if (typeof Request !== "undefined") { const q = new Request(url); q.timeoutInterval = 10; return await q.loadString(); }
-  if (typeof fetch !== "undefined") { const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.text(); }
-  throw new Error("เครื่องนี้ต่อเน็ตจากแอปไม่ได้");
-}
-async function updCheck(force) {   // คืนผลล่าสุด (หรือผลที่เก็บไว้ถ้ายังไม่ถึงรอบ) · ต่อเน็ตไม่ได้ = เงียบ ใช้ผลเดิม
-  const src = UPDATE.meta || UPDATE.js; if (NODE || !src) return null;
-  const u = stateGet().upd || {};
-  if (!force && u.at && Date.now() - u.at < UPDATE.every) return u.r || null;
-  let r = null, err = "";
-  try { r = updParse(await updFetch(updBust(src))); if (!r) err = "อ่านเลขรุ่นจากไฟล์ไม่ได้"; } catch (e) { err = String((e && e.message) || e); }
-  writeJSON(F_STATE, { ...stateGet(), upd: { ...u, at: Date.now(), r: r || u.r || null, err } });
-  return r || u.r || null;
-}
-function updBanner() {
-  if (NODE || !(UPDATE.meta || UPDATE.js)) return "";
-  const u = stateGet().upd || {}, r = u.r;
-  if (!updNewer(r) || u.later === r.build) return "";
-  return `<div class="updb"><a class="updm" href="satta7://update">🔔 มีรุ่นใหม่ อัปเดตเมื่อ ${esc(updTH(r.build))} · <b>กดเพื่ออัปเดต</b><small>${r.note ? esc(r.note) + " · " : ""}รุ่นที่ใช้อยู่ ${esc(updTH(BUILD_AT))}</small></a><a class="updx" href="satta7://updlater">ไว้ทีหลัง</a></div>`;
-}
-async function updSay(t, m) { const a = new Alert(); a.title = t; a.message = m; a.addCancelAction("ปิด"); await a.present(); }
 async function updApply() {
-  const u = stateGet().upd || {}, r = u.r;
-  // เว็บ: ใช้ปุ่ม "🔄 อัปเดตแอป" ของ host.js (ล้างแคชแล้วโหลดรุ่นล่าสุด · ดวงไม่หาย)
-  if (typeof S7HOST !== "undefined" && S7HOST && S7HOST._menu) { const it = S7HOST._menu.find(x => /อัปเดตแอป/.test(x.label)); if (it) { await it.run(); return; } }
-  const url = (r && r.js) || UPDATE.js;
-  if (typeof Request === "undefined" || !url) { await updSay("อัปเดตเองไม่ได้", url ? "เครื่องนี้ดาวน์โหลดจากแอปไม่ได้" : "ยังไม่ได้ตั้งลิงก์ไฟล์ satta7.js (UPDATE.js)"); return; }
-  const a = new Alert(); a.title = "อัปเดต Satta7";
-  a.message = `ที่ใช้อยู่: ${updTH(BUILD_AT)}\nรุ่นใหม่: ${r ? updTH(r.build) : "-"}${r && r.note ? "\n" + r.note : ""}\n\nสำรองไฟล์เดิมไว้ก่อน · ดวงที่บันทึกไว้ไม่หาย`;
-  a.addAction("อัปเดตเลย"); a.addCancelAction("ยกเลิก");
-  if ((await a.present()) !== 0) return;
-  let code = "";
-  try { code = await updFetch(updBust(url)); } catch (e) { await updSay("ดาวน์โหลดไม่สำเร็จ", String((e && e.message) || e)); return; }
-  const got = updParse(code);
-  if (!got || code.length < 200000 || code.indexOf("const VERSION = ") < 0 || code.indexOf("wv.present") < 0) { await updSay("ยังไม่ได้อัปเดต", "ไฟล์ที่ดาวน์โหลดไม่สมบูรณ์ ไฟล์เดิมยังอยู่ครบ"); return; }
-  if (!updNewer(got)) { await updSay("ยังไม่มีรุ่นใหม่", `ไฟล์บนเว็บเป็นรุ่น ${updTH(got.build)} ไม่ใหม่กว่าที่ใช้อยู่ (ถ้าเพิ่งอัปโหลด รอแคช GitHub ประมาณ ๕ นาทีแล้วลองใหม่)`); return; }
-  const path = (typeof module !== "undefined" && module.filename) || "";
-  if (!path) { await updSay("อัปเดตเองไม่ได้", "หาตำแหน่งไฟล์สคริปต์ไม่พบ"); return; }
-  const fx = /Mobile Documents|iCloud/i.test(path) ? FileManager.iCloud() : FileManager.local();
-  try {
-    if (fx.fileExists(path)) fm.writeString(fm.joinPath(DIR, "satta7_backup.js"), fx.readString(path));
-    fx.writeString(path, code);
-  } catch (e) { await updSay("เขียนไฟล์ไม่สำเร็จ", String((e && e.message) || e)); return; }
-  writeJSON(F_STATE, { ...stateGet(), upd: { ...u, r: got, later: "" } });
-  await updSay("อัปเดตแล้ว", `ติดตั้งรุ่น ${updTH(got.build)} แล้ว\nปิดหน้านี้ (Close) แล้วเปิด Satta7 ใหม่เพื่อใช้รุ่นใหม่\nไฟล์เดิมสำรองไว้ที่ satta7/satta7_backup.js`);
+  const it = typeof S7HOST !== "undefined" && S7HOST && S7HOST._menu ? S7HOST._menu.find(x => /อัปเดตแอป/.test(x.label)) : null;
+  if (it) { await it.run(); return; }
+  const a = new Alert(); a.title = "อัปเดตแอป"; a.message = "เปิดแอปผ่านหน้าเว็บ (index.html) แล้วใช้เมนู 🔄 อัปเดตแอป"; a.addCancelAction("ปิด"); await a.present();
 }
 const BAR_MAIN = `<div class="bar"><a class="bb" href="satta7://list">☰<span>เลือกดวง</span></a><a class="bb" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`;
 const BAR_BACK = `<div class="bar"><a class="bb pri" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://list">☰<span>เลือกดวง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`;
@@ -6579,13 +6496,13 @@ function s6dCheck() {
     if (!X || X.sum.some(v => !S6C.pj.v[v]) || Object.values(X.B.role).some(r => !S6C.tk[r]) || !S6.jati[X.jr] || !S6C.ps.star[X.ps] || !S6B.ds.star[X.ds] || !S6C.sn.tus[X.sn.small] || X.lay.some(l => Object.keys(l.role).length !== 8)) bad++; }
   T(!bad, `ดวงตามเวลาถามคิดได้ทุกเวลา (${TH(n)} เวลาในปี ๒๕๖๙ · ทั้งกลางวันกลางคืน ขึ้นแรม) · มีคำอ่านครบ`);
   [["1975-01-21", "14:30"], ["", ""]].forEach(([iso, time], k) => { const c = k ? null : natalChart({ iso, time, name: "x", sex: "" }); const h = s6AskCard(c || { synth: true }, new Date(Date.UTC(2026, 10, 22, 3, 15))); H.push(h); if (/undefined|NaN/.test(h)) bad++; });
-  T(!bad && H[0].indexOf("ยามอุบัติกาล") >= 0 && H[0].indexOf("ฉัตรสามชั้น") >= 0 && H[0].indexOf("ดวงบุคคล: จุติวัน") >= 0 && H[1].indexOf("ไม่บวกจุติบุคคล") >= 0 && H[0].indexOf(`${SCHEME}asknow`) >= 0 && H[0].indexOf("ความหมายจากตำรารองของดวงเวลาถาม") >= 0 && H[0].indexOf("ปัจจัย ๑๙") >= 0, "การ์ดดวงตามเวลาถามแสดงได้ · มีปุ่มตั้งดวงใหม่ · มีภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษาของดวงเวลาถาม (ข้อ 62) · ดวงไม่มีวันเกิดจริงไม่บวกจุติบุคคล");
+  T(!bad && H[0].indexOf("ยามอุบัติกาล") >= 0 && H[0].indexOf("ฉัตรสามชั้น") >= 0 && H[0].indexOf("ดวงบุคคล: จุติวัน") < 0 && H[1].indexOf("ไม่บวกจุติบุคคล") < 0 && H[0].indexOf(`${SCHEME}asknow`) >= 0 && H[0].indexOf("ความหมายจากตำรารองของดวงเวลาถาม") >= 0 && H[0].indexOf("ปัจจัย ๑๙") >= 0, "การ์ดดวงตามเวลาถามแสดงได้ · มีปุ่มตั้งดวงใหม่ · มีภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษาของดวงเวลาถาม (ข้อ 62) · ไม่แสดงดวงบุคคลในการ์ดนี้ (ผู้ใช้ตั้งใจตัดออก ๒ ธ.ค. ๒๕๖๙)");
   const s5 = natalCards(natalChart({ iso: "1975-01-21", time: "14:30", name: "x", sex: "" })).SECS.find(x => x.id === "s5"), j5 = s5.cards.join("");
   T(j5.indexOf("ดวงตามเวลาถาม") < 0 && j5.indexOf("ผังสัตตาภิธรรมกำเนิด") >= 0, "แท็บ ☸ สัตตาภิธรรม ไม่มีการ์ดดวงตามเวลาถาม (อยู่ใน Yam7 · ข้อตัดสิน 89) · การ์ดแรกเป็นผังกำเนิด");
   return { ok, fail, text: `ตรวจสัตตาภิธรรม ระดับ ๔ (ดวงตามเวลาถาม) ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
 }
 // ===== v3.9.33 ข้อตัดสิน 63: คำมาตรฐาน =====
-const TERM_STD = {"สุภะ":["สุภะ"],"กดุมภะ":["กดุมพะ"],"สหัชชะ":["สหัสชะ"],"ปัตนิ":["ปัตนี"],"กาลกิณี":["กาฬกิณี","กาลกรรณี"],"มูละ":["มูลละ"],"ราหู":["ราหุ"],"ศุภเคราะห์":["สุภเคราะห์","สุภะเคราะห์"],"อัพยากฤต":["อัพยากตา"],"อัฐกาล":["อัฏฐกาล"],"พฤหัสบดี":["พฤหัสฯ"],"วินาศ":["วินาสน์"]};
+const TERM_STD = {"สุภะ":["ศุภะ"],"กดุมภะ":["กดุมพะ"],"สหัชชะ":["สหัสชะ"],"ปัตนิ":["ปัตนี"],"กาลกิณี":["กาฬกิณี","กาลกรรณี"],"มูละ":["มูลละ"],"ราหู":["ราหุ"],"ศุภเคราะห์":["สุภเคราะห์","สุภะเคราะห์"],"อัพยากฤต":["อัพยากตา"],"อัฐกาล":["อัฏฐกาล"],"พฤหัสบดี":["พฤหัสฯ"],"วินาศ":["วินาสน์"]};
 // v3.9.37 รอบ 65: ชุดตรวจทางเข้าเวลาจำลอง
 function simCheck() {
   const L = []; let ok = 0, fail = 0; const T = (c, m) => { if (c) ok++; else fail++; L.push(`${c ? "✓" : "✗"} ${m}`); };
@@ -6607,7 +6524,7 @@ function termCheck() {
   T(["สุภะ", "กดุมภะ", "สหัชชะ", "ปัตนิ"].every(h => H.includes(h)) && !H.some(h => AL.includes(h)), "ชื่อภพในผังใช้คำมาตรฐาน (สุภะ กดุมภะ สหัชชะ ปัตนิ)");
   T(S7BG.every(x => x.hs.every(h => !AL.includes(h))), `ป้ายภพตำรารองเล่ม ๗ ใช้คำมาตรฐานครบ ${TH(S7BG.length)} ป้าย`);
   const c0 = natalChart({ iso: "1975-01-21", time: null, name: "x", sex: "" }), sp = S7BG.filter(x => x.hs.includes("สุภะ"));
-  T(s7N(c0, "สุภะ") === c0.rows.year[1] && s7N(c0, "สุภะ") === null && sp.length === 14, `ป้ายตำรารองเล่ม ๗ ที่มีภพสุภะ ${TH(sp.length)} ป้าย หาเลขภพในผังได้ (ชื่อเดิม สุภะ หาไม่ได้)`);
+  T(s7N(c0, "สุภะ") === c0.rows.year[1] && s7N(c0, "ศุภะ") === null && sp.length === 14, `ป้ายตำรารองเล่ม ๗ ที่มีภพสุภะ ${TH(sp.length)} ป้าย หาเลขภพในผังได้ (ชื่อเดิม ศุภะ หาไม่ได้)`);
   const kr = S7BG.find(x => x.id === "S7-KR-003");
   T(kr && kr.hs.join() === "สุภะ,ลาภะ", "ข้อสังเกต: S7-KR-003 สุภะ-ลาภะ อยู่แถวปีเดียวกัน จึงไม่มีวันได้เลขเดียวกัน ป้ายนี้ไม่แสดงตามโครงสร้าง (ไม่ใช่ปัญหาคำ · รอผู้ใช้ตัดสิน)");
   const html = ["1975-01-21", "1990-07-04"].map(iso => { const c = natalChart({ iso, time: "14:30", name: "x", sex: "f" }); return natalCards(c).SECS.map(s => s.cards.join("")).join("") + s6AskCard(c, new Date(Date.UTC(2026, 10, 22, 3, 15))); }).join("");
@@ -6710,7 +6627,7 @@ function s6bCheck() {
     if (c.err || /undefined|NaN/.test(h) || (S6B_ON && (h.indexOf("<h2>คู่ดาว ") < 0 || h.indexOf("กรรมจักร") < 0))) bad++; });
   T(!bad && H[1].indexOf("ยังหาลัคนาไม่ได้") >= 0, `การ์ดระดับ ๒ แสดงได้ทั้ง ๓ ใบ · ดวงเก่าที่ไม่มีเวลาเกิดบอกให้บันทึกใหม่ · ${S6B_ON ? "เปิดแสดงแล้ว" : "ปิดแสดงไว้"}`);
   const S = natalCards(natalChart({ iso: "1975-01-21", time: "14:30", name: "x", sex: "" })).SECS, s5 = S.find(x => x.id === "s5"), s2 = S.find(x => x.id === "s2");
-  T(s5 && s5.nav === "ปกิณกะ" && s5.cards.join("").indexOf("สัมพันธ์ภพ") >= 0 && s5.cards.join("").indexOf("ตำหนิร่างกายตามภพ") >= 0 && s2.cards.join("").indexOf("สัตตาภิธรรม <span") < 0 && s2.cards.join("").replace(/<!--s9-->[\s\S]*?<!--\/s9-->/g, "").indexOf("สัมพันธ์ภพ") < 0,
+  T(s5 && s5.nav === "ปกิณกะ" && s5.cards.join("").indexOf("สัมพันธ์ภพ") >= 0 && s5.cards.join("").indexOf("ตำหนิร่างกายตามภพ") >= 0 && s2.cards.join("").indexOf("สัตตาภิธรรม <span") < 0 && s2.cards.join("").replace(/<!--s9-->[\s\S]*?<!--\/s9-->/g, "").replace(/<div class="refsc">[\s\S]*?<\/div>/g, "").indexOf("สัมพันธ์ภพ") < 0,
     "แท็บ ☸ สัตตาภิธรรม รวมสัมพันธ์ภพ ระดับ ๑ ตำหนิร่างกาย และระดับ ๒ · แท็บรายเรื่องไม่มีการ์ด S6 แล้ว (ข้อตัดสิน 45)");
   return { ok, fail, text: `ตรวจสัตตาภิธรรม ระดับ ๒ ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
 }
@@ -7014,8 +6931,8 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       const bar = `<div class="mode tmb" id="mode">${MP_TMODE.map(k => `<a${k === md ? ' class="on"' : ""} href="satta7://cmode?m=${k}">${MP_TLAB[k]}${tv[k] ? `<small class="${SC_CLS[TRV5(tv[k].score)]}">${mkW(tv[k].word)} ${TH(tv[k].score)}</small>` : ""}</a>`).join("")}</div>`;
       const qSel = !!(M.sim && !simIsDY(M.sim.m) && M.sim.q !== "" && M.sim.q != null);   // v5.2.6 รอบ ๖: เลือกเรื่องแล้ว ไม่แสดงกล่องสรุปภาพรวม ให้คำอ่านเรื่องอยู่ใต้ตารางเลย
       const ch = mpChart(M, { mode: md, r, pane: r && !qSel ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar });
-      return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${!M.sim ? simIntoChart(ch, simEntry(M)) : ch}${M.sim ? foldSources(simTq(M)) + foldSources(simCard(M)) : ""}${tmPick(t.html, md)}</div>`, BAR_MAIN); }
-    return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${MP_CHT[t.id] ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${t.html}</div>`, BAR_MAIN);
+      return mpPage(M, p.name || "", `${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${!M.sim ? simIntoChart(ch, simEntry(M)) : ch}${M.sim ? foldSources(simTq(M)) + foldSources(simCard(M)) : ""}${tmPick(t.html, md)}</div>`, BAR_MAIN); }
+    return mpPage(M, p.name || "", `${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${MP_CHT[t.id] ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${t.html}</div>`, BAR_MAIN);
   }
   if (e.r === "p") {
     const nd = M.nodes[e.k]; if (!nd) return null;
@@ -7126,7 +7043,7 @@ function listHTML() {
 <span class="lm">${esc(dateTHs(d))}${p.time ? ` · ${TH(p.time)} น.${p.tAuto ? " (เวลาบันทึก)" : ""}` : ""}${p.sex ? ` · ${esc(SEX_TH[p.sex])}` : ""}</span></a>
 <a class="le" href="satta7://edit?id=${esc(p.id)}" title="แก้ไขดวง">✎</a><a class="le del" href="satta7://del?id=${esc(p.id)}" title="ลบดวง">🗑</a></div>`;
   }).join("") : `<p class="sub">ยังไม่มีดวงที่บันทึกไว้ — กด “เพิ่มดวง” ด้านล่างเพื่อเริ่ม</p>`;
-  return page("เลือกดวง", `${updBanner()}<div class="top"><h1>ดวงที่บันทึกไว้</h1>
+  return page("เลือกดวง", `<div class="top"><h1>ดวงที่บันทึกไว้</h1>
 <div class="ts">${L.length ? `${TH(L.length)} ดวง · แตะชื่อเพื่อเปิดผัง · ✎ แก้ไข · 🗑 ลบ` : "ยังว่างอยู่"}</div></div>${items}`,
     null, `<div class="bar"><a class="bb pri" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
@@ -8487,9 +8404,9 @@ function simWho(X) {
   return `${simT("tr")}เดือนจร</a> ${simMonTxt(X.L)} · ปีจร ${simT("age")}อายุย่าง</a> ${TH(X.age)}${cut}`;
 }
 const SIM_CSS = `.simb{margin:2px 0 10px;padding:10px 12px;border:2px dashed var(--acc);border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--tx);font-size:var(--fs5);line-height:1.55}
-.simb a{color:var(--acc)}.sbh b{font-size:var(--fs4)}.sbm{margin:6px 0 4px}.smd{display:inline-block;padding:3px 12px;margin-right:6px;border:1px solid var(--line);border-radius:999px;text-decoration:none}.smd.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.simb a{color:var(--acc)}.sbh b{font-size:var(--fs4)}.sbm{margin:6px 0 4px}.smd{display:inline-block;padding:4px 12px;margin-right:6px;border:1px solid var(--line);border-radius:var(--rchip);color:var(--sub);text-decoration:none;font-size:var(--fs6);font-weight:600}.smd.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .simb .smd.on{color:var(--onacc)}.srw{padding:5px 0;border-top:1px solid var(--line)}.srl{color:var(--sub);font-size:var(--fs6);margin-right:4px}.srw small{color:var(--sub)}.sgd{color:#e3c27a;font-weight:700}
-.sbb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.simb a.sbt{flex:1 1 auto;text-align:center;padding:7px 6px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;background:var(--card);color:var(--tx)}.simb a.sbt.off{color:var(--sub);font-weight:400}
+.sbb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.simb a.sbt{flex:1 1 auto}.simb a.sbt.off{color:var(--sub);font-weight:400}
 .sbn{margin-top:6px;color:var(--mid)}.simc .srw b{font-weight:600}.simc .mech a,.simb .mech a{color:inherit;text-decoration:underline dotted}`;
 // แถบบนสุดของทุกหน้าในโหมดจำลอง · S = { at, m, msg }
 function simBar(ch, S) {
@@ -8714,7 +8631,7 @@ function sim2Check() {
   T(all.length === pages.length + xp.length && all.every(h => (h.match(/<div class="simb"/g) || []).length === 1 && h.indexOf("🧪 ") > 0 && h.indexOf("ผังจำลอง</a> ณ ") > 0), `ทุกหน้าในโหมดจำลองมีแถบ 🧪 ผังจำลอง ณ … ครั้งเดียว (${TH(all.length)} หน้า: แท็บ เรื่อง ช่อง โหมด ไฮไลต์ วันนี้ เลข ศัพท์ รายการ ฟอร์ม)`);
   const need = ["step=-1", "step=1", "jump=good", "satta7://sim?off"];
   T(pages.every(h => need.every(n => h.indexOf(n) > 0) && /href="satta7:\/\/sim\?t=\d{4}-\d\d-\d\d&m=month"/.test(h) && /href="satta7:\/\/sim\?t=\d{4}-\d\d-\d\d&m=year"/.test(h)), "ปุ่ม ◀ ▶ ⏭ ↺ และสลับปีจร/เดือนจร เป็นลิงก์ satta7://sim ทุกหน้า");
-  T(pages.every(h => !/<script>(?!\/\*หน้านี้ไม่มีสคริปต์\*\/<\/script>)/.test(h.split(TOTOP_JS).join("")) && !/<details\b(?! class="(?:grp seer-miss|src-inline|s9-other)")/.test(h)), "หน้าในโหมดจำลองไม่มีสคริปต์ · พับเกณฑ์ที่ไม่เข้า ที่มา และตำแหน่งเพิ่ม (Scriptable สร้างหน้าใหม่ทุกครั้ง)");
+  T(pages.every(h => !/<script>(?!\/\*หน้านี้ไม่มีสคริปต์\*\/<\/script>)/.test(h.split(TOTOP_JS).join("")) && !/<details\b(?! class="(?:grp seer-miss|src-inline|s9-other|why)")/.test(h)), "หน้าในโหมดจำลองไม่มีสคริปต์ · พับเกณฑ์ที่ไม่เข้า ที่มา และตำแหน่งเพิ่ม (Scriptable สร้างหน้าใหม่ทุกครั้ง)");
   const s3y = mpRender(Ms, { r: "tab", k: "s3", mode: "year", y: 0 }, "s3");
   T((s3y.match(/href="satta7:\/\/cell\?k=c-/g) || []).length >= 60 && s3y.indexOf('class="card simc"') > 0, "ผังจำลองแตะดาวได้ (ช่องเป็นลิงก์ satta7://cell) · แท็บดวงจรมีการ์ดรอบจร");
   const bar = simBar(c, { at: simDay(at), m: "year" }), rng = (bar.match(/[๐-๙]+ [^ <]+ [๐-๙]{4} – [๐-๙]+ [^ <]+ [๐-๙]{4}/g) || []).length;
@@ -8769,7 +8686,7 @@ function tpPlainOf(f) {
 }
 // HTML ของช่องตัวช่วย/ต้องระวัง: ภาษาคน แล้ววงเล็บคำตำรา
 const tpFacH = (x, none) => (x ? `${esc(x.p)} <span class="sub">(${esc(x.t)})</span>` : none);
-function twCheck() {
+function tw70Check() {
   const L = []; let ok = 0, fail = 0; const T = (c, m) => { if (c) ok++; else fail++; L.push(`${c ? "✓" : "✗"} ${m}`); };
   // สัญลักษณ์ (ข้อตัดสิน 74–75)
   T([2, 1, 0, -1, -2].map(v => LV_MK[VW5[v]]).join(" ") === "▲ △ ◐ ▽ ▼", "คำผล ๕ ระดับได้ ▲ △ ◐ ▽ ▼ ตามข้อตัดสิน 74 (ทึบ = ระดับสุด · โปร่ง = ระดับค่อน)");
@@ -8828,7 +8745,7 @@ const CHK = [["golden", "🧪", "ผังตัวอย่างในตำ�
   ["ts", "➕", "ดาวจรกระทบฐานบวก", () => tsCheck()], ["tw", "👯", "ดวงแฝดและนามกำเนิด", () => twCheck()],
   ["bb", "📗", "สำนวนเล่ม B", () => bbCheck()], ["ching", "🔁", "เลขจับคู่", () => chingCheck()],
   ["star", "⭐", "ดาวเด่น ดาวอ่อน", () => starCheck()], ["car", "🚗", "ฤกษ์ออกรถใหม่", () => carCheck()],
-  ["dist", "📊", "การกระจายคะแนนรายเรื่อง", () => distCheck()], ["r43", "🧾", "ข้อตัดสินรอบ ๔๓ (R1–R6)", () => r43Check()], ["s6n", "☸", "สัตตาภิธรรมแยกตำรา (รอบ ๗๕)", () => s6nCheck()], ["sim", "🧪", "ทางเข้าเวลาจำลอง (รอบ ๖๕)", () => simCheck()], ["gloss", "📖", "ศัพท์สองชั้น (รอบ ๖๖)", () => glossCheck()], ["mech", "⚙️", "ประโยคกลไก (รอบ ๖๗)", () => mechCheck()], ["mk", "▲", "สัญลักษณ์ระดับผล (รอบ ๖๘)", () => mkCheck()], ["sim2", "🧪", "ผังจำลองชะตา (รอบ ๖๙)", () => sim2Check()], ["tw", "📜", "หน้าเรื่องสองชั้น สัญลักษณ์ทึบ/โปร่ง (รอบ ๗๐)", () => twCheck()], ["nx", "○", "ภาคผนวกญาณทัศนะ ๑๒ ราศี (รอบ ๗๑)", () => nxCheck()], ["rl3", "🔺", "สัมพันธ์ภพ ๓ ภพ (รอบ ๔๔)", () => rl3Check()], ["s6", "☸", "สัตตาภิธรรม ระดับ ๑ + ตำหนิร่างกาย (รอบ ๕๐)", () => s6Check()], ["s6b", "☸²", "สัตตาภิธรรม ระดับ ๒ แท็บใหม่ และเวลาบันทึก (รอบ ๕๔)", () => s6bCheck()], ["s6c", "☸³", "สัตตาภิธรรม ระดับ ๓ ปฏิสนธิ เสาสิเนรุ ความหมายตำรารอง (รอบ ๕๕)", () => s6cCheck()], ["s6d", "☸⁴", "สัตตาภิธรรม ดวงตามเวลาถาม ยามอุบัติกาล ฉัตรสามชั้น สัตตาภิธรรมวัน (รอบ ๕๙)", () => s6dCheck()], ["s6x", "☸⁵", "สัตตาภิธรรม ส่วนขยาย ดาวแทรก ทับผัง เกตุแทรก (รอบ ๗๔)", () => s6xCheck()], ["term", "🔤", "คำมาตรฐาน (รอบ ๖๐)", () => termCheck()], ["cal", "📅", "ปฏิทิน: วันสำคัญ จ.ศ. วันพระ (ข้อ ๓๑)", () => calCheck()]];
+  ["dist", "📊", "การกระจายคะแนนรายเรื่อง", () => distCheck()], ["r43", "🧾", "ข้อตัดสินรอบ ๔๓ (R1–R6)", () => r43Check()], ["s6n", "☸", "สัตตาภิธรรมแยกตำรา (รอบ ๗๕)", () => s6nCheck()], ["sim", "🧪", "ทางเข้าเวลาจำลอง (รอบ ๖๕)", () => simCheck()], ["gloss", "📖", "ศัพท์สองชั้น (รอบ ๖๖)", () => glossCheck()], ["mech", "⚙️", "ประโยคกลไก (รอบ ๖๗)", () => mechCheck()], ["mk", "▲", "สัญลักษณ์ระดับผล (รอบ ๖๘)", () => mkCheck()], ["sim2", "🧪", "ผังจำลองชะตา (รอบ ๖๙)", () => sim2Check()], ["tw70", "📜", "หน้าเรื่องสองชั้น สัญลักษณ์ทึบ/โปร่ง (รอบ ๗๐)", () => tw70Check()], ["nx", "○", "ภาคผนวกญาณทัศนะ ๑๒ ราศี (รอบ ๗๑)", () => nxCheck()], ["rl3", "🔺", "สัมพันธ์ภพ ๓ ภพ (รอบ ๔๔)", () => rl3Check()], ["s6", "☸", "สัตตาภิธรรม ระดับ ๑ + ตำหนิร่างกาย (รอบ ๕๐)", () => s6Check()], ["s6b", "☸²", "สัตตาภิธรรม ระดับ ๒ แท็บใหม่ และเวลาบันทึก (รอบ ๕๔)", () => s6bCheck()], ["s6c", "☸³", "สัตตาภิธรรม ระดับ ๓ ปฏิสนธิ เสาสิเนรุ ความหมายตำรารอง (รอบ ๕๕)", () => s6cCheck()], ["s6d", "☸⁴", "สัตตาภิธรรม ดวงตามเวลาถาม ยามอุบัติกาล ฉัตรสามชั้น สัตตาภิธรรมวัน (รอบ ๕๙)", () => s6dCheck()], ["s6x", "☸⁵", "สัตตาภิธรรม ส่วนขยาย ดาวแทรก ทับผัง เกตุแทรก (รอบ ๗๔)", () => s6xCheck()], ["term", "🔤", "คำมาตรฐาน (รอบ ๖๐)", () => termCheck()], ["cal", "📅", "ปฏิทิน: วันสำคัญ จ.ศ. วันพระ (ข้อ ๓๑)", () => calCheck()]];
 const CHK_RES = {};
 const aboutChart = () => { const p = curProfile(); if (!p) return null; const c = natalChart(p); return c && !c.err ? c : null; };
 const REFS = [["ตำรา “เลข ๗ ตัว ๙ ฐานประยุกต์” ภาค ๑", "หน้า ๑–๑๗๔ · ภพ ฐานกำลัง ปาก ใจ ที่นั่ง พื้นดวงตำรับโบราณ"],
@@ -8867,7 +8784,7 @@ function aboutHTML(ch, res, o) {
     }).join("")}</div>`;
   }
   const body = `<div class="top"><div class="toph"><div class="tt"><h1>เกี่ยวกับและอ้างอิง</h1><div class="ts">${esc(APPV)}</div></div></div></div>
-${devCard()}<div class="card"><h2>เกี่ยวกับแอป</h2><div class="kv">รุ่น <b>${esc(VERSION)}</b> · ปรับปรุง ${esc(updTH(BUILD_AT))}</div><div class="kv"><a href="satta7://updcheck">🔔 ตรวจหารุ่นใหม่</a></div><div class="kv">ปฏิทินในตัว ${esc(LUN_RANGE)}</div>
+${devCard()}<div class="card"><h2>เกี่ยวกับแอป</h2><div class="kv">รุ่น <b>${esc(VERSION)}</b> · ปรับปรุง ${esc(updTH(BUILD_AT))}</div><div class="kv"><a href="satta7://update">🔄 อัปเดตแอป (โหลดรุ่นล่าสุด)</a></div><div class="kv">ปฏิทินในตัว ${esc(LUN_RANGE)}</div>
 <div class="kv">ดูดวงเลข ๗ ตัว ๙ ฐานจากวันเดือนปีเกิด อ่านตามตำราทีละขั้น: ดูเลข → ตามเลขเดียวกันทุกฐาน → ฐานรองรับ → ชนเสีย</div>
 <div class="kv" style="color:var(--tx3)">๓๕ ภพ · ๒๘ เรื่อง · กฎ ${TH(NAT_RULE.length)} ข้อ · เกณฑ์ดวงหมอดู ๖ ข้อ · ตำรับโบราณ · ดวงจร · จรเจาะเรื่อง ${TH(TQ.length)} เรื่อง · ทักษา · ฐานบวก ๙๑ ช่อง · ดวงแฝด · สำนวนเล่ม B</div></div>
 ${inApp ? `<div class="card"><h2>ในแอปมีอะไร</h2><div class="stk">${inApp}</div></div>` : ""}
@@ -8994,9 +8911,7 @@ async function openApp() {
         }
         else if (path === "term") { const p2 = curProfile(), c2 = p2 && natalChart(p2), th = termHTML(c2 && !c2.err ? c2 : null, q.k || "");   // v3.9.38 รอบ 66
           if (XS && XS.term) { XS.stack.push({ html: CURHTML, y: await getY() }); await load(th, false); } else { await loadX(th); XS.term = true; } }
-        else if (path === "update") { await updApply(); await showChart(); }
-        else if (path === "updlater") { const u = stateGet().upd || {}; writeJSON(F_STATE, { ...stateGet(), upd: { ...u, later: u.r ? u.r.build : "" } }); await showChart(); }
-        else if (path === "updcheck") { const r = await updCheck(true), u = stateGet().upd || {}; await updSay(updNewer(r) ? "🔔 มีรุ่นใหม่" : "ใช้รุ่นล่าสุดอยู่แล้ว", !(UPDATE.meta || UPDATE.js) ? "ยังไม่ได้ตั้งลิงก์ตรวจรุ่น (UPDATE.meta / UPDATE.js)" : u.err && !r ? "ตรวจไม่สำเร็จ: " + u.err : `ที่ใช้อยู่ ${updTH(BUILD_AT)}${r ? "\nบนเว็บ " + updTH(r.build) : ""}`); if (updNewer(r)) writeJSON(F_STATE, { ...stateGet(), upd: { ...(stateGet().upd || {}), later: "" } }); await showChart(); }
+        else if (path === "update" || path === "updcheck") { await updApply(); await showChart(); }   // รอบ ๑๒: updcheck คงไว้รับลิงก์เก่า
         else if (path === "extra3" && !CFG.extra3) { await showChart(); }
         else if (path === "extra3") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(extra3HTML(c2, q), false); else await showChart(); }
         else if (path === "about") await loadX(aboutHTML(aboutChart(), CHK_RES, { a: q.a }));
@@ -9007,15 +8922,12 @@ async function openApp() {
     return false;
   };
   await showChart();
-  // 🔔 ตรวจรุ่นใหม่เบื้องหลัง · พบรุ่นใหม่ที่ยังไม่เคยแจ้ง และยังอยู่หน้าหลัก → วาดหน้าเดิมใหม่ให้เห็นแถบเตือน
-  { const prev = ((stateGet().upd || {}).r || {}).build || "";
-    updCheck(false).then(async r => { if (updNewer(r) && r.build !== prev && ON_NATAL && NAV && NAV.length === 1) { await saveY(); await showChart(); } }).catch(() => {}); }
   await wv.present(true);
 }
 
 if (NODE) {
-  module.exports = { gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, starBaseCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
-                     VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, dayHead, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel,
+  module.exports = { gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twCheck, tw70Check, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, simJump, simRoute, simBar, simDecor, simSpans, simCard, simEntry, simMech, sim2Check, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6KjCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpBuild, mpRender, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starCard, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlTq, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, tpFactors, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, trNow, tsCard, starBaseCard, tqCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard,
+                     VERSION, BUILD_AT, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, dayHead, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel,
                      naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT,
                      trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV,
                      pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair,
