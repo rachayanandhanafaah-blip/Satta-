@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T16:00:00+07:00";
+const BUILD_AT = "2026-12-03T17:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1704,23 +1704,28 @@ body .card h2{margin:0 0 12px}
 .s7>span{font-size:var(--fs5);font-weight:600;color:var(--tx3)}
 .s7{padding:9px 0}
 .tg{padding:1px 9px;border-radius:99px;font-weight:700}
-/* แถบรอบที่ดู: แถวเดียวต่อรอบ ปุ่ม ◀ ▶ เป็นคู่ชิดขวา */
+/* แถบรอบที่ดู (รอบ ๒๒): ปุ่มกลาง = รอบปัจจุบัน/กลับรอบปัจจุบัน · แถวละ ◀ ข้อความบรรทัดเดียว ▶ · ป้ายคุณภาพสีตามระดับ */
 .trnav{padding-top:12px;padding-bottom:10px}
 body .trnav h2{margin:0 0 4px;font-size:var(--fs4)}
-.trnav .trh{text-align:center;margin:0 0 6px}.trnav .trh span{display:inline-block;padding:5px 18px;border:2px solid var(--acc);border-radius:12px;font-size:var(--fs4);font-weight:700;color:var(--tx);background:var(--card)}
-.trnav .srw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0}
-.trnav .src{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
-.trnav .srm{display:block;font-size:var(--fs5);font-weight:700;line-height:1.4;color:var(--tx)}
-.trnav .src .srm small{display:inline;font-size:var(--fs6);font-weight:400;color:var(--tx3)}
+.trnav .trh{display:flex;justify-content:center;margin:0 0 6px}
+.trnav .trc{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:40px;padding:0 18px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--tx);font-size:var(--fs4);font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+.trnav span.trc{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.trnav a.trc{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 30%,transparent)}
+.trnav a.trc:active{filter:brightness(.92)}
+.trnav .srw{display:grid;grid-template-columns:74px minmax(0,1fr) 74px;align-items:center;gap:0 6px;padding:8px 0;border-top:1px solid var(--line)}
+.trnav .src{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.trnav .srm{display:block;max-width:100%;overflow:hidden;font-size:min(var(--fs5),3.5vw);font-weight:700;line-height:1.35;color:var(--tx);white-space:nowrap;font-variant-numeric:tabular-nums}
 .trnav .src small{display:block;margin:0;font-size:var(--fs6);line-height:1.5;color:var(--tx3)}
-.trnav .src small b{font-weight:700;color:var(--tx)}
-.trnav a.sbt.srb{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;box-sizing:border-box;width:94px;height:40px;min-width:0;padding:0 8px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--tx);font-size:var(--fs5);font-weight:700;line-height:1;white-space:nowrap}
-.trnav a.sbt.srb:active{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.trnav a.sbt.srb{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:74px;height:40px;min-width:0;padding:0 6px;border:1.5px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--tx);font-size:var(--fs5);font-weight:700;line-height:1;white-space:nowrap;text-decoration:none}
+.trnav a.sbt.srb:active{background:color-mix(in srgb,var(--acc) 24%,var(--card))}
+.trnav .srb .tw{display:inline-flex;align-items:center;flex:none}
 .trnav .srb .tri{display:block;width:0;height:0;border-style:solid;flex:none}
-.trnav .srb .tri.l{border-width:8px 13px 8px 0;border-color:transparent var(--acc) transparent transparent}
-.trnav .srb .tri.r{border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--acc)}
-.trnav .srb .bar{display:block;width:2px;height:18px;background:var(--acc);flex:none}
-.trnav .sbb.sm{margin-top:4px}.trnav .sbb.sm a.sbt,.trnav .sbb.sm span.sbt{flex:0 0 auto;padding:4px 12px;font-size:var(--fs6);border-radius:99px}
+.trnav .srb .tri.l{border-width:7px 11px 7px 0;border-color:transparent var(--acc) transparent transparent}
+.trnav .srb .tri.r{border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--acc)}
+.trnav .srb .tw.d .tri+.tri{margin-left:-3px}
+.trnav .qp{--c:var(--sub);display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--c);font-size:var(--fs5);font-weight:700;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trnav .qp.g{--c:var(--good)}.trnav .qp.b{--c:var(--bad)}.trnav .qp.n{color:var(--tx)}
+.trnav .qp b{font-weight:700}
 .trnav .trnote{margin-top:6px}.trnav .trnote summary{font-size:var(--fs6);font-weight:400;color:var(--tx3)}
 /* ตารางทักษา: สรุปเป็นรายการ ตารางเป็นช่อง · สัญลักษณ์อยู่ในช่องห่างขอบ */
 .tk-keybar{display:block;margin:6px 0 12px;padding:0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -7645,8 +7650,11 @@ function r43Check() {
     T(MP_TMODE.join() === "year,month" && SIM_MODES.join() === "year,month" && bar.includes("cmode?m=year") && bar.includes("cmode?m=month") && !bar.includes("cmode?m=day") && !bar.includes("cmode?m=yam") && h.indexOf("satta7://sim") < 0 && all.indexOf("satta7://sim") < 0 && h.indexOf("satta7://share") < 0 && h.indexOf('class="simb"') < 0 && h.indexOf("🧪") < 0,
       "รอบ ๑๕ แท็บดวงจรเหลือปีจร เดือนจร (ไม่มีวันจร ยามจร) · ไม่มีโหมดจำลอง แถบ 🧪 ลิงก์ sim share ทุกแท็บ");
     const hN = mpRender(mpBuild(c98, null), { r: "tab", k: "s3", y: 0 }, "s3");
-    T(h.indexOf('<div class="card trnav">') > 0 && h.indexOf('<div class="card trnav">') < h.indexOf('id="g"') && ["tr?y=-1", "tr?y=1", "tr?mo=-1", "tr?mo=1"].every(k => h.includes(`href="satta7://${k}"`)) && hN.includes("🏠 อยู่รอบปัจจุบัน") && hN.includes("รอบปัจจุบัน</span>"),
+    T(h.indexOf('<div class="card trnav">') > 0 && h.indexOf('<div class="card trnav">') < h.indexOf('id="g"') && ["tr?y=-1", "tr?y=1", "tr?mo=-1", "tr?mo=1"].every(k => h.includes(`href="satta7://${k}"`)) && hN.includes('<span class="trc">🏠 รอบปัจจุบัน</span>') && !hN.includes("satta7://tr?now"),
       "รอบ ๑๕ ปุ่มเลื่อนตาราง: ◀ ▶ ปีจร และ ◀ ▶ เดือนจร แยกกัน อยู่เหนือผัง · รอบปัจจุบันบอกว่าอยู่รอบปัจจุบัน");
+    { const nv = (hN.match(/<div class="card trnav">[\s\S]*?<details class="trnote">/) || [""])[0], srm = nv.match(/<span class="srm"[^>]*>([^<]*)<\/span>/g) || [];
+      T(nv && srm.length === 2 && !/วัน\)/.test(nv) && !/satta7:\/\/term/.test(nv) && !/class="bar"/.test(nv) && !/sbb sm/.test(nv) && (nv.match(/class="qp /g) || []).length === 2 && (nv.match(/class="tw d"/g) || []).length === 2 && nv.indexOf('class="trh"') < nv.indexOf('class="srw"'),
+        "R145 แถบรอบที่ดู (รอบ ๒๒): ช่วงวันที่บรรทัดเดียว ไม่มี (n วัน) · ไม่มีลิงก์ปีจร/เดือนจร/อายุย่าง · ปุ่มปีสามเหลี่ยมคู่ ไม่มี .bar · ปุ่มรอบปัจจุบันอยู่กลางบนสุด · ป้ายคุณภาพ .qp"); }
     let S = trsOf(null), okY = true, okM = true, prev = simRound(c98, a0, "year");
     for (let i = 0; i < 25 && okY; i++) { S = trRoute(c98, { y: "1" }, S, a0); const R = simRound(c98, S.at, "year"); okY = !!R && R.age === prev.age + 1 && +R.start === +S.at; prev = R; }
     for (let i = 0; i < 25 && okY; i++) { S = trRoute(c98, { y: "-1" }, S, a0); const R = S.at ? simRound(c98, S.at, "year") : simRound(c98, a0, "year"); okY = !!R && R.age === prev.age - 1; prev = R; }
@@ -7655,7 +7663,7 @@ function r43Check() {
     const Sb = trRoute(c98, { now: "" }, Sm, a0), Sp = trRoute(c98, { y: "-1" }, trsOf({ at: simRound(c98, new Date(1993, 0, 5, 12), "year").start }), a0);
     T(okY && okM && S.at === null && Sb.at === null && Sp.msg.indexOf("ไม่มีปีจรก่อนหน้า") > 0, "รอบ ๑๕ ▶ ◀ ปีจร ๒๕ ปีไปกลับลงรอบปัจจุบัน (กลับถึงปีปัจจุบันแล้วใช้เดือนปัจจุบัน) · ▶ เดือนจร ๓๐ รอบต่อกัน (ข้ามปีได้) · 🏠 กลับรอบปัจจุบัน · ก่อนปีแรกบอกว่าไม่มี");
     const Sx = trRoute(c98, { y: "3" }, null, a0), My = mpBuild(c98, trRoute(c98, { y: "1" }, null, a0).at, { b: "year" }), hy = mpRender(My, { r: "tab", k: "s3", y: 0 }, "s3");
-    T(Sx.at === null && hy.includes("🏠 กลับรอบปัจจุบัน") && hy.includes("เลื่อนจากรอบปัจจุบัน") && hy.includes(`อายุย่าง ${TH(simRound(c98, a0, "year").age + 1)}`) && hy.includes("🎯 ดูรายเรื่อง"),
+    T(Sx.at === null && hy.includes('<a class="trc" aria-label="กลับรอบปัจจุบัน" href="satta7://tr?now">🏠 กลับรอบปัจจุบัน</a>') && hy.includes(`data-age="${simRound(c98, a0, "year").age + 1}"`) && hy.includes("🎯 ดูรายเรื่อง"),
       "รอบ ๑๕ เลื่อนไปปีถัดไปแล้ว: แท็บดวงจรคิด ณ ปีนั้น · มีปุ่ม 🏠 · ดูรายเรื่อง ๒๘ เรื่องได้ · ค่าก้าวอื่นนอก ±๑ ไม่ขยับ"); }
   { const ids = Object.keys(S9E.e), ks = Object.keys(S9E.k), trs = S9E.tr || [], yms = S9E.ym || [];
     const bad = ks.filter(k => S9E.k[k].some(i => !S9E.e[i])).length + S9E.tp.filter(c => !S9E.e[c.id]).length + trs.filter(c => !S9E.e[c.id]).length + yms.filter(c => !S9E.e[c.id]).length;
@@ -8625,6 +8633,14 @@ function simPill(X) {
   return `<span class="pill ${SIM_WCLS[X.word]}">${mkW(X.word)}</span>`;
 }
 const simMonTxt = L => `เดือน ${TH(L.month)}${L.m8 ? ` (เดือนแปด${L.m8})` : ""}`;
+// แถบรอบที่ดู (รอบ ๒๒): ช่วงวันที่บรรทัดเดียว ปี พ.ศ. ๒ หลัก · ปีเดียวกันเขียนปีครั้งเดียว · ป้ายคุณภาพสีตามระดับ
+const trnYY = d => TH(String(beOfAD(d) % 100).padStart(2, "0"));
+const trnDM = d => `${TH(d.getDate())} ${TH_MON_S[d.getMonth()]}`;
+const trnRng = X => (beOfAD(X.start) === beOfAD(X.end) ? `${trnDM(X.start)} – ${trnDM(X.end)} ${trnYY(X.end)}` : `${trnDM(X.start)} ${trnYY(X.start)} – ${trnDM(X.end)} ${trnYY(X.end)}`);
+function trnPill(X) {
+  const c = X.m === "year" ? TR_CLS[X.Y.lv] : SIM_WCLS[X.word];
+  return `<span class="qp ${c || "n"}">${mkW(X.word)}${X.m === "year" ? ` <b>${TH(X.score)}</b>` : ""}</span>`;
+}
 // ---- สถานะของแท็บดวงจร: S = { at: Date|null (null = รอบปัจจุบัน), b: "year"|"month", q: "" | "0".."27", msg } ----
 const TRS0 = { at: null, b: "year", q: "", msg: "" };
 const trsOf = S => ({ ...TRS0, ...(S || {}) });
@@ -8646,16 +8662,17 @@ const TRN_LK = (q, x, c, lab) => `<a class="sbt${c ? " " + c : ""}"${lab ? ` ari
 function trNavBar(ch, Sin, nowIn) {
   const S = trsOf(Sin), at = S.at || simDay(nowIn || appNow()), Y = simRound(ch, at, "year"), Mo = simRound(ch, at, "month");
   if (!Y) return "";
-  const cut = Mo && (Mo.cutS || Mo.cutE) ? ` <small>· ช่วงนี้${Mo.cutS ? "เริ่ม" : "จบ"}ที่วันเกิด (ปีจรเปลี่ยน)</small>` : "";
-  // รอบ ๒๑ (ผู้ใช้สั่ง): ปุ่มกรอบมน ไอคอนสามเหลี่ยม + คำ (ปี มีขีดปลาย · เดือน ไม่มี) ซ้าย=ก่อน ขวา=ถัดไป · ตรงกลางเป็นช่วงวันที่
-  const bt = (q, dir, w, bar) => {
-    const tri = `<i class="tri ${dir}"></i>`, bb = bar ? `<i class="bar"></i>` : "", lab = dir === "l" ? `${w}ก่อน` : `${w}ถัดไป`;
-    return `<a class="sbt srb" aria-label="${lab}" title="${lab}" href="satta7://tr?${q}">${dir === "l" ? `${bb}${tri}<span>${w}</span>` : `<span>${w}</span>${tri}${bb}`}</a>`;
+  const cut = Mo && (Mo.cutS || Mo.cutE) ? `<small>ช่วงนี้${Mo.cutS ? "เริ่ม" : "จบ"}ที่วันเกิด (ปีจรเปลี่ยน)</small>` : "";
+  // รอบ ๒๒ (ผู้ใช้สั่ง IMG_5054): ปุ่มปี = สามเหลี่ยมคู่ · เดือน = สามเหลี่ยมเดียว · ข้อความกลางบรรทัดเดียว ไม่มี (n วัน) ไม่มีลิงก์ปีจร/เดือนจร/อายุย่าง
+  // ปุ่มกลางบนสุด = รอบปัจจุบัน (อยู่แล้ว) / กลับรอบปัจจุบัน (เลื่อนแล้ว) แทนปุ่ม 🏠 ด้านล่าง
+  const bt = (q, dir, w, two) => {
+    const tri = `<i class="tri ${dir}"></i>`, tw = `<span class="tw${two ? " d" : ""}">${two ? tri + tri : tri}</span>`, lab = dir === "l" ? `${w}ก่อน` : `${w}ถัดไป`;
+    return `<a class="sbt srb" aria-label="${lab}" title="${lab}" href="satta7://tr?${q}">${dir === "l" ? `${tw}<span>${w}</span>` : `<span>${w}</span>${tw}`}</a>`;
   };
-  return `<div class="card trnav"><div class="trh"><span>${S.at ? "เลื่อนจากรอบปัจจุบัน" : "รอบปัจจุบัน"}</span></div>
-<div class="srw">${bt("y=-1", "l", "ปี", 1)}<div class="src"><span class="srm">${simRng(Y)}</span><small>${simT("tr")}ปีจร</a> · <b>${simT("age")}อายุย่าง</a> ${TH(Y.age)}</b> ${simPill(Y)}</small></div>${bt("y=1", "r", "ปี", 1)}</div>
-<div class="srw">${Mo ? bt("mo=-1", "l", "เดือน") : "<span></span>"}<div class="src">${Mo ? `<span class="srm">${simRng(Mo)}</span><small>${simT("tr")}เดือนจร</a> · <b>${simMonTxt(Mo.L)}</b> ${simPill(Mo)}</small>${cut}` : `<small>${simT("tr")}เดือนจร</a> · คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "r", "เดือน") : "<span></span>"}</div>
-<div class="sbb sm">${S.at ? TRN_LK("now", "🏠 กลับรอบปัจจุบัน", "pri") : `<span class="sbt off">🏠 อยู่รอบปัจจุบัน</span>`}</div>${S.msg ? `<div class="sbn">${esc(S.msg)}</div>` : ""}
+  return `<div class="card trnav"><div class="trh">${S.at ? `<a class="trc" aria-label="กลับรอบปัจจุบัน" href="satta7://tr?now">🏠 กลับรอบปัจจุบัน</a>` : `<span class="trc">🏠 รอบปัจจุบัน</span>`}</div>
+<div class="srw" data-age="${Y.age}">${bt("y=-1", "l", "ปี", 1)}<div class="src"><span class="srm" title="ปีจร อายุย่าง ${TH(Y.age)}">${trnRng(Y)}</span>${trnPill(Y)}</div>${bt("y=1", "r", "ปี", 1)}</div>
+<div class="srw">${Mo ? bt("mo=-1", "l", "เดือน") : "<span></span>"}<div class="src">${Mo ? `<span class="srm" title="เดือนจร ${simMonTxt(Mo.L)}">${trnRng(Mo)}</span>${trnPill(Mo)}${cut}` : `<small>คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "r", "เดือน") : "<span></span>"}</div>
+${S.msg ? `<div class="sbn">${esc(S.msg)}</div>` : ""}
 <details class="trnote"><summary>วิธีดูรอบ</summary><div class="kv foot">ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></details></div>`;
 }
 const SIM_TQN = 12;
