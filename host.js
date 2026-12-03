@@ -274,8 +274,23 @@
       D.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); if (m.getAttribute("content") !== bg) m.setAttribute("content", bg); });
       D.documentElement.style.background = bg; D.body.style.background = bg; } catch (e) {}
   }
-  G.addEventListener("resize", () => { pushInsets(); });
-  G.addEventListener("orientationchange", () => { setTimeout(pushInsets, 300); });
+  // รอบ 32: เปิดจากไอคอนแบบเต็มจอ (black-translucent) iOS ให้ 100dvh / innerHeight สั้นกว่าจอจริงเท่าแถบนาฬิกา
+  // → iframe จบก่อนขอบล่าง เห็นพื้นหลังหน้านอกเป็นแถบว่างใต้เมนู · วัดความสูงจอจริงแล้วตั้งให้ iframe เอง
+  let printingH = false;
+  function fitFrame() {
+    try {
+      if (printingH) return;
+      const sc = G.screen || {}, iw = G.innerWidth || 0, ih = G.innerHeight || 0;
+      const portrait = ih >= iw, full = portrait ? Math.max(sc.width || 0, sc.height || 0) : Math.min(sc.width || 0, sc.height || 0);
+      const standalone = G.navigator.standalone === true || (G.matchMedia && G.matchMedia("(display-mode: standalone)").matches);
+      // ใช้ความสูงจอเฉพาะตอนเปิดจากไอคอน และเมื่อขาดไปไม่เกินราวแถบนาฬิกา (กันคีย์บอร์ดเปิดอยู่)
+      const gap = full - ih;
+      frame.style.height = standalone && gap > 0 && gap <= 80 ? full + "px" : "";
+    } catch (e) {}
+  }
+  fitFrame();
+  G.addEventListener("resize", () => { fitFrame(); pushInsets(); });
+  G.addEventListener("orientationchange", () => { setTimeout(() => { fitFrame(); pushInsets(); }, 300); });
   // พิมพ์ทั้งหน้า: iframe ปกติสูงเท่าจอและเลื่อนอยู่ข้างใน → เบราว์เซอร์พิมพ์ได้แค่หน้าจอเดียว
   // จึงขยาย iframe ให้สูงเท่าเนื้อหา ปล่อยหน้านอกให้ยาวตาม แล้วค่อยสั่ง print · พิมพ์เสร็จคืนสภาพและตำแหน่งเลื่อนเดิม
   let printing = null;
@@ -283,6 +298,7 @@
     if (!pageWin || printing) return;
     if (typeof G.print !== "function") { await dialog({ title: "พิมพ์ไม่ได้", message: "เบราว์เซอร์นี้ไม่มีคำสั่งพิมพ์ · ลองเปิดแอปใน Safari แล้วใช้ปุ่มแชร์ → พิมพ์", actions: [], cancel: "ปิด" }); return; }
     const w = pageWin, doc = w.document, y = w.scrollY || w.pageYOffset || 0, root = D.documentElement;
+    printingH = true;
     doc.documentElement.classList.add("s7print"); root.classList.add("s7print");
     w.scrollTo(0, 0);
     await new Promise(r => setTimeout(r, 50));
@@ -291,7 +307,7 @@
     await new Promise(r => setTimeout(r, 120));
     let done = false;
     const fin = () => { if (done) return; done = true; G.removeEventListener("afterprint", fin); D.removeEventListener("pointerdown", fin, true);
-      frame.style.height = ""; root.classList.remove("s7print"); doc.documentElement.classList.remove("s7print"); G.scrollTo(0, 0);
+      frame.style.height = ""; printingH = false; fitFrame(); root.classList.remove("s7print"); doc.documentElement.classList.remove("s7print"); G.scrollTo(0, 0);
       setTimeout(() => { try { w.scrollTo(0, y); } catch (e) {} pushInsets(); }, 60); printing = null; };
     printing = fin;
     G.addEventListener("afterprint", fin);
