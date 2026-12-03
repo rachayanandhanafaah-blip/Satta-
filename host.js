@@ -264,7 +264,12 @@
   function syncBar() {
     try { const b = pageWin.document.body, cs = pageWin.getComputedStyle(b), lt = /light/.test(cs.colorScheme || "");
       D.documentElement.classList.toggle("s7lt", lt);
-      const bg = (cs.getPropertyValue("--bg1") || "").trim(); if (bg) D.documentElement.style.setProperty("--s7bg", bg); } catch (e) {}
+      const bg = (cs.getPropertyValue("--bg1") || "").trim(); if (!bg) return;
+      D.documentElement.style.setProperty("--s7bg", bg);
+      // รอบ 26: แถบนาฬิกาของ iPhone ใช้สี theme-color ตามโหมดระบบ (media) ไม่รู้ว่าแอปสลับ ☀/🌙 เอง
+      // → ตั้ง theme-color ให้ตรงพื้นหลังของแอปทุกครั้งที่เปลี่ยนหน้า · iOS เลือกตัวหนังสือนาฬิกาเข้ม/ขาวตามความสว่างของสีนี้
+      D.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); if (m.getAttribute("content") !== bg) m.setAttribute("content", bg); });
+      D.documentElement.style.background = bg; D.body.style.background = bg; } catch (e) {}
   }
   G.addEventListener("resize", () => { pushInsets(); });
   G.addEventListener("orientationchange", () => { setTimeout(pushInsets, 300); });
