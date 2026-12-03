@@ -306,14 +306,19 @@
     frame.style.height = h + "px";
     await new Promise(r => setTimeout(r, 120));
     let done = false;
-    const fin = () => { if (done) return; done = true; G.removeEventListener("afterprint", fin); D.removeEventListener("pointerdown", fin, true);
+    const offs = [];
+    const fin = () => { if (done) return; done = true; G.removeEventListener("afterprint", fin); offs.forEach(f => { try { f(); } catch (e) {} });
       frame.style.height = ""; printingH = false; fitFrame(); root.classList.remove("s7print"); doc.documentElement.classList.remove("s7print"); G.scrollTo(0, 0);
       setTimeout(() => { try { w.scrollTo(0, y); } catch (e) {} pushInsets(); }, 60); printing = null; };
     printing = fin;
     G.addEventListener("afterprint", fin);
     try { G.print(); } catch (e) { fin(); return; }
     // บางเบราว์เซอร์ print() คืนทันทีและไม่ส่ง afterprint · คืนสภาพเมื่อผู้ใช้แตะจอครั้งถัดไป
-    setTimeout(() => { if (!done) D.addEventListener("pointerdown", fin, true); }, 800);
+    // รอบ 35: แตะจอหลังพิมพ์จะลงที่หน้าใน iframe ไม่ใช่หน้านอก → ฟังทั้งสองหน้า (รวม afterprint ของ iframe)
+    setTimeout(() => { if (done) return;
+      [D, doc].forEach(t => ["pointerdown", "touchstart"].forEach(ev => { t.addEventListener(ev, fin, true); offs.push(() => t.removeEventListener(ev, fin, true)); }));
+      try { w.addEventListener("afterprint", fin); offs.push(() => w.removeEventListener("afterprint", fin)); } catch (e) {}
+    }, 800);
   }
   function render(html) {
     html = withInsets(html, insets());
