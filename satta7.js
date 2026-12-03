@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T17:00:00+07:00";
+const BUILD_AT = "2026-12-03T19:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1706,6 +1706,7 @@ body .card h2{margin:0 0 12px}
 .tg{padding:1px 9px;border-radius:99px;font-weight:700}
 /* แถบรอบที่ดู (รอบ ๒๒): ปุ่มกลาง = รอบปัจจุบัน/กลับรอบปัจจุบัน · แถวละ ◀ ข้อความบรรทัดเดียว ▶ · ป้ายคุณภาพสีตามระดับ */
 .trnav{padding-top:12px;padding-bottom:10px}
+.card .card.trnav{margin:12px 0 6px;padding:12px 0 2px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}   /* รอบ ๒๓: อยู่ในการ์ดตาราง ไม่ซ้อนการ์ด */
 body .trnav h2{margin:0 0 4px;font-size:var(--fs4)}
 .trnav .trh{display:flex;justify-content:center;margin:0 0 6px}
 .trnav .trc{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:40px;padding:0 18px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--tx);font-size:var(--fs4);font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
@@ -7141,6 +7142,7 @@ function mpChart(M, o) {
     h = h.replace('<div class="pane" id="pane" style="display:none"></div>', `<div class="pane" id="pane">${pane}</div>`);
   }
   h = h.replace(/<div class="mode" id="mode">[\s\S]*?<\/div>/, o.modeBar || "");   // v3.9.3 ไม่มีแถบโหมดซ้อนบนผัง
+  if (o.nav) { const pk = '<div class="pane" id="pane"', pi = h.indexOf(pk); h = pi >= 0 ? h.slice(0, pi) + o.nav + h.slice(pi) : h + o.nav; }   // รอบ ๒๓ (IMG_5055): แถบรอบที่ดูอยู่ใต้ตาราง (หลังคำอธิบายสี) ก่อนกล่องสรุป
   return h;
 }
 const MP_CHT = { s1: 1, s2: 1, s3: 1 };
@@ -7208,8 +7210,8 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       const tv = { yam: TN && TN.Ym, day: TN && TN.D, month: TN && TN.M, year: TN && TN.Y };   // รอบ 83 ข้อตัดสิน 102: คะแนนบนปุ่ม แทนการ์ด "ตอนนี้"
       const bar = `<div class="mode tmb" id="mode">${MP_TMODE.map(k => `<a${k === md ? ' class="on"' : ""} href="satta7://cmode?m=${k}">${MP_TLAB[k]}${tv[k] ? `<small class="${SC_CLS[TRV5(tv[k].score)]}">${mkW(tv[k].word)} ${TH(tv[k].score)}</small>` : ""}</a>`).join("")}</div>`;
       const qSel = !!(M.trs && M.trs.q !== "" && M.trs.q != null);   // v5.2.6 รอบ ๖: เลือกเรื่องแล้ว ไม่แสดงกล่องสรุปภาพรวม ให้คำอ่านเรื่องอยู่ใต้ตารางเลย
-      const ch = mpChart(M, { mode: md, r, pane: r && !qSel ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar });
-      return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${trNavBar(M.ch, M.trs)}${ch}${foldSources(trTq(M.ch, M.trs))}${tmPick(t.html, md)}</div>`, BAR_MAIN); }
+      const ch = mpChart(M, { mode: md, r, pane: r && !qSel ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar, nav: trNavBar(M.ch, M.trs) });   // รอบ ๒๓: ตารางสัตตเลขขึ้นบนสุด แถบเลื่อนรอบอยู่ใต้ตาราง
+      return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${ch}${foldSources(trTq(M.ch, M.trs))}${tmPick(t.html, md)}</div>`, BAR_MAIN); }
     return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${MP_CHT[t.id] ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${t.html}</div>`, BAR_MAIN);
   }
   if (e.r === "p") {
@@ -7650,8 +7652,8 @@ function r43Check() {
     T(MP_TMODE.join() === "year,month" && SIM_MODES.join() === "year,month" && bar.includes("cmode?m=year") && bar.includes("cmode?m=month") && !bar.includes("cmode?m=day") && !bar.includes("cmode?m=yam") && h.indexOf("satta7://sim") < 0 && all.indexOf("satta7://sim") < 0 && h.indexOf("satta7://share") < 0 && h.indexOf('class="simb"') < 0 && h.indexOf("🧪") < 0,
       "รอบ ๑๕ แท็บดวงจรเหลือปีจร เดือนจร (ไม่มีวันจร ยามจร) · ไม่มีโหมดจำลอง แถบ 🧪 ลิงก์ sim share ทุกแท็บ");
     const hN = mpRender(mpBuild(c98, null), { r: "tab", k: "s3", y: 0 }, "s3");
-    T(h.indexOf('<div class="card trnav">') > 0 && h.indexOf('<div class="card trnav">') < h.indexOf('id="g"') && ["tr?y=-1", "tr?y=1", "tr?mo=-1", "tr?mo=1"].every(k => h.includes(`href="satta7://${k}"`)) && hN.includes('<span class="trc">🏠 รอบปัจจุบัน</span>') && !hN.includes("satta7://tr?now"),
-      "รอบ ๑๕ ปุ่มเลื่อนตาราง: ◀ ▶ ปีจร และ ◀ ▶ เดือนจร แยกกัน อยู่เหนือผัง · รอบปัจจุบันบอกว่าอยู่รอบปัจจุบัน");
+    T(h.indexOf('id="g"') > 0 && h.indexOf('<div class="card trnav">') > h.indexOf('id="g"') && h.indexOf('<div class="card trnav">') < h.indexOf('id="pane"') && ["tr?y=-1", "tr?y=1", "tr?mo=-1", "tr?mo=1"].every(k => h.includes(`href="satta7://${k}"`)) && hN.includes('<span class="trc">🏠 รอบปัจจุบัน</span>') && !hN.includes("satta7://tr?now"),
+      "รอบ ๑๕ ปุ่มเลื่อนตาราง: ◀ ▶ ปีจร และ ◀ ▶ เดือนจร แยกกัน อยู่ใต้ผัง (รอบ ๒๓) · รอบปัจจุบันบอกว่าอยู่รอบปัจจุบัน");
     { const nv = (hN.match(/<div class="card trnav">[\s\S]*?<details class="trnote">/) || [""])[0], srm = nv.match(/<span class="srm"[^>]*>([^<]*)<\/span>/g) || [];
       T(nv && srm.length === 2 && !/วัน\)/.test(nv) && !/satta7:\/\/term/.test(nv) && !/class="bar"/.test(nv) && !/sbb sm/.test(nv) && (nv.match(/class="qp /g) || []).length === 2 && (nv.match(/class="tw d"/g) || []).length === 2 && nv.indexOf('class="trh"') < nv.indexOf('class="srw"'),
         "R145 แถบรอบที่ดู (รอบ ๒๒): ช่วงวันที่บรรทัดเดียว ไม่มี (n วัน) · ไม่มีลิงก์ปีจร/เดือนจร/อายุย่าง · ปุ่มปีสามเหลี่ยมคู่ ไม่มี .bar · ปุ่มรอบปัจจุบันอยู่กลางบนสุด · ป้ายคุณภาพ .qp"); }
@@ -7754,7 +7756,7 @@ function r43Check() {
     const P0 = { name: "r", iso: "1990-01-15", time: "06:00", sex: "f" }, PT = { ...P0, order: 9, twin: true, twinOrder: 2 };
     const pg = pr => { const c = natalChart(pr), M = mpBuild(c); return { M, tabs: M.order.map(id => mpRender(M, { r: "tab", k: id, y: 0 }, id)), nodes: Object.values(M.nodes).map(n => n.html + (n.source || "")) }; };
     const A = pg(P0), B = pg(PT), s3 = A.tabs[A.M.order.indexOf("s3")], all = A.tabs.join("") + A.nodes.join("");
-    T(s3.indexOf('class="card trnav"') > 0 && s3.indexOf('class="card trnav"') < s3.indexOf('id="g"') && A.tabs.filter(h => h.includes('class="card trnav"')).length === 1 && !all.includes('class="simgo"'), "R106 รอบ ๑๕ ปุ่มเลื่อนปีจร/เดือนจรอยู่เหนือตารางสัตตเลข ในแท็บดวงจรที่เดียว · ไม่มีปุ่มผังจำลอง");
+    T(s3.indexOf('class="card trnav"') > s3.indexOf('id="g"') && s3.indexOf('id="g"') > 0 && s3.indexOf('class="card trnav"') < s3.indexOf('id="pane"') && s3.indexOf('id="g"') < s3.indexOf('class="srw"') && A.tabs.filter(h => h.includes('class="card trnav"')).length === 1 && !all.includes('class="simgo"'), "R106 รอบ ๒๓ ปุ่มเลื่อนปีจร/เดือนจรอยู่ใต้ตารางสัตตเลข (ก่อนกล่องสรุป) ในแท็บดวงจรที่เดียว · ไม่มีปุ่มผังจำลอง");
     { const tkd = (A.tabs.join("").match(/<em class="tkdir">ทิศ([^<]+)<\/em>/g) || []).map(x => x.replace(/<[^>]+>|ทิศ/g, ""));
       T(tkd.join(",") === TK_GRID.map(n => TK_DIR[n]).join(",") && tkd.join(",") === "อีสาน,บูรพา,อาคเนย์,อุดร,ท่ามกลาง,ทักษิณ,พายัพ,ประจิม,หรดี", "v5.2.6 ตารางทักษามีทิศประจำดาวครบ ๙ ช่อง ตามนิยามดาว ภาค ๑ (เกตุ = ท่ามกลาง)"); }
     const outFold = all.replace(/<details class="src-inline">[\s\S]*?<\/details>/g, "");
