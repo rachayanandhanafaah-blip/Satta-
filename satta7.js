@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T09:00:00+07:00";
+const BUILD_AT = "2026-12-03T10:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1669,7 +1669,9 @@ const fontMode = st => FONT_MODES.some(([k]) => k === st.font) ? st.font : st.bi
 const fontOn = () => { try { return fontMode(stateGet()); } catch (e) { return "normal"; } };
 const bigOn = () => fontOn() === "large";
 const fontPick = m => { if (FONT_MODES.some(([k]) => k === m)) writeJSON(F_STATE, { ...stateGet(), font: m, big: m === "large" }); };
-const fontSelect = () => `<span class="font-select" role="group" aria-label="ขนาดตัวอักษร">${FONT_MODES.map(([m, lab]) => `<a href="satta7://fs?m=${m}" class="font-${m}" title="${lab}" aria-label="ขนาดตัวอักษร${lab}"${m === fontOn() ? ' aria-current="true"' : ""}>ก</a>`).join("")}</span>`;
+// รอบ ๑๘: ปุ่มขนาดอักษรเหลือปุ่มเดียว · ก ในปุ่มมีขนาดตามระดับปัจจุบัน (เล็ก ๑๑ · กลาง ๑๓ · ใหญ่ ๑๖) · แตะวน เล็ก → กลาง → ใหญ่ → เล็ก · ยังไม่เคยเลือก = แตะครั้งแรกเป็นเล็ก
+const fontNext = () => { try { const st = stateGet(); if (!FONT_MODES.some(([k]) => k === st.font) && !st.big) return "small"; const i = FONT_MODES.findIndex(([k]) => k === fontMode(st)); return FONT_MODES[(i + 1) % FONT_MODES.length][0]; } catch (e) { return "small"; } };
+const fontSelect = () => { const cur = fontOn(), lab = (FONT_MODES.find(([k]) => k === cur) || FONT_MODES[1])[1]; return `<span class="font-select"><a href="satta7://fs" class="font-${cur}" title="ขนาดตัวอักษร: ${lab} (แตะเพื่อเปลี่ยน)" aria-label="ขนาดตัวอักษร${lab} แตะเพื่อเปลี่ยน">ก</a></span>`; };
 const fontCSS = css => css;   // 5.2.6 ระบบ ๗ ชั้น: โหมดเล็กใช้ body.fs-s (--k .9) ไม่ต้องย่อขนาดด้วย regex แล้ว
 
 const themeOn = () => { try { const t = stateGet().theme; return t === "dark" || t === "light" ? t : ""; } catch (e) { return ""; } };   // รอบ 82: "" = ตามระบบ
@@ -3113,9 +3115,11 @@ function tpRuleH(ch, x) {
 const pairKindOf = ty => (/^คู่ศัตรูน้อย/.test(ty) ? "minor" : /^คู่ศัตรู/.test(ty) ? "foe" : /^คู่กลาง/.test(ty) ? "mid" : "good");
 function pairTopicItems(ch, s) {
   const out = [], seen = new Set();
-  (s.cells || []).forEach(c => {
+  const base = [];
+  (s.cells || []).forEach(c => { if (c.k === "planet") (c.items || []).filter(x => x.sc && ROW3.includes(x.k)).slice(0, 4).forEach(x => base.push({ ...x, n: c.n, sup: false })); else base.push(c); });   // เรื่องที่ดูดาวดวงเดียว: แสดงตำแหน่งของดาวนั้นในแถวพื้นดวง (สูงสุด ๔ ที่)
+  base.forEach(c => {
     if (c.sup || !c.sc || !ROW3.includes(c.k)) return;
-    const col = HSX(ch)[c.k].indexOf(c.h); if (col < 0) return;
+    const col = ch.rows[c.k].findIndex((v, i) => v === c.n && HSX(ch)[c.k][i] === c.h); if (col < 0) return;
     const id = `${c.k}${col}`; if (seen.has(id)) return; seen.add(id);
     const n = c.n, hk = CHING_PAIR[c.k], m = ch.B[hk][col], sc = c.sc, grp = sc.grp, sum = sc.sum;
     const pb = sc.sup ? pairBase(n, sum, grp, sc.cn.bad) : null;
@@ -6872,7 +6876,7 @@ const MP_INLINE = 0;  // v3.2.0 เดิม 700 · หัวพับทุก�
 const MP_TRM = { trY: "year", trM: "month", trD: "day", trYm: "yam" };
 let MP_DTC = null;
 const mpCSS = () => MP_DTC || (MP_DTC = dtCSS(CSS) + `
-.tr1{display:flex;align-items:center;gap:4px;flex-shrink:0}.tr1 .font-select{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.tr1 .font-select a{margin:0;display:grid;place-items:center;min-width:25px;min-height:26px;padding:0;line-height:1;border-radius:0;border:0;border-inline-end:1px solid var(--line);background:var(--tile);color:var(--tx);font-weight:700}.tr1 .font-select a:last-child{border:0}.tr1 .font-select [aria-current="true"]{background:var(--acc);color:var(--card)}.tr1 .font-select .font-small{font-size:11px}.tr1 .font-select .font-normal{font-size:13px}.tr1 .font-select .font-large{font-size:16px}@media(max-width:350px){.top1{flex-wrap:wrap}}
+.tr1{display:flex;align-items:center;gap:4px;flex-shrink:0}.tr1 .font-select{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.tr1 .font-select a{margin:0;display:grid;place-items:center;min-width:25px;min-height:26px;padding:0;line-height:1;border-radius:0;border:0;border-inline-end:1px solid var(--line);background:var(--tile);color:var(--tx);font-weight:700}.tr1 .font-select a:last-child{border:0}.tr1 .font-select [aria-current="true"]{background:var(--acc);color:var(--card)}.tr1 .ic-d{display:none}@media(prefers-color-scheme:dark){.tr1 .ic-l{display:none}.tr1 .ic-d{display:inline}}.tr1 .font-select .font-small{font-size:11px}.tr1 .font-select .font-normal{font-size:13px}.tr1 .font-select .font-large{font-size:16px}@media(max-width:350px){.top1{flex-wrap:wrap}}
 .top1{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 8px}.top1 a{color:inherit;text-decoration:none}.tl1 b{display:block;font-size:var(--fs1)}.tl1 small{display:block;color:var(--tx3);font-size:var(--fs6)}.tr1 a{display:inline-block;padding:4px 7px;font-size:var(--fs3);color:var(--tx2,inherit)}a.dsum{display:flex;align-items:center;gap:8px}a.dsum span.dsl{float:none;flex:1;min-width:0;color:inherit;line-height:1.5}a.dsum span.dsm{float:none;flex:none;white-space:nowrap;color:var(--tx3)}.tkgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(104px,auto);gap:6px;margin:6px 0 8px}.tkc{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;background:var(--tile);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 4px 6px;text-align:center;line-height:1.3;overflow:hidden}.tkc b{display:block;font-size:var(--fsg);font-weight:700;font-variant-numeric:tabular-nums}.tkc small{display:block;color:var(--sub);font-size:var(--fs6)}.tkc i{display:block;font-style:normal;font-size:var(--fs6);font-weight:600}
 .tkc .tkdir{display:block;font-style:normal;font-size:var(--fs6);color:var(--sub);line-height:1.25;margin-top:1px}.tkc.tkg i{color:#5fc48a}.tkc.tkb i{color:#e8756a}.tkc.tk0{background:transparent;color:var(--tx3)}.tkc.tk0 i{color:var(--tx3);font-weight:400;font-size:var(--fs6)}.tkc.tkn{border-color:#e3c27a;box-shadow:inset 0 0 0 1.5px #e3c27a}.tkx{position:absolute;top:5px;right:7px;font-size:var(--fs3);line-height:1}.tcat{color:var(--tx3);font-size:var(--fs6);margin-left:4px}.lvg{border-top:1px solid var(--line);margin-top:8px;padding-top:2px}.lvg{border-top:0;margin-top:20px;padding-top:0}.lvg .lvh>.s7s,.lvg .lvh>summary{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;padding:0 2px 6px;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;font-size:var(--fs2);font-weight:700;line-height:1.3}.lvg .lvh>.s7s:before,.lvg .lvh>summary:before{display:none !important}.lvg .lvh>summary::-webkit-details-marker{display:none}.lvg .lvh>.s7s:after,.lvg .lvh>summary:after{content:"›";margin-left:auto;color:var(--tx3);font-size:var(--fs3);font-weight:400}.lvg .lvh.s7o>.s7s:after,.lvg .lvh[open]>summary:after{content:"▾"}.lvg .lvh-g>.s7s,.lvg .lvh-g>summary{color:var(--good)}.lvg .lvh-m>.s7s,.lvg .lvh-m>summary{color:var(--mid)}.lvg .lvh-b>.s7s,.lvg .lvh-b>summary{color:var(--bad)}.lvg .lvn{font-size:var(--fs6);font-weight:400;color:var(--tx3)}.lvg .lvh>.s7b{padding-left:0}.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--tx3)}.ldot-g{background:var(--good)}.ldot-m{background:var(--mid)}.ldot-b{background:var(--bad)}.dsum{display:block;padding:10px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:var(--fs5)}.dsum span{float:right;color:var(--tx3)}
 a.nrow{display:block;color:inherit;text-decoration:none}
@@ -7081,7 +7085,7 @@ function mpRender0(M, e, tab) {
   const p = M.ch.p, name = esc(p.name || "ดวงกำเนิด");
   if (e.r === "tab") {
     const t = M.tabs[e.k] || M.tabs.s1, L = M.ch.lunar, dn = DAYS[M.ch.dayIdx], lab = L ? `${L.phase} ${TH(L.kham)} ค่ำ` : "", nk = M.ch.naksat ? " · ปี" + NAKSAT[M.ch.naksat - 1] : "";
-    const head = `<div class="top1"><a class="tl1" href="satta7://list"><b>${name}</b><small>${(() => { const b = dayLines(M.ch.born, !!M.ch.hasTime, (M.ch.natalDayNum || M.ch.dayNum)-1, L, M.ch.naksat); return `${b.l1}${M.ch.p && M.ch.p.tAuto ? " · เวลาบันทึกดวง" : ""}<br>${b.l2}`; })()}</small></a><span class="tr1"><a href="satta7://th" title="โหมดสี มืด/สว่าง" onclick="this.href='satta7://th?sys='+(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')">${({ dark: "🌙", light: "☀️" })[themeOn()] || "🌓"}</a>${fontSelect()}</span></div>
+    const head = `<div class="top1"><a class="tl1" href="satta7://list"><b>${name}</b><small>${(() => { const b = dayLines(M.ch.born, !!M.ch.hasTime, (M.ch.natalDayNum || M.ch.dayNum)-1, L, M.ch.naksat); return `${b.l1}${M.ch.p && M.ch.p.tAuto ? " · เวลาบันทึกดวง" : ""}<br>${b.l2}`; })()}</small></a><span class="tr1"><a href="satta7://th" title="โหมดสี มืด/สว่าง" onclick="this.href='satta7://th?sys='+(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')">${({ dark: "🌙", light: "☀️" })[themeOn()] || `<span class="ic-l">☀️</span><span class="ic-d">🌙</span>`}</a>${fontSelect()}</span></div>
 ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำดับคลอด ${TH(M.ch.twinOrder)} · ${M.ch.twinOrder === 2 ? "ใช้วัน" + esc(DAYS[M.ch.dayIdx]) + "ในผัง (ถอย ๑ วันตามตำราหลัก)" : "ใช้วันเดิมในผัง"}</div>` : ""}`;
     if (t.id === "s3") { const md = MP_TMODE.includes(e.mode) ? e.mode : "year", r = M.D.m[md];   // รอบ 83 ข้อตัดสิน 104: เปิดที่ปีจร
       let TN = null; try { TN = trNow(M.ch); } catch (er) { TN = null; }
@@ -7693,7 +7697,12 @@ function r43Check() {
           if (sc.cn.heavy.length && sc.cn.good.length && verdictLines(v)[1].includes("ตัดทอนกัน")) mixedTxt++;
           if (v.tier === "plain" && v.pct !== null) bad++; })); }
       T(bad === 0 && top > 0 && full > 0 && mixedTxt > 0, "R119 ป้ายผลรวม ๑,๐๘๘ ผัง: ป้ายอยู่ในชุดที่กำหนด · ดีมาก ต้องภพดี+ชนดี+ฐานดี+ไม่ชนเสีย · เสีย · ระวังให้มาก = ๑๐๐% · ชนดีเสียปนกันมีข้อความตัดทอนกัน"); }
-    T(fontMode({ big:true }) === "large" && fontMode({ font:"small",big:true }) === "small" && fontMode({ font:"bad" }) === "normal" && (fontSelect().match(/satta7:\/\/fs\?m=/g) || []).length === 3, "R107 ขนาดอักษรสามระดับและย้ายค่าจากรุ่นก่อน");
+    T(fontMode({ big:true }) === "large" && fontMode({ font:"small",big:true }) === "small" && fontMode({ font:"bad" }) === "normal" && (fontSelect().match(/satta7:\/\/fs"/g) || []).length === 1, "R107 ขนาดอักษรสามระดับและย้ายค่าจากรุ่นก่อน");
+    { const seq = [], sv = stateGet; let st = {}; const pick = m => { st = { ...st, font: m, big: m === "large" }; };
+      // รอบ ๑๘ R144: ปุ่มขนาดอักษรปุ่มเดียว วนเล็ก → กลาง → ใหญ่ → เล็ก · ยังไม่เคยเลือกแตะแรก = เล็ก · ก ในปุ่มตามขนาดปัจจุบัน
+      const nxt = s0 => { if (!FONT_MODES.some(([k]) => k === s0.font) && !s0.big) return "small"; const i = FONT_MODES.findIndex(([k]) => k === fontMode(s0)); return FONT_MODES[(i + 1) % 3][0]; };
+      for (let k = 0; k < 5; k++) { const m = nxt(st); seq.push(m); pick(m); }
+      T(seq.join() === "small,normal,large,small,normal" && nxt({ big: true }) === "small" && /class="font-(small|normal|large)"[^>]*>ก<\/a>/.test(fontSelect()) && (fontSelect().match(/<a /g) || []).length === 1, "R144 ปุ่มขนาดอักษรปุ่มเดียว วนเล็ก → กลาง → ใหญ่ · ไอคอน ก เปลี่ยนตามขนาด"); }
     const c = natalChart({ id: "r108", iso: "1992-12-12", time: "10:50", name: "ทดสอบ", sex: "f" }), m = mpBuild(c, null, null), p = mpRender(m, {r:"tab",k:"s1"}, "s1");
     const s2 = s9Sections(s9EvalAll(c).matched);
     T((p.match(/class="kn-gauge"/g) || []).length === 1 && p.indexOf('id="kn-self-score"') < p.indexOf('id="kn-signals"') && !p.includes("ดาวไหนออกด้านดี") && [0,1,2].map(n => s2.indexOf(`data-s9-kind="${n}"`)).every((x,i,a) => x >= 0 && (!i || x > a[i-1])), "R108 คะแนนชุดเดียว ภพและดาวรวมกัน และดาวในภพอ่านก่อนภพสัมพันธ์");
@@ -8855,7 +8864,7 @@ async function openApp() {
         else if (path === "cmode" && navTop().r === "tab" && navTop().k === "s3" && MP_TMODE.includes(q.m)) { NAV[NAV.length - 1] = { r: "tab", k: "s3", mode: q.m, y: 0 }; await showChart(false); }
         else if (path === "cmode") { if ((q.m || "natal") === "natal") { if (/(?:^alt-|^(?:nam[1-7]|twin[12])(?:$|:))/.test(navTop().k)) { NAV = [NAV[0]]; } else if (["cell", "cmode"].includes(navTop().r)) NAV.pop(); await showChart(); } else await go("cmode", q.m); }
         else if (path === "th") { const eff = themeOn() || (q.sys === "light" ? "light" : "dark"); writeJSON(F_STATE, { ...stateGet(), theme: eff === "dark" ? "light" : "dark" }); await showChart(); }   // รอบ 82 สลับมืด/สว่าง
-        else if (path === "fs") { fontPick(q.m || (bigOn() ? "normal" : "large")); await showChart(); }   // v1.1.0 สลับขนาดตัวอักษร
+        else if (path === "fs") { fontPick(q.m || fontNext()); await showChart(); }   // v1.1.0 สลับขนาดตัวอักษร
         else if (path === "num") { const p2 = curProfile(); const c2 = p2 && natalChart(p2);
           if (c2 && !c2.err && +q.n >= 1 && +q.n <= 7) await loadX(foldNumberPage(numHTML(c2, +q.n))); else await showChart(); }
         else if (path === "save") {
