@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T15:00:00+07:00";
+const BUILD_AT = "2026-12-03T16:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1707,12 +1707,19 @@ body .card h2{margin:0 0 12px}
 /* แถบรอบที่ดู: แถวเดียวต่อรอบ ปุ่ม ◀ ▶ เป็นคู่ชิดขวา */
 .trnav{padding-top:12px;padding-bottom:10px}
 body .trnav h2{margin:0 0 4px;font-size:var(--fs4)}
-.trnav .srw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:0 8px;padding:8px 0}
+.trnav .trh{text-align:center;margin:0 0 6px}.trnav .trh span{display:inline-block;padding:5px 18px;border:2px solid var(--acc);border-radius:12px;font-size:var(--fs4);font-weight:700;color:var(--tx);background:var(--card)}
+.trnav .srw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0}
 .trnav .src{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
-.trnav .srl{display:block;min-width:0;margin:0;font-size:var(--fs6);font-weight:600;color:var(--sub)}
-.trnav .srm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-size:var(--fs4)}.trnav .srm b{font-size:var(--fs4);font-weight:700}
-.trnav .src small{display:block;margin:0;font-size:var(--fs6);line-height:1.45;color:var(--tx3)}
-.trnav a.sbt.srb{display:grid;place-items:center;flex:none;width:44px;height:36px;min-width:0;padding:0;border-radius:10px;font-size:var(--fs5);line-height:1}
+.trnav .srm{display:block;font-size:var(--fs5);font-weight:700;line-height:1.4;color:var(--tx)}
+.trnav .src .srm small{display:inline;font-size:var(--fs6);font-weight:400;color:var(--tx3)}
+.trnav .src small{display:block;margin:0;font-size:var(--fs6);line-height:1.5;color:var(--tx3)}
+.trnav .src small b{font-weight:700;color:var(--tx)}
+.trnav a.sbt.srb{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;box-sizing:border-box;width:94px;height:40px;min-width:0;padding:0 8px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--tx);font-size:var(--fs5);font-weight:700;line-height:1;white-space:nowrap}
+.trnav a.sbt.srb:active{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.trnav .srb .tri{display:block;width:0;height:0;border-style:solid;flex:none}
+.trnav .srb .tri.l{border-width:8px 13px 8px 0;border-color:transparent var(--acc) transparent transparent}
+.trnav .srb .tri.r{border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--acc)}
+.trnav .srb .bar{display:block;width:2px;height:18px;background:var(--acc);flex:none}
 .trnav .sbb.sm{margin-top:4px}.trnav .sbb.sm a.sbt,.trnav .sbb.sm span.sbt{flex:0 0 auto;padding:4px 12px;font-size:var(--fs6);border-radius:99px}
 .trnav .trnote{margin-top:6px}.trnav .trnote summary{font-size:var(--fs6);font-weight:400;color:var(--tx3)}
 /* ตารางทักษา: สรุปเป็นรายการ ตารางเป็นช่อง · สัญลักษณ์อยู่ในช่องห่างขอบ */
@@ -8640,10 +8647,14 @@ function trNavBar(ch, Sin, nowIn) {
   const S = trsOf(Sin), at = S.at || simDay(nowIn || appNow()), Y = simRound(ch, at, "year"), Mo = simRound(ch, at, "month");
   if (!Y) return "";
   const cut = Mo && (Mo.cutS || Mo.cutE) ? ` <small>· ช่วงนี้${Mo.cutS ? "เริ่ม" : "จบ"}ที่วันเกิด (ปีจรเปลี่ยน)</small>` : "";
-  const bt = (q, g, lab) => TRN_LK(q, g, "srb", lab);   // รอบ ๒๐: ◀ ซ้าย · ข้อความกลาง · ▶ ขวา
-  return `<div class="card trnav"><h2>🗓 รอบที่ดู <span>${S.at ? "เลื่อนจากรอบปัจจุบัน" : "รอบปัจจุบัน"}</span></h2>
-<div class="srw">${bt("y=-1", "◀", "ปีก่อน")}<div class="src"><span class="srl">${simT("tr")}ปีจร</a></span><span class="srm"><b>${simT("age")}อายุย่าง</a> ${TH(Y.age)}</b> ${simPill(Y)}</span><small>${simRng(Y)}</small></div>${bt("y=1", "▶", "ปีถัดไป")}</div>
-<div class="srw">${Mo ? bt("mo=-1", "◀", "เดือนก่อน") : "<span></span>"}<div class="src"><span class="srl">${simT("tr")}เดือนจร</a></span>${Mo ? `<span class="srm"><b>${simMonTxt(Mo.L)}</b> ${simPill(Mo)}</span><small>${simRng(Mo)}</small>${cut}` : `<small>คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "▶", "เดือนถัดไป") : "<span></span>"}</div>
+  // รอบ ๒๑ (ผู้ใช้สั่ง): ปุ่มกรอบมน ไอคอนสามเหลี่ยม + คำ (ปี มีขีดปลาย · เดือน ไม่มี) ซ้าย=ก่อน ขวา=ถัดไป · ตรงกลางเป็นช่วงวันที่
+  const bt = (q, dir, w, bar) => {
+    const tri = `<i class="tri ${dir}"></i>`, bb = bar ? `<i class="bar"></i>` : "", lab = dir === "l" ? `${w}ก่อน` : `${w}ถัดไป`;
+    return `<a class="sbt srb" aria-label="${lab}" title="${lab}" href="satta7://tr?${q}">${dir === "l" ? `${bb}${tri}<span>${w}</span>` : `<span>${w}</span>${tri}${bb}`}</a>`;
+  };
+  return `<div class="card trnav"><div class="trh"><span>${S.at ? "เลื่อนจากรอบปัจจุบัน" : "รอบปัจจุบัน"}</span></div>
+<div class="srw">${bt("y=-1", "l", "ปี", 1)}<div class="src"><span class="srm">${simRng(Y)}</span><small>${simT("tr")}ปีจร</a> · <b>${simT("age")}อายุย่าง</a> ${TH(Y.age)}</b> ${simPill(Y)}</small></div>${bt("y=1", "r", "ปี", 1)}</div>
+<div class="srw">${Mo ? bt("mo=-1", "l", "เดือน") : "<span></span>"}<div class="src">${Mo ? `<span class="srm">${simRng(Mo)}</span><small>${simT("tr")}เดือนจร</a> · <b>${simMonTxt(Mo.L)}</b> ${simPill(Mo)}</small>${cut}` : `<small>${simT("tr")}เดือนจร</a> · คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "r", "เดือน") : "<span></span>"}</div>
 <div class="sbb sm">${S.at ? TRN_LK("now", "🏠 กลับรอบปัจจุบัน", "pri") : `<span class="sbt off">🏠 อยู่รอบปัจจุบัน</span>`}</div>${S.msg ? `<div class="sbn">${esc(S.msg)}</div>` : ""}
 <details class="trnote"><summary>วิธีดูรอบ</summary><div class="kv foot">ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></details></div>`;
 }
