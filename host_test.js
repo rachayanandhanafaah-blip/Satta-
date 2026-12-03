@@ -9,7 +9,7 @@ let ok = 0, fail = 0; const T = (c, m) => { if (c) { ok++; if (m) console.log("�
 function boot(store, script) {
   const log = { pages: [], dialogs: [], exports: [], reloads: 0, evals: [], refreshes: 0, shares: [] }, Q = script || [];
   const map = store || new Map();
-  const st = { getItem: k => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: k => map.delete(k) };
+  const st = { getItem: k => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: k => map.delete(k), get length() { return map.size; }, key: i => [...map.keys()][i] ?? null };   // key/length เหมือน localStorage จริง
   const A = { store: st, render: async h => { log.pages.push(h); }, evalPage: c => { log.evals.push(c); return /pageYOffset/.test(c) ? 0 : undefined; },
     dialog: async o => { log.dialogs.push(o); const f = Q.shift(); return typeof f === "function" ? f(o) : (f == null ? -1 : f); },
     askImport: async () => log.importText, exportFile: async (n, t) => { log.exports.push({ n, t }); }, reload: () => { log.reloads++; }, refresh: async () => { log.refreshes++; }, share: async t => { log.shares.push(t); return "shared"; } };
@@ -50,14 +50,20 @@ const errDlg = log => log.dialogs.filter(d => /เกิดข้อผิดพ
   T(B.H.html().indexOf("ทดสอบ") > 0, "เปิดแอปใหม่ด้วย localStorage เดิม → กลับมาที่ดวงที่บันทึก");
   B.H.nav("satta7://menu"); await settle(B.H);
   const md = B.log.dialogs.find(d => /^🔮/.test(d.title));
-  T(md && md.actions.length === 8 && /ส่งออก/.test(md.actions[5]) && /นำเข้า/.test(md.actions[6]) && /อัปเดตแอป/.test(md.actions[7]) && md.cancel === "ปิด", "เมนูมีปุ่มของแอป ๕ ปุ่ม + ส่งออก/นำเข้าดวง + อัปเดตแอป + ปิด");
+  T(md && md.actions.length === 9 && /PDF/.test(md.actions[5]) && /ส่งออก/.test(md.actions[6]) && /นำเข้า/.test(md.actions[7]) && /อัปเดตแอป/.test(md.actions[8]) && md.cancel === "ปิด", "เมนูมีปุ่มของแอป ๕ ปุ่ม + PDF ทั้งหน้า + ส่งออก/นำเข้าดวง + อัปเดตแอป + ปิด");
+  { let pr = 0; const HP = createHost({ store: { getItem: () => null, setItem() {}, removeItem() {} }, print: async () => { pr++; }, render: async () => {}, evalPage: () => 0, dialog: async () => -1 });
+    await HP._menu.find(x => /PDF/.test(x.label)).run();
+    const wi = require(HOSTF).withInsets, h1 = wi("<html><head><meta charset=utf-8></head><body></body></html>", { t: 47.4, b: 34 }), h2 = wi(h1, { t: 0, b: 21 });
+    T(pr === 1 && /<head><style id="s7sa">:root\{--s7sat:47px;--s7sar:0px;--s7sab:34px;--s7sal:0px\}<\/style><meta/.test(h1) && (h2.match(/id="s7sa"/g) || []).length === 1 && /--s7sat:0px;--s7sar:0px;--s7sab:21px/.test(h2)
+      && /max\(env\(safe-area-inset-top\), var\(--s7sat, 0px\)\)/.test(SRC) && !/[^(]env\(safe-area-inset-(top|bottom)\)(?!, var)/.test(SRC.replace(/max\(env\(safe-area-inset-(top|bottom)\), var/g, "")) && /@media print\{html,body\{-webkit-print-color-adjust:exact/.test(SRC),
+      "รอบ 25: เมนู 📄 PDF เรียก adapter.print · withInsets ใส่/แทนค่า safe area ใน <head> ครั้งเดียว · แอปใช้ max(env, var) ทุกจุด · มี CSS พิมพ์สีพื้นหลัง"); }
   T(/เกี่ยวกับ/.test(B.H.html()) || /ตรวจกับตำรา/.test(B.H.html()), "เมนู → เกี่ยวกับ (ปุ่มที่ ๕ ของแอป)");
-  const C = boot(A1.map, [5]); await settle(C.H); C.H.nav("satta7://menu"); await settle(C.H, 3000);
+  const C = boot(A1.map, [o => o.actions.findIndex(a => /ส่งออก/.test(a))]); await settle(C.H); C.H.nav("satta7://menu"); await settle(C.H, 3000);
   const ex = C.log.exports[0]; let exo = null; try { exo = JSON.parse(ex.t); } catch (e) {}
   T(ex && ex.n === "satta7_profiles.json" && exo && exo.profiles.length === 1 && exo.profiles[0].name === "ทดสอบ" && !errDlg(C.log).length, "ส่งออกดวงได้ไฟล์ JSON มีดวงที่บันทึก · แอปไม่ทำอะไรต่อ");
   // 5 นำเข้า: อาร์เรย์ profiles.json จาก iPhone · id ซ้ำแทนของเดิม
   const IP = [{ id: "pA", name: "แม่", iso: "1965-03-04", time: "", sex: "f", order: "" }, { id: prof[0].id, name: "ทดสอบแก้", iso: "1992-12-12", time: "10:50", sex: "f", order: "" }];
-  const D2 = boot(A1.map, [6, 0]); D2.log.importText = JSON.stringify(IP); await settle(D2.H); D2.H.nav("satta7://menu"); await settle(D2.H, 3000); await new Promise(r => setTimeout(r, 50));
+  const D2 = boot(A1.map, [o => o.actions.findIndex(a => /นำเข้า/.test(a)), 0]); D2.log.importText = JSON.stringify(IP); await settle(D2.H); D2.H.nav("satta7://menu"); await settle(D2.H, 3000); await new Promise(r => setTimeout(r, 50));
   const p2 = JSON.parse(A1.map.get("s7fs:/Documents/satta7/profiles.json"));
   T(p2.length === 2 && p2.find(p => p.id === prof[0].id).name === "ทดสอบแก้" && D2.log.reloads === 1 && D2.log.dialogs.some(d => d.title === "นำเข้าแล้ว"), "นำเข้า profiles.json จาก iPhone: รวม ๒ ดวง · id ซ้ำแทนของเดิม · โหลดแอปใหม่");
   const H0 = createHost({ store: { getItem: () => null, setItem() {}, removeItem() {} } });
@@ -85,10 +91,12 @@ const errDlg = log => log.dialogs.filter(d => /เกิดข้อผิดพ
   E.H.back(); await settle(E.H, 3000); const aft2 = E.H.html();
   T(sub !== top && aft === top && aft2 === top, "ปุ่มย้อนกลับ: หน้าย่อย → หน้าแท็บ · หน้าแท็บกดซ้ำได้หน้าเดิม (host ปล่อยให้ออกจากแอป)");
   // 8 สลับขนาดตัวอักษร จำค่า
-  const big0 = !!JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json")).big;
-  E.H.nav("satta7://fs"); await settle(E.H);
-  const big1 = !!JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json")).big;
-  T(big1 === !big0 && /<body class="[^"]*big/.test(E.H.html()) === big1, "สลับตัวอักษรใหญ่ จำค่าใน state.json และหน้าใช้ค่าใหม่");
+  const fnt = () => JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json")).font;
+  E.H.nav("satta7://fs"); await settle(E.H); const f1 = fnt(), b1 = E.H.html();
+  E.H.nav("satta7://fs"); await settle(E.H); const f2 = fnt();
+  E.H.nav("satta7://fs"); await settle(E.H); const f3 = fnt(), b3 = E.H.html();
+  const cyc = ["small", "normal", "large"], nx = m => cyc[(cyc.indexOf(m) + 1) % 3];
+  T(nx(f1) === f2 && nx(f2) === f3 && new Set([f1, f2, f3]).size === 3 && (f3 === "large" ? /<body class="[^"]*big/ : f3 === "small" ? /<body class="[^"]*fs-s/ : /<body class="(?![^"]*(big|fs-s))/).test(b3), "ปุ่มขนาดอักษรปุ่มเดียว แตะวน เล็ก → กลาง → ใหญ่ → เล็ก จำค่าใน state.json และหน้าใช้ค่าใหม่");
   T(backTarget('<a class="bb pri" href="satta7://up">') === "satta7://up" && backTarget("<p>x</p>") === null && rewritePage('location.href="satta7://save?d="+x').indexOf("__s7loc=") === 0, "backTarget / rewritePage");
   // 9 รอบ 92 ข้อ 121: หน้ารายชื่อมี ✎ แก้ · 🗑 ลบ ทุกดวง · แถบหน้าแท็บไม่มี "แก้วันเกิด" · ลบต้องยืนยัน
   const L0 = JSON.parse(A1.map.get("s7fs:/Documents/satta7/profiles.json"));
@@ -112,21 +120,26 @@ const errDlg = log => log.dialogs.filter(d => /เกิดข้อผิดพ
   G5.H.nav("satta7://top"); await new Promise(r => setTimeout(r, 120));
   T(/id="s7top" href="satta7:\/\/top"/.test(h5) && /getElementById\("s7top"\)/.test(h5) && G5.log.evals.some(c => /scrollTo\(0,0\)/.test(c)) && G5.log.pages.length === np && G5.H.html() === h5 && !errDlg(G5.log).length, "ปุ่ม ↑ มีในหน้า · แตะแล้วสั่งเลื่อนขึ้นบนสุด ไม่โหลดหน้าใหม่ ไม่มีข้อผิดพลาด");
   // 11 รอบ 92 ข้อ 122: 🔄 อัปเดตแอป → ยืนยัน → ล้างแคชและโหลดใหม่ · ดวงไม่หาย
-  const snapStore = JSON.stringify([...A1.map]);
+  A1.map.set("s7fs:/Documents/satta7/cache_x.json", "{}");   // ไฟล์อื่นของแอป (ต้องถูกล้าง)
+  A1.map.set("yam7:keep", "1");   // ข้อมูลของแอปอื่นในโดเมนเดียวกัน (ต้องไม่ถูกแตะ)
+  { const s0 = JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json") || "{}"); A1.map.set("s7fs:/Documents/satta7/state.json", JSON.stringify({ ...s0, theme: "dark", font: "large", big: true })); }
+  const snapStore = JSON.stringify([...A1.map]), profSnap = A1.map.get("s7fs:/Documents/satta7/profiles.json"), cur0 = JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json")).curId;
   const G6 = boot(A1.map, [-1]); await settle(G6.H); G6.H.nav("satta7://menu"); await settle(G6.H, 3000); await new Promise(r => setTimeout(r, 50));
-  const G7 = boot(A1.map, [7, -1]); await settle(G7.H); G7.H.nav("satta7://menu"); await settle(G7.H, 3000); await new Promise(r => setTimeout(r, 50));
-  const G8 = boot(A1.map, [7, 0]); await settle(G8.H); G8.H.nav("satta7://menu"); await settle(G8.H, 3000); await new Promise(r => setTimeout(r, 50));
-  T(G6.log.refreshes === 0 && G7.log.refreshes === 0 && G7.log.dialogs.some(d => d.title === "อัปเดตแอป") && G8.log.refreshes === 1 && JSON.stringify([...A1.map]) === snapStore, "🔄 อัปเดตแอป: ยกเลิก = ไม่ทำอะไร · ยืนยัน = ล้างแคชโหลดใหม่ · ข้อมูลดวงใน localStorage คงเดิมทุกไบต์");
-  // 12 รอบ 98 ข้อ 144: ผังจำลองยามจร (มีเวลาในลิงก์) · ▶ ทีละยาม · 📤 แชร์สรุปผ่าน ShareSheet ของ host ไม่โหลดหน้าใหม่
-  const G9 = boot(A1.map); await settle(G9.H); G9.H.nav("satta7://sim?t=2026-11-23T01:40&m=yam"); await settle(G9.H); const h9 = G9.H.html();
-  const nx = (h9.match(/href="(satta7:\/\/sim\?t=[^"]*&m=yam&step=1)"/) || [])[1], sl = (h9.match(/href="(satta7:\/\/share\?[^"]*)"/) || [])[1];
-  T(/ยามจร/.test(h9) && h9.indexOf("(เวลา ๐๑.๓๑ น. · ไม่ใช่วันนี้)") > 0 && nx === "satta7://sim?t=2026-11-23T01:31&m=yam&step=1", "ผังจำลองยามจรผ่าน host: แถบบอกเวลาเริ่มยาม · ปุ่ม ▶ มีเวลาในลิงก์");
-  G9.H.nav(nx.replace(/&amp;/g, "&")); await settle(G9.H); const h9b = G9.H.html();
-  T(h9b.indexOf("(เวลา ๐๓.๐๑ น. · ไม่ใช่วันนี้)") > 0 && !errDlg(G9.log).length, "▶ ยามจรเดินไปยามถัดไป (๐๓.๐๑ น.)");
-  const np9 = G9.log.pages.length, sl2 = (h9b.match(/href="(satta7:\/\/share\?[^"]*)"/) || [])[1];
-  G9.H.nav(sl2.replace(/&amp;/g, "&")); await settle(G9.H, 3000);
-  const t9 = G9.log.shares[0] || "";
-  T(sl && G9.log.shares.length === 1 && t9.indexOf("🧪 ผังจำลองชะตา") === 0 && /ยามจรรอบนี้: .*๐๓\.๐๑–๐๔\.๓๐ น\./.test(t9) && /\nรอบถัดไป: /.test(t9) && !/<[a-z]/i.test(t9) && G9.log.pages.length === np9 && G9.H.html() === h9b && !errDlg(G9.log).length,
-    "📤 แชร์สรุป: ShareSheet ของ host ได้ข้อความสรุปยามจร (ไม่มีแท็ก) · ไม่โหลดหน้าใหม่ ไม่มีข้อผิดพลาด");
+  const G7 = boot(A1.map, [o => o.actions.findIndex(a => /อัปเดตแอป/.test(a)), -1]); await settle(G7.H); G7.H.nav("satta7://menu"); await settle(G7.H, 3000); await new Promise(r => setTimeout(r, 50));
+  const G7snap = JSON.stringify([...A1.map]);
+  const G8 = boot(A1.map, [o => o.actions.findIndex(a => /อัปเดตแอป/.test(a)), 0]); await settle(G8.H); G8.H.nav("satta7://menu"); await settle(G8.H, 3000); await new Promise(r => setTimeout(r, 50));
+  T(G6.log.refreshes === 0 && G7.log.refreshes === 0 && G7.log.dialogs.some(d => d.title === "อัปเดตแอป") && G8.log.refreshes === 1 && G7snap === snapStore && A1.map.get("s7fs:/Documents/satta7/profiles.json") === profSnap
+    && JSON.stringify(JSON.parse(A1.map.get("s7fs:/Documents/satta7/state.json"))) === JSON.stringify({ curId: cur0 }) && !A1.map.has("s7fs:/Documents/satta7/cache_x.json") && A1.map.get("yam7:keep") === "1",
+    "🔄 อัปเดตแอป: ยกเลิก = ไม่ทำอะไร · ยืนยัน = ล้างข้อมูลแอป เก็บไว้แค่ดวง (profiles.json ทุกไบต์ + ดวงที่เปิดอยู่) แล้วโหลดใหม่ · ไม่แตะข้อมูลแอปอื่น");
+  // 12 รอบ ๑๕: แท็บดวงจรผ่าน host · ◀ ▶ ปีจร/เดือนจร · 🏠 กลับรอบปัจจุบัน · ไม่มีโหมดจำลอง วันจร ยามจร
+  const G9 = boot(A1.map); await settle(G9.H); G9.H.nav("satta7://tab?t=s3"); await settle(G9.H); const h9 = G9.H.html();
+  const ag = h => +((h.match(/data-age="(\d+)"/) || [])[1] || 0);   // รอบ ๒๒: อายุย่างอยู่ใน data-age ของแถวปีจร
+  T(h9.indexOf('class="card trnav"') > 0 && h9.indexOf('<span class="trc">🏠 รอบปัจจุบัน</span>') > 0 && h9.indexOf("satta7://sim") < 0 && h9.indexOf("cmode?m=day") < 0 && h9.indexOf("cmode?m=yam") < 0 && ag(h9) > 0, "แท็บดวงจรผ่าน host: มีแถบเลื่อนปีจร/เดือนจร · ไม่มีวันจร ยามจร โหมดจำลอง");
+  G9.H.nav("satta7://tr?y=1"); await settle(G9.H); const h9b = G9.H.html();
+  G9.H.nav("satta7://tr?q=3"); await settle(G9.H); const h9q = G9.H.html();
+  G9.H.nav("satta7://tr?mo=-1"); await settle(G9.H); const h9m = G9.H.html();
+  T(ag(h9b) === ag(h9) + 1 && h9b.indexOf("🏠 กลับรอบปัจจุบัน") > 0 && h9q.indexOf('class="tqr"') > 0 && ag(h9q) === ag(h9b) && h9m.indexOf('class="tqr"') > 0 && !errDlg(G9.log).length, "▶ ปีถัดไป · เลือกเรื่องแล้วยังอยู่ปีนั้น · ◀ เดือนก่อนคงเรื่องที่เลือก ไม่มีข้อผิดพลาด");
+  G9.H.nav("satta7://tr?now"); await settle(G9.H); const h9n = G9.H.html();
+  T(ag(h9n) === ag(h9) && h9n.indexOf('<span class="trc">🏠 รอบปัจจุบัน</span>') > 0 && h9n.indexOf('class="tqr"') > 0 && !errDlg(G9.log).length, "🏠 กลับรอบปัจจุบัน (คงเรื่องที่เลือก) ไม่มีข้อผิดพลาด");
   console.log(`host_test ${ok}/${ok + fail} ผ่าน`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log("ERR", e && e.stack || e); process.exit(1); });

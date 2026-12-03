@@ -57,6 +57,15 @@
     return r;
   }
 
+  // รอบ 25 · ๔ ธ.ค. ๒๕๖๙ เต็มจอบนไอคอนหน้าโฮม: iframe srcdoc ไม่ได้ env(safe-area-inset-*) ของหน้าจอจริงเสมอไป
+  // host วัดค่าจากหน้านอกแล้วส่งเป็น --s7sat/--s7sar/--s7sab/--s7sal · แอปใช้ max(env(…), var(--s7sa…)) จึงไม่ซ้อนกันสองเท่า
+  function withInsets(html, ins) {
+    const v = ins || {}, px = n => (Math.max(0, Math.round(+n || 0))) + "px";
+    const css = `<style id="s7sa">:root{--s7sat:${px(v.t)};--s7sar:${px(v.r)};--s7sab:${px(v.b)};--s7sal:${px(v.l)}}</style>`;
+    const h = String(html || "");
+    if (/<style id="s7sa">/.test(h)) return h.replace(/<style id="s7sa">[^<]*<\/style>/, css);
+    return /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + css) : css + h;
+  }
   function createHost(A) {   // A = adapter: store · render(html) · evalPage(code) · dialog({title,message,actions,cancel}) · onBoot
     const st = A.store;
     // ---------- FileManager ----------
@@ -138,6 +147,8 @@
       return { ok: true, n: good.length, total: Math.min(merged.length, 30), cut: merged.length > 30 };
     }
     const HOST_MENU = [
+      // รอบ 25: พิมพ์/บันทึก PDF ทั้งหน้า (ไม่ใช่แค่ส่วนที่เห็นบนจอ) · adapter ขยาย iframe ให้สูงเท่าเนื้อหาก่อนสั่งพิมพ์
+      { label: "📄 บันทึกหน้านี้เป็น PDF (ทั้งหน้า)", run: async () => { if (A.print) await A.print(); } },
       { label: "⇪ ส่งออกดวงที่บันทึกไว้", run: async () => { await A.exportFile("satta7_profiles.json", exportData()); } },
       { label: "⇩ นำเข้าดวง (จาก iPhone หรือไฟล์ส่งออก)", run: async () => {
           const t = await A.askImport(); if (t == null) return;
@@ -156,7 +167,7 @@
     return { globals: { FileManager, Timer, Script, Alert, WebView, ShareSheet }, nav, back, waitNext, html: () => HTML, exportData, importData, _menu: HOST_MENU };
   }
 
-  const API = { createHost, backTarget, rewritePage, keepOnlyCharts, parseVer, buildNewer, checkUpdate };
+  const API = { withInsets, createHost, backTarget, rewritePage, keepOnlyCharts, parseVer, buildNewer, checkUpdate };
   if (typeof module !== "undefined" && module.exports && typeof window === "undefined") { module.exports = API; return; }
 
   // ================= adapter ฝั่งเบราว์เซอร์ =================
@@ -238,7 +249,50 @@
     await dialog({ title: "สรุปผังจำลอง", message: text + "\n\n(เบราว์เซอร์นี้แชร์ไม่ได้ · กดค้างที่ข้อความเพื่อคัดลอก)", actions: [], cancel: "ปิด" }); return "shown";
   }
   let pageWin = null;
+  // วัด safe area ของหน้าจอจริงจากหน้านอก (หน้านอกเต็มจอ viewport-fit=cover)
+  const probe = el("div", { id: "s7sap" }); D.body.appendChild(probe);
+  function insets() {
+    try { const c = G.getComputedStyle(probe); return { t: parseFloat(c.paddingTop), r: parseFloat(c.paddingRight), b: parseFloat(c.paddingBottom), l: parseFloat(c.paddingLeft) }; }
+    catch (e) { return { t: 0, r: 0, b: 0, l: 0 }; }
+  }
+  function pushInsets() {
+    try { if (!pageWin) return; const v = insets(), r = pageWin.document.documentElement.style;
+      r.setProperty("--s7sat", v.t + "px"); r.setProperty("--s7sar", v.r + "px"); r.setProperty("--s7sab", v.b + "px"); r.setProperty("--s7sal", v.l + "px"); } catch (e) {}
+  }
+  // แถบใต้นาฬิกา/แบตเตอรี่: ไล่สีจากพื้นหลังของแอป → โปร่ง · ธีมสว่างใช้แถบเข้มบาง ๆ ให้ตัวหนังสือขาวของ iPhone ยังอ่านได้
+  const sb = el("div", { id: "s7sb" }); D.body.appendChild(sb);
+  function syncBar() {
+    try { const b = pageWin.document.body, cs = pageWin.getComputedStyle(b), lt = /light/.test(cs.colorScheme || "");
+      D.documentElement.classList.toggle("s7lt", lt);
+      const bg = (cs.getPropertyValue("--bg1") || "").trim(); if (bg) D.documentElement.style.setProperty("--s7bg", bg); } catch (e) {}
+  }
+  G.addEventListener("resize", () => { pushInsets(); });
+  G.addEventListener("orientationchange", () => { setTimeout(pushInsets, 300); });
+  // พิมพ์ทั้งหน้า: iframe ปกติสูงเท่าจอและเลื่อนอยู่ข้างใน → เบราว์เซอร์พิมพ์ได้แค่หน้าจอเดียว
+  // จึงขยาย iframe ให้สูงเท่าเนื้อหา ปล่อยหน้านอกให้ยาวตาม แล้วค่อยสั่ง print · พิมพ์เสร็จคืนสภาพและตำแหน่งเลื่อนเดิม
+  let printing = null;
+  async function printPage() {
+    if (!pageWin || printing) return;
+    if (typeof G.print !== "function") { await dialog({ title: "พิมพ์ไม่ได้", message: "เบราว์เซอร์นี้ไม่มีคำสั่งพิมพ์ · ลองเปิดแอปใน Safari แล้วใช้ปุ่มแชร์ → พิมพ์", actions: [], cancel: "ปิด" }); return; }
+    const w = pageWin, doc = w.document, y = w.scrollY || w.pageYOffset || 0, root = D.documentElement;
+    doc.documentElement.classList.add("s7print"); root.classList.add("s7print");
+    w.scrollTo(0, 0);
+    await new Promise(r => setTimeout(r, 50));
+    const h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+    frame.style.height = h + "px";
+    await new Promise(r => setTimeout(r, 120));
+    let done = false;
+    const fin = () => { if (done) return; done = true; G.removeEventListener("afterprint", fin); D.removeEventListener("pointerdown", fin, true);
+      frame.style.height = ""; root.classList.remove("s7print"); doc.documentElement.classList.remove("s7print"); G.scrollTo(0, 0);
+      setTimeout(() => { try { w.scrollTo(0, y); } catch (e) {} pushInsets(); }, 60); printing = null; };
+    printing = fin;
+    G.addEventListener("afterprint", fin);
+    try { G.print(); } catch (e) { fin(); return; }
+    // บางเบราว์เซอร์ print() คืนทันทีและไม่ส่ง afterprint · คืนสภาพเมื่อผู้ใช้แตะจอครั้งถัดไป
+    setTimeout(() => { if (!done) D.addEventListener("pointerdown", fin, true); }, 800);
+  }
   function render(html) {
+    html = withInsets(html, insets());
     return new Promise(res => {
       frame.onload = () => {
         pageWin = frame.contentWindow;
@@ -252,13 +306,14 @@
             else if (/^https?:/i.test(h)) { e.preventDefault(); G.open(h, "_blank", "noopener"); }
           });
         } catch (e) {}
+        syncBar();
         res();
       };
       frame.srcdoc = html;
     });
   }
   function evalPage(code) { try { return pageWin ? pageWin.eval(code) : 0; } catch (e) { return 0; } }
-  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, refresh: refreshApp, reload: () => G.location.reload() });
+  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, print: printPage, refresh: refreshApp, reload: () => G.location.reload() });
   // ปุ่มย้อนกลับ: เก็บสถานะประวัติไว้หนึ่งช่องเสมอ · กดย้อน → ปุ่มกลับของหน้า · ถ้าหน้าไม่เปลี่ยน (หน้าแรก) ปล่อยให้ออกจากแอป
   function go(u) { H.nav(u); }
   G.history.replaceState({ s7: 0 }, ""); G.history.pushState({ s7: 1 }, "");

@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-03T20:00:00+07:00";
+const BUILD_AT = "2026-12-04T12:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1154,8 +1154,8 @@ body{--k:1;--fs0:calc(var(--k)*26px);--fs1:calc(var(--k)*22px);--fs2:calc(var(--
 body.fs-s{--k:.9}body.big{--k:1.125}
 body{color:var(--tx);font:400 var(--fs4)/1.6 -apple-system,"Thonburi","Sarabun",sans-serif;-webkit-text-size-adjust:100%;
 background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 340px,var(--bg3) 900px) no-repeat var(--bg3);background-size:100% 900px;overflow-x:hidden}
-.wrap{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 28px)}
-.wrap.nb{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
+.wrap{max-width:600px;margin:0 auto;padding:calc(max(env(safe-area-inset-top), var(--s7sat, 0px)) + 12px) 12px calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 28px)}
+.wrap.nb{padding-bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 28px)}
 /* ---- หัวหน้า (v2.0 ชื่อซ้าย ปุ่มตัวใหญ่ขวา) ---- */
 .top{margin:0 0 10px}
 .toph{display:flex;gap:10px;align-items:flex-start}.toph .tt{flex:1;min-width:0}
@@ -1185,7 +1185,7 @@ h1{font-size:var(--fs1);font-weight:700;margin:0 0 3px;line-height:1.28;letter-s
 .nc{flex:none;font-size:var(--fs5);font-weight:700;text-decoration:none;color:var(--tx);background:var(--tile);padding:9px 15px;border-radius:99px}
 .nc:active{background:var(--acc2);color:var(--acc)}
 /* ---- หมวดพับเก็บได้ ---- */
-details.sec{margin:0 0 13px;scroll-margin-top:calc(env(safe-area-inset-top) + 8px)}
+details.sec{margin:0 0 13px;scroll-margin-top:calc(max(env(safe-area-inset-top), var(--s7sat, 0px)) + 8px)}
 details.sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 2px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;cursor:pointer}
 details.sec>summary::-webkit-details-marker{display:none}
 details.sec .si{font-size:var(--fs2);line-height:1;flex:none}
@@ -1212,7 +1212,7 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .ct{font-size:var(--fs5);color:var(--sub);line-height:1.6;padding:0 0 10px 30px;overflow-wrap:anywhere}
 .btn.pri2{background:var(--acc);color:var(--onacc);font-weight:700;margin:2px 0 10px}
 .hint2{font-size:var(--fs6);color:var(--tx3);margin-top:8px;line-height:1.5}
-.srcg{border-top:1px solid var(--line);padding:10px 0 4px;scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
+.srcg{border-top:1px solid var(--line);padding:10px 0 4px;scroll-margin-top:calc(max(env(safe-area-inset-top), var(--s7sat, 0px)) + 12px)}
 .srcg .sgt{font-size:var(--fs4);font-weight:700;margin-bottom:2px}.srch{font-size:var(--fs4);font-weight:700;color:var(--acc);margin:14px 0 2px}
 .srcg details>summary{padding:4px 0}
 
@@ -1780,9 +1780,11 @@ function tbFlat(html) {
   });
 }
 const BAR_PIN = true;
-const BAR_PIN_CSS = `.bar.bot{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;z-index:5;border-width:1px 0 0;border-radius:16px 16px 0 0;padding:4px max(8px, calc((100% - 600px) / 2)) max(4px, calc(env(safe-area-inset-bottom) - 20px));box-shadow:0 -4px 16px rgba(0,0,0,.28)}body.pin .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}`;
+const BAR_PIN_CSS = `.bar.bot{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;z-index:5;border-width:1px 0 0;border-radius:16px 16px 0 0;padding:4px max(8px, calc((100% - 600px) / 2)) max(4px, calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) - 20px));box-shadow:0 -4px 16px rgba(0,0,0,.28)}body.pin .wrap{padding-bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 64px)}`;
 // รอบ 92 ข้อ 124: ปุ่ม ↑ กลับด้านบน แสดงเมื่อเลื่อนเกิน ๑ หน้าจอ (สคริปต์สลับคลาสปุ่มอย่างเดียว ไม่แตะเนื้อหา) · แตะ = satta7://top
-const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2 + 12px));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:var(--fs2);font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(env(safe-area-inset-bottom) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}`;
+const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2 + 12px));bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:var(--fs2);font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.totop,.bar.bot{display:none!important}.wrap{padding-bottom:12px!important}}
+.s7print .totop,.s7print .bar.bot{display:none!important}.s7print .wrap{padding-bottom:12px!important}`;
 const TOTOP_HTML = `<a class="totop" id="s7top" href="satta7://top" title="กลับด้านบน" aria-label="กลับด้านบน">↑</a>`;
 const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(!b)return;var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();})();`;
 const page = (title, body, script, bar) => thaiHTML(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
@@ -8849,6 +8851,8 @@ function nxCheck() {
 function dupSrc() {
   try { if (typeof require === "function" && typeof __filename === "string") return require("fs").readFileSync(__filename, "utf8"); } catch (e) {}
   try { const f = (typeof module !== "undefined" && module.filename) || ""; if (f && typeof FileManager !== "undefined") { const fx = /Mobile Documents|iCloud/i.test(f) ? FileManager.iCloud() : FileManager.local(); if (fx.fileExists(f)) return fx.readString(f); } } catch (e) {}
+  // รอบ 25 เว็บแอป: อ่านซอร์สผ่าน XHR (ได้จากแคช service worker)
+  try { if (typeof XMLHttpRequest !== "undefined") { const x = new XMLHttpRequest(); x.open("GET", "satta7.js", false); x.send(); if (x.status === 200 || x.status === 0) return String(x.responseText || ""); } } catch (e) {}
   return "";
 }
 // แยก CSS เป็นรายการ { ctx, sels, decls:[[prop, val, imp]] } · ctx = @media ที่ครอบ
