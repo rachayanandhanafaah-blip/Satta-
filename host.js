@@ -264,6 +264,9 @@
   function syncBar() {
     try { const b = pageWin.document.body, cs = pageWin.getComputedStyle(b), lt = /light/.test(cs.colorScheme || "");
       D.documentElement.classList.toggle("s7lt", lt);
+      // รอบ 27: ถ้า iOS วาดแถบนาฬิกาแยกไว้ (หน้าเว็บเริ่มใต้นาฬิกา · safe area บน = 0) ไม่ต้องมีแถบไล่สี
+      sb.style.display = insets().t > 0 ? "" : "none";
+      D.documentElement.classList.remove("s7t-light", "s7t-dark");
       const bg = (cs.getPropertyValue("--bg1") || "").trim(); if (!bg) return;
       D.documentElement.style.setProperty("--s7bg", bg);
       // รอบ 26: แถบนาฬิกาของ iPhone ใช้สี theme-color ตามโหมดระบบ (media) ไม่รู้ว่าแอปสลับ ☀/🌙 เอง

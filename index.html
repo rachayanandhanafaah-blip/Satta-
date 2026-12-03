@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1222" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)">
+<script>
+/* รอบ 27: iPhone อ่านสีแถบนาฬิกา (theme-color) ตอนเปิดแอป · ตั้งตามโหมด ☀/🌙 ที่บันทึกไว้ในแอปก่อนหน้าเว็บโหลด
+   ไม่ต้องรอ host.js · ถ้าแอปตั้ง "ตามระบบ" ใช้ค่า media เดิม */
+(function () { try {
+  var s = JSON.parse(localStorage.getItem("s7fs:/Documents/satta7/state.json") || "{}"), t = s && s.theme;
+  if (t !== "light" && t !== "dark") return;
+  var c = t === "light" ? "#fbf8f1" : "#0b1222", ms = document.querySelectorAll('meta[name="theme-color"]');
+  for (var i = 0; i < ms.length; i++) { ms[i].removeAttribute("media"); ms[i].setAttribute("content", c); }
+  document.documentElement.className += " s7t-" + t;
+} catch (e) {} })();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -30,6 +41,8 @@ html,body{margin:0;padding:0;height:100%;background:#0b1222;color:#e7ecf7;font:1
 .dta{width:100%;box-sizing:border-box;min-height:120px;border-radius:10px;padding:8px;font:13px/1.4 monospace;margin-bottom:4px}
 #s7sap{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #s7sb{position:fixed;left:0;right:0;top:0;z-index:5;height:calc(env(safe-area-inset-top) + 6px);pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--s7bg,#0b1222) 94%,transparent) 0,color-mix(in srgb,var(--s7bg,#0b1222) 70%,transparent) 70%,transparent 100%)}
+html.s7t-light,html.s7t-light body{background:#fbf8f1;color:#211f1a}
+html.s7t-dark,html.s7t-dark body{background:#0b1222;color:#e7ecf7}
 html.s7lt #s7sb{background:linear-gradient(180deg,rgba(33,31,26,.55) 0,rgba(33,31,26,.32) 70%,transparent 100%)}
 html.s7print,html.s7print body{height:auto;overflow:visible}
 html.s7print #app{position:absolute;top:0;left:0;right:auto;bottom:auto;width:100%}
