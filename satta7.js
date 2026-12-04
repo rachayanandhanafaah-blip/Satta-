@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-04T22:00:00+07:00";
+const BUILD_AT = "2026-12-05T09:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -3257,12 +3257,12 @@ function starPairCards(ch, o) {
   const gTx = grp ? GRP_TH[["bad", "mid", "good"].indexOf(grp)] : "", rowL = TP_ROW[o.k] || "", hk = CHING_PAIR[o.k], hv = spHeavy(cn, n);
   const nBad = hv.length > 0, pb = sum ? pairBase(n, sum, grp, nBad) : null, sp = sum ? spbOf(n, sum, nBad) : null;
   let A = "", B = "";
-  if (sum && (pb || sp)) {
+  if (sum && (pb || sp) && !o.noA) {
     const tone = nBad || (pb && pb.kind === "foe") ? "bad" : pb && pb.kind === "good" ? "good" : "mid", rd = sp && (sp.t || sp.g);
-    A = `<div class="spc ${tone}"><div class="sph1"><div class="spb"><b>${TH(n)}</b><i></i><b>${TH(sum)}</b></div><div class="spm"><div class="spt">${esc(P[n].n)} ${TH(n)} บน${esc(sumName(sum))} ${TH(sum)}</div><div class="sps">หลัก ${TH(o.col + 1)} · ${esc(rowL)} ↔ ฐานรวม · ${esc(o.house)}</div></div><span class="spk ${tone}">${{ bad: "ต้องระวัง", good: "ดี", mid: "กลาง" }[tone]}</span></div>${pb ? `<div class="spy">${esc(pb.type)}${pb.nick ? ` · ${esc(pb.nick)}` : ""}${pb.flip ? " (กลับชนิดเพราะดาวตกเรือนเสีย)" : ""}</div>` : ""}${rd ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(rd)}</div>` : ""}
+    A = `<div class="spc ${tone}"><div class="sph1"><div class="spb"><b>${TH(n)}</b><i></i><b>${TH(sum)}</b></div><div class="spm"><div class="spt">${esc(P[n].n)} ${TH(n)} บน${esc(sumName(sum))} ${TH(sum)}</div><div class="sps">${o.at && o.at.length > 1 ? o.at.map(esc).join("<br>") : `หลัก ${TH(o.col + 1)} · ${esc(rowL)} ↔ ฐานรวม · ${esc(o.house)}`}</div></div><span class="spk ${tone}">${{ bad: "ต้องระวัง", good: "ดี", mid: "กลาง" }[tone]}</span></div>${pb ? `<div class="spy">${esc(pb.type)}${pb.nick ? ` · ${esc(pb.nick)}` : ""}${pb.flip ? " (กลับชนิดเพราะดาวตกเรือนเสีย)" : ""}</div>` : ""}${rd ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(rd)}</div>` : ""}
 <div class="spl"><b>ฐานรองรับ ${esc(sumName(sum))} ${TH(sum)}</b>${sumWhat(sum) ? ` · ${esc(sumWhat(sum))}` : ""} (ฐาน${esc(gTx)})</div>
 <div class="spl"><b>ชนเสีย</b> · ${hv.length ? `${esc(hv.join(" "))} · ตัวชนเสียมีแต่เรื่องเสีย` : "ไม่ชนเสียหนัก"}</div>${hv.length && sp && sp.cut ? `<div class="spl">เมื่อชนเสีย: ${esc(sp.cut)}</div>` : ""}
-<div class="spf">▼ เรือนที่เลข ${TH(n)} ไปปรากฏ<br>${esc(spPlace(ch, n))}</div>${o.foot ? `<div class="spn">${o.foot}</div>` : ""}</div>`;
+${o.at && o.at.length > 1 ? `<div class="spl sm2">เลข ${TH(n)} อยู่ ${TH(o.at.length)} ตำแหน่ง บนฐานรองรับ ${TH(sum)} และชนเสียเหมือนกัน คำอ่านดาวบนฐานจึงเหมือนกัน แสดงครั้งเดียว · คู่ดาวจับคู่ต่างกันตามหลัก ดูใบถัดไป</div>` : ""}<div class="spf">▼ เรือนที่เลข ${TH(n)} ไปปรากฏ<br>${esc(spPlace(ch, n))}</div>${o.foot ? `<div class="spn">${o.foot}</div>` : ""}</div>`;
   }
   if (m && m !== n && hk) {
     const mH = o.cnM ? spHeavy(o.cnM, m) : ((cn.L || []).some(x => x.num === m) ? spHeavy(cn, m) : spHeavy(chonOf(m, ch.rows, ch.B, hk), m)), tys = pairTypes(n, m, nBad, mH.length > 0);
@@ -3305,8 +3305,18 @@ function pairTopicItems(ch, s) {
 }
 function pairTopicCard(ch, s) {
   const items = pairTopicItems(ch, s); if (!items.length) return "";
-  const body = items.map(x => starPairCards(ch, { n: x.n, m: x.m, sum: x.sum, grp: x.grp, cn: x.c.sc.cn, k: x.k, col: x.col, house: x.house,
-    foot: x.pb ? `${x.pa && x.pa.d ? `คิดคะแนน ${sgn(x.pa.d)} (ภาค ๑ น.๕๓–๕๔ · น้ำหนัก ✎ ±๔)` : esc(x.why0)}${x.pr ? " · ใบคู่ดาวจับคู่ไม่คิดคะแนนซ้ำ" : ""}` : "" })).join("");
+  // รอบ ๓๗: ใบ "ดาวบนฐานรองรับ" ขึ้นกับ เลข · ฐานรองรับ · ชนเสีย เท่านั้น — ตำแหน่งที่ค่าเหมือนกันรวมเป็นใบเดียว · ใบจับคู่ยังแยกตามหลัก
+  const ftOf = x => x.pb ? `${x.pa && x.pa.d ? `คิดคะแนน ${sgn(x.pa.d)} (ภาค ๑ น.๕๓–๕๔ · น้ำหนัก ✎ ±๔)` : esc(x.why0)}` : "";
+  const keyOf = x => `${x.n}|${x.sum}|${x.grp}|${spHeavy(x.c.sc.cn, x.n).join(",")}`, grpd = new Map();
+  items.forEach(x => { const k = keyOf(x); if (!grpd.has(k)) grpd.set(k, []); grpd.get(k).push(x); });
+  const done = new Set();
+  const body = items.map(x => {
+    const k = keyOf(x), g = grpd.get(k), first = !done.has(k); done.add(k);
+    const at = g.map(y => `หลัก ${TH(y.col + 1)} · ${TP_ROW[y.k] || ""} ↔ ฐานรวม · ${y.house}`);
+    const fts = [...new Set(g.map(ftOf).filter(Boolean))], anyPr = g.some(y => y.pr);
+    const foot = fts.length ? `${fts.join(" · ")}${g.length > 1 && fts.length === 1 && g.every(y => y.pa && y.pa.d) ? " ต่อตำแหน่ง" : ""}${anyPr ? " · ใบคู่ดาวจับคู่ไม่คิดคะแนนซ้ำ" : ""}` : "";
+    return starPairCards(ch, { n: x.n, m: x.m, sum: x.sum, grp: x.grp, cn: x.c.sc.cn, k: x.k, col: x.col, house: x.house, noA: !first, at: first && g.length > 1 ? at : null, foot: first ? foot : "" });
+  }).join("");
   return spWrap("คู่ดาวในเรือนของเรื่อง · ตำราหลัก", "คิดคะแนน ±๔ ✎", body + `<div class="pe">ตำราหลัก ภาค ๑ น.๔๙–๕๔ น.๖๕–๖๙ (ชนิดคู่ ฉายา กฎผสมกับกลุ่มฐาน) · ตำราให้เป็นคำ ไม่มีตัวเลข น้ำหนัก ±๔ เป็นการตีความของแอป ✎ · ตำแหน่งจุดบนแถบระดับเป็นภาพประกอบ ✎</div>`);
 }
 function topicDetail(ch, s) {
