@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-04T21:00:00+07:00";
+const BUILD_AT = "2026-12-04T22:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1749,6 +1749,53 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 /* สัญลักษณ์จร/ศรี/กาลกิณีในผังสัตตเลข: อยู่ในช่อง ไม่ล้นไปทับเส้นแบ่ง */
 .cell .tki{top:3px;right:4px;font-size:calc(var(--k)*12px)}
 .cell .transit-stack{inset:4px auto auto 4px;max-width:calc(100% - 20px);flex-wrap:wrap}
+/* ---- รอบ 36 แบบ A “อ่านเป็นเรื่อง” (การ์ดรู้จักเจ้าชะตา) · ไม่มีกล่อง ใช้ตัวอักษรนำ · บทที่ ๑–๖ คั่นด้วยเส้นบาง ---- */
+.card.kna{padding-top:18px}
+.kna-kick{font-size:var(--fs6);font-weight:700;letter-spacing:.12em;color:var(--acc)}
+.kna-h{font-size:calc(var(--k)*23px);line-height:1.42;font-weight:700;color:var(--tx);margin:6px 0 12px}
+.kna-h em{font-style:normal;color:var(--good)}.kna-h i{font-style:normal;color:var(--bad)}
+.kna-score{display:flex;align-items:center;gap:14px;padding:4px 0 16px}
+.kna-ring{position:relative;flex:none;width:84px;height:84px;min-width:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%}
+.kna-ring svg{display:block}.kna-ring .bg{stroke:var(--tile2)}.kna-ring .fg{stroke:var(--mid)}
+.kna-ring.g .fg{stroke:var(--good)}.kna-ring.b .fg{stroke:var(--bad)}
+.kna-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs1);font-weight:800;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
+.kna-ring b small{font-size:calc(var(--k)*10.5px);font-weight:600;color:var(--tx3);margin-top:3px}
+.kna-sc{flex:1;min-width:0;font-size:var(--fs5);line-height:1.5;color:var(--sub)}
+.kna-sc small{display:block;font-size:var(--fs6);color:var(--tx3)}
+.kna-sc strong{display:block;font-size:var(--fs2);color:var(--mid);line-height:1.35}
+.kna-sc strong.g{color:var(--good)}.kna-sc strong.b{color:var(--bad)}
+.kna-ch{display:block;padding:16px 0;border-top:1px solid var(--line)}
+.kna-tp{display:block;margin:0}
+.kna-n{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.kna-n span{flex:none;font-size:var(--fs5);font-weight:800;color:var(--acc)}
+.kna-n h3{margin:0;font-size:var(--fs2);font-weight:700;color:var(--tx);flex:1;min-width:0}
+.kna-n small{flex:none;font-size:var(--fs6);color:var(--tx3)}
+.kna .kna-p{font-size:var(--fs4);line-height:1.7;color:var(--tx);margin:0}
+.kna .st2{gap:0;margin:12px 0 0}
+.kna .st2 .stt{background:none;border:0;border-radius:0;box-shadow:none;padding:0 12px}
+.kna .st2 .stt:first-child{padding-left:0;border-right:1px solid var(--line)}
+.kna .st2 .stt b{font-size:calc(var(--k)*24px);font-weight:800}
+.kna-dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:7px 0}
+.kna-dl>div+div{border-top:1px dashed var(--line)}
+.kna-dl span{font-size:var(--fs5);color:var(--sub)}
+.kna-dl b{font-size:var(--fs3);font-weight:700;color:var(--tx);text-align:right}
+.kna-dl b.g{color:var(--good)}.kna-dl b.b{color:var(--bad)}.kna-dl b.m{color:var(--mid)}
+.kna-dl em{grid-column:1/-1;font-style:normal;font-size:var(--fs6);color:var(--tx3);line-height:1.45}
+.kna a.kna-li{display:block;padding:7px 0 8px;border-bottom:0}
+.kna a.kna-li .kn-tpr{font-size:var(--fs4)}
+.kna a.kna-li .kn-tpn{display:flex;align-items:center;gap:8px;font-weight:600}
+.kna a.kna-li .kn-tpn:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--mid)}
+.kna a.kna-li.g .kn-tpn:before{background:var(--good)}.kna a.kna-li.b .kn-tpn:before{background:var(--bad)}
+.kna a.kna-li .kn-tps{font-size:var(--fs4);font-weight:700}
+.kna a.kna-li .kn-tpb{height:4px;margin:6px 0 0 15px}
+.kna #kn-signals .kn-sum2{grid-template-columns:1fr;gap:6px;margin:0 0 4px}
+.kna #kn-signals .kn-st{background:none;padding:0;border-radius:0}
+.kna #kn-signals .kn-st h4{font-size:var(--fs6);letter-spacing:.06em;margin:6px 0 2px}
+.kna #kn-signals .kn-st .k{display:inline;margin:0 4px 0 0;font-size:var(--fs5)}
+.kna #kn-signals .kn-st.g .k{color:var(--good)}.kna #kn-signals .kn-st.b .k{color:var(--bad)}
+.kna #kn-signals .kn-st .x{display:inline;font-size:var(--fs4);font-weight:600;margin-right:10px}
+.kna .kn-subt{margin:0}
+.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;border-top:1px solid var(--line)}
 `;
 const FONT_MODES = [["small", "เล็ก"], ["normal", "ปกติ"], ["large", "ใหญ่"]];
 const fontMode = st => FONT_MODES.some(([k]) => k === st.font) ? st.font : st.big ? "large" : "normal";
@@ -2365,7 +2412,7 @@ ${extra ? `<div class="kn-sig-text"><b>เสริม · ไม่คิดค�
 <div class="kn-sig-label"><span><b>${esc(x.h)}</b>${x.also?.length ? ` <small>+ ${esc(x.also.join(" · "))}</small>` : ""}</span>${hPill(x)}</div><div class="kn-sig-text">${esc(shortMean(x.h, x.key) || x.mean)}${warn ? ` — ${esc(rd.warnWhy(x))}` : ""}</div></details>`;
   const nm = L => L.length ? L.map(esc).join(" · ") : "–";
   const tile = (cls, lab, hs, ss) => `<div class="kn-st ${cls}"><h4>${lab}</h4><div class="k">ภพ</div><div class="x">${nm(hs.map(x => x.h))}</div><div class="k">ดาว</div><div class="x">${nm(ss.map(x => P[x.n].n))}</div></div>`;
-  return `<section id="kn-signals"><div class="kn-sec"><span>ภพและดาว · เด่น / ต้องระวัง</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะแถวเพื่ออ่าน</span></div>
+  return `<section id="kn-signals"><div class="kna-n"><span>${TH(5)}</span><h3>ภพและดาว</h3><small>แตะแถวเพื่ออ่าน</small></div>
 <div class="kn-sum2">${tile("g", "▲ เด่น", rd.top, hi)}${tile("b", "▼ ต้องระวัง", rd.warn, lo)}</div>
 <div class="nlab">รายละเอียด</div>
 <div class="kn-rows" id="kn-stars-strong">${rd.top.map(x => hrow(x, "g", false)).join("") || `<div class="kn-sig-text sub">ไม่มีภพเด่นที่เข้าเกณฑ์</div>`}</div>
@@ -5599,19 +5646,23 @@ function knowCard(ch, rd, tt) {
     const tk = new Set(top.map(x => x.i));
     low = ix.filter(x => !tk.has(x.i)).sort((a, b) => a.s.score - b.s.score || a.i - b.i).slice(0, 3);
     const nm = x => `${x.s.tp.ic} ${esc(x.s.tp.k)}`;
-    sumLine = `${esc(KN_SUM[sf.lv])} · เรื่องเด่นคือ${top.slice(0, 2).map(x => " " + nm(x)).join(" และ")} · ควรระวังเรื่อง${low[0] ? " " + nm(low[0]) : "ทั่วไป"}`;
+    // รอบ 36 แบบ A: ประโยคเดียว เน้นคำด้วยสี (เขียว = เด่น · แดง = ระวัง)
+    sumLine = `${esc(KN_SUM[sf.lv])} เด่นเรื่อง${top.slice(0, 2).map(x => `<em>${nm(x)}</em>`).join("และ")} ควรระวังเรื่อง${low[0] ? `<i>${nm(low[0])}</i>` : "ทั่วไป"}`;
   }
-  const heroH = `<div class="kn-hero${lvCls ? " " + lvCls : ""}">
-<div class="kn-htxt"><div class="kn-hlb">ภาพรวมดวงชะตา</div><div class="kn-hsum">${sumLine}</div><div class="kn-hsub">คะแนนตัวเจ้าชะตา = อัตตะ + ตนุ</div></div>
-<div class="kn-gauge"><div class="kn-gnum">${TH(sf.total)}<small>/${TH(200)}</small></div><div class="kn-gw${lvCls ? " " + lvCls : ""}">${esc(sf.word)}</div><div class="kn-gbar${lvCls ? " " + lvCls : ""}"><i style="width:${pct}%"></i></div></div>
-</div>${selfScoreTiles(sf)}`;
+  // รอบ 36 แบบ A “อ่านเป็นเรื่อง”: ไม่มีกล่อง · ประโยคสรุปตัวใหญ่ → วงคะแนน → บทที่ ๑–๖
+  const dash = Math.round(pct * 2.262), ringC = lvCls || "m";
+  const chap = (n, h, side) => `<div class="kna-n"><span>${TH(n)}</span><h3>${h}</h3>${side ? `<small>${side}</small>` : ""}</div>`;
+  const heroH = `<div class="kna-kick">รู้จักเจ้าชะตา</div>
+<div class="kna-h">${sumLine}</div>
+<div class="kna-score"><div class="kn-gauge kna-ring ${ringC}"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle class="bg" cx="42" cy="42" r="36" fill="none" stroke-width="8"/><circle class="fg" cx="42" cy="42" r="36" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} 227" transform="rotate(-90 42 42)"/></svg><b>${TH(sf.total)}<small>จาก ${TH(200)}</small></b></div>
+<div class="kna-sc"><small>ภาพรวมดวงชะตา</small><strong class="${ringC}">${esc(sf.word)}</strong>คะแนนตัวเจ้าชะตา = อัตตะ + ตนุ</div></div>`;
 
   // ตัวตน (อัตตะ+ตนุ + เพศดาว) คง hlWrap แตะดูบนผังได้เหมือนเดิม
   const sx = sexRead(ch.rows, (ch.p && ch.p.sex) || ""), sxT = sx.txt.split("→").slice(1).join("→").trim();
   const selfH = hlWrap("kn-self",
     { f: [cid("day", 0), cid("month", 0)], p: [], b: [], pc: [], s: [sf.atta.sc.sup && cid("sum", sf.atta.sc.sup.col), sf.tanu.sc.sup && cid("sum", sf.tanu.sc.sup.col)].filter(Boolean),
       t: `<b>ตัวตน = อัตตะ ${TH(a)} · ตนุ ${TH(t)}</b>` },
-    `<div class="kv"><b>ตัวตน</b> ${esc(KN_SELF[sf.lv])} ✎${sxT ? ` · ${esc(fresh(sxT.replace(/✎/g, "")))}` : ""} <span class="sub">(อัตตะ ${TH(a)} ${esc(P[a].n)} · ตนุ ${TH(t)} ${esc(P[t].n)})</span></div>`);
+    `<div class="kv kna-p">${esc(KN_SELF[sf.lv])} ✎${sxT ? ` · ${esc(fresh(sxT.replace(/✎/g, "")))}` : ""} <span class="sub">(อัตตะ ${TH(a)} ${esc(P[a].n)} · ตนุ ${TH(t)} ${esc(P[t].n)})</span></div>`);
 
   // 2–3) ตัด ปาก–ใจ–ที่นั่ง ที่ซ้ำออก แทนด้วยแถบสรุป ๓ มิติ
   const isBap = n => n === 1 || n === 3 || n === 7;
@@ -5621,10 +5672,10 @@ function knowCard(ch, rd, tt) {
   const pakHint = nGood === 3 ? "เด่นทางดีครบ ๓ ฐาน" : nGood === 2 ? "โน้มไปทางดี" : nBad === 2 ? "ปานกลางค่อนระวัง" : "ระวังอารมณ์·คำพูด";
   const bb = bbLevel(ch);
   const sec = secSummaryOf(ch);
-  const dim3H = `<div class="kn-dim3">
-<div class="kn-d"><div class="kn-dl">⚖️ ปาก · ใจ · ที่นั่ง</div><div class="kn-dv ${pakCls}">${pakShort}</div><div class="kn-ds">${esc(pakHint)} · ดูละเอียดในการ์ดตัวเจ้าชะตา</div></div>
-<div class="kn-d"><div class="kn-dl">🏛 ระดับพื้นดวง</div><div class="kn-dv ${BB_LVCLS[bb.lv] || "m"}">ระดับ${esc(bb.lv)}</div><div class="kn-ds">ต้นทุนชีวิต ${refTag("B:น.51")}</div></div>
-<div class="kn-d"><div class="kn-dl">📗 มุมมองตำรารอง</div><div class="kn-dv">${TH(sec.total)} ข้อ</div><div class="kn-ds">จำนวนข้อตรงผัง ไม่ใช่แต้ม · ดูแต้มเสริมในหน้ารายเรื่อง</div></div>
+  const dim3H = `<div class="kna-dl" id="kn-base">
+<div><span>⚖️ ปาก · ใจ · ที่นั่ง</span><b class="${pakCls}">${pakShort}</b><em>${esc(pakHint)} · ดูละเอียดในการ์ดตัวเจ้าชะตา</em></div>
+<div><span>🏛 ระดับพื้นดวง</span><b class="${BB_LVCLS[bb.lv] || "m"}">ระดับ${esc(bb.lv)}</b><em>ต้นทุนชีวิต ${refTag("B:น.51")}</em></div>
+<div><span>📗 มุมมองตำรารอง</span><b>${TH(sec.total)} ข้อ</b><em>จำนวนข้อตรงผัง ไม่ใช่แต้ม · ดูแต้มเสริมในหน้ารายเรื่อง</em></div>
 </div>`;
 
   // 4) เรื่องเด่น (Top 3) vs เรื่องที่ต้องระวัง (Bottom 3) — การ์ด ๒ คอลัมน์พร้อมแถบคะแนน (คงลิงก์ satta7://tp?k=...)
@@ -5633,12 +5684,11 @@ function knowCard(ch, rd, tt) {
     const tpItem = x => {
       const c = x.s.lv >= 1 ? "g" : x.s.lv <= -1 ? "b" : "m";
       const w = clamp(Math.round(x.s.score), 0, 100);
-      return `<a class="kn-tpi" href="satta7://tp?k=tp${NTOPICS.indexOf(x.s.tp)}"><div class="kn-tpr"><span class="kn-tpn">${x.s.tp.ic} ${esc(x.s.tp.k)}</span><span class="kn-tps ${c}">${mkS(VW5[x.s.lv])}${TH(x.s.score)}</span></div><div class="kn-tpb ${c}"><i style="width:${w}%"></i></div></a>`;
+      return `<a class="kn-tpi kna-li ${c}" href="satta7://tp?k=tp${NTOPICS.indexOf(x.s.tp)}"><div class="kn-tpr"><span class="kn-tpn">${x.s.tp.ic} ${esc(x.s.tp.k)}</span><span class="kn-tps ${c}">${mkS(VW5[x.s.lv])}${TH(x.s.score)}</span></div><div class="kn-tpb ${c}"><i style="width:${w}%"></i></div></a>`;
     };
-    tpH = `<div class="kn-sec"><span>เรื่องเด่น vs. เรื่องที่ต้องระวัง</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะเพื่อดูรายละเอียด</span></div>
-<div class="kn-tp2">
-<div class="kn-tpc"><div class="kn-tph g">▲ เรื่องเด่น (๓ อันดับ)</div>${top.map(tpItem).join("")}</div>
-<div class="kn-tpc"><div class="kn-tph b">▼ ต้องระวัง (๓ อันดับ)</div>${low.map(tpItem).join("")}</div>
+    tpH = `<div class="kn-tp2 kna-tp">
+<section class="kna-ch">${chap(3, "เรื่องเด่น", "แตะเพื่อดูรายละเอียด")}${top.map(tpItem).join("")}</section>
+<section class="kna-ch">${chap(4, "ต้องระวัง", "แตะเพื่อดูรายละเอียด")}${low.map(tpItem).join("")}</section>
 </div>`;
   }
 
@@ -5654,16 +5704,17 @@ function knowCard(ch, rd, tt) {
     { lab: "⏰ ยามเกิด", ok: !!ymH, body: ymH ? `${esc(ymH)}<span class="sub">ยาม${esc(Y.halfTxt)}ที่ ${TH(Y.no)} · ฉบับเต็มอยู่ในแท็บทักษา·ฤกษ์</span>` : `<span class="sub">ไม่ระบุเวลาเกิด จึงไม่แสดงคำทำนายตามยามเกิด</span>` },
     { lab: "🌙 ดิถีเกิด", ok: !!DR, body: DR ? `${esc(dgT)}${dgX.length ? ` · ตรงเกณฑ์ ${dgX.join(" · ")}` : ""}<span class="sub">${esc(lunarLabel(ch.lunar))} · ${esc(DR.side)} · ฉบับเต็มอยู่ในแท็บทักษา·ฤกษ์</span>` : `<span class="sub">ต้องใช้วันเกิดจริงในช่วงปฏิทินในตัวจึงจะแสดงดิถีกำเนิด</span>` }
   ];
-  const subTabH = `<div class="kn-sec"><span>พื้นฐานตามวัน · ยาม · ดิถีเกิด</span></div>
+  const subTabH = `${chap(6, "วัน · ยาม · ดิถีเกิด")}
 <div class="kn-subt">${subTabs.map((x, i) => `<section id="kn-birth-${i}" class="kn-tpan"><h3>${x.lab}</h3>${x.body}</section>`).join("")}</div>`;
 
-  return `<div class="card kn"><h2>รู้จักเจ้าชะตา <span>✎ แอปเรียบเรียงจากชิ้นคำของตำรา · รายละเอียดอยู่ในการ์ดถัดไป</span></h2>
+  return `<div class="card kn kna">
 ${heroH}
-${selfH}
-${dim3H}
+<section class="kna-ch">${chap(1, "ตัวตน")}${selfH}${selfScoreTiles(sf)}</section>
+<section class="kna-ch">${chap(2, "พื้นฐานชีวิต")}${dim3H}</section>
 ${tpH}
-${starSecH}
-${subTabH}
+<div class="kna-ch">${starSecH}</div>
+<section class="kna-ch">${subTabH}</section>
+<div class="kna-note">✎ แอปเรียบเรียงจากชิ้นคำของตำรา · รายละเอียดอยู่ในการ์ดถัดไป</div>
 <div class="kv" style="color:var(--tx3);font-size:var(--fs6);margin-top:6px">✎ แต่ละหัวข้อมาจากคนละส่วนของตำรา ถ้าพูดต่างกัน ให้อ่านเป็นคนละด้านของคนเดียวกัน · ไม่คิดคะแนน</div>
 ${refIndexBox()}
 <details><summary>ที่มาและวิธีเรียบเรียง</summary><div class="foot">
@@ -7687,10 +7738,13 @@ function r43Check() {
   T(!err, "R6 การ์ดมุมมองตำรารองแสดงได้ครบ ๑,๐๐๘ ผัง ไม่มีค่าว่าง");
   { const c100 = natalChart({ id: "r100", iso: "1992-12-12", time: "10:50", name: "ทดสอบ", sex: "f" }), M100 = mpBuild(c100, null, null), P100 = mpRender(M100, { r: "tab", k: "s1", y: 0 }, "s1");
     const hasChart = P100.indexOf('id="chc"') > 0 && P100.indexOf("ตารางสัตตเลข") > 0;
-    const hasHero = P100.indexOf("ภาพรวมดวงชะตา") > 0 && P100.indexOf("ดวงนี้ในประโยคเดียว") < 0 && P100.indexOf('class="kn-gauge"') > 0;
+    const hasHero = P100.indexOf("ภาพรวมดวงชะตา") > 0 && P100.indexOf("ดวงนี้ในประโยคเดียว") < 0 && P100.indexOf('class="kn-gauge kna-ring') > 0 && P100.indexOf('class="kna-h"') > 0;
     const noDupPjt = P100.indexOf("<b>นิสัยใจคอ</b>") < 0 && P100.indexOf("<b>วิธีพูด</b>") < 0 && P100.indexOf("<b>ความเป็นอยู่</b>") < 0;
-    const hasDim3 = P100.indexOf('class="kn-dim3"') > 0 && P100.indexOf("⚖️ ปาก · ใจ · ที่นั่ง") > 0 && P100.indexOf("🏛 ระดับพื้นดวง") > 0 && P100.indexOf("📗 มุมมองตำรารอง") > 0;
-    const hasTp2 = P100.indexOf('class="kn-tp2"') > 0 && (P100.match(/class="kn-tpi"/g) || []).length === 6;
+    const hasDim3 = P100.indexOf('id="kn-base"') > 0 && P100.indexOf("⚖️ ปาก · ใจ · ที่นั่ง") > 0 && P100.indexOf("🏛 ระดับพื้นดวง") > 0 && P100.indexOf("📗 มุมมองตำรารอง") > 0;
+    const hasTp2 = P100.indexOf('class="kn-tp2 kna-tp"') > 0 && (P100.match(/class="kn-tpi kna-li [gbm]"/g) || []).length === 6;
+    // รอบ 36 แบบ A: บทที่ ๑–๖ เรียงตามลำดับ · ประโยคสรุปมีคำเด่น (เขียว) และคำระวัง (แดง)
+    const chs = ["ตัวตน", "พื้นฐานชีวิต", "เรื่องเด่น", "ต้องระวัง", "ภพและดาว", "วัน · ยาม · ดิถีเกิด"].map(h => P100.indexOf(`<h3>${h}</h3>`));
+    T(chs.every((x, i, a) => x > 0 && (!i || x > a[i - 1])) && /class="kna-h">[^<]*เด่นเรื่อง<em>/.test(P100) && /ควรระวังเรื่อง<i>/.test(P100) && !P100.includes('class="kn-hero') && !P100.includes('class="kn-dim3"'), "R36 รู้จักเจ้าชะตาแบบ A: ประโยคสรุป → วงคะแนน → บท ๑–๖ เรียงลำดับ · ไม่มีกล่องแบบเดิม");
     const vertical = ids => ids.map(x => P100.indexOf(`id="${x}"`)).every((x,i,a) => x > 0 && (!i || x > a[i-1]));
     const hasStf = vertical(["kn-stars-strong", "kn-stars-weak"]) && !P100.includes('name="knst"') && Object.values(M100.nodes).some(x => x.html.includes("satta7://hl?k=st"));
     const hasSubt = vertical(["kn-birth-0", "kn-birth-1", "kn-birth-2"]) && !P100.includes('name="kntb"');
@@ -7813,7 +7867,7 @@ function r43Check() {
       T(seq.join() === "small,normal,large,small,normal" && nxt({ big: true }) === "small" && /class="font-(small|normal|large)"[^>]*>ก<\/a>/.test(fontSelect()) && (fontSelect().match(/<a /g) || []).length === 1, "R144 ปุ่มขนาดอักษรปุ่มเดียว วนเล็ก → กลาง → ใหญ่ · ไอคอน ก เปลี่ยนตามขนาด"); }
     const c = natalChart({ id: "r108", iso: "1992-12-12", time: "10:50", name: "ทดสอบ", sex: "f" }), m = mpBuild(c, null, null), p = mpRender(m, {r:"tab",k:"s1"}, "s1");
     const s2 = s9Sections(s9EvalAll(c).matched);
-    T((p.match(/class="kn-gauge"/g) || []).length === 1 && p.indexOf('id="kn-self-score"') < p.indexOf('id="kn-signals"') && !p.includes("ดาวไหนออกด้านดี") && [0,1,2].map(n => s2.indexOf(`data-s9-kind="${n}"`)).every((x,i,a) => x >= 0 && (!i || x > a[i-1])), "R108 คะแนนชุดเดียว ภพและดาวรวมกัน และดาวในภพอ่านก่อนภพสัมพันธ์");
+    T((p.match(/class="kn-gauge kna-ring/g) || []).length === 1 && p.indexOf('id="kn-self-score"') < p.indexOf('id="kn-signals"') && !p.includes("ดาวไหนออกด้านดี") && [0,1,2].map(n => s2.indexOf(`data-s9-kind="${n}"`)).every((x,i,a) => x >= 0 && (!i || x > a[i-1])), "R108 คะแนนชุดเดียว ภพและดาวรวมกัน และดาวในภพอ่านก่อนภพสัมพันธ์");
   }
   { const sg1 = chartOf(1, 6, 3); sg1.p = { sex: "f" };
     const t29 = trYear(sg1, 29), tps29 = trTopics(sg1, t29);
