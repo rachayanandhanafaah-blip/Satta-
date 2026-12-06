@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-06T14:00:00+07:00";
+const BUILD_AT = "2026-12-06T15:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1363,7 +1363,7 @@ details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}det
 .tot i{font-style:normal;font-size:var(--fs5);color:var(--tx3)}
 .hr{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
 .hr.first{border-top:0;margin-top:0;padding-top:0}
-details{margin-top:11px;contain:layout style}details:not([open])>*:not(summary){display:none!important}.card{contain:layout style}
+details{margin-top:11px}.s7d.why.s7o,.s7d.akd.s7o{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.s7d.why.s7o>.s7s,.s7d.akd.s7o>.s7s{font-size:var(--fs5);font-weight:700;color:var(--sub);margin-bottom:4px}
 summary{font-size:var(--fs5);color:var(--sub);cursor:pointer;line-height:1.5}
 .pds{font-size:var(--fs5);color:var(--sub);line-height:1.5;margin-top:6px}
 details.tp>summary{padding:7px 0;font-size:var(--fs4);color:var(--tx)}details.tp .ti{margin-right:4px}
@@ -2293,7 +2293,7 @@ function trPane(t, ch) {
 <div class="fg">${grid}</div>
 <div class="hl hsay"><b>ส่งผลให้</b>${trSay(t).replace(/^<div class="say"><span class="lb">คำทำนายรวม ✎<\/span>/, "").replace(/<\/div>$/, "")}</div></div>
 ${spWrap("คู่ดาว · เลขจรและเลขคู่", "ไม่คิดคะแนนซ้ำ", (ch ? starPairCards(ch, { n: t.n, m: t.pair, sum: t.sum, grp: g, cn: t.chon, k: t.row, col: t.col, house: t.house }) : ""))}
-<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · คะแนน)</summary>${bec}${mk}<div class="refonly">${esc(CHING_TR_NOTE)}</div></details>
+<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · คะแนน)</div><div class="s7b">${bec}${mk}<div class="refonly">${esc(CHING_TR_NOTE)}</div></div></div>
 <div class="px"><span class="pk">แตะเลขอื่นเพื่ออ่านพื้นดวง · แตะช่องเดิมเพื่อกลับมาที่จรนี้</span></div>`;
   return { h, p: lid(t.L1), b: lid(t.L2), pc: [cid(TR_PAIR[t.row], t.col)], s: [cid("sum", t.col)], f: cid(t.row, t.col) };
 }
@@ -2470,7 +2470,7 @@ function houseBlock(x, first, tag) {
   return `<div class="hr${first ? " first" : ""}"><div class="hn2"><span class="nm">${esc(x.h)}${tag ? ` <small>${esc(tag)}</small>` : ""} ${TH(x.n)} ${esc(P[x.n].n)}</span>${vPill(v)}</div><div class="hn"><span class="w">${esc(x.mean || "")}</span></div>
 ${verdictBox(v, vSum1(v))}
 <div class="fg">${grid}</div>${texts}
-<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (เพราะ ${SLOT_N[0]}–${SLOT_N[why.n - 1]} · คะแนน)</summary>${why.h}</details>${relH}</div>`;
+<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ${SLOT_N[0]}–${SLOT_N[why.n - 1]} · คะแนน)</div><div class="s7b">${why.h}</div></div>${relH}</div>`;
 }
 // v3.9.18 เลขเดียวกัน → ฐานรองรับ คำดาวบนฐาน และคำฐานเป็นชุดเดียวกัน (ฐาน ๘ ๙ ใช้ฐานรองรับของเลขตัวเดียวกันในแถวปี)
 function selfEcho(sf, x, tag) {
@@ -3327,7 +3327,7 @@ ${mean ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(mean)}${hv.le
   }
   return A + B;
 }
-const spWrap = (title, note, body) => body ? `<details class="why"><summary>📗 ${title} <span class="sm2">${note}</span></summary><div class="spw">${body}</div></details>` : "";
+const spWrap = (title, note, body) => body ? `<div class="s7d why s7o"><div class="s7s">📗 ${title} <span class="sm2">${note}</span></div><div class="s7b"><div class="spw">${body}</div></div></div>` : "";
 // ===== รอบ ๑๗: การ์ด "คู่ดาวในเรือนของเรื่อง · ตำราหลัก" ในหน้ารายเรื่อง =====
 // ต่อเรือนหลักของเรื่อง: (๑) ดาวของเลข × ฐานรองรับ (PBX · คิดคะแนน ±๔ ✎ เมื่อฐานไม่มีดาวเจ้าของและไม่ชนเสียหนัก) (๒) ดาวคู่ของการจับคู่ (หลักเดียวกัน ฐาน ๑↔๕ ๒↔๖ ๓↔๗) ชนิดคู่ ฉายา และผลผสมกับกลุ่มฐาน · ส่วน (๒) ไม่คิดคะแนนซ้ำ
 const pairKindOf = ty => (/^คู่ศัตรูน้อย/.test(ty) ? "minor" : /^คู่ศัตรู/.test(ty) ? "foe" : /^คู่กลาง/.test(ty) ? "mid" : "good");
@@ -3503,11 +3503,11 @@ ${c.items.map((x, i) => `<div class="s7"><span>${SLOT_N[i]} ${esc(TP_ROW[x.k])} 
       return `<div class="s7c${c.sup ? " sup" : ""}"><div class="s7h"><b>${esc(c.h)} ${TH(c.n)}</b><em>${c.sup ? `เรือนประกอบ · ${B89TH[c.k] || TP_ROW[c.k]} · น้ำหนัก ๐.๔` : `ภพหลัก · ${TP_ROW[c.k]}`}</em>${tgH(z.tone)}<span>${esc(z.line)}</span></div>${sl.map(slotH).join("")}</div>`; }).join("");
   }
   const ru = s.rules.length ? `<div class="s7c"><div class="s7h"><b>กฎเฉพาะในดวงที่เกี่ยวกับเรื่องนี้</b><span>${TH(s.rules.length)} กฎ · แตะกฎเพื่อดูภพในผัง</span></div>${s.rules.map(x => tpRuleH(ch, x)).join("")}</div>` : "";
-  const mech = `<details class="akd"><summary>⚙︎ กลไกและคะแนน</summary>${mechLine(ch, s)}<div class="foot">${s.parts.map(p => `${p.d ? sgn(p.d) + " · " : ""}${esc(p.why)}`).join("<br>")}
+  const mech = `<div class="s7d akd s7o"><div class="s7s">⚙︎ กลไกและคะแนน</div><div class="s7b">${mechLine(ch, s)}<div class="foot">${s.parts.map(p => `${p.d ? sgn(p.d) + " · " : ""}${esc(p.why)}`).join("<br>")}
 ${s.cells.filter(c => c.sc).map(c => `<br><b>${esc(c.h)}${is89(c.k) ? ` ${B89TH[c.k]}` : ""} เลข ${TH(c.n)}</b>: ${c.sc.parts.map(p => `${p.d ? sgn(p.d) + " " : ""}${esc(p.why)}`).join(" · ")} = ${TH(c.sc.score)}`).join("")}
-${s.tp.off ? `<br>หมายเหตุ: ${esc(s.tp.off)}` : ""}</div></details>`;
+${s.tp.off ? `<br>หมายเหตุ: ${esc(s.tp.off)}` : ""}</div></div></div>`;
   const go = HLREG ? `<a class="tgo" data-go="c">🔍 ดูบนผัง ›</a>` : "";
-  return `${ans}${pairTopicCard(ch, s)}<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · กฎ · คะแนน)</summary>${starRow(ch, s, tc)}<div class="bec"><div class="bh">เพราะ${s.seerV ? "" : ` · ${TH(s.cells.filter(c => c.k !== "planet").length || s.cells.length)} เรือน`}</div>${bec}${ru}</div>${mech}</details>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒
+  return `${ans}${pairTopicCard(ch, s)}<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · กฎ · คะแนน)</div><div class="s7b">${starRow(ch, s, tc)}<div class="bec"><div class="bh">เพราะ${s.seerV ? "" : ` · ${TH(s.cells.filter(c => c.k !== "planet").length || s.cells.length)} เรือน`}</div>${bec}${ru}</div>${mech}</div></div>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒
 }
 const TP_CATS = [
   { id: "love",   lab: "💞 ความรัก",   ks: ["ความรัก คู่ครอง", "หุ้นส่วน คู่สัญญา"] },
@@ -4431,7 +4431,7 @@ function tqTopicCard(t, x) {
   return `<div class="ubox lv" style="--lv:${col}"><div class="ut">${who}เรื่อง${esc(x.k)}${esc(dir[0])}</div><div class="us">${esc(dir.slice(1).join(" · "))}</div><div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ฝั่งดี ${TH(gd)} จาก ๑๐๐ · ${trPill(t)}</div></div>
 <div class="fg">${grid}</div>${extra}
 <div class="hl"><b>ส่งผลให้</b> <div>${r}</div>${x.why && x.why.length ? `<div><b>เหตุการณ์ที่มีแนวโน้มเกิดขึ้น:</b>${x.why.slice(0, 3).map(w => `<br>• ${esc(w)}`).join("")}</div>` : ""}<div><b>แนวทางรับมือ:</b> ${t.lv > 0 ? "เป็นจังหวะที่เรื่องนี้เดินหน้าได้ดี ควรรีบลงมือและต่อยอดโอกาสที่เข้ามา" : t.lv < 0 ? `ช่วงนี้ควรเดินเรื่องอย่างรอบคอบ ระวัง${t.chon.bad ? esc(t.chon.heavy.map(shortMean).filter(Boolean).join(" · ")) : "ความติดขัดและเรื่องไม่คาดคิด"}` : "ผลมีทั้งได้และเสียปนกัน ควรลงมืออย่างมีแผนและไม่ประมาทเรื่องที่กระทบ"}</div>${pattrLines(t.n, x.k)}</div>
-<details class="why"><summary>เหตุผลที่ได้ผลรวมนี้ (สายดาว ①–${SLOT_N[L.length - 1]} · คะแนน)</summary>${stepsH}<div class="refonly">ภพบอกเรื่อง ดาวบอกเรื่องและตัวแสดง ฐานรองรับบอกดีเลว (หน้า ๒๑๕–๒๑๘) · ①–④ เป็นค่าจากผัง · บรรทัดส่งผลให้แอปประกอบจาก ①–④</div></details>`;
+<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (สายดาว ①–${SLOT_N[L.length - 1]} · คะแนน)</div><div class="s7b">${stepsH}<div class="refonly">ภพบอกเรื่อง ดาวบอกเรื่องและตัวแสดง ฐานรองรับบอกดีเลว (หน้า ๒๑๕–๒๑๘) · ①–④ เป็นค่าจากผัง · บรรทัดส่งผลให้แอปประกอบจาก ①–④</div></div></div>`;
 }
 function tqBlock(ch, t, limit, hk) {
   const sec = hk === "tqY" || hk === "tqM" ? secTrPlace(ch,t,hk === "tqY" ? "year" : "month").topic : {};
@@ -4439,9 +4439,9 @@ function tqBlock(ch, t, limit, hk) {
   if (!list.length) return `<div class="kv">${t.age !== undefined ? "ปีนี้" : "เดือนนี้"}ไม่มีภพของเรื่องเจาะจงเข้ามาเกี่ยว — ตำราให้อ่านตามความหมายของภพที่จรไปตกตามปกติ</div>`;
   return `<div class="kv"><span class="hl">${esc(list[0].dir)}</span><span class="sub"> · ใช้กับทุกเรื่องด้านล่าง</span></div>` + list.map((x, i) => `<details class="grp"${hk ? hlA(hk + "q" + i, hlTq(t, x)) : ""}><summary>${x.ic} ${esc(x.k)} <span class="pill ${TR_CLS[x.lv]}">${esc(x.dir.split(" — ")[0])}</span></summary>
 ${tqTopicCard(t, x)}
-<details class="akd"><summary>📖 ตามตำรา (ย้ำ ${TH(x.weight)} ที่)</summary><div class="kv"><b>${esc(x.label)}</b> · ย้ำ ${TH(x.weight)} ที่</div>
+<div class="s7d akd s7o"><div class="s7s">📖 ตามตำรา (ย้ำ ${TH(x.weight)} ที่)</div><div class="s7b"><div class="kv"><b>${esc(x.label)}</b> · ย้ำ ${TH(x.weight)} ที่</div>
 ${x.why.map(w => `<div class="kv">• ${esc(w)}</div>`).join("")}
-<div class="foot">${esc(x.pg)}</div></details>${secInline((sec[x.k] || []).join(""))}</details>`).join("");
+<div class="foot">${esc(x.pg)}</div></div></div>${secInline((sec[x.k] || []).join(""))}</details>`).join("");
 }
 function tqCard(ch, nowIn) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
@@ -6084,7 +6084,7 @@ function scoringOverlay(primary, evidence, band = [0, 100]) {
 function scoringHTML(x) {
   if (!x) return "";
   const ref = x.rules.length ? `<div class="refonly">รหัสอ้างอิงคะแนนรอง: ${x.rules.map(r => refTag(r.id)).join(" · ")}</div>` : "";
-  return `<details class="src-inline"><summary>คะแนนหลัก ${TH(x.primary)} · ตำรารอง ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</summary><div class="foot">${x.rules.length ? x.rules.map(r => `${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์รองที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></details>${ref}`;
+  return `<div class="s7d src-inline s7o"><div class="s7s">คะแนนหลัก ${TH(x.primary)} · ตำรารอง ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</div><div class="s7b"><div class="foot">${x.rules.length ? x.rules.map(r => `${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์รองที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></div></div>${ref}`;
 }
 const TOPIC_SUP7 = {
   "โชคลาภ ผลกำไร": [["S7-KR-026", -2, "ทุกข์ลาภ: มีภาระหรือเรื่องตามมาหลังรับลาภ"]],
@@ -7193,7 +7193,7 @@ function dtCSS(css) {
     out.push(sel.replace(/:not\(\[open\]\)/g, ":not(.s7o)").replace(/\[open\]/g, ".s7o").replace(/\bdetails\b/g, ".s7d").replace(/\bsummary\b/g, ".s7s").trim() + body + "}"); });
   return out.join("\n") + "\n.s7d:not(.s7o)>.s7b{display:none}.s7s{cursor:pointer;-webkit-user-select:none;user-select:none}" +
     ".s7s:before{content:\"\";display:inline-block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-right:7px;vertical-align:1px}" +
-    ".s7o>.s7s:before{transform:rotate(90deg)}.s7d.sec>.s7s:before,.s7d.ck>.s7s:before{display:none}";
+    ".s7o>.s7s:before{display:none}.s7d.sec>.s7s:before,.s7d.ck>.s7s:before{display:none}";
 }
 // ===== v3.0.0 หลายหน้าเล็ก (ไม่มีหัวพับ ไม่มีสคริปต์) =====
 // เนื้อหาเดิมทั้งหมดมาจาก natalCards เหมือนเดิม · <details> ทุกอัน → แถวลิงก์ไปหน้าย่อย (หรือแสดงเปิดเลยถ้าสั้น)
@@ -7248,8 +7248,9 @@ function mpExplode(html, pk, tab, nodes, HL, rt, seq) {
     const blk = html.slice(j, e), om = /^<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/.exec(blk);
     if (!om) { out += blk; i = e; continue; }
     const at = om[1], cls = mpAttr(at, "class") || "", hl = mpAttr(at, "data-hl"), sum = om[2], body = blk.slice(om[0].length, -"</details>".length);
-    if (/(?:^| )(?:seer-miss|src-inline|s9-other|why)(?: |$)/.test(cls)) {
-      out += `<details${at}><summary>${sum}</summary>${mpHLLinks(body, HL)}</details>`;
+    if (/(?:^| )(?:seer-miss|src-inline|s9-other|why|akd|trnote)(?: |$)/.test(cls)) {
+      const inner = body.indexOf("<details") < 0 ? mpHLLinks(body, HL) : mpExplode(body, `${pk}-${seq.n++}`, tab, nodes, HL, rt);
+      out += `<div class="s7d${cls ? " " + cls : ""} s7o"><div class="s7s">${sum}</div><div class="s7b">${inner}</div></div>`;
       i = e; continue;
     }
     const txt = body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().length;
@@ -7304,7 +7305,7 @@ function foldSources(html) {
     .replace(new RegExp('(?: ?· )?' + page, 'g'), t => take(`<div class="foot">${t.replace(/^\s*·\s*/, "")}</div>`))).join("");
   body = body.replace(/(<h2>[^<]*)<span>[ ·]*<\/span>/g, "$1");
   if (!(src.length || notes.size || tags.size)) return restore(body);
-  const fold = `<details class="src-inline"><summary>📚 ที่มาและวิธีคิด</summary>${src.map(t => `<div class="src-note"><b>${esc(t.s)}</b>${t.b}</div>`).join("")}${[...notes].join("")}${tags.size ? `<div class="foot">รหัสอ้างอิง: ${[...tags].join(" · ")}</div>` : ""}</details>`;
+  const fold = `<div class="s7d src-inline s7o"><div class="s7s">📚 ที่มาและวิธีคิด</div><div class="s7b">${src.map(t => `<div class="src-note"><b>${esc(t.s)}</b>${t.b}</div>`).join("")}${[...notes].join("")}${tags.size ? `<div class="foot">รหัสอ้างอิง: ${[...tags].join(" · ")}</div>` : ""}</div></div>`;
   const root = /^(?:<!--[^>]*-->\s*)*<div class="card\b/.exec(body);
   const end = root ? mpClose(body, body.lastIndexOf("<div", root[0].length), "div") : -1;
   return restore(end > 0 && /^(?:\s|<!--[^>]*-->)*$/.test(body.slice(end)) ? body.slice(0, end-6) + fold + body.slice(end-6) : body + fold);
@@ -7318,7 +7319,7 @@ function mpBuild0(ch) {
     const seq = { n: 0 };
     const html = x.cards.map(card => {
       const before = new Set(Object.keys(nodes)), rendered = mpExplode(card, x.id, x.id, nodes, HL, "p", seq);
-      const start = rendered.lastIndexOf('<details class="src-inline">'), end = start < 0 ? -1 : mpClose(rendered,start,"details");
+      const start = rendered.lastIndexOf('<div class="s7d src-inline s7o">'), end = start < 0 ? -1 : mpClose(rendered,start,"div");
       if (end > start) Object.keys(nodes).filter(k => !before.has(k)).forEach(k => { nodes[k].source = rendered.slice(start,end); });
       return rendered;
     }).join("");
@@ -7344,9 +7345,9 @@ function mpChart(M, o) {
   h = h.replace(/<a( class="on")? data-m="([a-z]+)">/g, (m, on, k) => `<a${k === (o.mode || "natal") ? ' class="on"' : ""} data-m="${k}" href="satta7://cmode?m=${k}">`);
   if (o.cap) h = h.replace('<div class="hcap" id="hcap"></div>', `<div class="hcap" id="hcap" style="display:block">${o.cap}</div>`);
   if (o.pane) {   // รอบ ๑๒๖: ที่มาของกล่องที่เปิดอยู่ย้ายไปรวมในพับ "ที่มาและวิธีคิด" ของผังอันเดียว ไม่ซ้อนสองอัน
-    let pane = o.pane; const SM = '<details class="src-inline"><summary>📚 ที่มาและวิธีคิด</summary>', pi = pane.indexOf(SM), ci = h.indexOf(SM);
-    if (pi >= 0 && ci >= 0) { const pe = mpClose(pane, pi, "details");
-      if (pe > pi) { const body = pane.slice(pi + SM.length, pe - "</details>".length); pane = pane.slice(0, pi) + pane.slice(pe);
+    let pane = o.pane; const SM = '<div class="s7d src-inline s7o"><div class="s7s">📚 ที่มาและวิธีคิด</div><div class="s7b">', pi = pane.indexOf(SM), ci = h.indexOf(SM);
+    if (pi >= 0 && ci >= 0) { const pe = mpClose(pane, pi, "div");
+      if (pe > pi) { const body = pane.slice(pi + SM.length, pe - "</div></div>".length); pane = pane.slice(0, pi) + pane.slice(pe);
         h = h.slice(0, ci + SM.length) + `<div class="src-note"><b>ของกล่องที่เปิดอยู่</b>${body}</div><div class="nlab">ของผัง</div>` + h.slice(ci + SM.length); } }
     h = h.replace('<div class="pane" id="pane" style="display:none"></div>', `<div class="pane" id="pane">${pane}</div>`);
   }
@@ -7421,7 +7422,7 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
     // v3.1.0 ผังบนหน้าเรื่อง: ไฮไลต์ภพของเรื่อง (หรือของเรื่องแม่) ทำไว้ในหน้าเลย · ไม่ใส่กล่องคำอ่านจร (ดูได้ที่หน้า 🔍 ดูบนผัง)
     const ch = mpLite(hv ? mpChart(M, Object.assign({}, hv, { pane: "" })) : MP_CHT[nd.tab] ? mpChart(M, {}) : "");
     const hd = `<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7s">${nd.sum}</div></div></div>`;   // v3.9.4 3.7: ชื่อและคะแนนก่อนผัง
-    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${hd}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('<details class="src-inline">') ? "" : nd.source || ""}</div></div></div>${ch}${ch ? MP_INFO : ""}${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
+    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${hd}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('class="s7d src-inline s7o"') ? "" : nd.source || ""}</div></div></div>${ch}${ch ? MP_INFO : ""}${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
   }
   if (e.r === "day") return mpPage(M, "วันนี้", `${mpCrumb(M, tab, ["วันนี้"])}${todayHead(M.ch)}`, MP_BAR_NODE);
   const altHL = /^alt-(nam[1-7]|twin[12]):(sec-(?:c-(?:day|month|year|sum|b[5-9])[0-6]_?)+)$/.exec(e.k || "");
@@ -7644,7 +7645,7 @@ function r43Check() {
     T(relText2("ปัตนิ", "ทาสา", 1, fake("good", 4)) === relText("ปัตนิ", "ทาสา") && REL2["อัตตะ|ตนุ"] === undefined, "R120 ข้อความที่ไม่ใช่สองทางแบบให้/รับ ใช้ข้อความตำราเดิมทุกตัวอักษร");
   }
   { const ch = chartOf(7, 3, 5), hs = natalRead(ch).all.map(x => houseBlock(x, false));
-    T(hs.length === 35 && hs.every(h => h.includes('class="ubox ') && h.includes('class="fg"') && (h.match(/<details/g) || []).length === 1 && h.includes("เหตุผลที่ได้ผลรวมนี้") && h.indexOf('class="ubox ') < h.indexOf('class="fg"')), "R121 การ์ดเรือน ๓๕ ภพ: ผลรวมขึ้นก่อนตารางข้อเท็จจริง · พับเฉพาะเหตุผลที่ได้ผลรวม ข้อความตำราแสดงต่อเนื่อง");
+    T(hs.length === 35 && hs.every(h => h.includes('class="ubox ') && h.includes('class="fg"') && (h.match(/<details/g) || []).length === 0 && h.includes("เหตุผลที่ได้ผลรวมนี้") && h.indexOf('class="ubox ') < h.indexOf('class="fg"')), "R121 การ์ดเรือน ๓๕ ภพ: ผลรวมขึ้นก่อนตารางข้อเท็จจริง · พับเฉพาะเหตุผลที่ได้ผลรวม ข้อความตำราแสดงต่อเนื่อง");
   }
   { let n = 0, bad = 0, mono = true; const seen = {};
     for (let d = 1; d <= 7; d++) for (let mo = 1; mo <= 12; mo++) for (let y = 1; y <= 12; y += 3) { const c = chartOf(d, mo, y); natalRead(c).all.forEach(x => { const v = x.verdict; n++;
@@ -7660,7 +7661,7 @@ function r43Check() {
   }
   { const c6 = natalChart({ id: "r126", iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }), M6 = mpBuild(c6, null, null);
     const pg = ["year", "month"].map(k => mpRender(M6, { r: "cmode", k }, "s1")).concat(["c-day0", "c-year3", "c-b81"].map(k => mpRender(M6, { r: "cell", k }, "s1")));
-    const y6 = M6.D.m.year.h, a = y6.indexOf('class="ubox lv"'), g = y6.indexOf('class="fg"'), r = y6.indexOf("<b>ส่งผลให้</b>"), w = y6.indexOf('<details class="why">');
+    const y6 = M6.D.m.year.h, a = y6.indexOf('class="ubox lv"'), g = y6.indexOf('class="fg"'), r = y6.indexOf("<b>ส่งผลให้</b>"), w = y6.indexOf('class="s7d why s7o"');
     T(pg.every(h => (h.match(/📚 ที่มาและวิธีคิด/g) || []).length === 1) && a >= 0 && a < g && g < r && r < w && y6.indexOf("คำทำนายรวม ✎") < 0 && y6.indexOf('class="lad"') < 0, "R126 กล่องจรบนผัง: กรอบผลรวม → ตาราง → ส่งผลให้ → พับเหตุผล · หน้าผังมีพับที่มาเพียงอันเดียว (รวมที่มาของกล่องที่เปิดอยู่)");
   }
   { const cw = h => riskPct(false, false, h, "mid");
@@ -7683,10 +7684,10 @@ function r43Check() {
   { const scFake = { primary: 65, total: 67, delta: 2, rules: [{ id: "S7-KR-058", d: 2, why: "ปัตนิสัมพันธ์มัชฌิมา" }, { id: "S9-P3-075", d: -2, why: "อริโยงวินาศ" }], conflicts: [] };
     const sh = scoringHTML(scFake), shFold = foldSources(`<div class="card">${sh}</div>`);
     const c8 = natalChart({ id: "r138", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" }), M8 = mpBuild(c8, null, null);
-    const stripRef = h => h.replace(/<div class="refonly">[\s\S]*?<\/div>/g, "").replace(/<details class="src-inline"><summary>📚 ที่มาและวิธีคิด<\/summary>[\s\S]*?<\/details>/g, "").replace(/<details class="grp refidx">[\s\S]*?<\/details>/g, "");
+    const stripRef = h => { let t = h.replace(/<div class="refonly">[\s\S]*?<\/div>/g, "").replace(/<details class="grp refidx">[\s\S]*?<\/details>/g, ""), p; while ((p = t.indexOf('<div class="s7d src-inline s7o">')) >= 0) { const e = mpClose(t, p, "div"); if (e <= p) break; t = t.slice(0, p) + t.slice(e); } return t; };
     const allPg = ["s1", "s2", "s3", "s4", "s5"].map(k => mpRender(M8, { r: "tab", k, y: 0 }, k)).concat(Object.keys(M8.nodes).map(k => M8.nodes[k].html || ""));
     const leak = allPg.some(h => /<span class="reftag">[^<]+<\/span>|\[(?:S[4-9]|M[1-4]|R\d+|B:)[^\]]*\]/.test(stripRef(h)));
-    T(sh.indexOf("S7-KR-058") > sh.indexOf("</details>") && sh.indexOf("S9-P3-075") > sh.indexOf("</details>")
+    T(sh.indexOf("S7-KR-058") > sh.indexOf('class="s7d src-inline s7o"') && sh.indexOf("S9-P3-075") > sh.indexOf('class="s7d src-inline s7o"')
       && shFold.indexOf("📚 ที่มาและวิธีคิด") > 0 && !/<span class="reftag">/.test(stripRef(shFold)) && !leak,
       "R138 ซ่อนรหัสอ้างอิง (รวม S7-KR-058 · S9-P3-075) ออกจากพับคะแนนและหน้าอ่านหลักทั้งหมด ย้ายเข้าส่วนอ้างอิง"); }
   { const c9 = natalChart({ id: "r139", iso: "1993-06-21", time: "13:42", name: "x", sex: "f" });
@@ -7853,7 +7854,7 @@ function r43Check() {
     const hN = mpRender(mpBuild(c98, null), { r: "tab", k: "s3", y: 0 }, "s3");
     T(h.indexOf('id="g"') > 0 && h.indexOf('<div class="card trnav">') > h.indexOf('id="g"') && h.indexOf('<div class="card trnav">') < h.indexOf('id="pane"') && ["tr?y=-1", "tr?y=1", "tr?mo=-1", "tr?mo=1"].every(k => h.includes(`href="satta7://${k}"`)) && hN.includes('<span class="trc">🏠 รอบปัจจุบัน</span>') && !hN.includes("satta7://tr?now"),
       "รอบ ๑๕ ปุ่มเลื่อนตาราง: ◀ ▶ ปีจร และ ◀ ▶ เดือนจร แยกกัน อยู่ใต้ผัง (รอบ ๒๓) · รอบปัจจุบันบอกว่าอยู่รอบปัจจุบัน");
-    { const nv = (hN.match(/<div class="card trnav">[\s\S]*?<details class="trnote">/) || [""])[0], srm = nv.match(/<span class="srm"[^>]*>([^<]*)<\/span>/g) || [];
+    { const nv = (hN.match(/<div class="card trnav">[\s\S]*?<div class="trnote">/) || [""])[0], srm = nv.match(/<span class="srm"[^>]*>([^<]*)<\/span>/g) || [];
       T(nv && srm.length === 2 && !/วัน\)/.test(nv) && !/satta7:\/\/term/.test(nv) && !/class="bar"/.test(nv) && !/sbb sm/.test(nv) && (nv.match(/class="qp /g) || []).length === 2 && (nv.match(/class="tw d"/g) || []).length === 2 && nv.indexOf('class="trh"') < nv.indexOf('class="srw"'),
         "R145 แถบรอบที่ดู (รอบ ๒๒): ช่วงวันที่บรรทัดเดียว ไม่มี (n วัน) · ไม่มีลิงก์ปีจร/เดือนจร/อายุย่าง · ปุ่มปีสามเหลี่ยมคู่ ไม่มี .bar · ปุ่มรอบปัจจุบันอยู่กลางบนสุด · ป้ายคุณภาพ .qp"); }
     let S = trsOf(null), okY = true, okM = true, prev = simRound(c98, a0, "year");
@@ -7909,7 +7910,7 @@ function r43Check() {
     const vertical = ids => ids.map(x => P100.indexOf(`id="${x}"`)).every((x,i,a) => x > 0 && (!i || x > a[i-1]));
     const hasStf = vertical(["kn-stars-strong", "kn-stars-weak"]) && !P100.includes('name="knst"') && Object.values(M100.nodes).some(x => x.html.includes("satta7://hl?k=st"));
     const hasSubt = vertical(["kn-birth-0", "kn-birth-1", "kn-birth-2"]) && !P100.includes('name="kntb"');
-    const hasRef = P100.includes('class="src-inline"') && !P100.includes('satta7://about?a=src-') && P100.indexOf("เล่ม ๙ · ไม่คิดคะแนน") < 0;
+    const hasRef = P100.includes('src-inline') && !P100.includes('satta7://about?a=src-') && P100.indexOf("เล่ม ๙ · ไม่คิดคะแนน") < 0;
     const noStyleInBody = P100.slice(P100.indexOf("<body")).indexOf("<style") < 0;
     T(hasChart && hasHero && noDupPjt && hasDim3 && hasTp2 && hasStf && hasSubt && hasRef && noStyleInBody && REF_BOOKS.length === 6,
       "R100 คงผังและสรุปพื้นดวง · ภพ–ดาวเด่น/ระวังรวมที่เดียว · วัน–ยาม–ดิถีเรียงลงมา · ไฮไลต์ดาวได้ · คง Ref");
@@ -7918,7 +7919,7 @@ function r43Check() {
     const hasChart = P101.indexOf('id="chc"') > 0 && P101.indexOf("ตารางสัตตเลข") > 0;
     const hasTl3 = P101.indexOf('class="tr-tl3"') > 0 && (P101.match(/class="tr-tlc/g) || []).length === 2;   // รอบ ๑๕ ปีจร เดือนจร
     const hasHm = P101.indexOf('class="tr-hmgrid"') > 0 && (P101.match(/name="trhm"/g) || []).length === 12 && (P101.match(/class="tr-hmd /g) || []).length === 12;
-    const hasS9Tr = !P101.includes("📗 มุมมองตำรารองสำหรับดวงจร") && P101.includes('class="src-inline"') && !P101.includes("Mini Heatmap") && !/เล่ม ๙ ภาค ๔|หลักการอ่านจรของตำรารอง/.test(P101);
+    const hasS9Tr = !P101.includes("📗 มุมมองตำรารองสำหรับดวงจร") && P101.includes('src-inline') && !P101.includes("Mini Heatmap") && !/เล่ม ๙ ภาค ๔|หลักการอ่านจรของตำรารอง/.test(P101);
     const noStyleInBody = P101.slice(P101.indexOf("<body")).indexOf("<style") < 0;
     T(hasChart && hasTl3 && hasHm && hasS9Tr && noStyleInBody,
       "R101 ไม่แสดงวิธีอ่านจรตำรารอง · คงผังดวงจร · ไทม์ไลน์ ๒ จังหวะ (ปี/เดือน) · ปฏิทิน ๑๒ เดือนกดดูรายละเอียดได้ · ผสานป้ายตรงตำรารอง + Ref");
@@ -7961,7 +7962,7 @@ function r43Check() {
     T(s3.indexOf('class="card trnav"') > s3.indexOf('id="g"') && s3.indexOf('id="g"') > 0 && s3.indexOf('class="card trnav"') < s3.indexOf('id="pane"') && s3.indexOf('id="g"') < s3.indexOf('class="srw"') && A.tabs.filter(h => h.includes('class="card trnav"')).length === 1 && !all.includes('class="simgo"'), "R106 รอบ ๒๓ ปุ่มเลื่อนปีจร/เดือนจรอยู่ใต้ตารางสัตตเลข (ก่อนกล่องสรุป) ในแท็บดวงจรที่เดียว · ไม่มีปุ่มผังจำลอง");
     { const tkd = (A.tabs.join("").match(/<em class="tkdir">ทิศ([^<]+)<\/em>/g) || []).map(x => x.replace(/<[^>]+>|ทิศ/g, ""));
       T(tkd.join(",") === TK_GRID.map(n => TK_DIR[n]).join(",") && tkd.join(",") === "อีสาน,บูรพา,อาคเนย์,อุดร,ท่ามกลาง,ทักษิณ,พายัพ,ประจิม,หรดี", "v5.2.6 ตารางทักษามีทิศประจำดาวครบ ๙ ช่อง ตามนิยามดาว ภาค ๑ (เกตุ = ท่ามกลาง)"); }
-    const outFold = all.replace(/<details class="src-inline">[\s\S]*?<\/details>/g, "");
+    const outFold = (() => { let t = all, p; while ((p = t.indexOf('<div class="s7d src-inline s7o">')) >= 0) { const e = mpClose(t, p, "div"); if (e <= p) break; t = t.slice(0, p) + t.slice(e); } return t; })();
     T(!/แอปเรียบเรียงจากคำตำราด้านล่าง/.test(all) && !/บรรทัดส่งผลให้แอปประกอบ|ฐานรองรับของ(ปี|เดือน)จรตัดสินทุกเรื่อง/.test(outFold) && /บรรทัดส่งผลให้แอปประกอบ/.test(all), "R107 หมายเหตุวิธีคิดของปีจรอยู่ใน ที่มาและวิธีคิด ไม่ปนในคำอ่าน");
     T(!/<a class="sec-jump"[^>]*>[^<]*ดูบนผัง/.test(all) && !/ดูตำแหน่งบนผัง ↗/.test(all) && (all.match(/🔍 ดูบนผัง ›/g) || []).length > 20, "R108 ปุ่มไปผังใช้ 🔍 ดูบนผัง › แบบเดียว");
     T(Object.keys(A.M.variants).length === 0 && Object.keys(B.M.variants).sort().join() === "nam2,twin2" && A.tabs[0].includes('variant-btn off'), "R109 นามกำเนิด/ฝาแฝดคำนวณเฉพาะที่กรอก · ไม่กรอกปุ่มปิด (ลูกคนที่ ๙ = เลข ๒)");
@@ -8870,7 +8871,7 @@ function trNavBar(ch, Sin, nowIn) {
 <div class="srw" data-age="${Y.age}">${bt("y=-1", "l", "ปี", 1)}<div class="src"><span class="srm" title="ปีจร อายุย่าง ${TH(Y.age)}">${trnRng(Y)}</span>${trnPill(Y)}</div>${bt("y=1", "r", "ปี", 1)}</div>
 <div class="srw">${Mo ? bt("mo=-1", "l", "เดือน") : "<span></span>"}<div class="src">${Mo ? `<span class="srm" title="เดือนจร ${simMonTxt(Mo.L)}">${trnRng(Mo)}</span>${trnPill(Mo)}${cut}` : `<small>คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "r", "เดือน") : "<span></span>"}</div>
 ${S.msg ? `<div class="sbn">${esc(S.msg)}</div>` : ""}
-<details class="trnote"><summary>วิธีดูรอบ</summary><div class="kv foot">ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></details></div>`;
+<div class="trnote"><div class="kv foot"><b>วิธีดูรอบ:</b> ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div></div>`;
 }
 const SIM_TQN = 12;
 function simTqRow(ch, X) {   // เรื่องในรอบ X: { t: ดวงจรของรอบ, L: trTopics }
@@ -9026,9 +9027,9 @@ function tpWordCheck() {   // รอบ ๒๔: เดิมชื่อ twCheck
   const pg = k => mpRender(M, { r: "p", k, y: 0 }, M.nodes[k].tab);
 
   T(tk.length >= 28, `หน้าเรื่องที่มีกล่องคำตอบ ${TH(tk.length)} หน้า`);
-  T(tk.every(k => { const h = M.nodes[k].html, u = h.indexOf('class="ubox lv"'), g = h.indexOf('class="fg"'), r = h.indexOf("<b>ส่งผลให้</b>"), w = h.indexOf('<details class="why"');
+  T(tk.every(k => { const h = M.nodes[k].html, u = h.indexOf('class="ubox lv"'), g = h.indexOf('class="fg"'), r = h.indexOf("<b>ส่งผลให้</b>"), w = h.indexOf('class="s7d why s7o"');
     return u >= 0 && u < g && g < r && r < w && !/class="kbx"|ดูตามตำรา ›/.test(h); }), "R124 หน้าเรื่องพื้นดวง: กรอบผลรวม → ตารางข้อเท็จจริง → ส่งผลให้ → พับเหตุผล (ไม่มีกล่องเก่าและชั้น \"ดูตามตำรา ›\")");
-  T(tk.every(k => { const h = M.nodes[k].html.split('<details class="why"').pop() || ""; return /<div class="bh">เพราะ(?: · [^<]*)?<\/div>/.test(h) && /กลไกและคะแนน/.test(h) && !Object.keys(M.nodes).some(x => M.nodes[x].parent === k && /เหตุผลที่ได้ผลรวมนี้/.test(M.nodes[x].sum)); }), "R124 เหตุผลที่ได้ผลรวมมี เพราะ ①–⑦ กฎ และกลไกและคะแนน · พับในหน้าเดียวกัน ไม่แตกเป็นหน้าย่อย");
+  T(tk.every(k => { const h = M.nodes[k].html.split('class="s7d why s7o"').pop() || ""; return /<div class="bh">เพราะ(?: · [^<]*)?<\/div>/.test(h) && /กลไกและคะแนน/.test(h) && !Object.keys(M.nodes).some(x => M.nodes[x].parent === k && /เหตุผลที่ได้ผลรวมนี้/.test(M.nodes[x].sum)); }), "R124 เหตุผลที่ได้ผลรวมมี เพราะ ①–⑦ กฎ และกลไกและคะแนน · พับในหน้าเดียวกัน ไม่แตกเป็นหน้าย่อย");
   T(tk.every(k => /<span class="fk g">ตัวช่วย<\/span><span class="fv">(ไม่มี|(?!\()[^<]+ <span class="sub">\()/.test(M.nodes[k].html)), "ช่องตัวช่วยขึ้นต้นด้วยภาษาคน แล้ววงเล็บคำตำรา");
   const all = [...M.order.map(id => mpRender(M, { r: "tab", k: id, y: 0 }, id)), ...Object.keys(M.nodes).map(pg)].join("");
   T(!/▲▲|▼▼/.test(all), "ไม่มี ▲▲ ▼▼ ในหน้าใด (ชุดเดิมรอบ 68)");
