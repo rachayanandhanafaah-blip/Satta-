@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-06T16:00:00+07:00";
+const BUILD_AT = "2026-12-06T17:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -7421,8 +7421,10 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
     const hv = hk ? mpHLOf(M, hk) : null;
     // v3.1.0 ผังบนหน้าเรื่อง: ไฮไลต์ภพของเรื่อง (หรือของเรื่องแม่) ทำไว้ในหน้าเลย · ไม่ใส่กล่องคำอ่านจร (ดูได้ที่หน้า 🔍 ดูบนผัง)
     const ch = mpLite(hv ? mpChart(M, Object.assign({}, hv, { pane: "" })) : MP_CHT[nd.tab] ? mpChart(M, {}) : "");
-    const hd = `<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7s">${nd.sum}</div></div></div>`;   // v3.9.4 3.7: ชื่อและคะแนนก่อนผัง
-    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${hd}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('class="s7d src-inline"') ? "" : nd.source || ""}</div></div></div>${ch}${ch ? MP_INFO : ""}${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
+    const hd = `<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7s">${nd.sum}</div></div></div>`;
+    const secChart = ch ? `<section id="sec-chart">${ch}${MP_INFO}</section>` : "";
+    const secRead = `<section id="sec-read">${hd}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('class="s7d src-inline"') ? "" : nd.source || ""}</div></div></div></section>`;
+    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${secChart}${secRead}${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
   }
   if (e.r === "day") return mpPage(M, "วันนี้", `${mpCrumb(M, tab, ["วันนี้"])}${todayHead(M.ch)}`, MP_BAR_NODE);
   const altHL = /^alt-(nam[1-7]|twin[12]):(sec-(?:c-(?:day|month|year|sum|b[5-9])[0-6]_?)+)$/.exec(e.k || "");
@@ -9255,7 +9257,8 @@ async function openApp() {
         else if (path === "tab") { const t = tabOK(q.t); if (t === "s5") MPC = null; writeJSON(F_STATE, { ...stateGet(), tab: t }); NAV = [{ r: "tab", k: t, y: 0 }]; await showChart(false); }
         else if (path === "tabtop") { NAV = [NAV[0]]; await showChart(); }
         else if (path === "up") { if (NAV.length > 1) NAV.pop(); await showChart(); }
-        else if (path === "p" || path === "cell" || path === "hl") await go(path, q.k || "");
+        else if (path === "p") { await go("p", q.k || ""); try { await wv.evaluateJavaScript('(function(){var c=document.getElementById("sec-chart"),e=document.getElementById("sec-read");if(c&&e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+(window.pageYOffset||0)-12));})()', false); } catch (e) {} }
+        else if (path === "cell" || path === "hl") await go(path, q.k || "");
         else if (path === "day") await go("day", "");
         else if (path === "cmode" && navTop().r === "tab" && navTop().k === "s3" && MP_TMODE.includes(q.m)) { NAV[NAV.length - 1] = { r: "tab", k: "s3", mode: q.m, y: navTop().y }; await showChart(); }
         else if (path === "cmode") { if ((q.m || "natal") === "natal") { if (/(?:^alt-|^(?:nam[1-7]|twin[12])(?:$|:))/.test(navTop().k)) { NAV = [NAV[0]]; } else if (["cell", "cmode"].includes(navTop().r)) NAV.pop(); await showChart(); } else await go("cmode", q.m); }

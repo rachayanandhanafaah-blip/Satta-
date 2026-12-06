@@ -154,13 +154,13 @@ const errDlg = log => log.dialogs.filter(d => /เกิดข้อผิดพ
     "รอบ 38: จำลองปีจร/สลับโหมดจรคงตำแหน่งเลื่อน (420) · เลือกเรื่องจรเลื่อนไปที่หัวข้อ #tr-tq");
   G10.H.nav("satta7://tab?t=s1"); await settle(G10.H);
   const pLink = links(G10.H.html()).find(x => /^satta7:\/\/p\?/.test(x));
-  G10.H.nav(pLink); await settle(G10.H); const hp = G10.H.html();
-  T(hp.indexOf('class="s7b"') > 0 && hp.indexOf('id="g"') > hp.indexOf('class="s7b"'),
-    "รอบ 38: หน้าเรื่อง (satta7://p) แสดงรายละเอียดคำอ่านก่อนตารางสัตตเลข");
+  G10.log.evals.length = 0; G10.H.nav(pLink); await settle(G10.H); const hp = G10.H.html(), evP = G10.log.evals.slice();
+  T(hp.indexOf('id="sec-chart"') > 0 && hp.indexOf('id="sec-read"') > hp.indexOf('id="sec-chart"') && hp.indexOf('id="g"') < hp.indexOf('id="sec-read"') && evP.some(c => /getElementById\("sec-read"\)/.test(c)),
+    "รอบ 47: หน้าเรื่อง (satta7://p) ตารางสัตตเลข (#sec-chart) อยู่ด้านบนเหนือคำทำนาย (#sec-read) และเลื่อนไปที่ #sec-read อัตโนมัติ");
   G10.H.nav("satta7://tp?k=tp0"); await settle(G10.H); const htp = G10.H.html();
-  const iAdv = htp.indexOf("ควรทำ"), iLook = htp.indexOf("เรื่องนี้ดู"), iRes = htp.indexOf("<b>ส่งผลให้</b>"), iWhy = htp.indexOf('<details class="why"');
-  T(iAdv > 0 && iAdv < iLook && iLook < iRes && iRes < iWhy && !/<details class="why" open>/.test(htp),
-    "รอบ 40: หน้าเรื่อง (satta7://tp) เรียง ควรทำ → เรื่องนี้ดู → ส่งผลให้ → พับเหตุผล (ไม่มี open)");
+  const iAdv = htp.indexOf("ควรทำ"), iLook = htp.indexOf("เรื่องนี้ดู"), iRes = htp.indexOf("<b>ส่งผลให้</b>"), iWhy = htp.indexOf('class="s7d why s7o"');
+  T(iAdv > 0 && iAdv < iLook && iLook < iRes && iRes < iWhy && !/<details\b/.test(htp),
+    "รอบ 40+45: หน้าเรื่อง (satta7://tp) เรียง ควรทำ → เรื่องนี้ดู → ส่งผลให้ → เหตุผล (เปิดแสดงทั้งหมด ไม่มี <details>)");
   G10.H.nav("satta7://tab?t=s2"); await settle(G10.H); const hs2 = G10.H.html();
   T(hs2.indexOf("วิธีอ่านและเกณฑ์คิดคะแนน") > hs2.indexOf("เด่น") && hs2.indexOf("ช่อง ✎") > hs2.indexOf("วิธีอ่านและเกณฑ์คิดคะแนน"),
     "รอบ 41: แท็บ s2 แสดง เด่น/ระวัง ก่อน และพับคำอธิบายเกณฑ์ไว้ด้านล่าง");
