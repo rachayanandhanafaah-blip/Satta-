@@ -331,7 +331,7 @@
             if (e.defaultPrevented) return;
             const a = e.target && e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
             const h = a.getAttribute("href") || "";
-            if (h.indexOf("satta7://") === 0) { e.preventDefault(); go(h); }
+            if (h.indexOf("satta7://") === 0) { e.preventDefault(); setTimeout(() => go(h), 0); }
             else if (/^https?:/i.test(h)) { e.preventDefault(); G.open(h, "_blank", "noopener"); }
           });
         } catch (e) {}
