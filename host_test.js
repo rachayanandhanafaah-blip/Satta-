@@ -10,7 +10,7 @@ function boot(store, script) {
   const log = { pages: [], dialogs: [], exports: [], reloads: 0, evals: [], refreshes: 0, shares: [] }, Q = script || [];
   const map = store || new Map();
   const st = { getItem: k => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: k => map.delete(k), get length() { return map.size; }, key: i => [...map.keys()][i] ?? null };   // key/length เหมือน localStorage จริง
-  const A = { store: st, render: async h => { log.pages.push(h); }, evalPage: c => { log.evals.push(c); return /pageYOffset/.test(c) ? 0 : undefined; },
+  const A = { store: st, render: async h => { log.pages.push(h); }, evalPage: c => { log.evals.push(c); return /pageYOffset/.test(c) ? (log.mockY || 0) : undefined; },
     dialog: async o => { log.dialogs.push(o); const f = Q.shift(); return typeof f === "function" ? f(o) : (f == null ? -1 : f); },
     askImport: async () => log.importText, exportFile: async (n, t) => { log.exports.push({ n, t }); }, reload: () => { log.reloads++; }, refresh: async () => { log.refreshes++; }, share: async t => { log.shares.push(t); return "shared"; } };
   const H = createHost(A);
@@ -141,5 +141,21 @@ const errDlg = log => log.dialogs.filter(d => /เกิดข้อผิดพ
   T(ag(h9b) === ag(h9) + 1 && h9b.indexOf("🏠 กลับรอบปัจจุบัน") > 0 && h9q.indexOf('class="tqr"') > 0 && ag(h9q) === ag(h9b) && h9m.indexOf('class="tqr"') > 0 && !errDlg(G9.log).length, "▶ ปีถัดไป · เลือกเรื่องแล้วยังอยู่ปีนั้น · ◀ เดือนก่อนคงเรื่องที่เลือก ไม่มีข้อผิดพลาด");
   G9.H.nav("satta7://tr?now"); await settle(G9.H); const h9n = G9.H.html();
   T(ag(h9n) === ag(h9) && h9n.indexOf('<span class="trc">🏠 รอบปัจจุบัน</span>') > 0 && h9n.indexOf('class="tqr"') > 0 && !errDlg(G9.log).length, "🏠 กลับรอบปัจจุบัน (คงเรื่องที่เลือก) ไม่มีข้อผิดพลาด");
+  // 13 รอบ 38: จำลองปี/เดือนจรและสลับโหมดจรคงตำแหน่งเลื่อน · เลือกเรื่องจรเลื่อนไปที่ #tr-tq · หน้าเรื่องแสดงคำอ่านก่อนตาราง
+  const G10 = boot(A1.map); await settle(G10.H); G10.H.nav("satta7://tab?t=s3"); await settle(G10.H);
+  G10.log.mockY = 420; G10.log.evals.length = 0;
+  G10.H.nav("satta7://tr?y=1"); await settle(G10.H);
+  const evY = G10.log.evals.slice();
+  G10.log.evals.length = 0; G10.H.nav("satta7://cmode?m=month"); await settle(G10.H);
+  const evM = G10.log.evals.slice();
+  G10.log.evals.length = 0; G10.H.nav("satta7://tr?q=3"); await settle(G10.H);
+  const evQ = G10.log.evals.slice();
+  T(evY.some(c => c === "window.scrollTo(0,420)") && evM.some(c => c === "window.scrollTo(0,420)") && evQ.some(c => /getElementById\("tr-tq"\)/.test(c)) && G10.H.html().indexOf('id="tr-tq"') > 0,
+    "รอบ 38: จำลองปีจร/สลับโหมดจรคงตำแหน่งเลื่อน (420) · เลือกเรื่องจรเลื่อนไปที่หัวข้อ #tr-tq");
+  G10.H.nav("satta7://tab?t=s1"); await settle(G10.H);
+  const pLink = links(G10.H.html()).find(x => /^satta7:\/\/p\?/.test(x));
+  G10.H.nav(pLink); await settle(G10.H); const hp = G10.H.html();
+  T(hp.indexOf('class="s7b"') > 0 && hp.indexOf('id="g"') > hp.indexOf('class="s7b"'),
+    "รอบ 38: หน้าเรื่อง (satta7://p) แสดงรายละเอียดคำอ่านก่อนตารางสัตตเลข");
   console.log(`host_test ${ok}/${ok + fail} ผ่าน`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log("ERR", e && e.stack || e); process.exit(1); });

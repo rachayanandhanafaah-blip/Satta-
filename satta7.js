@@ -54,7 +54,7 @@ const VERSION_LOCK = "5.2.6";
 const VERSION = "5.2.6";
 const BUILD = "๑ ธ.ค. ๒๕๖๙";   // วันที่ปรับปรุงล่าสุด (ค.ศ. 2026-12-01)
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-05T09:00:00+07:00";
+const BUILD_AT = "2026-12-06T09:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -7270,7 +7270,7 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
     // v3.1.0 ผังบนหน้าเรื่อง: ไฮไลต์ภพของเรื่อง (หรือของเรื่องแม่) ทำไว้ในหน้าเลย · ไม่ใส่กล่องคำอ่านจร (ดูได้ที่หน้า 🔍 ดูบนผัง)
     const ch = mpLite(hv ? mpChart(M, Object.assign({}, hv, { pane: "" })) : MP_CHT[nd.tab] ? mpChart(M, {}) : "");
     const hd = `<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7s">${nd.sum}</div></div></div>`;   // v3.9.4 3.7: ชื่อและคะแนนก่อนผัง
-    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${hd}${ch}${ch ? MP_INFO : ""}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('<details class="src-inline">') ? "" : nd.source || ""}</div></div></div>${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
+    return mpPage(M, nd.sum.replace(/<[^>]+>/g, "").trim().slice(0, 40), `${mpCrumb(M, nd.tab, chain.slice(0, -1))}${hd}<div class="card"><div class="s7d nhead${nd.cls ? " " + nd.cls : ""} s7o"><div class="s7b">${nd.html}${nd.html.includes('<details class="src-inline">') ? "" : nd.source || ""}</div></div></div>${ch}${ch ? MP_INFO : ""}${glossCard(nd.sum + " " + nd.html)}`, MP_BAR_NODE);
   }
   if (e.r === "day") return mpPage(M, "วันนี้", `${mpCrumb(M, tab, ["วันนี้"])}${todayHead(M.ch)}`, MP_BAR_NODE);
   const altHL = /^alt-(nam[1-7]|twin[12]):(sec-(?:c-(?:day|month|year|sum|b[5-9])[0-6]_?)+)$/.exec(e.k || "");
@@ -8800,7 +8800,7 @@ function trTq(ch, Sin, nowIn) {
   const S = trsOf(Sin), at = S.at || simDay(nowIn || appNow()), m = S.b, qi = S.q === "" ? -1 : +S.q, d = NTOPICS[qi], who = SIM_LAB[m];
   const tt = natTopics(ch), R0 = simRound(ch, at, m), Q0 = R0 ? simTqRow(ch, R0) : { t: null };
   const tog = `<div class="stq trb">${SIM_MODES.map(k => `<a${k === m ? ' class="on"' : ""} href="satta7://tr?b=${k}">ดูตาม${SIM_LAB[k]}</a>`).join("")}</div>`;
-  if (!Q0.t) return `<div class="card simtq"><h2>🎯 ดูรายเรื่อง <span>${who}</span></h2>${tog}<div class="kv sub">คำนวณ${who}ของรอบนี้ไม่ได้</div></div>`;
+  if (!Q0.t) return `<div class="card simtq" id="tr-tq"><h2>🎯 ดูรายเรื่อง <span>${who}</span></h2>${tog}<div class="kv sub">คำนวณ${who}ของรอบนี้ไม่ได้</div></div>`;
   const list = trTopics28(ch, Q0.t, tt), cnt = k => list.filter(r => r.how === k).length, yb = Q0.t.yr || Q0.t, tk = yb.tk;
   const chip = r => { const i = NTOPICS.indexOf(r.tp); return `<a${i === qi ? ' class="on"' : ""} href="satta7://tr?q=${i}">${r.tp.ic} ${esc(r.tp.k)} ${tr28Pill(r)}${r.how === "hit" ? ' <i class="tg r">จร</i>' : ""}${r.tkDir ? ` <i class="tg ${r.tkDir > 0 ? "g" : "b"}">ทักษา</i>` : ""}</a>`; };
   const grpH = (c, lab, L) => L.length ? `<div class="stg"><div class="stgh lvh-${c}"><b>${esc(lab)}</b> <span class="sub">${TH(L.length)} เรื่อง</span></div><div class="stq">${L.map(chip).join("")}</div></div>` : "";
@@ -8822,8 +8822,8 @@ ${trTopic28Detail(ch, r0)}
 <div class="stl">${cells.map(c => c.h).join("")}</div>
 <div class="kv foot">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ตัดสินด้วยฐานรองรับปีจร ✎ · ทักษาจรมีผลเฉพาะเรื่องที่เข้าเกณฑ์ทักษา) · แตะช่องเพื่อเลื่อนไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div>`;
   }
-  return d ? `<div class="card simtq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>${who} · ${lab0}</span></h2>${tog}${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
-    : `<div class="card simtq"><h2>🎯 ดูรายเรื่อง <span>${who} · ๒๘ เรื่อง</span></h2>${tog}${head}${groups}</div>`;
+  return d ? `<div class="card simtq" id="tr-tq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>${who} · ${lab0}</span></h2>${tog}${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
+    : `<div class="card simtq" id="tr-tq"><h2>🎯 ดูรายเรื่อง <span>${who} · ๒๘ เรื่อง</span></h2>${tog}${head}${groups}</div>`;
 }
 
 // ================= รอบ 70 (UX_PLAN ข้อ 7 · ข้อตัดสิน 74–76): หน้าเรื่องสองชั้น · ตัวช่วย/ต้องระวังเป็นภาษาคน =================
@@ -9078,9 +9078,12 @@ async function openApp() {
           const p2 = curProfile(), c2 = p2 && natalChart(p2); if (!c2 || c2.err) { await showChart(); return; }
           if (TRP !== p2.id) { TRS = trsOf(null); TRP = p2.id; }
           const was = TRS.at ? TRS.at.getTime() : 0; TRS = trRoute(c2, q, TRS);
-          const mode = "y" in q ? "year" : "mo" in q ? "month" : q.b ? TRS.b : (NAV && NAV[0] && NAV[0].k === "s3" && NAV[0].mode) || "year";
-          NAV = [{ r: "tab", k: "s3", mode, y: 0 }]; if ((TRS.at ? TRS.at.getTime() : 0) !== was) MPC = null;   // หน้าเรื่องย่อยใช้รหัสตามลำดับ อาจไม่ตรงกันข้ามรอบ → กลับหน้าแท็บ
-          writeJSON(F_STATE, { ...stateGet(), tab: "s3" }); await showChart(false); return; }
+          const mode = "y" in q ? "year" : "mo" in q ? "month" : q.b ? TRS.b : (NAV && NAV[0] && NAV[0].k === "s3" && NAV[0].mode) || "year", prevY = navTop().y;
+          NAV = [{ r: "tab", k: "s3", mode, y: "q" in q ? 0 : prevY }]; if ((TRS.at ? TRS.at.getTime() : 0) !== was) MPC = null;   // หน้าเรื่องย่อยใช้รหัสตามลำดับ อาจไม่ตรงกันข้ามรอบ → กลับหน้าแท็บ
+          writeJSON(F_STATE, { ...stateGet(), tab: "s3" });
+          if ("q" in q) { await showChart(false); try { await wv.evaluateJavaScript('(function(){var e=document.getElementById("tr-tq");if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+(window.pageYOffset||0)-12));})()', false); } catch (e) {} }
+          else await showChart();
+          return; }
         if (path === "x") { const nd = XS && XS.nodes[q.k]; if (nd) { XS.stack.push({ html: CURHTML, y: await getY() }); await load(mpXPage(nd, XS.title), false); } return; }
         if (path === "xup") { const t = XS && XS.stack.pop(); if (!t) { await showChart(); return; } await load(t.html, false); if (t.y > 0) { try { await wv.evaluateJavaScript(`window.scrollTo(0,${Math.round(t.y)})`, false); } catch (e) {} } return; }
         if (path === "top") { try { await wv.evaluateJavaScript("window.scrollTo(0,0)", false); } catch (e) {} return; }   // รอบ 92 ข้อ 124 ไม่โหลดหน้าใหม่
@@ -9102,7 +9105,7 @@ async function openApp() {
         else if (path === "up") { if (NAV.length > 1) NAV.pop(); await showChart(); }
         else if (path === "p" || path === "cell" || path === "hl") await go(path, q.k || "");
         else if (path === "day") await go("day", "");
-        else if (path === "cmode" && navTop().r === "tab" && navTop().k === "s3" && MP_TMODE.includes(q.m)) { NAV[NAV.length - 1] = { r: "tab", k: "s3", mode: q.m, y: 0 }; await showChart(false); }
+        else if (path === "cmode" && navTop().r === "tab" && navTop().k === "s3" && MP_TMODE.includes(q.m)) { NAV[NAV.length - 1] = { r: "tab", k: "s3", mode: q.m, y: navTop().y }; await showChart(); }
         else if (path === "cmode") { if ((q.m || "natal") === "natal") { if (/(?:^alt-|^(?:nam[1-7]|twin[12])(?:$|:))/.test(navTop().k)) { NAV = [NAV[0]]; } else if (["cell", "cmode"].includes(navTop().r)) NAV.pop(); await showChart(); } else await go("cmode", q.m); }
         else if (path === "th") { const eff = themeOn() || (q.sys === "light" ? "light" : "dark"); writeJSON(F_STATE, { ...stateGet(), theme: eff === "dark" ? "light" : "dark" }); await showChart(); }   // รอบ 82 สลับมืด/สว่าง
         else if (path === "fs") { fontPick(q.m || fontNext()); await showChart(); }   // v1.1.0 สลับขนาดตัวอักษร
