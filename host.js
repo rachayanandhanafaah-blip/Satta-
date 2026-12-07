@@ -150,7 +150,7 @@
       // รอบ 25: พิมพ์/บันทึก PDF ทั้งหน้า (ไม่ใช่แค่ส่วนที่เห็นบนจอ) · adapter ขยาย iframe ให้สูงเท่าเนื้อหาก่อนสั่งพิมพ์
       { label: "📄 บันทึกหน้านี้เป็น PDF (ทั้งหน้า)", run: async () => { if (A.print) await A.print(); } },
       { label: "⇪ ส่งออกดวงที่บันทึกไว้", run: async () => { await A.exportFile("satta7_profiles.json", exportData()); } },
-      { label: "⇩ นำเข้าดวง (จาก iPhone หรือไฟล์ส่งออก)", run: async () => {
+      { label: "⇩ นำเข้าดวง (ไฟล์สำรอง JSON)", run: async () => {
           const t = await A.askImport(); if (t == null) return;
           const r = importData(t);
           await A.dialog({ title: r.ok ? "นำเข้าแล้ว" : "นำเข้าไม่ได้", message: r.ok ? `นำเข้า ${r.n} ดวง · รวมทั้งหมด ${r.total} ดวง${r.cut ? " (เก็บได้สูงสุด ๓๐ ดวง)" : ""}` : r.msg, actions: ["ตกลง"], cancel: null });
@@ -185,8 +185,8 @@
     if (top) box.appendChild(el("div", { className: "dm" }, [top]));
     const lab = el("div", {}, ["✦ สร้างและพัฒนาโดย ✦"]), nm = el("div", {}, [name]), cr = el("div", { className: "dcr" }, [lab, nm]);
     cr.setAttribute("style", "margin:10px 0 12px;padding:14px 12px 13px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#f3dc9f 0%,#d9b062 55%,#b8893a 100%);color:#2a1c05;box-shadow:0 3px 12px rgba(120,84,20,.28),inset 0 0 0 1px rgba(255,255,255,.45)");
-    lab.setAttribute("style", "font-size:12px;letter-spacing:.12em;font-weight:700;opacity:.78;margin-bottom:3px");
-    nm.setAttribute("style", "font-size:21px;font-weight:800;line-height:1.35;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.5)");
+    lab.setAttribute("style", "font-size:var(--fs6,12px);letter-spacing:.12em;font-weight:700;opacity:.78;margin-bottom:3px");
+    nm.setAttribute("style", "font-size:var(--fs1,20px);font-weight:700;line-height:1.35;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.5)");
     box.appendChild(cr);
   }
   function dialog(o) {
@@ -204,7 +204,7 @@
   }
   function askImport() {
     return new Promise(res => {
-      const ta = el("textarea", { className: "dta", placeholder: "วางข้อความ profiles.json ที่ส่งมาจาก iPhone ที่นี่" });
+      const ta = el("textarea", { className: "dta", placeholder: "วางข้อความไฟล์สำรองดวง (JSON) ที่นี่" });
       const fi = el("input", { type: "file", accept: ".json,.txt,application/json,text/plain", style: "display:none" });
       const box = el("div", { className: "dlg" }), wrap = el("div", { className: "dlgw" }, [box]);
       const done = v => { wrap.remove(); closeDlg = null; res(v); };
@@ -367,7 +367,7 @@
     get: async u => { const r = await G.fetch(u, { cache: "no-store", headers: { Range: "bytes=0-32767" } }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.text(); },
     show: r => {
       if (D.getElementById("s7upd")) return;
-      const css = el("style", {}, ["#s7upd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 86px);transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:18px;background:#e9edf7;color:#141a2b;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 16px/1.3 -apple-system,'Thonburi','Sarabun',sans-serif}#s7upd button{border:0;border-radius:12px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}#s7upd .go{background:#141a2b;color:#fff;padding:11px 16px}#s7upd .x{background:transparent;color:#55607a;padding:8px 6px;font-size:18px}@media (prefers-reduced-motion:no-preference){#s7upd{animation:s7u .25s ease}@keyframes s7u{from{opacity:0;transform:translate(-50%,12px)}}}"]);
+      const css = el("style", {}, ["#s7upd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 86px);transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:18px;background:#e9edf7;color:#141a2b;box-shadow:0 6px 24px rgba(0,0,0,.35);font-weight:600;font-size:var(--fs4,16px);line-height:1.3;font-family:-apple-system,'Thonburi','Sarabun',sans-serif}#s7upd button{border:0;border-radius:12px;font-weight:700;font-size:var(--fs4,16px);line-height:1;font-family:inherit;cursor:pointer}#s7upd .go{background:#141a2b;color:#fff;padding:11px 16px}#s7upd .x{background:transparent;color:#55607a;padding:8px 6px;font-size:var(--fs2,18px)}@media (prefers-reduced-motion:no-preference){#s7upd{animation:s7u .25s ease}@keyframes s7u{from{opacity:0;transform:translate(-50%,12px)}}}"]);
       const go = el("button", { className: "go", onclick: async () => { go.disabled = true; go.textContent = "กำลังอัปเดต…"; const it = H._menu.find(x => /อัปเดตแอป/.test(x.label)); if (it) await it.run(true); else await refreshApp(); } }, ["อัปเดต"]);
       const x = el("button", { className: "x", title: "ไว้ทีหลัง", onclick: () => { UPD.hidden.add(r.build); bar.remove(); } }, ["✕"]);
       const bar = el("div", { id: "s7upd", role: "status" }, [el("span", {}, ["มีรุ่นใหม่ของแอป"]), go, x]);
