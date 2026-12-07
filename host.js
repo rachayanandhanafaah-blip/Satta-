@@ -299,6 +299,8 @@
     if (typeof G.print !== "function") { await dialog({ title: "พิมพ์ไม่ได้", message: "เบราว์เซอร์นี้ไม่มีคำสั่งพิมพ์ · ลองเปิดแอปใน Safari แล้วใช้ปุ่มแชร์ → พิมพ์", actions: [], cancel: "ปิด" }); return; }
     const w = pageWin, doc = w.document, y = w.scrollY || w.pageYOffset || 0, root = D.documentElement;
     printingH = true;
+    const openedForPrint = [];
+    try { doc.querySelectorAll("details.mc-print-open:not([open])").forEach(d => { d.open = true; openedForPrint.push(d); }); } catch (e) {}
     doc.documentElement.classList.add("s7print"); root.classList.add("s7print");
     w.scrollTo(0, 0);
     await new Promise(r => setTimeout(r, 50));
@@ -308,6 +310,7 @@
     let done = false;
     const offs = [];
     const fin = () => { if (done) return; done = true; G.removeEventListener("afterprint", fin); offs.forEach(f => { try { f(); } catch (e) {} });
+      openedForPrint.forEach(d => { try { d.open = false; } catch (e) {} });
       frame.style.height = ""; printingH = false; fitFrame(); root.classList.remove("s7print"); doc.documentElement.classList.remove("s7print"); G.scrollTo(0, 0);
       setTimeout(() => { try { w.scrollTo(0, y); } catch (e) {} pushInsets(); }, 60); printing = null; };
     printing = fin;
