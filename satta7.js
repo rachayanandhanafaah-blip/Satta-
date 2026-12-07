@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-07T18:00:00+07:00";
+const BUILD_AT = "2026-12-07T19:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1395,7 +1395,7 @@ details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}det
 .foot{font-size:var(--fs6);color:var(--tx3);line-height:1.7;margin-top:6px}
 .err{color:var(--bad);font-size:var(--fs5);margin-top:10px;min-height:19px}
 .lvm{font-size:.78em;letter-spacing:-1px;font-style:normal}
-.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.sml{display:flex;flex-direction:column;gap:8px;margin-top:8px}.smi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px}.smi.sub{border-left-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 3%,var(--card))}.smi-h{display:flex;align-items:flex-start;gap:10px}.smi-no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.smi-no.sub{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.smi-b{flex:1;min-width:0}.smi-t{font-size:var(--fs5);font-weight:600;color:var(--tx);line-height:1.45}.smi-m{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-top:2px}.smi-st{flex:none;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;color:var(--sub);background:var(--tile2);white-space:nowrap}.smi-d{margin-top:7px;font-size:var(--fs6);color:var(--tx2);line-height:1.55;padding:6px 9px;border-radius:8px;background:var(--tile)}.smi-act,.smi>.hlgo{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.mc-top>b{font-size:var(--fs4);line-height:1.4}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:var(--fs6);color:var(--sub);margin-bottom:4px}.mc-t{font-size:var(--fs5);color:var(--tx);line-height:1.55}
+.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.sml{display:flex;flex-direction:column;gap:8px;margin-top:8px}.smi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px}.smi.sub{border-left-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 3%,var(--card))}.smi-h{display:flex;align-items:flex-start;gap:10px}.smi-no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.smi-no.sub{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.smi-b{flex:1;min-width:0}.smi-t{font-size:var(--fs5);font-weight:600;color:var(--tx);line-height:1.45}.smi-m{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-top:2px}.smi-st{flex:none;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;color:var(--sub);background:var(--tile2);white-space:nowrap}.smi-d{margin-top:7px;font-size:var(--fs6);color:var(--tx);line-height:1.55;padding:6px 9px;border-radius:8px;background:var(--tile)}.smi-act,.smi>.hlgo{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.mc-top>b{font-size:var(--fs4);line-height:1.4}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:var(--fs6);color:var(--sub);margin-bottom:4px}.mc-t{font-size:var(--fs5);color:var(--tx);line-height:1.55}
 .sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:var(--fs6);margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{color:var(--good)}.pill.b{color:var(--bad)}
@@ -1957,7 +1957,7 @@ const SUM_HARD = [3, 7, 10, 20];      // ฐานบาปเคราะห์
 const SUP_NUM  = [2, 4, 5, 6];        // ศุภเคราะห์ ได้มากและอยู่นาน · ๑ ๓ ๗ บาปเคราะห์ ได้น้อยและอยู่ไม่นาน (หน้า ๑๘๓)
 const isSup = n => SUP_NUM.includes(n);
 const H89_GOOD_SC = { "สิทธิโชค": 4, "โภคสมบัติ": 4, "ธนัง": 4, "เคหัง": 2 };
-const SC_LV = s => (s >= 88 ? 2 : s >= 75 ? 1 : s >= 60 ? 0 : s >= 45 ? -1 : -2);
+const SC_LV = s => (s >= 84 ? 2 : s >= 73 ? 1 : s >= 58 ? 0 : s >= 44 ? -1 : -2);
 const VW5 = { 2: "ดี", 1: "ค่อนดี", 0: "กลาง", "-1": "ควรระวัง", "-2": "ต้องระวัง" };
 const SC_CLS = { 2: "g", 1: "g", 0: "", "-1": "b", "-2": "b" };
 // v3.9.40 รอบ 68 ข้อตัดสิน 71–72: สัญลักษณ์หน้าคำผล (คงสีเดิม) · v3.9.42 รอบ 70 ข้อตัดสิน 74: ทึบ = ระดับสุด · โปร่ง = ระดับค่อน
@@ -1972,11 +1972,11 @@ function houseScore(n, key, ch) {
   const sum = sup ? sup.sum : 0, grp = sup ? sup.grp : "mid";
   const add = (d, why) => { parts.push({ d: r2(d), why }); };
   let s;
-  if (grp === "good") { s = 98; add(0, `ฐานรองรับ ${TH(sum)} ${sumName(sum)} กลุ่มดี ตั้งต้น ${TH(s)}`); }
-  else if (grp === "mid") { s = 78; add(0, `ฐานรองรับ ${TH(sum)} ${sumName(sum)} กลุ่มปานกลาง ตั้งต้น ${TH(78)}`); }
+  if (grp === "good") { s = 92; add(0, `ฐานรองรับ ${TH(sum)} ${sumName(sum)} กลุ่มดี ตั้งต้น ${TH(s)}`); }
+  else if (grp === "mid") { s = 75; add(0, `ฐานรองรับ ${TH(sum)} ${sumName(sum)} กลุ่มปานกลาง ตั้งต้น ${TH(75)}`); }
   else {
     const hard = SUM_HARD.includes(sum);
-    s = hard ? 62 : 72;
+    s = hard ? 60 : 69;
     add(0, `ฐานรองรับ ${TH(sum)} ${sumName(sum)} ${hard ? "ฐานบาปเคราะห์" : "ฐานบาปเคราะห์อย่างอ่อน"} ตั้งต้น ${TH(s)}`);
     const d = isSup(n) ? 4 : -4;
     s += d; add(d, `เลข ${TH(n)} เป็น${isSup(n) ? "ศุภ" : "บาป"}เคราะห์อยู่บนฐานเสีย ${isSup(n) ? "ยังพอทานได้" : "เสียแรงขึ้น"} (หน้า ๑๙๕)`);
@@ -2011,7 +2011,7 @@ function houseScore(n, key, ch) {
     else { const d = (50 - s) * 0.3; s += d; add(d, "โยงมัชฌิมา ทอนทั้งผลดีและเรื่องต้องระวังเข้าหากลาง"); }
   }
   // รอบ 49 (แบบ 3A): ฐาน ๘–๙ (สิทธิโชค โภคสมบัติ ธนัง เคหัง ฯลฯ) ไม่บวกคะแนน ใช้เป็นทิศทาง/จุดสังเกตตามระดับคะแนนจริง
-  const b89Tone = s >= 65 ? 1 : s < 45 ? -1 : 0;
+  const b89Tone = s >= 62 ? 1 : s < 43 ? -1 : 0;   // รอบ 66: เลื่อนตามฐานตั้งต้นใหม่ (−๓)
   cn.L.filter(x => is89(x.k) && H89_GOOD_SC[x.h]).forEach(x => {
     add(0, `${B89TH[x.k]} ${x.h}: ${b89Ctx(x.h, x.k, b89Tone)} — ไม่บวกคะแนน`);
   });
@@ -2434,7 +2434,7 @@ ${line("ทิศพระกาฬจร", e.kala, "")}
 
 // ---- การ์ดรอบ ๑ ----
 // คะแนนเป็นกำลังของเลขที่ตั้งเรือน ไม่ใช่คำว่าดีสำหรับเจ้าชะตา: เรือนเสียที่เลขแรง = เรื่องร้ายยิ่งสำแดง (ภาค ๒ หน้า ๑๘๒ ๑๙๕)
-const BADV = s => (s >= 88 ? ["ต้องระวังมาก", "b"] : s >= 75 ? ["ต้องระวังชัด", "b"] : s >= 60 ? ["ระวังพอประมาณ", "b"] : s >= 45 ? ["ระวังเบาลง", ""] : ["แทบไม่สำแดง", "g"]);
+const BADV = s => (s >= 84 ? ["ต้องระวังมาก", "b"] : s >= 73 ? ["ต้องระวังชัด", "b"] : s >= 58 ? ["ระวังพอประมาณ", "b"] : s >= 44 ? ["ระวังเบาลง", ""] : ["แทบไม่สำแดง", "g"]);
 function scPill(sc, h, k) {
   const bad = h !== undefined && houseTone(h, k) < 0;
   const [w, c] = bad ? BADV(sc.score) : [sc.word, SC_CLS[sc.lv]];
@@ -2889,14 +2889,14 @@ const NAT_RULE = [
     test: ch => widowInfo(ch).kinKhu, adj: { "ความรัก คู่ครอง": -40 } },
   { id: "widow3Plus", n: "เกณฑ์หม้ายตามตำราตั้งแต่ ๓ ข้อขึ้นไป", t: "ชีวิตคู่มักเปราะบาง เสี่ยงต่อการเลิกร้างหรือพลัดพราก", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๕๕–๑๕๖", tone: -1,
     test: ch => { const w = widowInfo(ch); return !w.kinKhu && (w.s6Bad || w.sPatBad) && w.n1_10 >= 3; },
-    adj: { "ความรัก คู่ครอง": -28 } },
+    adj: { "ความรัก คู่ครอง": -28 }, adjOf: ch => ({ "ความรัก คู่ครอง": WIDOW_N[Math.min(widowInfo(ch).n1_10, 6)] || -28 }) },
   { id: "kammaSupport", n: "กัมมะฐานดีและมีศุภเคราะห์การเงิน/สุภะฐานเด่นหนุน", t: "การงานมีดาวคุณธรรมหรือการเงินฐานดีหนุนหลัง แม้มีอุปสรรคก็ฟันฝ่าสำเร็จได้", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๓๔–๑๓๕", tone: 1,
     test: ch => {
       const gBases = [9, 11, 13, 14, 16, 17, 18, 19], hiBases = [11, 14, 16, 17, 18, 19];
       if (!gBases.includes(ch.rows.sum[2])) return false;
       const targets = [ch.rows.year[1], ch.rows.month[1], ch.rows.day[2], ch.rows.day[5], ch.rows.year[3]];
       return targets.some(n => [2, 4, 5, 6].includes(n) && starSums(ch, n).some(b => hiBases.includes(b)));
-    }, adj: { "งาน อาชีพ": 30 } },
+    }, adj: { "งาน อาชีพ": 15 } },
   { id: "moneyBothBad", n: "ธนังและกดุมภะชนเสียทั้งคู่", t: "การเงินและการหมุนเวียนทรัพย์ติดขัด สร้างฐานะได้ยาก", src: "ตำราชั้น ๑ ฉบับปรับปรุง หน้า ๑๒๖", tone: -1,
     test: ch => chonAt(ch, "day", "ธนัง").bad && chonAt(ch, "month", "กดุมภะ").bad,
     adj: { "เงิน ทรัพย์": -18 } },
@@ -2965,6 +2965,7 @@ function richPairsAt(ch) {
 function countRichPairs(ch) { return richPairsAt(ch).length; }
 const richPairPts = n => (n >= 4 ? 12 : n === 3 ? 10 : n === 2 ? 8 : 0);   // รอบ ๑๓ ข้อ (ข) ผู้ใช้สั่ง
 const VENUS_RICH_SUMS = [17, 11, 9, 16, 18, 19];   // ตำราชั้น ๑ น.๑๑๕ ข้อ (๕) (ตามภาพ IMG_5043 · KB เดิม OCR เป็น ๑๗-๑๑๙)
+const WIDOW_N = {"3": -15, "4": -20, "5": -24, "6": -28};   // รอบ 66 ✎ แต้มเกณฑ์หม้ายตามจำนวนข้อที่เข้า (ตำราว่าตั้งแต่ ๓ ข้อ · ยิ่งเข้าหลายข้อยิ่งหนัก)
 function widowInfo(ch) {
   const R = ch.rows, patni = R.month[6], bhari = ch.B.b9[6], lapha = R.year[3], bhoka = ch.B.b8[3];
   const atta = R.day[0], tanu = R.month[0], phan = R.month[3], supha = R.year[1];
@@ -3096,8 +3097,8 @@ function ruleHits(ch) {
 // ---------- คะแนนรายเรื่อง ----------
 // คะแนนเรื่องคิดแบบ "ดีต่อเจ้าชะตา": เรือนให้คุณใช้คะแนนเลขตรง ๆ · เรือนให้โทษกลับด้าน (เลขแรงในเรือนเสีย = เรื่องนั้นยิ่งสำแดง = ไม่ดีต่อเจ้าชะตา)
 // กลับด้านคะแนนของเรือนให้โทษ: สะท้อนรอบ "กลางของการกระจาย" ไม่ใช่รอบ ๕๐
-// เพราะคะแนนกำลังของเลขทั้งผัง ๑,๐๐๘ แบบมีมัธยฐาน ๗๖ และค่าเฉลี่ย ๗๒.๖ — ถ้าสะท้อนรอบ ๕๐ ทุกดวงจะอ่านว่าสุขภาพร้ายเกือบหมด
-const SC_MID = 73;
+// เพราะคะแนนกำลังของเลขทั้งผัง ๑,๐๐๘ แบบ (รอบ 66 หลังลดฐานตั้งต้น) มีมัธยฐาน ๗๕ และค่าเฉลี่ย ๗๐.๓ — ถ้าสะท้อนรอบ ๕๐ ทุกดวงจะอ่านว่าสุขภาพร้ายเกือบหมด
+const SC_MID = 70;
 const invBen = s => (s >= SC_MID ? SC_MID - (s - SC_MID) * (SC_MID / (100 - SC_MID))
                                  : SC_MID + (SC_MID - s) * ((100 - SC_MID) / SC_MID));
 // ในเรือนให้โทษ ธรรมชาติของเลขมีผลกลับทาง: ศุภเคราะห์ทำให้เรื่องร้ายเบาลง บาปเคราะห์ทำให้ร้ายแรงขึ้น (ภาค ๒ หน้า ๑๙๕ "ถ้าเป็น ๑ ๓ ๗ จะร้ายแรง")
@@ -3217,10 +3218,18 @@ function starCheck() {
   return { ok, fail, text: `ตรวจดาวเด่น ${TH(ok + fail)} ข้อ · ตรง ${TH(ok)} · ไม่ตรง ${TH(fail)}\n\n${L.join("\n")}` };
 }
 
-let TCAL = { g2: 87, g1: 79, m: 60, b1: 53 };   // จูนจากการกระจายของ ๑,๐๐๘ แบบผัง × ๒๘ เรื่อง (ดู tuneCheck)
+let TCAL = { g2: 83, g1: 75, m: 58, b1: 50 };   // จูนจากการกระจายของ ๑,๐๐๘ แบบผัง × ๒๘ เรื่อง (รอบ 66 แนวทาง C)
+const TOP_KNEE = 90, TOP_KNEE_F = 0.4;
 const TLV = s => (s >= TCAL.g2 ? 2 : s >= TCAL.g1 ? 1 : s >= TCAL.m ? 0 : s >= TCAL.b1 ? -1 : -2);
 const isTypeC = tp => !!(tp.cells && tp.cells.length && tp.cells.every(([k, h]) => houseTone(h, k) < 0));
 const TK_NAT_W = { 1: 2, 0: 0, "-1": -3 };   // v3.9.21 R3
+// รอบ 66: กฎเฉพาะหลายข้อทิศเดียวกันในเรื่องเดียว ซ้อนแบบลดทอน · ข้อแรงสุดคิดเต็ม (คงคำตัดสินของตำราข้อเดี่ยว) · คืนค่าส่วนที่ต้องหักคืนจากผลรวมดิบ
+const RULE_STACK_W = [1, 0.5, 0.3, 0.2], RULE_STACK_MIN = 5;   // กฎแต้มเล็ก (≤ ๕) เป็นจุดปรับละเอียดตามตำรา บวกตรง ไม่ลดทอน
+function ruleStack(ds) {
+  let cut = 0;
+  [1, -1].forEach(sg => { ds.filter(d => Math.sign(d) === sg && Math.abs(d) > RULE_STACK_MIN).sort((a, b) => Math.abs(b) - Math.abs(a)).forEach((d, i) => { cut += Math.round(d * (RULE_STACK_W[Math.min(i, RULE_STACK_W.length - 1)])) - d; }); });
+  return cut;
+}
 function topicScore(ch, tp, hits) {
   const parts = [], cells = [];
   let acc = 0, w = 0, seerV = null;
@@ -3262,9 +3271,12 @@ function topicScore(ch, tp, hits) {
   (hits || []).forEach(x => { const d = (x.adj || x.rule.adj || {})[tp.k];
     if (d) { s += d; rules.push({ ...x, d }); parts.push({ d, why: `กฎ: ${x.rule.n}` }); }
     else if (d === 0) rules.push({ ...x, d: 0 }); });
+  { const st = ruleStack(rules.map(r => r.d)); if (st) { s += st; parts.push({ d: st, why: `กฎหลายข้อทิศเดียวกันซ้อนกัน ข้อแรงสุดคิดเต็ม ข้อถัดไปลดทอน (${RULE_STACK_W.map(w => TH(Math.round(w * 100)) + "%").join(" · ")})` }); } }
   // v3.9.21 R3 ทักษาพื้นดวง (ภาค ๒ หน้า ๓๒๔ · ข้อตัดสิน 23): ดาวประจำเรื่องเป็นกาลกิณีของวันเกิด −๓ · ศรี เดช มูละ มนตรี +๒ · บริวาร อายุ อุตสาหะ ๐
   if (tp.pl && ch.taksa && ch.taksa[tp.pl]) { const role = ch.taksa[tp.pl], g = TAKSA_GRP[role], d = TK_NAT_W[g];
     if (d) { s += d; parts.push({ d, why: `ทักษา: ดาว${P[tp.pl].n} (${TH(tp.pl)}) เป็น${role}ของวันเกิด (ภาค ๒ หน้า ๓๒๔)` }); } }
+  // รอบ 66: เพดานนุ่มเหนือ 90 — ส่วนที่เกินคิด 40% เพื่อไม่ให้หลายดวงชนเต็มร้อยพร้อมกัน (คงลำดับเดิม)
+  if (!tp.seer && s > TOP_KNEE) s = TOP_KNEE + (s - TOP_KNEE) * TOP_KNEE_F;
   const primary = Math.round(clamp(s, 0, 100));
   const secondary = scoringOverlay(primary, topicSupplement(ch, tp.k));
   s = secondary.total;
@@ -3928,16 +3940,16 @@ const TR_SUM_BAD = {   // ข้อยกเว้นเมื่อชนเส
   10: "ฐาน ๑๐ ชนเสีย ต้องระวังมากเป็นพิเศษ ถ้ามีทุกข์จะเป็นทุกข์ที่ยาวนาน คดีความยืดเยื้อ ถ้าเจ็บป่วยต้องรักษานาน",
   20: "ฐาน ๒๐ ชนเสีย หนักกว่าฐานอื่น ต้องระวังเรื่องยาวนาน ทั้งภาระ คดีความ หรือการรักษาตัวนาน และอาจต้องย้ายถิ่นต่างแดน"
 };
-const TR_LV = s => (s >= 75 ? [1, "ดี"] : s >= 45 ? [0, "ปานกลาง"] : [-1, "ไม่ดี"]);
+const TR_LV = s => (s >= 72 ? [1, "ดี"] : s >= 42 ? [0, "ปานกลาง"] : [-1, "ไม่ดี"]);
 const TR_CLS = { 1: "g", 0: "", "-1": "b" };
-// v3.9.17 คำระดับดวงจร ๕ ขั้น: ดี/ค่อนดี อยู่ในช่วง "ดี" ของตำรา (≥๗๕) · กลาง = "ปานกลาง" (๔๕–๗๔) · ค่อนร้าย/ร้าย อยู่ในช่วง "ไม่ดี" (<๔๕)
+// v3.9.17 คำระดับดวงจร ๕ ขั้น (รอบ 66 ปรับจุดตัด): ดี/ค่อนดี อยู่ในช่วง "ดี" ของตำรา (≥๗๒) · กลาง = "ปานกลาง" (๔๒–๗๑) · ค่อนร้าย/ร้าย อยู่ในช่วง "ไม่ดี" (<๔๕)
 // ตรรกะของตำรา (ตารางผสมหน้า ๒๐๘–๒๐๙ ฯลฯ) ยังใช้ lv ๓ ขั้นเดิม เปลี่ยนเฉพาะคำที่แสดง
-const TRV5 = s => (s >= 88 ? 2 : s >= 75 ? 1 : s >= 45 ? 0 : s >= 30 ? -1 : -2);
+const TRV5 = s => (s >= 86 ? 2 : s >= 72 ? 1 : s >= 42 ? 0 : s >= 28 ? -1 : -2);
 const TR_MIDP = 60;   // กลางของสเกลจร ใช้เป็นจุดที่มัชฌิมาทอนเข้าหา
 // v3.9.20 จำนวนต่อที่ชนเสียมีผลต่อคะแนน (ภาค ๓ หน้า ๒๑๕ "ชนเสียสองต่อ ถือว่าเสียมาก" · หน้า ๒๒๖–๒๒๗ เรียงวันร้ายตามฐานและจำนวนต่อ · หน้า ๒๒๖ "โดยเฉพาะต้องชนเสียส่วนมากเหตุจึงจะเกิด")
 //   ฐานกลุ่มดี (ยกเว้น ๑๖) ชนเสียตั้งแต่สองต่อ → ๕๐ แล้วหักต่อละ ๔ จากต่อที่ ๓ (ยังเป็นปานกลาง ตามหน้า ๒๒๘–๒๓๐ ฐาน ๑๑ ชนสองต่อยังได้แต่งงาน) · ฐานกลุ่มอื่นหักต่อละ ๔ จากต่อที่ ๒
 //   ฐาน ๑๓ มหาอุจจ์ชนเสีย = ๕๒ "มีอะไรก็พอประมาณ ได้พอประมาณ เสียพอประมาณ" (หน้า ๒๒๗) ไม่หักเพิ่ม
-const TR_MULTI = 4, TR_GOOD2 = 50, TR_13BAD = 52;
+const TR_MULTI = 4, TR_GOOD2 = 54, TR_13BAD = 52;
 const TR_12OK = 40, TR_12BAD = 14;   // R134 ฐาน ๑๒ อยู่กลุ่มไม่ดีตามตำรา (ไม่ชนเสีย ๔๐ = ค่อนร้าย ไม่ใช่ปานกลาง)
 const TR_1418BAD = 75;   // R134 ฐาน ๑๔ ๑๘ ชนเสียยังอยู่กลุ่มดี (ตำราลดกลุ่มเฉพาะ ๙ ๑๑) เหนื่อยเป็นพิเศษแต่สุดท้ายรอด
 //   // v3.9.21 R1 ข้อตัดสิน 21 25 (ชนเสีย ๑๔ เท่าฐานไม่ดีอื่น ลำดับวัน/เดือนร้าย น.๒๒๖–๒๒๗ จึงตรง)
@@ -3963,7 +3975,7 @@ function trScore(sum, chon) {
     else { sc = TR_1418BAD; why = TR_SUM_BAD[sum]; }
     if (bad && sum !== 16 && sum !== 19 && heavy >= 2) sc = TR_GOOD2 - TR_MULTI * (heavy - 2);
   } else if (TR_MIDG.includes(sum)) {
-    sc = bad ? (sum === 13 ? TR_13BAD : 48) : 64;   // v3.9.20 ฐาน ๑๓ ชนเสีย ได้พอประมาณ เสียพอประมาณ (หน้า ๒๒๗)
+    sc = bad ? (sum === 13 ? TR_13BAD : 52) : 64;   // v3.9.20 ฐาน ๑๓ ชนเสีย ได้พอประมาณ เสียพอประมาณ (หน้า ๒๒๗)
     why = bad ? (TR_SUM_BAD[sum] || "ฐานรองรับปานกลางและชนเสีย กว่าจะสำเร็จต้องผ่านอุปสรรคพอสมควร") : "ฐานรองรับอยู่กลุ่มปานกลาง ต้องแบ่งพูดดีครึ่งเสียครึ่ง";
   } else if (TR_SPEC.includes(sum)) {
     sc = bad ? 22 : 58;
@@ -3987,7 +3999,7 @@ function trScore(sum, chon) {
   if (multi) sc -= TR_MULTI * (heavy - 1);
   if (chon.mid && heavy <= 1) { sc = Math.round(sc + (TR_MIDP - sc) * 0.3); notes.push("มัชฌิมาเข้ามาเกี่ยว ทอนทั้งดีและเสียลง ๓๐% (หน้า ๒๑๗ ๒๒๕)"); }
   else if (chon.mid) notes.push("มีมัชฌิมาแต่ชนเสียสองต่อ ตำราว่ามัชฌิมาไม่รับ ปล่อยให้เสียไปตามนั้น (หน้า ๒๒๕)");
-  if (chon.light.length) { sc -= Math.min(6, 3 * chon.light.length); notes.push(`ชนเสียน้อย ${chon.light.join(" ")} แค่รบกวนและเหนื่อย (หน้า ๒๐๒)`); }
+  if (chon.light.length) { sc -= Math.min(4, 2 * chon.light.length); notes.push(`ชนเสียน้อย ${chon.light.join(" ")} แค่รบกวนและเหนื่อย (หน้า ๒๐๒)`); }
   if (heavy >= 2) notes.push(`ชนเสีย ${TH(heavy)} ต่อ (${chon.heavy.join(" ")}) ตำราถือว่าเสียมาก (หน้า ๒๑๕)${TR_GOOD.includes(sum) ? ` · ฐานดีแต่ชนเสียหลายต่อ ลดเหลือ ${TH(TR_GOOD2 - TR_MULTI * (heavy - 2))} (หน้า ๒๒๗)` : multi ? ` · หักเพิ่ม ${TH(TR_MULTI * (heavy - 1))} ตามจำนวนต่อ (หน้า ๒๒๗)` : sum === 13 ? " · ฐาน ๑๓ ได้พอประมาณ เสียพอประมาณ ไม่หักเพิ่ม (หน้า ๒๒๗)" : ""}`);
   return { score: clamp(Math.round(sc), 0, 100), why, notes };
 }
@@ -4055,7 +4067,7 @@ function tr13Next(ch, age) {
 //   ยอมให้พลิกระดับผลได้ตามสัดส่วนคะแนน (เลิกกฎ "ทักษาไม่พลิกระดับ" เดิม) · ใช้กับคะแนนภาพรวมของปีจร · รายเรื่องใช้เฉพาะเรื่องที่เข้าเกณฑ์ทักษา (TK_TOPIC)
 //   ราหูกาลีจร (กาลกิณีตกราหู) ทอน ๒๐% เท่าดาวร้ายอื่น (ไม่เกินเพดาน ๒๐%) · คงคำเตือนตำรารอง S4 S5
 const TK_W = 0.2;
-const TK_BAND = { 1: [75, 100], 0: [45, 74], "-1": [0, 44] };
+const TK_BAND = { 1: [72, 100], 0: [42, 71], "-1": [0, 41] };
 const TK_V5 = { 1: [1, 2], 0: [0, 0], "-1": [-2, -1] };
 const tkApply = (s, g) => Math.round(clamp(g > 0 ? s + TK_W * (100 - s) : g < 0 ? s * (1 - TK_W) : s, 0, 100));
 function tkYearAdj(ch, t) {
@@ -6345,9 +6357,9 @@ function kb00InlineHTML(res) {
 // รอบ 54 (ระยะที่ ๒): ชั้นสังเคราะห์กลาง «ตำราหลักฉบับบูรณาการ» (๕ ชั้นองค์ความรู้เดียวจากทั้ง ๙ แหล่ง)
 const MASTER_CANON_META = {
   version: "1.0.0",
-  round: 59,
+  round: 66,
   layers: [
-    { id: 1, name: "แกนคะแนนและฐาน", sources: ["หลัก", "S0"], rule: "คงสูตรคะแนนหลักเดิม ๑๐๐% · ใช้น้ำหนัก ๗ มิติของ S0 จัดลำดับจุดเด่น–จุดระวัง" },
+    { id: 1, name: "แกนคะแนนและฐาน", sources: ["หลัก", "S0"], rule: "สูตรคะแนนตำราหลัก ปรับสมดุลน้ำหนักรอบ 66 (ยังผ่านผังตัวอย่างในตำราทุกข้อ) · ใช้น้ำหนัก ๗ มิติของ S0 จัดลำดับจุดเด่น–จุดระวังเท่านั้น ไม่เปลี่ยนคะแนน" },
     { id: 2, name: "พื้นดวงและคู่ภพ ๑๔๗ คู่", sources: ["หลัก", "S0", "S9", "S4"], rule: "ผสานคำอ่านคู่ภพไม่ซ้ำซ้อน · จุดเห็นต่างยึดตำราหลักและขึ้นต้นด้วย 'บางตำราว่า:'" },
     { id: 3, name: "โปรไฟล์บุคคลครบมิติ", sources: ["S8", "B", "S0"], rule: "รวมปาก–ใจ–ที่นั่ง (S8) + ระดับดวง/ธาตุโรค (B) + ดาวใน ๕ ภพหลัก (S0)" },
     { id: 4, name: "พยากรณ์จรครบวงจร", sources: ["หลัก", "S0", "S9", "S6"], rule: "รวมเกณฑ์จรหลัก + เหตุการณ์จร ๒๑ ภพ (S0) + ดาวเสวยอายุ/กรรมจักร (S6)" },
@@ -6542,7 +6554,7 @@ function masterCanonAboutCard() {
   const layers = MASTER_CANON_META.layers.map(l => `<div class="kb00-it"><b>ชั้นที่ ${TH(l.id)} · ${esc(l.name)}</b> <span class="sub">(${esc(l.sources.join(" · "))})</span><div class="mc-tx">${esc(l.rule)}</div></div>`).join("");
   const cfs = MASTER_CANON_META.conflicts.map(c => `<div class="kb00-it"><b>${esc(c.pair)}</b><div class="mc-tx">ตำราหลัก: ${esc(c.core)} · ทางเลือก S0: ${esc(c.alt)} → <i>${esc(c.policy)}</i></div></div>`).join("");
   return `<div class="card"><h2>📖 คัมภีร์ตำราหลักฉบับบูรณาการ <span>Master Canon v${esc(MASTER_CANON_META.version)} · ๕ ชั้น · ๙ แหล่ง</span></h2>
-<div class="kv sub">สังเคราะห์จุดแข็งจากตำราทั้ง ๙ แหล่งเป็นโครงสร้างเดียว โดยคงสูตรคะแนนหลักเดิม ๑๐๐%</div>
+<div class="kv sub">สังเคราะห์จุดแข็งจากตำราทั้ง ๙ แหล่งเป็นโครงสร้างเดียว โดยใช้สูตรคะแนนตำราหลัก (ปรับสมดุลน้ำหนักรอบ 66 · ผ่านผังตัวอย่างในตำราทุกข้อ)</div>
 <details class="grp" open><summary>โครงสร้าง ๕ ชั้นองค์ความรู้ <span class="sm2">แกนคะแนน · คู่ภพ · โปรไฟล์ · จร · เกณฑ์พิเศษ</span></summary>${layers}</details>
 <details class="grp"><summary>กติกาตัดสินเมื่อตำราเห็นต่าง <span class="sm2">${TH(MASTER_CANON_META.conflicts.length)} คู่ภพ</span></summary>${cfs}</details>
 ${refIndexBox()}</div>`;
@@ -8579,15 +8591,15 @@ const RULE_GOLD = [
 ];
 const TOPIC_GOLD = [
   { iso: "1972-11-08", sex: "f", ref: "สรุปหน้า ๑๘๙: ที่ไม่ดีมีปัญหาคือเรื่องความรัก", neg: "ความรัก คู่ครอง" },
-  { iso: "1972-11-08", sex: "f", ref: "หน้า ๑๘๘: ศุกร์เด่นชนธนัง–กดุมภะ ฐาน ๑๑ → มีเงินทองข้าวของเครื่องประดับ", range: ["เงิน ทรัพย์", 79, 100] },
-  { iso: "1972-11-08", sex: "f", ref: "หน้า ๑๘๘: มีบริวาร (หญิง) ดี", range: ["ลูกน้อง บริวารหญิง", 60, 100] },
+  { iso: "1972-11-08", sex: "f", ref: "หน้า ๑๘๘: ศุกร์เด่นชนธนัง–กดุมภะ ฐาน ๑๑ → มีเงินทองข้าวของเครื่องประดับ", range: ["เงิน ทรัพย์", TCAL.g1, 100] },
+  { iso: "1972-11-08", sex: "f", ref: "หน้า ๑๘๘: มีบริวาร (หญิง) ดี", range: ["ลูกน้อง บริวารหญิง", TCAL.m, 100] },
   { iso: "1972-11-08", sex: "f", ref: "หน้า ๑๘๘: พันธุชนมรณะ ชนทาสาและเคหัง → ญาติพึ่งไม่ได้ และจะมีที่อยู่ต้องเหน็ดเหนื่อยใช้เวลานาน", neg: "บ้าน ที่อยู่" },
   { iso: "1961-10-11", ref: "หน้า ๑๙๒: กัมมะ ฐาน ๑๖ เป็นฐานดีที่สุดในดวง", best: "งาน อาชีพ" },
   { iso: "1961-10-11", ref: "หน้า ๑๙๒: กัมมะเป็นดาว ๔ พุธ → ได้ดีฝ่ายสืบสวนสอบสวน ฝ่ายวางแผน ฝ่ายใช้สมอง", pos: "เจรจา ไหวพริบ" },
   { iso: "1940-07-23", ref: "ดวงหมอดูดีเด่น หน้า ๑๗๖–๑๗๗ · ตำราให้เกณฑ์ ฐานบวกเกตุ ๙ ใต้ภพมรณะ และดาว ๕ บนฐาน ๙ (ผังนี้ไม่มีข้อชั่วบวกชั่ว)", pos: "ญาณ ศาสตร์ลึกลับ" },
-  { iso: "1940-07-23", ref: "หน้า ๑๙๖: มักไม่ค่อยเจ็บไข้ ถึงเจ็บป่วยก็ไม่รุนแรง", range: ["สุขภาพ เจ็บป่วย", 60, 100] },
-  { iso: "1940-07-23", ref: "หน้า ๑๙๖: การเงินพอมีพอกิน ไม่ขาดแคลน แต่ต้องเหนื่อยใจ", range: ["เงิน ทรัพย์", 53, 86] },
-  { iso: "1940-07-23", ref: "หน้า ๑๙๖: ชีวิตคู่เหมือนขอนลอยน้ำ ไม่หนักแน่น", range: ["ความรัก คู่ครอง", 0, 79] }
+  { iso: "1940-07-23", ref: "หน้า ๑๙๖: มักไม่ค่อยเจ็บไข้ ถึงเจ็บป่วยก็ไม่รุนแรง", range: ["สุขภาพ เจ็บป่วย", TCAL.m, 100] },
+  { iso: "1940-07-23", ref: "หน้า ๑๙๖: การเงินพอมีพอกิน ไม่ขาดแคลน แต่ต้องเหนื่อยใจ", range: ["เงิน ทรัพย์", TCAL.b1, TCAL.g2 - 1] },
+  { iso: "1940-07-23", ref: "หน้า ๑๙๖: ชีวิตคู่เหมือนขอนลอยน้ำ ไม่หนักแน่น", range: ["ความรัก คู่ครอง", 0, TCAL.g1 - 1] }
 ];
 // เกณฑ์ดวงชะตาหมอดู ๖ ข้อ — ผังตัวอย่างที่ตำราอ่านจำนวนข้อไว้ตรง ๆ (ภาค ๑ หน้า ๑๗๔ · ภาค ๒ หน้า ๑๗๕–๑๗๗)
 const SEER_GOLD = [
