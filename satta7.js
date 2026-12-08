@@ -1802,7 +1802,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .tkc>.transit-mark{inset:6px auto auto 6px}
 .tkc>.transit-mark.tr-Y{inset:auto 6px 6px auto}
 /* สัญลักษณ์จร/ศรี/กาลกิณีในผังสัตตเลข: อยู่ในช่อง ไม่ล้นไปทับเส้นแบ่ง */
-.cell .tki{top:3px;right:4px;font-size:var(--fs6)}
+.cell .tki{top:2px;right:3px;font-size:calc(var(--k)*9px)}
 .cell .transit-stack{inset:4px auto auto 4px;max-width:calc(100% - 20px);flex-wrap:wrap}
 /* ---- รอบ 36 แบบ A “อ่านเป็นเรื่อง” (การ์ดรู้จักเจ้าชะตา) · ไม่มีกล่อง ใช้ตัวอักษรนำ · บทที่ ๑–๖ คั่นด้วยเส้นบาง ---- */
 .card.kna{padding-top:18px}
