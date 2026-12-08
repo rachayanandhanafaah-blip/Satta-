@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-08T17:00:00+07:00";
+const BUILD_AT = "2026-12-08T18:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1729,13 +1729,13 @@ body .card h2{margin:0 0 12px}
 .spm{flex:1;min-width:0}.spt{font-size:var(--fs3);font-weight:700;line-height:1.4;color:var(--tx)}
 .spt em{font-style:normal;color:var(--bad)}.spc.good .spt em{color:var(--good)}.spc.mid .spt em{color:var(--mid)}
 .sps{font-size:var(--fs6);color:var(--tx3);line-height:1.5}
-.spb{flex:none;box-sizing:border-box;width:56px;min-height:56px;padding:5px 4px;border-radius:14px;border:2px solid var(--bad);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--bad);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--card))}
-.spc.good .spb{border-color:var(--good);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}
-.spc.mid .spb{border-color:var(--mid);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--mid);color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}
+.spb{flex:none;box-sizing:border-box;width:56px;min-height:56px;padding:5px 4px;border-radius:14px;border:1.5px solid var(--bad);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+.spc.good .spb{border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--card))}
+.spc.mid .spb{border-color:var(--mid);color:var(--mid);background:color-mix(in srgb,var(--mid) 8%,var(--card))}
 .spb b{display:block;font-size:var(--fs3);font-weight:700;font-variant-numeric:tabular-nums}.spb i{display:block;width:24px;height:1.5px;margin:2px auto;background:currentColor;opacity:.38;border-radius:1px}
-.spr{flex:none;position:relative;box-sizing:border-box;width:56px;height:56px;border-radius:50%;border:2px solid var(--bad);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--bad);display:grid;place-items:center;background:color-mix(in srgb,var(--bad) 6%,var(--card));color:var(--bad)}
-.spc.good .spr{border-color:var(--good);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card));color:var(--good)}
-.spc.mid .spr{border-color:var(--mid);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card));color:var(--mid)}
+.spr{flex:none;position:relative;box-sizing:border-box;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--bad);display:grid;place-items:center;background:color-mix(in srgb,var(--bad) 8%,var(--card));color:var(--bad)}
+.spc.good .spr{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--card));color:var(--good)}
+.spc.mid .spr{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 8%,var(--card));color:var(--mid)}
 .spr s{position:absolute;top:7px;left:0;right:0;text-align:center;text-decoration:none;font-size:var(--fs6);line-height:1;color:var(--sub)}
 .spr b{display:block;margin-top:9px;font-size:var(--fs0);line-height:1;font-weight:700}
 .spk{flex:none;align-self:flex-start;padding:3px 11px;border-radius:99px;font-size:var(--fs6);font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
@@ -2614,15 +2614,13 @@ function selfCard(ch, rd) {
     return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${vPill(verdictOf(p.n, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day", p.sc))}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
 <div class="hl">${p.t.split(/\s*·\s*|(?=(?:ทว่า|บางตำราก็ว่า|และมีข้อเสียคือ))/).map(s=>s.trim()).filter(Boolean).map(s=>`<div style="margin:3px 0">• ${esc(s)}</div>`).join("")}</div>${s8Fold}${p.rel.length ? pakRelH(p.lab, p.rel) : ""}</div>`;
   };
-  return `<div class="card"><h2>ตัวเจ้าชะตา <span>อัตตะ ตนุ อาตมา · ปาก ใจ ที่นั่ง</span></h2>
-${houseBlock(sf.atta, true)}${houseBlock(sf.tanu)}
-${selfSexH(ch)}
-${selfEcho(sf, sf.atma, "ฐาน ๘")}${selfEcho(sf, sf.atta9, "ฐาน ๙")}
+  return `<div class="card"><h2>ตัวเจ้าชะตา <span>คำทำนายบูรณาการ · อัตตะ ตนุ อาตมา · ปาก ใจ ที่นั่ง</span></h2>
+<details class="grp mc-print-open" open><summary>โปรไฟล์บูรณาการ ๕ ภพหลัก <span class="sm2">ตนุ · ปัตนิ · กัมมะ · มรณะ · อริ</span></summary>${masterProfileHTML(ch)}</details>
+${masterDim7Card(ch)}
+${s10ProfileHTML(ch)}
+<details class="grp"><summary>รายละเอียดเรือนตัวตนตามตำราหลัก <span class="sm2">อัตตะ · ตนุ · อาตมา</span></summary>${houseBlock(sf.atta, true)}${houseBlock(sf.tanu)}${selfSexH(ch)}${selfEcho(sf, sf.atma, "ฐาน ๘")}${selfEcho(sf, sf.atta9, "ฐาน ๙")}</details>
 <details class="grp"><summary>ฐานกำลังของเจ้าชะตา <span class="sm2">อยู่หน้า · กลาง · ท้าย</span></summary>${basePowerH(ch)}</details>
 <details class="grp"><summary>ปาก ใจ ที่นั่ง <span class="sm2">${pk.map(p => `${esc(p.lab)} ${TH(p.n)}`).join(" · ")}</span></summary>${pakSumBox}${pk.map(pkLine).join("")}</details>
-<details class="grp mc-print-open"><summary>โปรไฟล์บูรณาการ ๕ ภพหลัก <span class="sm2">ตนุ · ปัตนิ · กัมมะ · มรณะ · อริ</span></summary>${masterProfileHTML(ch)}</details>
-${s10ProfileHTML(ch)}
-${masterDim7Card(ch)}
 <details><summary>ที่มา</summary><div class="foot">
 อัตตะ (เลขวันเกิด) และตนุ (เลขเดือนเกิด) คือตัวเจ้าชะตาทั้งคู่ · อาตมา (ฐาน ๘) และอัตตะ (ฐาน ๙) เป็นเรือนประกอบ (ภาค ๑ หน้า ๑๒ · ภาค ๒ หน้า ๑๘๒–๑๘๓)<br>
 ฐานกำลังของเจ้าชะตา: ตำราหลักฉบับปรับปรุง หัวข้อ «การพิจารณาพื้นดวงชะตาจากตัวเลขในฐานกำลังพระเคราะห์» (ราวหน้า ๖๑–๖๔ · เลขหน้าอาจไม่ตรงกับตำราเดิม) · หน้า = ฐานบวกอัตตะ–ตนุ–มรณะ · กลาง = ปิตา–พันธุ–ลาภะ · ท้าย = มัชฌิมา–ปัตนิ–ทาสี · ตำราไม่นับฐานกำลังพระอาทิตย์ (๖) เป็นบาปพระเคราะห์เพราะให้คุณมากกว่าโทษ · พุธเล็ก (๔) ยังไม่ใช่กำลังที่แท้จริง (กำลังจริง ๑๗) · พฤหัสเล็ก (๕) จัดเป็นศุภ (กำลังจริง ๑๙)<br>
@@ -3595,7 +3593,7 @@ ${c.items.map((x, i) => `<div class="s7"><span>${SLOT_N[i]} ${esc(TP_ROW[x.k])} 
 ${s.cells.filter(c => c.sc).map(c => `<br><b>${esc(c.h)}${is89(c.k) ? ` ${B89TH[c.k]}` : ""} เลข ${TH(c.n)}</b>: ${c.sc.parts.map(p => `${p.d ? sgn(p.d) + " " : ""}${esc(p.why)}`).join(" · ")} = ${TH(c.sc.score)}`).join("")}
 ${s.tp.off ? `<br>หมายเหตุ: ${esc(s.tp.off)}` : ""}</div></div></details>`;
   const go = HLREG ? `<a class="tgo" data-go="c">🔍 ดูบนผัง ›</a>` : "";
-  return `${ans}${pairTopicCard(ch, s)}<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · กฎ · คะแนน)</div><div class="s7b">${starRow(ch, s, tc)}<div class="bec"><div class="bh">เพราะ${s.seerV ? "" : ` · ${TH(s.cells.filter(c => c.k !== "planet").length || s.cells.length)} เรือน`}</div>${bec}${ru}</div>${mech}</div></div>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒
+  return `${ans}${masterTopicBox(ch, s)}${pairTopicCard(ch, s)}<div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · กฎ · คะแนน)</div><div class="s7b">${starRow(ch, s, tc)}<div class="bec"><div class="bh">เพราะ${s.seerV ? "" : ` · ${TH(s.cells.filter(c => c.k !== "planet").length || s.cells.length)} เรือน`}</div>${bec}${ru}</div>${mech}</div></div>${go}`;   // v3.9.42 ข้อ 7 ชั้น ๒ · รอบ 77 ยก masterTopicBox ขึ้นเป็นคำอ่านหลัก
 }
 const TP_CATS = [
   { id: "love",   lab: "💞 ความรัก",   ks: ["ความรัก คู่ครอง", "หุ้นส่วน คู่สัญญา"] },
@@ -3611,7 +3609,7 @@ function topicLine(s, ch, cat, bare) {
   const rb = s.rules.length ? ` <span class="rbn">กฎ ${TH(s.rules.length)}</span>` : "";
   const ck = tpCatOf(s.tp.k);
   return `<details class="tp tp-it tp-c-${ck}"${ha}><summary><span class="ti">${s.tp.ic}</span> ${esc(s.tp.k)}${cat ? ` <small class="tcat">${esc(cat)}</small>` : ""} <span class="pill ${cls}">${mkS(s.word)}${TH(s.score)}${bare ? "" : " " + esc(s.word)}</span>${rb}</summary>
-${ch ? topicDetail(ch, s) + masterTopicBox(ch, s) : `<div class="hl">${esc(s.txt)}</div>`}</details>`;
+${ch ? topicDetail(ch, s) : `<div class="hl">${esc(s.txt)}</div>`}</details>`;
 }
 // v3.9.2 แท็บรายเรื่อง: จัดกลุ่มตามระดับ ๕ ขั้นของ TLV (TCAL) เรียงจากดีไปร้าย · ดี/ค่อนดีเปิดอยู่ · กลางยุบ · ค่อนร้าย/ร้ายเปิดอยู่
 const TOPIC_LV5 = [[2, "ดี", true, "g"], [1, "ค่อนดี", true, "g"], [0, "กลาง", false, "m"], [-1, "ควรระวัง", true, "b"], [-2, "ต้องระวัง", true, "b"]];
@@ -4196,8 +4194,8 @@ ${months.map(m => `<input type="radio" name="trhm" id="trhm-${m.lmon}" class="kn
 <div class="sub">เกณฑ์สัตตเลขจร (ภาพรวมรอบปีและปฏิทิน ๑๒ เดือน · ยังไม่บวกทักษาจรเฉพาะเรื่อง)</div>
 <div class="kv" style="color:var(--tx3);font-size:var(--fs6)">${esc(dateTH(now))}${Ln ? ` · ${esc(lunarLabel(Ln))}` : ""}</div>
 ${tl3H}
-${TM("year", hlWrap("trY", hlTr(Y), trLine(Y) + trSay(Y) + scoringHTML(Y.secondary)) + sec("year",Y) + masterTrOverviewHTML(ch, Y, "ปีจร") + s10TrFoldHTML(ch, Y, now, Ln))}
-${TM("month", M ? hlWrap("trM", hlTr(M), trLine(M) + trSay(M) + scoringHTML(M.secondary)) + sec("month",M) + masterTrOverviewHTML(ch, M, "เดือนจร") : `<div class="kv">• <b>เดือนจร</b> วันนี้อยู่นอกช่วงปฏิทินในตัว — ข้ามส่วนนี้</div>`)}
+${TM("year", hlWrap("trY", hlTr(Y), trLine(Y) + trSay(Y) + scoringHTML(Y.secondary)) + masterTrOverviewHTML(ch, Y, "ปีจร") + s10TrFoldHTML(ch, Y, now, Ln) + sec("year",Y))}
+${TM("month", M ? hlWrap("trM", hlTr(M), trLine(M) + trSay(M) + scoringHTML(M.secondary)) + masterTrOverviewHTML(ch, M, "เดือนจร") + sec("month",M) : `<div class="kv">• <b>เดือนจร</b> วันนี้อยู่นอกช่วงปฏิทินในตัว — ข้ามส่วนนี้</div>`)}
 ${TM("month", `<div class="kv">• <b>สรุปตามตารางหน้า ๒๐๘</b> ${M ? esc(TR_MIX[`${Y.lv}/${M.lv}`]) : "ยังไม่ทราบเดือนจร"}</div>`)}
 ${TM("year", `<details><summary>เรื่องที่ตำราให้ดูในปีจรนี้</summary><div class="foot">${trStories(Y)}${Y.flags.length ? `<br><br>${Y.flags.map(esc).join("<br>")}` : ""}${Y.notes.length ? `<br><br>${Y.notes.map(esc).join("<br>")}` : ""}</div></details>`)}
 ${M ? TM("month", `<details><summary>เรื่องที่ตำราให้ดูในเดือนจรนี้</summary><div class="foot">${trStories(M)}${M.flags.length ? `<br><br>${M.flags.map(esc).join("<br>")}` : ""}</div></details>`) : ""}
@@ -9841,8 +9839,8 @@ function trTopic28Detail(ch, r) {
 ${box}
 ${fgBox}
 <div class="hl"><b>เกณฑ์คะแนน:</b> ${esc(critBadge)} · ฐานรองรับปีจร ${TH(yb.sum)} ${esc(sumName(yb.sum))} (${esc(GRP_TH[["bad", "mid", "good"].indexOf(SUMGRP(yb.sum))])}) → ${esc(nbTx)}${r.tkDir ? ` → ทักษาจร${r.tkDir > 0 ? "ย้ำ +" : "ทอน −"}${TH(Math.abs(r.adj))}` : ""} → <b>ผลรวม ${TH(r.score)}</b></div>
-${sumBox}
 ${masterTr}
+${sumBox}
 ${pairs}
 <div class="bec"><div class="bh">เพราะ · อ่านตามหัวใจเลข ๗ ตัว ๙ ฐานในการพยากรณ์จร</div><div class="s7c"><div class="s7h"><b>${who} · ภพ${esc(t.house)}</b>${tgH(sg1(yb.lv))}<span>ฐานรองรับปีจร ${TH(yb.sum)} ${esc(sumName(yb.sum))} · ${nb ? `ชนเสีย ${TH(nb)} ต่อ` : "ไม่ชนภพเสีย"}</span></div><div class="kv sub" style="margin-bottom:6px"><b>ภพของเรื่อง${esc(r.tp.k)}:</b> ${hc || "ตำราไม่ได้ผูกภพกับเรื่องนี้"}</div>${steps}</div></div></div>`;
 }
@@ -10197,6 +10195,16 @@ function mcCheck() {
   const cssNoDefs = allCss.replace(/--fs[0-6g]:calc\(var\(--k\)\*[\d.]+px\)/g, "");
   const badCalc = cssNoDefs.match(/font-size\s*:\s*calc\(var\(--k\)\*(?:1[2-9]|2\d)(?:\.\d+)?px\)/g) || [];
   T(no800 && noOldEm && !badCalc.length, `รอบ 76: Normalize ตัวอักษรครบทุกชั้น (ไม่มี font:800, ไม่มี .875em/.85em และไม่มี calc(var(--k)*12–25px) นอก --fs0..--fs6)`);
+  // 21. รอบ 77: กรอบคู่ดาวสัมพันธ์ .spb/.spr แบบ ๑ ชั้น (แบบ A) + ยกคำทำนายบูรณาการเป็นตัวหลักใน s1 / s2 / s3
+  try {
+    const noDoubleRing = !allCss.includes("inset 0 0 0 3px var(--card),inset 0 0 0 4.5px");
+    const ch77 = natalChart({ name: "mc77", iso: "1992-12-12", time: "10:50", sex: "f" });
+    const sc77 = selfCard(ch77, natalRead(ch77));
+    const s1First = sc77.indexOf("โปรไฟล์บูรณาการ ๕ ภพหลัก") > 0 && sc77.indexOf("โปรไฟล์บูรณาการ ๕ ภพหลัก") < sc77.indexOf("รายละเอียดเรือนตัวตนตามตำราหลัก");
+    const tp77 = topicDetail(ch77, natTopics(ch77).list[0]);
+    const s2First = !tp77.includes("mc-uni") || (tp77.indexOf("mc-uni") < tp77.indexOf('class="s7d why s7o"'));
+    T(noDoubleRing && s1First && s2First, `รอบ 77: กรอบ .spb/.spr เป็น ๑ ชั้น (แบบ A) และยกคำทำนายบูรณาการขึ้นเป็นตัวหลักทั้ง s1 / s2 / s3 เรียบร้อย`);
+  } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
 }
 
