@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-08T14:00:00+07:00";
+const BUILD_AT = "2026-12-08T16:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -2621,6 +2621,7 @@ ${selfEcho(sf, sf.atma, "ฐาน ๘")}${selfEcho(sf, sf.atta9, "ฐาน ๙
 <details class="grp"><summary>ฐานกำลังของเจ้าชะตา <span class="sm2">อยู่หน้า · กลาง · ท้าย</span></summary>${basePowerH(ch)}</details>
 <details class="grp"><summary>ปาก ใจ ที่นั่ง <span class="sm2">${pk.map(p => `${esc(p.lab)} ${TH(p.n)}`).join(" · ")}</span></summary>${pakSumBox}${pk.map(pkLine).join("")}</details>
 <details class="grp mc-print-open"><summary>โปรไฟล์บูรณาการ ๕ ภพหลัก <span class="sm2">ตนุ · ปัตนิ · กัมมะ · มรณะ · อริ</span></summary>${masterProfileHTML(ch)}</details>
+${s10ProfileHTML(ch)}
 ${masterDim7Card(ch)}
 <details><summary>ที่มา</summary><div class="foot">
 อัตตะ (เลขวันเกิด) และตนุ (เลขเดือนเกิด) คือตัวเจ้าชะตาทั้งคู่ · อาตมา (ฐาน ๘) และอัตตะ (ฐาน ๙) เป็นเรือนประกอบ (ภาค ๑ หน้า ๑๒ · ภาค ๒ หน้า ๑๘๒–๑๘๓)<br>
@@ -6724,8 +6725,10 @@ function s10TrFoldHTML(ch, t, nowDate, Ln) {
   const fold = foldTransitOf(ch, t, nowDate, Ln);
   if (!ky && !fold) return "";
   const parts = [];
+  let kyRoles = [];
   if (ky) {
     const tRoles = t ? kalayokRoles(ky, t.n) : [];
+    kyRoles = tRoles;
     const roleNote = tRoles.length
       ? ` · ดาวปีจร (${TH(t.n)} ${P[t.n].n}) ตรง<b>${esc(tRoles.join(" + "))}</b>`
       : ` · ดาวปีจร (${t ? TH(t.n) + " " + P[t.n].n : ""}) ไม่ทับตำแหน่งกาลโยคหลัก`;
@@ -6750,7 +6753,8 @@ function s10TrFoldHTML(ch, t, nowDate, Ln) {
   if (bl && bl.trNote) {
     parts.push(`<div class="kb00-it"><b>เกณฑ์โชคใหญ่ปีจร${bl.trHit ? " ★" : ""}</b><div class="mc-tx">${esc(bl.trNote)}${bl.phokaNote ? " · " + esc(bl.phokaNote) : ""}</div><div class="refonly">ชั้น ๔ · ตำรารองเล่ม ๑๐ (S10 · เกณฑ์ลาภะ–ธนัง–โภคา · คงคะแนนดวงจรหลักเดิม)</div></div>`);
   }
-  return `<details class="grp mc-print-open"><summary>มหากาลโยค · พับดวงจร &amp; ดาวจรกระทบฐาน ๔ (S10) <span class="sm2">${ky ? "พ.ศ. " + TH(ky.be) : ""}${fold ? " · ปี" + esc(fold.nakName) : ""}${tb4 ? " · ฐาน " + TH(tb4.base) : ""}</span></summary>${parts.join("")}</details>`;
+  const hiTags = [kyRoles.length ? `ตรง${kyRoles.join("+")}` : "", bl && bl.trHit ? "★ โชคเด่น" : ""].filter(Boolean);
+  return `<details class="grp mc-print-open"><summary>มหากาลโยค · พับดวงจร &amp; ดาวจรกระทบฐาน ๔ (S10) <span class="sm2">${ky ? "พ.ศ. " + TH(ky.be) : ""}${fold ? " · ปี" + esc(fold.nakName) : ""}${tb4 ? " · ฐาน " + TH(tb4.base) : ""}${hiTags.length ? " · " + esc(hiTags.join(" · ")) : ""}</span></summary>${parts.join("")}</details>`;
 }
 function s10ProfileHTML(ch) {
   const b4 = s10B4GroupOf(ch), b89 = s10Base89Of(ch);
@@ -6780,7 +6784,9 @@ function s10ProfileHTML(ch) {
     : "";
   const supLabel = sup => !sup ? "" : sup.grp === "good" ? "ฐานรองรับดี" : sup.grp === "bad" ? "ฐานรองรับอ่อน" : "ฐานรองรับกลาง";
   const pairRows = b89.map(x => `<div class="kb00-it"><b>ดาว${esc(P[x.n] ? P[x.n].n : "")} (${TH(x.n)}) · ${esc(x.h8)}–${esc(x.h9)}</b> ${secGo([x.c8, x.c9])}<div class="mc-tx">${esc(x.text)}${x.note ? " · " + esc(x.note) : ""}${x.sup ? ` (ฐานรองรับจริง: ${TH(x.sup.sum)} · ${supLabel(x.sup)})` : ""}</div><div class="refonly">ชั้น ๒–๓ · ตำรารองเล่ม ๑๐ (S10 · ฐาน ๘–๙ ปัจจุบันกรรม)</div></div>`).join("");
-  return `<details class="grp mc-print-open"><summary>ฐาน ๘–๙ · กาลโยค · ปาก-ใจ-ที่นั่ง &amp; กลุ่มฐาน ๔ (S10) <span class="sm2">${b4 ? esc(b4.name) + " · " : ""}${TH(b89.length)} คู่ล็อก${hb10 ? " · ฐานแฝงเดือน ๑๐" : ""}</span></summary>${hbBox}${kyBox}${pjtBox}${blBox}${grpBox}${pairRows}</details>`;
+  const topSec = (hbBox || kyBox || pjtBox || blBox || grpBox) ? `<div class="mc-uni-lb" style="margin-top:6px">ภาพรวมจุดเด่น (S10)</div>${hbBox}${kyBox}${pjtBox}${blBox}${grpBox}` : "";
+  const pairSec = pairRows ? `<div class="mc-uni-lb" style="margin-top:8px">คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (${TH(b89.length)} คู่)</div>${pairRows}` : "";
+  return `<details class="grp mc-print-open"><summary>ฐาน ๘–๙ · กาลโยค · ปาก-ใจ-ที่นั่ง &amp; กลุ่มฐาน ๔ (S10) <span class="sm2">${b4 ? esc(b4.name) + " · " : ""}${TH(b89.length)} คู่ล็อก${hb10 ? " · ฐานแฝงเดือน ๑๐" : ""}</span></summary>${topSec}${pairSec}</details>`;
 }
 function masterProfileOf(ch) {
   const hsx = HSX(ch);
@@ -6816,7 +6822,7 @@ function masterProfileHTML(ch) {
   const H5_SUB = { "ตนุ": "บุคลิกและตัวตน", "ปัตนิ": "ลักษณะคู่ครอง", "กัมมะ": "งานและอาชีพที่ถูกโฉลก", "มรณะ": "จุดระวังสุขภาพ", "อริ": "อุปสรรคและคู่แข่ง" };
   const rows = prof.h5.map(x => `<div class="kb00-it"><b>${esc(x.h)} · ${esc(H5_SUB[x.h] || "")}</b> (ดาว${esc(P[x.n] ? P[x.n].n : "")} ${TH(x.n)}) ${secGo([x.id])}<div class="mc-tx">${esc(x.text)}</div><div class="refonly">ชั้น ๓ · คลังภพสัมพันธ์ (S0) · ๕ ภพหลัก</div></div>`).join("");
   const head = prof.bbLevel ? `<div class="kv sub" style="margin-bottom:4px">ระดับพื้นดวงรวม (เล่ม B): <b>${esc(prof.bbLevel.name || prof.bbLevel.lv || "")}</b> · อ่านเสริมร่วมกับปาก–ใจ–ที่นั่ง (S8)</div>` : "";
-  return `${head}${rows}${s10ProfileHTML(ch)}`;
+  return `${head}${rows}`;
 }
 
 const KB00_DIMS = ["การงาน", "การเงิน", "ความรัก", "ความสำเร็จ", "บริวาร", "สุขภาพ", "โชคลาภ"];
@@ -6868,83 +6874,6 @@ function masterDim7Card(ch) {
   return `<details class="grp mc-print-open"><summary>ภาพรวม ๗ มิติจุดเด่น–จุดระวัง (S0) <span class="sm2">${esc(sm)}</span></summary>${masterDim7HTML(ch)}</details>`;
 }
 
-// รอบ 63: สรุปข้อความแชร์ฉบับบูรณาการ (๕ ภพหลัก + ๗ มิติ S0 + SP1 + ดวงจรปัจจุบัน)
-function masterShareText(ch, nowIn) {
-  if (!ch || ch.err) return "";
-  const lines = [];
-  const p = ch.p || {};
-  const dob = p.iso ? dateTH(new Date(p.iso + "T12:00:00")) : "";
-  lines.push(`🔮 สัตตเลขชาตา · สรุปดวงฉบับบูรณาการ`);
-  lines.push(`${p.name || "ไม่ระบุชื่อ"}${dob ? " · เกิด " + dob : ""}${p.time ? " เวลา " + p.time + " น." : ""}`);
-  const prof = masterProfileOf(ch);
-  if (prof && prof.bbLevel) lines.push(`ระดับพื้นดวง (เล่ม B): ${prof.bbLevel.name || prof.bbLevel.lv || ""}`);
-  const b4 = s10B4GroupOf(ch);
-  if (b4) lines.push(`กลุ่มกำลังฐาน ๔ (S10): ${b4.name} (กลุ่มที่ ${TH(b4.id)}/๑๒)`);
-  const kyN = !ch.synth && (ch.astro || ch.born) ? kalayokOf(ch.astro || ch.born) : null;
-  if (kyN) {
-    const dr = kalayokRoles(kyN, ch.dayNum);
-    lines.push(`มหากาลโยคกำเนิด พ.ศ. ${TH(kyN.be)} (S10): ธงชัย ${TH(kyN.thongchai)} · อธิบดี ${TH(kyN.athibodi)} · อุบาทว์ ${TH(kyN.ubat)} · โลกาวินาศ ${TH(kyN.lokawin)}${dr.length ? " (วันเกิดตรง" + dr.join("+") + ")" : ""}`);
-  }
-  const hb10 = hiddenBase10Of(ch);
-  if (hb10) lines.push(`⚠ ฐานแฝงเดือน ๑๐ (S10): ฐานปกติ ${hb10.sums.map(TH).join("–")} · ฐานแฝง ${hb10.hiddenSums.map(TH).join("–")}`);
-  const pjt = s10PjtOf(ch);
-  if (pjt) lines.push(`ปาก–ใจ–ที่นั่ง (S10): ปาก ${TH(pjt.pak.n)} (${P[pjt.pak.n].n}) · ใจ ${TH(pjt.jai.n)} (${P[pjt.jai.n].n}) · ที่นั่ง ${TH(pjt.seat.n)} (${P[pjt.seat.n].n})`);
-  const blN = s10BigLuckOf(ch);
-  if (blN) lines.push(`เกณฑ์โชคใหญ่พื้นดวง (S10): ${blN.natalClean ? "เปิดทาง (ลาภะ/ธนังไม่ตกภพเสีย)" : "ได้พอประมาณ (ลาภะ/ธนังมีภพเสียบั่นทอน)"}`);
-  const d7 = kb00DimSummary(ch);
-  if (d7 && d7.dims && d7.dims.length) {
-    const topPos = d7.dims.filter(x => x.sum > 0).slice(0, 2);
-    const topNeg = [...d7.dims].reverse().filter(x => x.sum < 0).slice(0, 2);
-    lines.push("");
-    lines.push("【ภาพรวม ๗ มิติ (S0 · จัดลำดับจุดเด่น–จุดระวัง · คงคะแนนหลักเดิม)】");
-    if (topPos.length) lines.push("• จุดเด่น: " + topPos.map(x => `${x.dim} (+${TH(x.sum)})`).join(" · "));
-    if (topNeg.length) lines.push("• จุดระวัง: " + topNeg.map(x => `${x.dim} (${TH(x.sum)})`).join(" · "));
-    if (d7.conflicts && d7.conflicts.length) {
-      d7.conflicts.forEach(c => lines.push(`• บางตำราว่า: คู่ ${c.a.h}–${c.b.h} (เลข ${TH(c.n)}) — ${c.entry.t}`));
-    }
-  }
-  if (prof && prof.h5 && prof.h5.length) {
-    const H5_SUB = { "ตนุ": "บุคลิก", "ปัตนิ": "คู่ครอง", "กัมมะ": "งาน/อาชีพ", "มรณะ": "สุขภาพ", "อริ": "อุปสรรค" };
-    lines.push("");
-    lines.push("【โปรไฟล์ ๕ ภพหลัก (S0)】");
-    prof.h5.forEach(x => lines.push(`• ${x.h} (${H5_SUB[x.h] || ""}) ดาว${P[x.n] ? P[x.n].n : ""} ${TH(x.n)}: ${x.text}`));
-  }
-  const occ = occEval(ch);
-  if (occ && occ.length) {
-    lines.push("");
-    lines.push(`【เกณฑ์พิเศษที่เข้าเงื่อนไข (SP1 · ${TH(occ.length)} เกณฑ์)】`);
-    occ.slice(0, 5).forEach(x => lines.push(`• ${x.title}: ${x.text}`));
-  }
-  try {
-    const tn = trNow(ch, nowIn || appNow());
-    if (tn && tn.Y) {
-      lines.push("");
-      lines.push("【ดวงจรปัจจุบัน】");
-      lines.push(`• ปีจร (อายุย่าง ${TH(tn.Y.age)}): ภพ${tn.Y.house} เลข ${TH(tn.Y.n)} ฐาน ${TH(tn.Y.sum)} → ${tn.Y.word}`);
-      const trY = kb00TrOf(ch, tn.Y);
-      if (trY && trY.length) lines.push(`  คู่ภพจร (S0): ${trY.slice(0, 3).map(r => `${tn.Y.house}→${r.other}`).join(" · ")}`);
-      const nowEff = nowIn || appNow();
-      const kyT = kalayokOf(nowEff);
-      if (kyT) {
-        const yr = kalayokRoles(kyT, tn.Y.n);
-        lines.push(`  มหากาลโยคปีจร พ.ศ. ${TH(kyT.be)} (S10): ธงชัย ${TH(kyT.thongchai)} · อธิบดี ${TH(kyT.athibodi)} · อุบาทว์ ${TH(kyT.ubat)} · โลกาวินาศ ${TH(kyT.lokawin)}${yr.length ? " (ปีจรตรง" + yr.join("+") + ")" : ""}`);
-      }
-      const fdT = foldTransitOf(ch, tn.Y, nowEff, tn.Ln);
-      if (fdT && fdT.ageMove) {
-        const sigTxt = fdT.signals && fdT.signals.length ? ` · เกณฑ์เด่น: ${fdT.signals[0].oldH}→${fdT.signals[0].newH} (${fdT.signals[0].label})` : "";
-        lines.push(`  พับดวงจรปี${fdT.nakName} (S10): ${fdT.ageMove.oldH} → ${fdT.ageMove.newH}${sigTxt}`);
-      }
-      const tb4 = s10TrBase4Of(tn.Y);
-      if (tb4) lines.push(`  ดาวจรกระทบฐาน ๔ (S10): ดาว ${TH(tb4.star)} ฐาน ${TH(tb4.base)} — ${tb4.text}`);
-      if (tn.M) {
-        lines.push(`• เดือนจร (เดือน ${TH(tn.M.lmon)}): ภพ${tn.M.house} เลข ${TH(tn.M.n)} ฐาน ${TH(tn.M.sum)} → ${tn.M.word}`);
-      }
-    }
-  } catch (e) {}
-  lines.push("");
-  lines.push(`สร้างจาก ${APP} v${VERSION} (Master Canon ๕ ชั้น)`);
-  return lines.join("\n");
-}
 
 // รอบ 63: กล่องคู่ภพจรเชื่อมโยง (S0) บนภาพรวมแท็บดวงจร (s3) — คงคะแนนดวงจรหลักเดิม
 function masterTrOverviewHTML(ch, t, label) {
@@ -6955,40 +6884,6 @@ function masterTrOverviewHTML(ch, t, label) {
   return `<div class="mc-uni mc-print-open"><div class="mc-uni-h"><b>📘 คู่ภพจรเชื่อมโยง (S0) · ${esc(label || "")}</b><small>อ่านขยายเมื่อจรตกภพ${esc(t.house)} · คงคะแนนดวงจรหลักเดิม</small></div>${items}</div>`;
 }
 
-// รอบ 64: สรุปข้อความแชร์เฉพาะรอบดวงจรปัจจุบัน/ที่เลือกในแท็บ s3
-function masterTrShareText(ch, nowIn) {
-  if (!ch || ch.err) return "";
-  const now = nowIn || appNow();
-  const tn = trNow(ch, now);
-  if (!tn || !tn.Y) return "";
-  const { Y, M, Ln } = tn;
-  const p = ch.p || {};
-  const lines = [];
-  lines.push(`🔮 สัตตเลขชาตา · สรุปดวงจร`);
-  lines.push(`${p.name || "ไม่ระบุชื่อ"} · ${dateTH(now)}${Ln ? " · " + lunarLabel(Ln) : ""}`);
-  lines.push("");
-  lines.push(`【ปีจร (อายุย่าง ${TH(Y.age)})】`);
-  lines.push(`• ภพ${Y.house} เลข ${TH(Y.n)} ${P[Y.n].n} · ฐานรองรับ ${TH(Y.sum)} → ${Y.word} (${TH(Y.score)})`);
-  const trY = kb00TrOf(ch, Y);
-  if (trY && trY.length) {
-    lines.push("• คู่ภพจรเชื่อมโยง (S0):");
-    trY.slice(0, 4).forEach(r => lines.push(`  - จรภพ${Y.house}→ภพ${r.other} (เลข ${TH(r.n)}): ${r.text}`));
-  }
-  if (M) {
-    lines.push("");
-    lines.push(`【เดือนจร (เดือนจันทรคติที่ ${TH(M.lmon)})】`);
-    lines.push(`• ภพ${M.house} เลข ${TH(M.n)} ${P[M.n].n} · ฐานรองรับ ${TH(M.sum)} → ${M.word} (${TH(M.score)})`);
-    const mix = TR_MIX[`${Y.lv}/${M.lv}`];
-    if (mix) lines.push(`• สรุปตามตารางหน้า ๒๐๘: ${mix}`);
-    const trM = kb00TrOf(ch, M);
-    if (trM && trM.length) {
-      lines.push("• คู่ภพจรเดือน (S0): " + trM.slice(0, 3).map(r => `${M.house}→${r.other}`).join(" · "));
-    }
-  }
-  lines.push("");
-  lines.push(`สร้างจาก ${APP} v${VERSION} (Master Canon ๕ ชั้น)`);
-  return lines.join("\n");
-}
 function masterCanonAboutCard() {
   const layers = MASTER_CANON_META.layers.map(l => `<div class="kb00-it"><b>ชั้นที่ ${TH(l.id)} · ${esc(l.name)}</b> <span class="sub">(${esc(l.sources.join(" · "))})</span><div class="mc-tx">${esc(l.rule)}</div></div>`).join("");
   const cfs = MASTER_CANON_META.conflicts.map(c => `<div class="kb00-it"><b>${esc(c.pair)}</b><div class="mc-tx">ตำราหลัก: ${esc(c.core)} · ทางเลือก S0: ${esc(c.alt)} → <i>${esc(c.policy)}</i></div></div>`).join("");
@@ -9926,7 +9821,7 @@ function trTopic28Detail(ch, r) {
         `<div class="foot" style="margin-top:6px"><b>แนวทางรับมือ:</b> ${esc(adv)}</div>` +
         (attrs ? `<div class="foot" style="margin-top:6px"><b>รายละเอียดเฉพาะเรื่อง (จากลักษณะดาว):</b><br>${attrs}</div>` : "") +
         `<div class="refonly">${esc(x.pg)}</div>`;
-    }).join('<hr style="border:0;border-top:1px dashed var(--bd);margin:10px 0">');
+    }).join('<hr style="border:0;border-top:1px dashed var(--line);margin:10px 0">');
   } else {
     const isBen = isSup(t.n);
     const hitDesc = r.how === "hit" ? `${who}ตกตรงภพของเรื่อง${r.tp.k} ทำให้เรื่องนี้เด่นชัดเป็นพิเศษ`
@@ -9939,7 +9834,7 @@ function trTopic28Detail(ch, r) {
       (obsLine ? `<div class="foot" style="margin-top:6px"><b>✦ ${esc(obsLine)}</b></div>` : "") +
       `<div class="foot" style="margin-top:6px"><b>แนวทางรับมือ:</b> ${esc(adv)}</div>`;
   }
-  const tkBlock = tkProse ? `<div class="foot" style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--bd)"><b>เกณฑ์ทักษาจร (${esc(yb.tk.role ? `ภูมิ${yb.tk.role}` : "")} · ดาว${esc(P[yb.tk.star].n)} · ${r.tkDir > 0 ? "ย้ำ +" : "ทอน −"}${TH(Math.abs(r.adj))} แต้ม):</b> ${esc(tkProse)}</div>` : "";
+  const tkBlock = tkProse ? `<div class="foot" style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)"><b>เกณฑ์ทักษาจร (${esc(yb.tk.role ? `ภูมิ${yb.tk.role}` : "")} · ดาว${esc(P[yb.tk.star].n)} · ${r.tkDir > 0 ? "ย้ำ +" : "ทอน −"}${TH(Math.abs(r.adj))} แต้ม):</b> ${esc(tkProse)}</div>` : "";
   const sumBox = `<div class="tcs"><div class="tch">คำทำนายรวม · ${esc(critBadge)}${r.tq.length ? " · ตามตำรา" : " ✎"}</div>${sumBody}${tkBlock}</div>`;
   const masterTr = masterTrBox(ch, r, t, yb);
   return `<div class="tcard"><div class="hl sub">${who} ตกภพ<b>${esc(t.house)}</b> เลข ${TH(t.n)} (${esc(P[t.n].n)})${t.same ? " · ย้ำ" : ` · คู่ ${TH(t.pair)} (${esc(P[t.pair].n)})`}</div>
@@ -10189,23 +10084,16 @@ function mcCheck() {
   const brNeg = masterBridgeLine({ lv: -1 }, { kb: { pairs: [{ w: 5, entry: {} }] } });
   const brPos = masterBridgeLine({ lv: 1 }, { kb: { pairs: [{ w: -4, entry: {} }] } });
   T(brNeg.includes("ผลรวมหลักด้านบนอยู่ในเกณฑ์ควรระวัง") && brPos.includes("ผลรวมหลักด้านบนอยู่ในเกณฑ์ดี"), `masterBridgeLine สร้างประโยคเชื่อมบริบทเมื่อคะแนนหลักและคู่ภพ S0 ชี้ต่างทิศได้ถูกต้อง`);
-  // 10. รอบ 63: แชร์สรุปฉบับบูรณาการ (masterShareText) และคู่ภพจรเชื่อมโยง S0 ใน s3 (masterTrOverviewHTML)
+  // 10. รอบ 63: คู่ภพจรเชื่อมโยง S0 ใน s3 (masterTrOverviewHTML)
   try {
     const ch63 = natalChart({ name: "mc63", iso: "1992-12-12", time: "10:50", sex: "f" });
-    const stxt = masterShareText(ch63, new Date("2026-12-07T12:00:00+07:00"));
-    T(stxt.includes("สรุปดวงฉบับบูรณาการ") && stxt.includes("โปรไฟล์ ๕ ภพหลัก") && stxt.includes("ภาพรวม ๗ มิติ") && stxt.includes("ดวงจรปัจจุบัน"), `masterShareText สร้างข้อความแชร์ฉบับบูรณาการครบทุกส่วน`);
     const tr63 = trNow(ch63, new Date("2026-12-07T12:00:00+07:00"));
     const tro = masterTrOverviewHTML(ch63, tr63.Y, "ปีจร");
     T(typeof tro === "string" && (!tro || (tro.includes("คู่ภพจรเชื่อมโยง (S0)") && tro.includes("คงคะแนนดวงจรหลักเดิม") && tro.includes("mc-tx"))), `masterTrOverviewHTML แสดงคู่ภพจร S0 ในภาพรวม s3 โดยคงคะแนนดวงจรหลักเดิม`);
   } catch (e) { T(false, "ทดสอบรอบ 63 พลาด: " + ((e && e.message) || e)); }
-  // 11. รอบ 64: กวาดคำผิด/สำนวนเก่า KB00.rel และแชร์สรุปดวงจร (masterTrShareText)
+  // 11. รอบ 64: กวาดคำผิด/สำนวนเก่า KB00.rel
   const relBad = relEntries.filter(([, v]) => /นักแล(?!ะ)|รายรื่น|ชีวิตคู้|จังไม่|อุบัติเหต(?!ุ)|อุบัติครั้ง|ดูเอาใจใส่|ตบตี|ชะตาชีวิตมัน/.test(String((v && v.t) || ""))).map(([k]) => k);
   T(!relBad.length, `KB00.rel ภาษาถูกต้องร่วมสมัย ไม่มีคำผิดหรือสำนวนเก่าค้าง${relBad.length ? " · พบ: " + relBad.join(", ") : ""}`);
-  try {
-    const ch64 = natalChart({ name: "mc64", iso: "1992-12-12", time: "10:50", sex: "f" });
-    const trs = masterTrShareText(ch64, new Date("2026-12-07T12:00:00+07:00"));
-    T(trs.includes("สรุปดวงจร") && trs.includes("ปีจร") && trs.includes("เดือนจร"), `masterTrShareText สร้างข้อความแชร์ดวงจรได้ครบถ้วน`);
-  } catch (e) { T(false, "ทดสอบรอบ 64 พลาด: " + ((e && e.message) || e)); }
   // 12. รอบ 67: ตรวจความถูกต้องภพดวงหญิง (HSX) · normalize sex · ไม่ซ้อน strongBody/bodyStrong และ loveCleanGood/patni15
   try {
     const cf1 = chartOf(1, 2, 3, "F"), cf2 = natalChart({ iso: "1992-12-12", time: "10:50", sex: "F", name: "F" });
@@ -10245,12 +10133,9 @@ function mcCheck() {
     const p69 = s10Base89Of(ch69), g69 = s10B4GroupOf(ch69), f69 = s10Fin4Of(ch69);
     T(p69.length === 7 && !!g69 && !!f69 && aboutMc.includes("๑๐ แหล่ง") && aboutMc.includes("S10"), `s10Base89Of/s10B4GroupOf/s10Fin4Of และหน้าเกี่ยวกับ S10 ทำงานครบถ้วน`);
   } catch (e) { T(false, "ทดสอบ S10 รอบ 69 พลาด: " + ((e && e.message) || e)); }
-  // 14. รอบ 70: ปิดจุดค้าง var(--tx2), เพิ่มกลุ่มฐาน ๔ (S10) ใน masterShareText และ overflow-wrap ของ .mc-tx
+  // 14. รอบ 70: ปิดจุดค้าง var(--tx2) และ overflow-wrap ของ .mc-tx
   try {
-    const ch70 = natalChart({ name: "mc70", iso: "1992-12-12", time: "10:50", sex: "f" });
-    const sh70 = masterShareText(ch70, new Date("2026-12-08T11:00:00+07:00"));
     T(!allCss.includes("--tx2") && allCss.includes(".mc-tx{") && allCss.includes("overflow-wrap:break-word"), `รอบ 70: ไม่มี var(--tx2) ค้างใน CSS และ .mc-tx รองรับ overflow-wrap:break-word บนจอมือถือ`);
-    T(sh70.includes("กลุ่มกำลังฐาน ๔ (S10):"), `รอบ 70: masterShareText รวมสรุปกลุ่มกำลังฐาน ๔ (S10) เรียบร้อย`);
   } catch (e) { T(false, "ทดสอบรอบ 70 พลาด: " + ((e && e.message) || e)); }
   // 15. รอบ 71: ทดสอบมหากาลโยค (5 ปีตัวอย่างในตำรา), พับดวงจรประจำปี (อ.ศ. ดุสิต) และฐานแฝงเดือน 10
   try {
@@ -10273,7 +10158,7 @@ function mcCheck() {
     const hb10 = hiddenBase10Of(cm10), hb1 = hiddenBase10Of(cm1);
     T(hb10 && hb10.isMonth10 && hb10.hiddenSums[0] === cm10.rows.sum[0] + 7 && !hb1, `รอบ 71: hiddenBase10Of ตรวจพบฐานแฝง (+๗) เฉพาะดวงเกิดเดือน ๑๐ จันทรคติ`);
   } catch (e) { T(false, "ทดสอบรอบ 71 พลาด: " + ((e && e.message) || e)); }
-  // 16. รอบ 72: ทดสอบ ปาก–ใจ–ที่นั่ง (s10PjtOf), ดาวจรกระทบฐาน ๔ (ครบ 91 คู่), เกณฑ์โชคใหญ่ (s10BigLuckOf) และ masterShareText รอบ 71+72
+  // 16. รอบ 72: ทดสอบ ปาก–ใจ–ที่นั่ง (s10PjtOf), ดาวจรกระทบฐาน ๔ (ครบ 91 คู่) และเกณฑ์โชคใหญ่ (s10BigLuckOf)
   try {
     let b4Cnt = 0;
     for (let st = 1; st <= 7; st++) for (let b = st + 2; b <= st + 14; b++) if (S10_TR_BASE4[st] && S10_TR_BASE4[st][b]) b4Cnt++;
@@ -10282,8 +10167,6 @@ function mcCheck() {
     const now72 = new Date("2026-12-08T12:00:00+07:00"), tn72 = trNow(ch72, now72);
     const pjt72 = s10PjtOf(ch72), tb4_72 = s10TrBase4Of(tn72.Y), bl72 = s10BigLuckOf(ch72, tn72.Y);
     T(pjt72 && pjt72.pak.text && pjt72.jai.text && pjt72.seat.text && tb4_72 && tb4_72.text && bl72 && bl72.natalText && bl72.trNote, `รอบ 72: s10PjtOf, s10TrBase4Of และ s10BigLuckOf คำนวณและคืนค่าครบถ้วน`);
-    const sh72 = masterShareText(ch72, now72);
-    T(sh72.includes("มหากาลโยคกำเนิด") && sh72.includes("ปาก–ใจ–ที่นั่ง") && sh72.includes("พับดวงจรปี") && sh72.includes("ดาวจรกระทบฐาน ๔"), `รอบ 72: masterShareText รวมสรุปรอบ 71+72 ครบทุกหัวข้อ`);
   } catch (e) { T(false, "ทดสอบรอบ 72 พลาด: " + ((e && e.message) || e)); }
   // 17. รอบ 73: นำปุ่มแชร์คำทำนายออกทั้งแอป + ตรวจซ้ำจุดแก้รอบ 71–72 (รอยต่อสงกรานต์ 15/16 เม.ย. และโภคา day[5])
   try {
@@ -10298,6 +10181,16 @@ function mcCheck() {
     const bl73 = s10BigLuckOf(ch73, tn73.Y);
     T(bl73 && bl73.nPho === ch73.rows.day[5] && bl73.nPho >= 1 && bl73.nPho <= 7, `รอบ 73 (ตรวจซ้ำรอบ 72): s10BigLuckOf อ่านภพโภคาจาก day[5] (เลข ${TH(bl73 && bl73.nPho)}) ถูกต้อง`);
   } catch (e) { T(false, "ทดสอบรอบ 73 พลาด: " + ((e && e.message) || e)); }
+  // 18. รอบ 74: ยืนยันว่าลบโค้ดแชร์คำทำนายค้าง (masterShareText / masterTrShareText) ออกเรียบร้อย
+  T(typeof masterShareText === "undefined" && typeof masterTrShareText === "undefined", `รอบ 74: ไม่มีฟังก์ชันแชร์คำทำนายค้าง (masterShareText / masterTrShareText) ในซอร์สโค้ด`);
+  // 19. รอบ 75: แยกการ์ด S10 ออกจาก <details> ซ้อนใน selfCard + แก้ var(--bd) → var(--line) + ป้ายสรุปบนหัวพับ S10 ใน s3
+  try {
+    const ch75 = natalChart({ name: "mc75", iso: "1992-12-12", time: "10:50", sex: "f" });
+    const mp75 = masterProfileHTML(ch75), sc75 = selfCard(ch75, natalRead(ch75));
+    T(!mp75.includes("<details") && sc75.includes("ฐาน ๘–๙ · กาลโยค · ปาก-ใจ-ที่นั่ง") && sc75.includes("ภาพรวมจุดเด่น (S10)"), `รอบ 75: แยกการ์ด S10 เป็นพับระดับเดียวกันใน selfCard (ไม่ซ้อน <details> ใน masterProfileHTML)`);
+    const trd75 = trTopic28Detail(ch75, trTopics28(ch75, trNow(ch75, new Date("2026-12-08T12:00:00+07:00")).Y)[0]);
+    T(!trd75.includes("var(--bd)"), `รอบ 75: ไม่มีตัวแปร CSS ที่ไม่มีนิยาม var(--bd) เหลือในหน้ารายเรื่องดวงจร`);
+  } catch (e) { T(false, "ทดสอบรอบ 75 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
 }
 
@@ -10494,7 +10387,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterShareText, masterTrOverviewHTML, masterTrShareText };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
