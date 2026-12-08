@@ -426,17 +426,17 @@ function readingLead(lead, cells) {
   const [, before, title, rest] = star;
   return `<b class="star-lead">${esc(title)}</b>${before || rest ? `<div class="reading-position">${esc((before + rest).trim())}</div>` : ""}`;
 }
-const SEC_BADGE = b => (b === "ตำรารองเพิ่มเติม" ? "" : b || "");   // รอบ ๑๓๒: ไม่ขึ้นป้าย «ตำรารองเพิ่มเติม» · ป้าย «ตำรารองต่างจากตำราหลัก» ยังแสดง
+const SEC_BADGE = b => (b === "ตำรารองเพิ่มเติม" ? "" : b === "ตำรารองต่างจากตำราหลัก" ? "มุมมองต่างจากเกณฑ์หลัก" : b === "คติตำรารอง" ? "คติความเชื่อเสริม" : b || "");   // รอบ ๑๓๒: ไม่ขึ้นป้าย «ตำรารองเพิ่มเติม» · ป้าย «ตำรารองต่างจากตำราหลัก» ยังแสดง
 const secReading = (lead, text, ids, badge = "", cells = []) => (badge = SEC_BADGE(badge), text) ? `<div class="kv sec-reading">${readingLead(lead, cells)} ${esc(text)}${badge ? ` <span class="pill">${esc(badge)}</span>` : ""} ${ids.map(refTag).join(" ")}${secHref(cells || []) ? " " + secGo(cells) : ""}</div>` : "";
 const secThai = t => String(t).replace(/[0-9]+/g, n => TH(+n));
 const s9Star = n => `ดาว${P[n].n} (${TH(n)})`;
-const S9_FOOT = `<div class="pe">มุมมองตำรารอง · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</div>`;
+const S9_FOOT = `<div class="pe">มุมมองเสริม ◇ · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</div>`;
 // Same chart-specific readings on the tabs and in the chart popovers. Filter again by the selected cell.
 function s9Pane(ch, scope) {
   const groups = s9Sections(s9EvalAll(ch).matched.map(({ c, lines }) => ({ c, lines: lines.filter(x =>
     scope.sum ? x.sumCol === scope.col : x.cells.some(([k, h, col]) => k === scope.k && (scope.col == null ? h === scope.h : col === scope.col))
   ) })).filter(x => x.lines.length), scope.h || "");
-  return groups ? `<!--s9--><details class="s9"><summary>📗 ตำรารองเล่ม ๙ · คำอ่านที่ตรงผัง</summary><div class="s9h">${esc(scope.label)}</div>${groups}${S9_FOOT}</details><!--/s9-->` : "";
+  return groups ? `<!--s9--><details class="s9"><summary>◇ คำอ่านเพิ่มเติมที่ตรงผัง</summary><div class="s9h">${esc(scope.label)}</div>${groups}${S9_FOOT}</details><!--/s9-->` : "";
 }
 const s9Put = (h, x) => (x ? h.replace(/<div class="px">(?![\s\S]*<div class="px">)/, `${x}\n<div class="px">`) : h);   // ใต้คำอธิบาย เหนือปุ่มท้ายกล่อง
 const S9_ROWL = { day: "ฐาน ๑ วัน", month: "ฐาน ๒ เดือน", year: "ฐาน ๓ ปี", sum: "ฐาน ๔ ฐานรวม", b5: "ฐาน ๕", b6: "ฐาน ๖", b7: "ฐาน ๗", b8: "ฐาน ๘", b9: "ฐาน ๙" };
@@ -774,8 +774,8 @@ function s9NatCard(ch) {
     .map(([g, lab]) => `${lab} (${TH(byGrp[g].length)})`).join(" · ");
   const selfItems = s9Sections((byGrp.self || []).slice(0, 4));
   const s7Items = sec.s7.slice(0, 6).map(id => s7Line(ch, id)).filter(Boolean).join("");
-  return `<!--s9-nat--><div class="card"><h2>📗 มุมมองตำรารองในพื้นดวง <span>แต้มเสริมเฉพาะเกณฑ์ที่ระบุ</span></h2>
-<div class="kv sub" style="font-size:var(--fs6)">ตรวจพบ <b>${TH(sec.total)}</b> ข้อที่ตรงกับผังนี้จากชุดตำรารองทั้งหมด${chips ? ` · แยกตามหมวดเด่น: ${esc(chips)}` : ""}</div>
+  return `<!--s9-nat--><div class="card"><h2>◇ มุมมองเสริมในพื้นดวง <span>แต้มเสริมเฉพาะเกณฑ์ที่ระบุ</span></h2>
+<div class="kv sub" style="font-size:var(--fs6)">ตรวจพบ <b>${TH(sec.total)}</b> ข้อเสริมที่ตรงกับผังนี้${chips ? ` · แยกตามหมวดเด่น: ${esc(chips)}` : ""}</div>
 ${selfItems ? `<details class="grp"><summary>จุดเด่นคู่ดาวและตัวตนที่ตรงผัง (${TH((byGrp.self || []).length)} ข้อ · ดูทั้งหมดในแท็บรายเรื่อง)</summary>${selfItems}</details>` : ""}
 ${s7Items ? `<details class="grp"><summary>เกร็ดและข้อสังเกตที่ตรงผังนี้ (${TH(sec.s7.length)} ข้อ)</summary>${s7Items}</details>` : ""}
 ${refIndexBox()}
@@ -789,7 +789,7 @@ function s9Card(ch) {
     const arr = byGrp[g]; if (!arr || !arr.length) return "";
     return `<div class="s9h" style="margin-top:10px">${esc(lab)} (${TH(arr.length)} ข้อ)</div>` + arr.map(x => s9RenderItem(x.c, x.lines)).join("");
   }).join("");
-  return `<!--s9--><div class="card"><h2>มุมมองตำรารอง <span>เล่ม ๙ คู่มือพยากรณ์ระดับสูง · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
+  return `<!--s9--><div class="card"><h2>มุมมองเสริม ◇ <span>ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">ภพสัมพันธ์ คู่ดาว และสมการเรือนต่อเรือนของตำรารองเล่ม ๙ · แสดงเฉพาะข้อที่เงื่อนไขตรงผังนี้พร้อมพิกัดผัง (${TH(nHit)} จาก ${TH(nTotal)} ข้อที่ตรวจอัตโนมัติได้) · คะแนนและคำทายหลักยึดตำราหลักทั้งหมด</div>
 ${body || `<div class="kv">ไม่มีข้อของตำรารองเล่ม ๙ ที่เข้าเงื่อนไขในดวงนี้</div>`}
 <details><summary>ที่มาของตำรารองเล่ม ๙</summary><div class="foot">คัมภีร์คู่มือพยากรณ์ระดับสูง — เลข ๗ ตัว ๙ ฐาน ฉบับสมบูรณ์ · KB mp30 · คำอ่านคู่ดาวประกอบด้วยสัตตาภิธรรมพยากรณ์ (S6-PP, S6-PG) · แสดงเฉพาะคำอ่านที่เข้ากับผัง</div></details></div><!--/s9-->`;
@@ -849,7 +849,7 @@ function secTrPlace(ch, t, mode) {
   }
   return { topic, misc };
 }
-const s8Line = (e, tp) => `<div class="kv sub" style="font-size:var(--fs6)">📗 <b>${esc(SEC_BADGE(e.b) || "ตำรารองเล่ม ๘")}</b>${tp ? ` · ${esc(tp)}` : ""} <small>${e.l === "C" ? "ไม่คิดคะแนน · คะแนนยึดตำราหลัก" : ["S8-PJT-001","S8-PJT-005"].includes(e.id) ? "ใช้ประกอบคะแนนเรื่องเจรจาเท่านั้น" : "ไม่คิดคะแนน"}</small>: ${esc(e.t)} ${refTag("S8")}</div>`;
+const s8Line = (e, tp) => `<div class="kv sub" style="font-size:var(--fs6)">◇ <b>${esc(SEC_BADGE(e.b) || "สำนวนเทียบเคียง")}</b>${tp ? ` · ${esc(tp)}` : ""} <small>${e.l === "C" ? "ไม่คิดคะแนน · ยึดเกณฑ์หลัก" : ["S8-PJT-001","S8-PJT-005"].includes(e.id) ? "ใช้ประกอบคะแนนเรื่องเจรจาเท่านั้น" : "ไม่คิดคะแนน"}</small>: ${esc(e.t)}</div>`;
 const s8Pak = (keyT, n) => { const e = (PAK_S8[keyT] || {})[n]; return !e ? "" : e.parts ? e.parts.map(x => s8Line(x, x.topic)).join("") : s8Line(e); };   // รอบ 97 ข้อ 130.1: parts = แยกส่วน B/C
 const NAKSAT = ["ชวด","ฉลู","ขาล","เถาะ","มะโรง","มะเส็ง","มะเมีย","มะแม","วอก","ระกา","จอ","กุน"];
 const MONTH_LABEL = { 1:"อ้าย", 2:"ยี่", 3:"สาม", 4:"สี่", 5:"ห้า", 6:"หก", 7:"เจ็ด", 8:"แปด", 9:"เก้า", 10:"สิบ", 11:"สิบเอ็ด", 12:"สิบสอง" };
@@ -1851,6 +1851,47 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna #kn-signals .kn-st .x{display:inline;font-size:var(--fs4);font-weight:600;margin-right:10px}
 .kna .kn-subt{margin:0}
 .kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;border-top:1px solid var(--line)}
+/* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
+.s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.s10-sec{font-size:var(--fs6);font-weight:700;letter-spacing:.04em;color:var(--tx3);display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.s10-sec b{font-weight:700;color:var(--tx)}
+.s10-card{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:12px 13px;break-inside:avoid;page-break-inside:avoid}
+.s10-card.warn{background:color-mix(in srgb,var(--mid) 8%,var(--tile));border-color:color-mix(in srgb,var(--mid) 32%,var(--line))}
+.s10-card.luck{background:color-mix(in srgb,var(--good) 7%,var(--tile));border-color:color-mix(in srgb,var(--good) 28%,var(--line))}
+.s10-ch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.s10-ct{font-size:var(--fs4);font-weight:700;color:var(--tx)}
+.s10-badge{display:inline-block;font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--tile2);color:var(--sub);white-space:nowrap}
+.s10-badge.g{background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good)}
+.s10-badge.m{background:color-mix(in srgb,var(--mid) 15%,var(--card));color:var(--mid)}
+.s10-badge.b{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.s10-badge.a{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}
+.s10-ky4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:420px){.s10-ky4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.s10-kyt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.s10-kyt.g{border-color:color-mix(in srgb,var(--good) 32%,var(--line));background:color-mix(in srgb,var(--good) 6%,var(--card))}
+.s10-kyt.a{border-color:color-mix(in srgb,var(--acc) 32%,var(--line));background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.s10-kyt.m{border-color:color-mix(in srgb,var(--mid) 32%,var(--line));background:color-mix(in srgb,var(--mid) 6%,var(--card))}
+.s10-kyt.b{border-color:color-mix(in srgb,var(--bad) 32%,var(--line));background:color-mix(in srgb,var(--bad) 6%,var(--card))}
+.s10-kyl{font-size:var(--fs6);font-weight:600;color:var(--tx3)}
+.s10-kyn{font-size:var(--fs2);font-weight:700;line-height:1.25;color:var(--tx);margin:2px 0 1px}
+.s10-kys{font-size:var(--fs6);color:var(--sub)}
+.s10-kynote{margin-top:8px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 10%,var(--card));font-size:var(--fs5);color:var(--tx);line-height:1.5}
+.s10-pjt{display:flex;flex-direction:column;gap:7px}
+.s10-pjtr{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+.s10-pjtk{flex:none;min-width:64px;text-align:center;padding:4px 6px;border-radius:9px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line))}
+.s10-pjtk b{display:block;font-size:var(--fs5);font-weight:700;color:var(--acc);line-height:1.25}
+.s10-pjtk small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.25;margin-top:1px}
+.s10-pjtb{flex:1;min-width:0;font-size:var(--fs5);line-height:1.55;color:var(--tx);overflow-wrap:break-word}
+.s10-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.s10-grid2{grid-template-columns:1fr}}
+.s10-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx);overflow-wrap:break-word}
+.s10-sub{font-size:var(--fs6);color:var(--sub);margin-top:6px;line-height:1.5}
+.s10-pairs{display:flex;flex-direction:column;gap:8px}
+.s10-pair{background:var(--tile);border:1px solid var(--line);border-radius:13px;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.s10-ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.s10-st{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs5);font-weight:700;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line))}
+.s10-phb{font-size:var(--fs4);font-weight:700;color:var(--tx);flex:1;min-width:110px}
+.s10-ph .hlgo{margin:0}
 `;
 const FONT_MODES = [["small", "เล็ก"], ["normal", "ปกติ"], ["large", "ใหญ่"]];
 const fontMode = st => FONT_MODES.some(([k]) => k === st.font) ? st.font : st.big ? "large" : "normal";
@@ -2610,15 +2651,19 @@ function selfCard(ch, rd) {
   const pkLine = p => {
     const grpTag = isBap(p.n) ? `<span class="b" style="font-size:var(--fs6)">บาปเคราะห์</span>` : `<span class="g" style="font-size:var(--fs6)">สมปเคราะห์</span>`;
     const s8 = s8Pak(p.keyT, p.n);
-    const s8Fold = s8 ? `<details class="s9" style="margin-top:4px"><summary>เทียบถ้อยคำเดิม ตำรารองเล่ม ๘</summary>${s8}</details>` : "";
+    const s8Fold = s8 ? `<details class="s9" style="margin-top:4px"><summary>เทียบสำนวนเดิม ◇</summary>${s8}</details>` : "";
     return `<div class="hr"><div class="hn2"><span class="nm">${esc(p.lab)} = ${esc(p.h)} ${TH(p.n)} ${esc(P[p.n].n)}</span> ${grpTag} ${vPill(verdictOf(p.n, p.h, p.lab === "ที่นั่ง" ? "year" : p.lab === "ใจ" ? "month" : "day", p.sc))}</div><div class="hn"><span class="w">${esc(p.what)}</span></div>
 <div class="hl">${p.t.split(/\s*·\s*|(?=(?:ทว่า|บางตำราก็ว่า|และมีข้อเสียคือ))/).map(s=>s.trim()).filter(Boolean).map(s=>`<div style="margin:3px 0">• ${esc(s)}</div>`).join("")}</div>${s8Fold}${p.rel.length ? pakRelH(p.lab, p.rel) : ""}</div>`;
   };
-  return `<div class="card"><h2>ตัวเจ้าชะตา <span>คำทำนายบูรณาการ · อัตตะ ตนุ อาตมา · ปาก ใจ ที่นั่ง</span></h2>
-<details class="grp mc-print-open" open><summary>โปรไฟล์บูรณาการ ๕ ภพหลัก <span class="sm2">ตนุ · ปัตนิ · กัมมะ · มรณะ · อริ</span></summary>${masterProfileHTML(ch)}</details>
+  return `<div class="card"><h2>ตัวเจ้าชะตา <span>อัตตะ · ตนุ · อาตมา · ปาก ใจ ที่นั่ง</span></h2>
+${houseBlock(sf.atta, true)}
+${houseBlock(sf.tanu)}
+${selfSexH(ch)}
+${selfEcho(sf, sf.atma, "ฐาน ๘")}
+${selfEcho(sf, sf.atta9, "ฐาน ๙")}
+<details class="grp mc-print-open" open><summary>โปรไฟล์ ๕ ภพหลัก ◈ <span class="sm2">ตนุ · ปัตนิ · กัมมะ · มรณะ · อริ</span></summary>${masterProfileHTML(ch)}</details>
 ${masterDim7Card(ch)}
 ${s10ProfileHTML(ch)}
-<details class="grp"><summary>รายละเอียดเรือนตัวตนตามตำราหลัก <span class="sm2">อัตตะ · ตนุ · อาตมา</span></summary>${houseBlock(sf.atta, true)}${houseBlock(sf.tanu)}${selfSexH(ch)}${selfEcho(sf, sf.atma, "ฐาน ๘")}${selfEcho(sf, sf.atta9, "ฐาน ๙")}</details>
 <details class="grp"><summary>ฐานกำลังของเจ้าชะตา <span class="sm2">อยู่หน้า · กลาง · ท้าย</span></summary>${basePowerH(ch)}</details>
 <details class="grp"><summary>ปาก ใจ ที่นั่ง <span class="sm2">${pk.map(p => `${esc(p.lab)} ${TH(p.n)}`).join(" · ")}</span></summary>${pakSumBox}${pk.map(pkLine).join("")}</details>
 <details><summary>ที่มา</summary><div class="foot">
@@ -3437,7 +3482,7 @@ function pairTopicCard(ch, s) {
     const foot = fts.length ? `${fts.join(" · ")}${g.length > 1 && fts.length === 1 && g.every(y => y.pa && y.pa.d) ? " ต่อตำแหน่ง" : ""}${anyPr ? " · ใบคู่ดาวจับคู่ไม่คิดคะแนนซ้ำ" : ""}` : "";
     return starPairCards(ch, { n: x.n, m: x.m, sum: x.sum, grp: x.grp, cn: x.c.sc.cn, k: x.k, col: x.col, house: x.house, noA: !first, at: first && g.length > 1 ? at : null, foot: first ? foot : "" });
   }).join("");
-  return spWrap("คู่ดาวในเรือนของเรื่อง · ตำราหลัก", "คิดคะแนน ±๔ ✎", body + `<div class="pe">ตำราหลัก ภาค ๑ น.๔๙–๕๔ น.๖๕–๖๙ (ชนิดคู่ ฉายา กฎผสมกับกลุ่มฐาน) · ตำราให้เป็นคำ ไม่มีตัวเลข น้ำหนัก ±๔ เป็นการตีความของแอป ✎ · ตำแหน่งจุดบนแถบระดับเป็นภาพประกอบ ✎</div>`);
+  return spWrap("คู่ดาวในเรือนของเรื่อง ✦", "คิดคะแนน ±๔ ✎", body + `<div class="pe">ตำราหลัก ภาค ๑ น.๔๙–๕๔ น.๖๕–๖๙ (ชนิดคู่ ฉายา กฎผสมกับกลุ่มฐาน) · ตำราให้เป็นคำ ไม่มีตัวเลข น้ำหนัก ±๔ เป็นการตีความของแอป ✎ · ตำแหน่งจุดบนแถบระดับเป็นภาพประกอบ ✎</div>`);
 }
 const TP_ATTR_MAP = {
   "ความรัก คู่ครอง": [["คน", "ลักษณะคน/อาชีพที่มักพบ"], ["รูป", "รูปลักษณ์/บุคลิกเด่น"], ["ที่", "สถานที่/แวดล้อมที่มักเจอกัน"], ["สีทิศ", "สีและทิศเสริมโฉลก"]],
@@ -3657,9 +3702,9 @@ function seerCard(ch, tt) {
   const hs = seer6(ch), ids = hs.map(x => x.c.i), v = seerVerdict(hs);
   const sr = tt ? tt.byKey["ญาณ ศาสตร์ลึกลับ"] : null;
   const ext = seerExtra(ch);
-  const extra = `<div class="kv sec-inline"><b>📗 ตำรารอง · ไม่คิดคะแนน</b><div>${esc(SEER_EXTRA.label)} ${secGo(ext.cells)}</div><div class="refonly">${esc(SEER_EXTRA.ref)}</div><div class="sub">เป็นเงื่อนไขย่อยของข้อ ๔ ไม่ใช่เกณฑ์ใหม่สำหรับนับคะแนน</div><div>พบดาว${esc(P[ext.nums[0]].n)} (${TH(ext.nums[0])}) ครบสามภพ ตำรารองตีความว่าอาจสนใจธรรมะหรือวิชาพยากรณ์หลังผ่านความลำบาก</div></div>`;
+  const extra = `<div class="kv sec-inline"><b>◇ เกณฑ์เสริม · ไม่คิดคะแนน</b><div>${esc(SEER_EXTRA.label)} ${secGo(ext.cells)}</div><div class="refonly">${esc(SEER_EXTRA.ref)}</div><div class="sub">เป็นเงื่อนไขย่อยของข้อ ๔ ไม่ใช่เกณฑ์ใหม่สำหรับนับคะแนน</div><div>พบดาว${esc(P[ext.nums[0]].n)} (${TH(ext.nums[0])}) ครบสามภพ ตำรารองตีความว่าอาจสนใจธรรมะหรือวิชาพยากรณ์หลังผ่านความลำบาก</div></div>`;
   const phan = numAtH(ch,"month","พันธุ") === 5;
-  const phanH = `<div class="kv sec-inline"><b>📗 ตำรารอง · ไม่คิดคะแนน</b><div>${readingLead("ดาวพฤหัสบดี (๕) อยู่ภพพันธุ", [cidH("month","พันธุ",ch)])} ${secGo([cidH("month","พันธุ",ch)])}</div><div class="refonly">เล่ม ๗ · เกร็ดการพยากรณ์ (R8-04) · หัวข้อกฎเกณฑ์ของคนร่างทรง</div><div>เกร็ดยกไว้เป็นอีกตำแหน่งในการอ่านเรื่องร่างทรงและการเรียนศาสตร์ลึกลับตามคติของเล่มนี้ ส่วนพฤหัสในสุภะ กัมมะ และลาภะซ้ำกับข้อ ๕ จึงไม่แสดงซ้ำ</div></div>`;
+  const phanH = `<div class="kv sec-inline"><b>◇ เกณฑ์เสริม · ไม่คิดคะแนน</b><div>${readingLead("ดาวพฤหัสบดี (๕) อยู่ภพพันธุ", [cidH("month","พันธุ",ch)])} ${secGo([cidH("month","พันธุ",ch)])}</div><div class="refonly">เล่ม ๗ · เกร็ดการพยากรณ์ (R8-04) · หัวข้อกฎเกณฑ์ของคนร่างทรง</div><div>เกร็ดยกไว้เป็นอีกตำแหน่งในการอ่านเรื่องร่างทรงและการเรียนศาสตร์ลึกลับตามคติของเล่มนี้ ส่วนพฤหัสในสุภะ กัมมะ และลาภะซ้ำกับข้อ ๕ จึงไม่แสดงซ้ำ</div></div>`;
   const missMain = c => `<div class="smi"${hlA("se" + c.i, hlSeerItem(ch, c, null))}><div class="smi-h"><span class="smi-no">${TH(c.i)}</span><div class="smi-b"><div class="smi-t">${esc(c.n)}</div><div class="smi-m">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</div></div><span class="smi-st">ไม่เข้า</span></div></div>`;
   const missSub = (title, meta, reason, cells) => `<div class="smi sub"><div class="smi-h"><span class="smi-no sub">รอง</span><div class="smi-b"><div class="smi-t">${esc(title)}</div><div class="smi-m">${esc(meta)}</div></div><span class="smi-st">ไม่เข้า</span></div><div class="smi-d">${esc(reason)}</div><div class="smi-act">${secGo(cells)}</div></div>`;
   const extraMiss = missSub(SEER_EXTRA.label, "ตำรารอง · ไม่คิดคะแนน · เงื่อนไขย่อยของข้อ ๔", `เลขในหินะ–อริ–มรณะ คือ ${ext.nums.map(TH).join(" · ")}`, ext.cells);
@@ -3673,7 +3718,7 @@ function seerCard(ch, tt) {
 <div class="us">กล่าวตามคติของตำรา ครอบคลุมการพยากรณ์ วิชาการ พิธีกรรม คนทรงเจ้า และไสยศาสตร์ ไม่ใช่หลักยืนยันความสามารถหรือเหตุเหนือธรรมชาติ</div>
 ${ids.length ? `<div class="nlab">ข้อที่เข้าเกณฑ์</div><div class="stw">${SEER6.filter(c => ids.includes(c.i)).map(st).join("")}</div>` : '<div class="kv">ไม่พบข้อที่เข้าเกณฑ์ตำราหลัก</div>'}
 ${phan ? phanH : ""}
-${ids.length < 6 || !ext.ok || !phan ? `<details class="grp seer-miss"><summary>เกณฑ์ที่ไม่เข้า (${TH(6 - ids.length)} ข้อตำราหลัก${ext.ok && phan ? "" : ` · ${TH(Number(!ext.ok) + Number(!phan))} ข้อตำรารอง`})</summary><div class="sml">${SEER6.filter(c => !ids.includes(c.i)).map(missMain).join("")}${ext.ok ? "" : extraMiss}${phan ? "" : phanMiss}</div></details>` : ""}
+${ids.length < 6 || !ext.ok || !phan ? `<details class="grp seer-miss"><summary>เกณฑ์ที่ไม่เข้า (${TH(6 - ids.length)} ข้อหลัก${ext.ok && phan ? "" : ` · ${TH(Number(!ext.ok) + Number(!phan))} ข้อเสริม`})</summary><div class="sml">${SEER6.filter(c => !ids.includes(c.i)).map(missMain).join("")}${ext.ok ? "" : extraMiss}${phan ? "" : phanMiss}</div></details>` : ""}
 <details><summary>กฎผสมของตำรา</summary><div class="foot">
 เข้าเกณฑ์ข้อใดข้อหนึ่ง → มักเรียนวิชาหมอดูได้ · ตรงหลายข้อ → ยิ่งเรียนได้ดีขึ้น<br>
 มีแต่ข้อ ๕ อย่างเดียว → เก่งทฤษฎี เขียนตำราเก่ง แต่การพยากรณ์ไม่เก่ง<br>
@@ -5986,7 +6031,7 @@ function s7Card(ch, nowIn) {
   const Y = (!ch.synth && ch.born) ? trYear(ch, ageYang(ch.born, nowIn || appNow())) : null;
   const hits = s7Hits(ch, Y), bg = s7Badges(ch);
   const lines = hits.map(id => s7Line(ch, id, Y)).filter(Boolean).join("");
-  return `<div class="card"><h2>มุมมองตำรารอง <span>เล่ม ๗ เกร็ดการพยากรณ์ · ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
+  return `<div class="card"><h2>เกร็ดพยากรณ์เสริม ◇ <span>ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">คะแนนและคำทายหลักยึดตำราหลักทั้งหมด · ข้อที่ขึ้นป้าย "ตำรารองต่างจากตำราหลัก" คือจุดที่สองตำราพูดไม่ตรงกัน ให้อ่านเป็นอีกมุมหนึ่ง</div>
 ${lines || `<div class="kv">ไม่มีข้อของตำรารองเล่ม ๗ ที่เข้าเงื่อนไขในดวงนี้</div>`}
 ${bg.length ? `<div class="kv g"><b>ตำรารองยืนยันตำราหลัก</b> ${bg.map(x => esc(s7BgLine(x))).join(" · ")}</div>` : ""}
@@ -6372,7 +6417,7 @@ function kb00InlineHTML(res) {
     const body = cf ? `บางตำราว่า: ${p.entry.t} (หมายเหตุ: ตำราหลักเดิมยังถือเป็นจุดที่ควรระวังไว้ก่อน)` : p.entry.t;
     items.push(`<div class="kb00-it"><b>${esc(p.a.h)} – ${esc(p.b.h)}</b> (เลข ${TH(p.n)} · ${esc(P[p.n] ? P[p.n].n : "")})${badge} ${secGo([p.a.id, p.b.id])}<div class="mc-tx">${esc(body)}</div><div class="refonly">คลังภพสัมพันธ์ (S0) · ${esc(p.a.h)}–${esc(p.b.h)}</div></div>`);
   });
-  return `<div class="kb00-inline"><b>📘 เสริมคำอ่านจากคลังภพสัมพันธ์ (S0)</b><small>เรียงตามน้ำหนักความเด่น–จุดระวัง · คงคะแนนหลักเดิมไว้</small>${items.join("")}</div>`;
+  return `<div class="kb00-inline"><b>◈ ขยายคำอ่านจากคลังภพสัมพันธ์</b><small>เรียงตามน้ำหนักความเด่น–จุดระวัง · คงคะแนนเดิมไว้</small>${items.join("")}</div>`;
 }
 // รอบ 54 (ระยะที่ ๒): ชั้นสังเคราะห์กลาง «ตำราหลักฉบับบูรณาการ» (๕ ชั้นองค์ความรู้เดียวจากทั้ง ๙ แหล่ง)
 const MASTER_CANON_META = {
@@ -6752,39 +6797,47 @@ function s10TrFoldHTML(ch, t, nowDate, Ln) {
     parts.push(`<div class="kb00-it"><b>เกณฑ์โชคใหญ่ปีจร${bl.trHit ? " ★" : ""}</b><div class="mc-tx">${esc(bl.trNote)}${bl.phokaNote ? " · " + esc(bl.phokaNote) : ""}</div><div class="refonly">ชั้น ๔ · ตำรารองเล่ม ๑๐ (S10 · เกณฑ์ลาภะ–ธนัง–โภคา · คงคะแนนดวงจรหลักเดิม)</div></div>`);
   }
   const hiTags = [kyRoles.length ? `ตรง${kyRoles.join("+")}` : "", bl && bl.trHit ? "★ โชคเด่น" : ""].filter(Boolean);
-  return `<details class="grp mc-print-open"><summary>มหากาลโยค · พับดวงจร &amp; ดาวจรกระทบฐาน ๔ (S10) <span class="sm2">${ky ? "พ.ศ. " + TH(ky.be) : ""}${fold ? " · ปี" + esc(fold.nakName) : ""}${tb4 ? " · ฐาน " + TH(tb4.base) : ""}${hiTags.length ? " · " + esc(hiTags.join(" · ")) : ""}</span></summary>${parts.join("")}</details>`;
+  return `<details class="grp mc-print-open"><summary>มหากาลโยค · พับดวงจร &amp; ดาวจรกระทบฐาน ๔ ◇ <span class="sm2">${ky ? "พ.ศ. " + TH(ky.be) : ""}${fold ? " · ปี" + esc(fold.nakName) : ""}${tb4 ? " · ฐาน " + TH(tb4.base) : ""}${hiTags.length ? " · " + esc(hiTags.join(" · ")) : ""}</span></summary>${parts.join("")}</details>`;
 }
 function s10ProfileHTML(ch) {
   const b4 = s10B4GroupOf(ch), b89 = s10Base89Of(ch);
   const ky = !ch.synth && (ch.astro || ch.born) ? kalayokOf(ch.astro || ch.born) : null;
   const hb10 = hiddenBase10Of(ch);
   if (!b4 && !b89.length && !ky && !hb10) return "";
+  const hbBox = hb10
+    ? `<div class="s10-card warn"><div class="s10-ch"><span class="s10-ct">⚠ จุดสังเกตฐานแฝง · เกิดเดือน ๑๐ จันทรคติ</span><span class="s10-badge m">ฐานแฝง +๗</span></div><div class="s10-tx">${esc(hb10.text)}</div><div class="refonly">ชั้น ๓ · S10 · เคล็ด อ.ศ. ดุสิต</div></div>`
+    : "";
   const kyBox = ky
     ? (() => {
         const dRoles = kalayokRoles(ky, ch.dayNum);
-        const rTxt = dRoles.length ? ` · ดาววันเกิด (${TH(ch.dayNum)} ${P[ch.dayNum].n}) ตรง<b>${esc(dRoles.join(" + "))}</b>` : "";
-        return `<div class="kb00-it"><b>มหากาลโยคกำเนิด พ.ศ. ${TH(ky.be)}</b> (เปลี่ยนปี ๑๖ เม.ย.)<div class="mc-tx">ธงชัย: ${TH(ky.thongchai)} ${esc(P[ky.thongchai].n)} · อธิบดี: ${TH(ky.athibodi)} ${esc(P[ky.athibodi].n)} · อุบาทว์: ${TH(ky.ubat)} ${esc(P[ky.ubat].n)} · โลกาวินาศ: ${TH(ky.lokawin)} ${esc(P[ky.lokawin].n)}${rTxt}</div><div class="refonly">ชั้น ๓ · ตำรารองเล่ม ๑๐ (S10 · อ.ส. ทรงโยธิน · มุมมองเสริม ไม่เปลี่ยนคะแนนหลัก)</div></div>`;
+        const kyTile = (lab, n, cls) => `<div class="s10-kyt ${cls}"><div class="s10-kyl">${lab}</div><div class="s10-kyn">${TH(n)}</div><div class="s10-kys">${esc(P[n].n)}</div></div>`;
+        const noteH = dRoles.length
+          ? `<div class="s10-kynote">★ ดาววันเกิด (${TH(ch.dayNum)} ${esc(P[ch.dayNum].n)}) ตรงตำแหน่ง <b>${esc(dRoles.join(" + "))}</b></div>`
+          : "";
+        return `<div class="s10-card"><div class="s10-ch"><span class="s10-ct">มหากาลโยคกำเนิด · พ.ศ. ${TH(ky.be)}</span><span class="s10-badge">เปลี่ยนปี ๑๖ เม.ย.</span></div><div class="s10-ky4">${kyTile("ธงชัย", ky.thongchai, "g")}${kyTile("อธิบดี", ky.athibodi, "a")}${kyTile("อุบาทว์", ky.ubat, "m")}${kyTile("โลกาวินาศ", ky.lokawin, "b")}</div>${noteH}<div class="refonly">ชั้น ๓ · S10 · อ.ส. ทรงโยธิน</div></div>`;
       })()
-    : "";
-  const hbBox = hb10
-    ? `<div class="kb00-it"><b>⚠ จุดสังเกตฐานแฝง · เกิดเดือน ๑๐ จันทรคติ</b><div class="mc-tx">${esc(hb10.text)}</div><div class="refonly">ชั้น ๓ · ตำรารองเล่ม ๑๐ (S10 · เคล็ด อ.ศ. ดุสิต)</div></div>`
-    : "";
-  const grpBox = b4
-    ? `<div class="kb00-it"><b>กลุ่มกำลังฐาน ๔ · ${esc(b4.name)}</b> (กลุ่มที่ ${TH(b4.id)}/๑๒)<div class="mc-tx">${esc(b4.t)}${b4.adj.length ? " · จุดสังเกตฐานต่อเนื่อง: " + esc(b4.adj.join(" · ")) : ""}</div><div class="refonly">ชั้น ๓ · ตำรารองเล่ม ๑๐ (S10 · อ.ขนิษฐา)</div></div>`
     : "";
   const pjt = s10PjtOf(ch);
   const pjtBox = pjt
-    ? `<div class="kb00-it"><b>ปาก – ใจ – ที่นั่ง (ปิตา · พันธุ · ลาภะ)</b><div class="mc-tx">• <b>ปาก (ปิตา ${TH(pjt.pak.n)} ${esc(P[pjt.pak.n].n)}):</b> ${esc(pjt.pak.text)}</div><div class="mc-tx">• <b>ใจ (พันธุ ${TH(pjt.jai.n)} ${esc(P[pjt.jai.n].n)}):</b> ${esc(pjt.jai.text)}</div><div class="mc-tx">• <b>ที่นั่ง (ลาภะ ${TH(pjt.seat.n)} ${esc(P[pjt.seat.n].n)}):</b> ${esc(pjt.seat.text)}</div><div class="refonly">ชั้น ๓ · ตำรารองเล่ม ๑๐ (S10 · อ.ขนิษฐา · มุมมองเสริม ไม่เปลี่ยนคะแนนหลัก)</div></div>`
+    ? (() => {
+        const row = (lab, house, obj) => `<div class="s10-pjtr"><div class="s10-pjtk"><b>${lab}</b><small>${house} ${TH(obj.n)} ${esc(P[obj.n].n)}</small></div><div class="s10-pjtb">${esc(obj.text)}</div></div>`;
+        return `<div class="s10-card"><div class="s10-ch"><span class="s10-ct">ปาก · ใจ · ที่นั่ง</span><span class="s10-badge">ปิตา · พันธุ · ลาภะ</span></div><div class="s10-pjt">${row("ปาก", "ปิตา", pjt.pak)}${row("ใจ", "พันธุ", pjt.jai)}${row("ที่นั่ง", "ลาภะ", pjt.seat)}</div><div class="refonly">ชั้น ๓ · S10 · อ.ขนิษฐา</div></div>`;
+      })()
     : "";
   const bl = s10BigLuckOf(ch);
   const blBox = bl
-    ? `<div class="kb00-it"><b>เกณฑ์โชคใหญ่พื้นดวง (ลาภะ ${TH(bl.nLap)} · ธนัง ${TH(bl.nThan)})</b><div class="mc-tx">${esc(bl.natalText)}</div><div class="refonly">ชั้น ๓ · ตำรารองเล่ม ๑๐ (S10 · แนวลาภะ–ธนัง–โภคา)</div></div>`
+    ? `<div class="s10-card luck"><div class="s10-ch"><span class="s10-ct">เกณฑ์โชคใหญ่พื้นดวง</span><span class="s10-badge g">ลาภะ ${TH(bl.nLap)} · ธนัง ${TH(bl.nThan)}</span></div><div class="s10-tx">${esc(bl.natalText)}</div><div class="refonly">ชั้น ๓ · S10 · แนวลาภะ–ธนัง–โภคา</div></div>`
     : "";
-  const supLabel = sup => !sup ? "" : sup.grp === "good" ? "ฐานรองรับดี" : sup.grp === "bad" ? "ฐานรองรับอ่อน" : "ฐานรองรับกลาง";
-  const pairRows = b89.map(x => `<div class="kb00-it"><b>ดาว${esc(P[x.n] ? P[x.n].n : "")} (${TH(x.n)}) · ${esc(x.h8)}–${esc(x.h9)}</b> ${secGo([x.c8, x.c9])}<div class="mc-tx">${esc(x.text)}${x.note ? " · " + esc(x.note) : ""}${x.sup ? ` (ฐานรองรับจริง: ${TH(x.sup.sum)} · ${supLabel(x.sup)})` : ""}</div><div class="refonly">ชั้น ๒–๓ · ตำรารองเล่ม ๑๐ (S10 · ฐาน ๘–๙ ปัจจุบันกรรม)</div></div>`).join("");
-  const topSec = (hbBox || kyBox || pjtBox || blBox || grpBox) ? `<div class="mc-uni-lb" style="margin-top:6px">ภาพรวมจุดเด่น (S10)</div>${hbBox}${kyBox}${pjtBox}${blBox}${grpBox}` : "";
-  const pairSec = pairRows ? `<div class="mc-uni-lb" style="margin-top:8px">คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (${TH(b89.length)} คู่)</div>${pairRows}` : "";
-  return `<details class="grp mc-print-open"><summary>ฐาน ๘–๙ · กาลโยค · ปาก-ใจ-ที่นั่ง &amp; กลุ่มฐาน ๔ (S10) <span class="sm2">${b4 ? esc(b4.name) + " · " : ""}${TH(b89.length)} คู่ล็อก${hb10 ? " · ฐานแฝงเดือน ๑๐" : ""}</span></summary>${topSec}${pairSec}</details>`;
+  const grpBox = b4
+    ? `<div class="s10-card"><div class="s10-ch"><span class="s10-ct">กลุ่มกำลังฐาน ๔ · ${esc(b4.name)}</span><span class="s10-badge a">กลุ่มที่ ${TH(b4.id)}/๑๒</span></div><div class="s10-tx">${esc(b4.t)}</div>${b4.adj.length ? `<div class="s10-sub"><b>จุดสังเกตฐานต่อเนื่อง:</b> ${esc(b4.adj.join(" · "))}</div>` : ""}<div class="refonly">ชั้น ๓ · S10 · อ.ขนิษฐา</div></div>`
+    : "";
+  const duoBox = (blBox && grpBox) ? `<div class="s10-grid2">${blBox}${grpBox}</div>` : `${blBox}${grpBox}`;
+  const supCls = sup => !sup ? "" : sup.grp === "good" ? "g" : sup.grp === "bad" ? "b" : "m";
+  const supWord = sup => !sup ? "" : sup.grp === "good" ? "ดี" : sup.grp === "bad" ? "อ่อน" : "กลาง";
+  const pairRows = b89.map(x => `<div class="s10-pair"><div class="s10-ph"><span class="s10-st">${TH(x.n)}</span><span class="s10-phb">${esc(x.h8)} – ${esc(x.h9)} <small style="font-weight:400;color:var(--sub)">(${esc(P[x.n] ? P[x.n].n : "")})</small></span>${x.sup ? `<span class="s10-badge ${supCls(x.sup)}">ฐาน ${TH(x.sup.sum)} · ${supWord(x.sup)}</span>` : ""}${secGo([x.c8, x.c9])}</div><div class="s10-tx">${esc(x.text)}</div>${x.note ? `<div class="s10-sub">${esc(x.note)}</div>` : ""}<div class="refonly">ชั้น ๒–๓ · S10 · ฐาน ๘–๙ ปัจจุบันกรรม</div></div>`).join("");
+  const topSec = (hbBox || kyBox || pjtBox || duoBox) ? `<div class="s10-sec"><b>ภาพรวมจุดเด่น ◇</b><span>กาลโยค · ปาก-ใจ-ที่นั่ง · โชค · ฐาน ๔</span></div>${hbBox}${kyBox}${pjtBox}${duoBox}` : "";
+  const pairSec = pairRows ? `<div class="s10-sec"><b>คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม</b><span>${TH(b89.length)} คู่</span></div><div class="s10-pairs">${pairRows}</div>` : "";
+  return `<details class="grp mc-print-open"><summary>ฐาน ๘–๙ · กาลโยค · โชคใหญ่ &amp; กลุ่มฐาน ๔ ◇ <span class="sm2">${b4 ? esc(b4.name) + " · " : ""}${TH(b89.length)} คู่ล็อก${hb10 ? " · ฐานแฝงเดือน ๑๐" : ""}</span></summary><div class="s10-wrap">${topSec}${pairSec}</div></details>`;
 }
 function masterProfileOf(ch) {
   const hsx = HSX(ch);
@@ -6819,7 +6872,7 @@ function masterProfileHTML(ch) {
   if (!prof || !prof.h5 || !prof.h5.length) return "";
   const H5_SUB = { "ตนุ": "บุคลิกและตัวตน", "ปัตนิ": "ลักษณะคู่ครอง", "กัมมะ": "งานและอาชีพที่ถูกโฉลก", "มรณะ": "จุดระวังสุขภาพ", "อริ": "อุปสรรคและคู่แข่ง" };
   const rows = prof.h5.map(x => `<div class="kb00-it"><b>${esc(x.h)} · ${esc(H5_SUB[x.h] || "")}</b> (ดาว${esc(P[x.n] ? P[x.n].n : "")} ${TH(x.n)}) ${secGo([x.id])}<div class="mc-tx">${esc(x.text)}</div><div class="refonly">ชั้น ๓ · คลังภพสัมพันธ์ (S0) · ๕ ภพหลัก</div></div>`).join("");
-  const head = prof.bbLevel ? `<div class="kv sub" style="margin-bottom:4px">ระดับพื้นดวงรวม (เล่ม B): <b>${esc(prof.bbLevel.name || prof.bbLevel.lv || "")}</b> · อ่านเสริมร่วมกับปาก–ใจ–ที่นั่ง (S8)</div>` : "";
+  const head = prof.bbLevel ? `<div class="kv sub" style="margin-bottom:4px">ระดับพื้นดวงรวม: <b>${esc(prof.bbLevel.name || prof.bbLevel.lv || "")}</b> · อ่านเสริมร่วมกับปาก–ใจ–ที่นั่ง (S8)</div>` : "";
   return `${head}${rows}`;
 }
 
@@ -6861,7 +6914,7 @@ function masterDim7HTML(ch) {
   const cfBlock = s.conflicts.length
     ? `<div class="mc-d7-cf"><div class="mc-tx"><b>จุดที่ตำราเห็นต่าง (ไม่นำมารวมเป็นคะแนนเด่น):</b> ${s.conflicts.map(c => `บางตำราว่า: ${esc(c.a.h)}–${esc(c.b.h)} (${esc(c.entry.t)})`).join(" · ")}</div></div>`
     : "";
-  return `<div class="kv sub">จัดลำดับจุดเด่น–จุดระวังจากเวกเตอร์ ๗ มิติของคู่ภพสัมพันธ์ในพื้นดวง (S0) เพื่อขยายคำบรรยายเท่านั้น · คงคะแนนหลักเดิม ๑๐๐%</div><div class="mc-d7-list">${rows}</div>${cfBlock}`;
+  return `<div class="kv sub">จัดลำดับจุดเด่น–จุดระวังจากเวกเตอร์ ๗ มิติของคู่ภพสัมพันธ์ในพื้นดวง เพื่อขยายคำบรรยายเท่านั้น · คงคะแนนเดิม ๑๐๐%</div><div class="mc-d7-list">${rows}</div>${cfBlock}`;
 }
 function masterDim7Card(ch) {
   const s = kb00DimSummary(ch);
@@ -6869,7 +6922,7 @@ function masterDim7Card(ch) {
   const top = s.dims.find(x => x.sum > 0);
   const low = [...s.dims].reverse().find(x => x.sum < 0);
   const sm = [top ? `เด่น: ${top.dim}` : "", low ? `ระวัง: ${low.dim}` : ""].filter(Boolean).join(" · ") || "สมดุล ๗ มิติ";
-  return `<details class="grp mc-print-open"><summary>ภาพรวม ๗ มิติจุดเด่น–จุดระวัง (S0) <span class="sm2">${esc(sm)}</span></summary>${masterDim7HTML(ch)}</details>`;
+  return `<details class="grp mc-print-open"><summary>ภาพรวม ๗ มิติจุดเด่น–จุดระวัง ◈ <span class="sm2">${esc(sm)}</span></summary>${masterDim7HTML(ch)}</details>`;
 }
 
 
@@ -6879,7 +6932,7 @@ function masterTrOverviewHTML(ch, t, label) {
   const hits = kb00TrOf(ch, t);
   if (!hits || !hits.length) return "";
   const items = hits.map(r => `<div class="kb00-it"><b>จรภพ${esc(t.house)} เชื่อมภพ${esc(r.other)}</b> (เลข ${TH(r.n)}) ${secGo([r.id])}<div class="mc-tx">${esc(r.text)}</div><div class="refonly">ชั้น ๓ · คลังทำนายจร ๒๑ ภพ (S0)</div></div>`).join("");
-  return `<div class="mc-uni mc-print-open"><div class="mc-uni-h"><b>📘 คู่ภพจรเชื่อมโยง (S0) · ${esc(label || "")}</b><small>อ่านขยายเมื่อจรตกภพ${esc(t.house)} · คงคะแนนดวงจรหลักเดิม</small></div>${items}</div>`;
+  return `<div class="mc-uni mc-print-open"><div class="mc-uni-h"><b>◈ คู่ภพจรเชื่อมโยง · ${esc(label || "")}</b><small>อ่านขยายเมื่อจรตกภพ${esc(t.house)} · คงคะแนนดวงจรเดิม</small></div>${items}</div>`;
 }
 
 function masterCanonAboutCard() {
@@ -6945,14 +6998,14 @@ function masterTopicBox(ch, s) {
     const f4 = s10Fin4Of(ch);
     if (f4 && f4.notes.length) {
       const fSum = f4.list.map(x => `${x.h} (${VW5[x.lv]})`).join(" · ");
-      s10Items.push(`<div class="kb00-it"><b>เทียบ ๔ ภพการเงิน (S10)</b> ${secGo(f4.list.map(x => x.id))}<div class="mc-tx">${esc(fSum)} — ${esc(f4.notes.join(" · "))}</div><div class="refonly">ชั้น ๒–๔ · ตำรารองเล่ม ๑๐ (S10 · กดุมภะ/ธนัง/ลาภะ/โภคา)</div></div>`);
+      s10Items.push(`<div class="kb00-it"><b>เทียบ ๔ ภพการเงิน ◇</b> ${secGo(f4.list.map(x => x.id))}<div class="mc-tx">${esc(fSum)} — ${esc(f4.notes.join(" · "))}</div><div class="refonly">ชั้น ๒–๔ · ตำรารองเล่ม ๑๐ (S10 · กดุมภะ/ธนัง/ลาภะ/โภคา)</div></div>`);
     }
   }
   if (s10Items.length) {
-    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">ฐาน ๘–๙ ปัจจุบันกรรม &amp; มุมมองรวมสำนัก (S10)</span>${s10Items.join("")}</div>`);
+    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">ฐาน ๘–๙ ปัจจุบันกรรม &amp; มุมมองเสริม ◇</span>${s10Items.join("")}</div>`);
   }
   if (m.secRaw) {
-    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">มุมมองเสริมจากตำรารอง</span>${m.secRaw}</div>`);
+    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">มุมมองเสริมเพิ่มเติม ◇</span>${m.secRaw}</div>`);
   }
   if (m.occ && m.occ.length) {
     const items = m.occ.map(x => `<div class="occ-it"><span class="occ-tag${x.prot ? " prot" : ""}">${esc(x.cat)}</span><b>${esc(x.title)}</b> ${x.cells && x.cells.length ? secGo(x.cells) : ""}<div class="mc-tx">${esc(x.text)}</div><div class="refonly">ชั้น ๕ · SP1 · ${esc(x.id)}</div></div>`).join("");
@@ -6960,7 +7013,7 @@ function masterTopicBox(ch, s) {
   }
   if (!secs.length) return "";
   const bridge = masterBridgeLine(s, m);
-  return `<div class="mc-uni"><div class="mc-uni-h"><b>📖 มุมมองบูรณาการ (รวมทุกตำรา)</b><small>ขยายความและเรียงจุดเด่น–จุดระวัง · คงคะแนนหลักเดิมไว้</small></div>${bridge ? `<div class="mc-bridge">${esc(bridge)}</div>` : ""}${secs.join("")}</div>`;
+  return `<div class="mc-uni"><div class="mc-uni-h"><b>◈ คำอ่านขยายความและจุดเด่น–จุดระวัง</b><small>เรียงตามน้ำหนักความเด่น · คงคะแนนเดิมไว้</small></div>${bridge ? `<div class="mc-bridge">${esc(bridge)}</div>` : ""}${secs.join("")}</div>`;
 }
 function masterTrBox(ch, r, t, yb) {
   const kbHits = kb00TrOf(ch, t);
@@ -6975,7 +7028,7 @@ function masterTrBox(ch, r, t, yb) {
     secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">จังหวะจรเกณฑ์พิเศษ</span>${items}</div>`);
   }
   if (!secs.length) return "";
-  return `<div class="mc-uni"><div class="mc-uni-h"><b>📖 มุมมองบูรณาการดวงจร</b><small>อ่านขยายเมื่ออายุจรตกภพ${esc(t.house)} · คงคะแนนหลักเดิมไว้</small></div>${secs.join("")}</div>`;
+  return `<div class="mc-uni"><div class="mc-uni-h"><b>◈ คำอ่านขยายความดวงจร</b><small>อ่านขยายเมื่ออายุจรตกภพ${esc(t.house)} · คงคะแนนเดิมไว้</small></div>${secs.join("")}</div>`;
 }
 
 
@@ -7039,11 +7092,11 @@ function rl3Keys(ch) {
 function rl3Card(ch, force) {
   if (!force && !rl3On()) return "";
   const G = s6G(ch), ks = rl3Keys(ch);
-  if (!G) return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>ตำรารอง สัตตาภิธรรม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
+  if (!G) return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>☸ สัตตาภิธรรม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const a = G.R.day[0], t = G.R.month[0];
   const li = k => { const e = RL3[k.key], hs = k.key.split("|").join(" – ");
     return `<div class="kv${e && e.h ? " b" : ""}"><b>ชุด${k.set} (ดาว ${TH(k.n)}): ${esc(hs)}</b>${e && !e.v ? ` <span class="pill">ยังไม่ตรวจภาพต้นฉบับ</span>` : ""}<br>${e ? `<span class="hl">${esc(e.t)}</span>` : `<span class="sub">ตำราไม่ได้ให้คำอ่านชุดนี้ไว้</span><br><span class="sub" style="font-size:var(--fs6)">เหตุผล: ชุดตนุในเล่ม (น.๑๐๙–๑๑๕ · S6-RL-013–017) มีเพียง ๕ หมวด คือ ตนุ มรณะ · ตนุ สุภะ · ตนุ กัมมะ · ตนุ ลาภะ · ตนุ พยายะ (ฐานปีหลัก ๑–๕) ไม่มีหมวดตนุ วินาศ และตนุ ทาสี/ทาสา ต่างจากชุดอัตตะที่เล่มให้ครบทั้ง ๗ หมวด (น.๑๐๐–๑๐๙)</span>`}</div>`; };
-  return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>ตำรารอง สัตตาภิธรรม · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>สัมพันธ์ภพ ๓ ภพ <span>☸ สัตตาภิธรรม · ไม่คิดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">อ่านเรือนทั้งสามฐานที่มีดาวเลขเดียวกับอัตตะ และกับตนุ ในผังสัตตาภิธรรมกำเนิด</div>
 ${s6ChartH(G, { mark: n => n === a ? "a" : n === t ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", `ดาว ${TH(a)} ของอัตตะ`)} ${a !== t ? s6Lg("g", `ดาว ${TH(t)} ของตนุ`) : ""}</div>
 ${ks.map(li).join("") || `<div class="kv">ไม่พบชุดสัมพันธ์ภพในดวงนี้</div>`}
@@ -7147,7 +7200,7 @@ function s6Of(ch, now) {
 function s6Card(ch, force, now) {
   if (!force && !s6On()) return "";
   const X = s6Of(ch, now);
-  if (!X) return `<div class="card"><h2>สัตตาภิธรรม <span>ตำรารอง · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
+  if (!X) return `<div class="card"><h2>สัตตาภิธรรม <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const pill = e => e && !e.v ? ` <span class="pill">ยังไม่ตรวจภาพต้นฉบับ</span>` : "";
   const kv = (head, e, extra, t) => `<div class="kv${e && e.h && !t ? " b" : ""}"><b>${esc(head)}</b>${pill(e)}<br>${e ? `<span class="hl">${esc(t || e.t)}</span>` : `<span class="sub">ตำราไม่ได้ให้คำอ่านไว้</span>`}${extra || ""}</div>`;
   const sub = t => `<br><span class="sub">${esc(t)}</span>`;
@@ -7175,7 +7228,7 @@ function s6Card(ch, force, now) {
   const bd = `<div class="kv sub" style="font-size:var(--fs6)">ดูดาวในภพหลัก ๓–๕ ของทั้งสามฐาน · ภพใดมีดาวบาปเคราะห์ (อังคาร ๓ หรือเสาร์ ๗) อาจมีไฝ ปาน หรือแผลเป็น · ภพใดมีดาวอาทิตย์ (๑ ดาวอัพยากฤต) อาจมีตำหนิสีแดงหรือแดงอ่อน ๆ</div>` + s6BdH(X)
     + (hits.length ? hits.map(x => { const e = x.mark === "mal" ? B.mal_t : B.red_t; return kv(`ภพ${x.h} · ดาว${PNAME[x.n]} (${TH(x.n)})`, e, "", `${e.t} บริเวณ${x.part}`); }).join("") : `<div class="kv sub">ภพทั้ง ๙ ไม่มีดาวอังคาร เสาร์ หรืออาทิตย์ ตำราจึงไม่ได้ชี้ตำหนิ</div>`)
     ;
-  return `<div class="card"><h2>สัตตาภิธรรม <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>สัตตาภิธรรม <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">มุมมองเสริมจากตำรารอง สัตตาภิธรรมพยากรณ์ · อ่านประกอบ ไม่ใช่คำตัดสิน · ไม่มีผลต่อคะแนนของแอป</div>
 <div class="s6h">จุติและวิบาก</div>${s6ChartH(X.G, { mark: n => n === X.J.star ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("g", `ดาวจุติ ${TH(X.J.star)} ในผังกำเนิด`)}</div>${jt}
 <div class="s6h">พระพุทธรักษา</div>${s6PrH(X.PR, per)}${pr}<div class="kv sub" style="font-size:var(--fs6)">${esc(S6.pr_age.t)}${X.age === null ? "" : ` · เจ้าชะตาอายุ ${TH(X.age)} ปี`}</div>${drh}
@@ -7473,14 +7526,14 @@ const s6dS = d => `${TH(d.getDate())} ${TH_MON[d.getMonth()]} ${TH(d.getFullYear
 function s6PairCard(ch) {
   if (!s6On2()) return "";
   const P = s6Pairs(ch);
-  if (!s6G(ch)) return `<div class="card"><h2>คู่ดาว <span>ตำรารอง · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
+  if (!s6G(ch)) return `<div class="card"><h2>คู่ดาว <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const PART = { "เศียร": "ความคิด", "องค์": "ความรู้สึก", "บาท": "การกระทำ" };
   const pr = !P ? `<div class="kv sub">คู่ดาวต้องใช้ดาวจุติ ซึ่งคิดจากวันเกิดจริง (วัน เดือน พ.ศ.)</div>`
     : P.map(p => p.same
       ? `<div class="kv"><b>จุติ ดาว${PNAME[p.j]} กับ${p.part}พระ (${PART[p.part]}) ดาวเดียวกัน</b><br><span class="sub">ตำราไม่ได้ให้คำอ่านไว้</span><br><span class="sub" style="font-size:var(--fs6)">เหตุผล: คู่ดาวในเล่ม (น.๓๔–๔๖ · S6-PG-001–033) จับคู่ดาวสองดวงที่ต่างกันเท่านั้น ไม่มีคู่ดาวกับตัวเอง เมื่อดาวจุติเป็นดาวเดียวกับดาวใน${p.part}พระ จึงไม่เกิดคู่ให้อ่าน</span></div>`
       : s6kv(`จุติ ดาว${PNAME[p.j]} (${TH(p.j)}) คู่${p.part}พระ ดาว${PNAME[p.n]} (${TH(p.n)}) · ${PART[p.part]}${p.ty.length ? " · คู่" + p.ty.join(" และคู่") : ""}`, p.e,
           p.ty.map(t => s6sub(S6B.pp.type[t].t)).join(""))).join("");
-  return `<div class="card"><h2>คู่ดาว <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>คู่ดาว <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>
 <div class="s6h">ดาวจุติกับพระพุทธรักษา</div>${pr}
 <details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ดาราสัมพันธ์ (S6-PP · S6-PG) · จุติกับพระพุทธรักษา (S6-JT-024 · ข้อตัดสิน 42)<br>
 ดาวจุติและพระพุทธรักษาใช้ผังสัตตาภิธรรมกำเนิด (ข้อตัดสิน 87) · ดาวเรียงย้ายไปอยู่ใต้พระพุทธรักษาในการ์ดสัตตาภิธรรม (ข้อตัดสิน 94)<br>
@@ -7489,11 +7542,11 @@ function s6PairCard(ch) {
 function s6DsCard(ch, now) {
   if (!s6On2()) return "";
   const X = s6Ds(ch, now);
-  if (!X) return `<div class="card"><h2>ดาวเสวยอายุและดาวแทรก <span>ตำรารอง · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริงและอายุย่างตั้งแต่ ๑ ปีขึ้นไป</div></div>`;
+  if (!X) return `<div class="card"><h2>ดาวเสวยอายุและดาวแทรก <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริงและอายุย่างตั้งแต่ ๑ ปีขึ้นไป</div></div>`;
   const N = S6B.ds, st = X.star, c = X.cur, trOf = n => s6DsRead(X, n), pe = c.s !== st ? trOf(c.s) : null;
   const hs = st <= 7 ? (() => { const w = X.G.where(st); return `ดาว${PNAME[st]}ตกภพ${w.day} (ฐานวัน) · ${w.month} (ฐานเดือน) · ${w.year} (ฐานปี) ในผังกำเนิด`; })() : `${s6Pn(st)}ไม่มีในผังกำเนิด ๗ ดาว`;
   const pk = c.s !== st ? S6B.pp.pg[s6Pk(c.s, st)] : null;   // ข้อตัดสิน 91.2: รวมคู่ราหู/เกตุ
-  return `<div class="card"><h2>ดาวเสวยอายุและดาวแทรก <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>ดาวเสวยอายุและดาวแทรก <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">${esc(N.note.intro.t)}</div>
 ${s6DsH(X)}
 ${s6kv(`ปีนี้ อายุย่าง ${TH(X.age)} ปี (${s6dS(X.y0)} – ${s6dS(new Date(X.y1.getFullYear(), X.y1.getMonth(), X.y1.getDate() - 1))}): ${s6Pn(st)} (${TH(st)}) เสวยอายุ`, N.star[st], s6sub(hs) + s6sub(N.note.house.t))}
@@ -7511,7 +7564,7 @@ ${c.s === st ? `<div class="kv"><b>ตอนนี้ (${s6dS(c.a)} – ${s6dS(c
 function s6KjCard(ch) {
   if (!s6On2()) return "";
   const K = s6Kj(ch), RS = S6B.kj.rasi;
-  if (!K) return `<div class="card"><h2>กรรมจักร <span>ตำรารอง · ไม่คิดคะแนน</span></h2><div class="kv sub">กรรมจักรต้องใช้วันเกิดจริง (วัน เดือน พ.ศ. และข้างขึ้นแรม)</div></div>`;
+  if (!K) return `<div class="card"><h2>กรรมจักร <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2><div class="kv sub">กรรมจักรต้องใช้วันเกิดจริง (วัน เดือน พ.ศ. และข้างขึ้นแรม)</div></div>`;
   const cell = Array.from({ length: 12 }, () => []);
   [1, 2, 3, 4, 5, 6, 7].forEach(p => cell[K.pos[p]].push(TH(p))); cell[K.rahu].push(TH(8)); cell[K.bup].push("๙"); cell[K.nana].push("○"); cell[K.tanu].push("x");
   cell[K.lock].push("(๗)"); if (K.lag !== null) cell[K.lag].push("ลั.");
@@ -7520,7 +7573,7 @@ function s6KjCard(ch) {
   const MK = S6B.kj.mk, el = K.lag !== null ? S6B.kj.el[K.lag] : null;
   const lag = K.lag === null ? `<div class="kv sub">ดวงนี้บันทึกไว้โดยไม่มีเวลาเกิด จึงยังหาลัคนาไม่ได้ · แก้ดวงแล้วบันทึกใหม่ แอปจะใช้เวลาตอนบันทึกเป็นเวลาเกิด (ข้อตัดสิน 46–47)</div>`
     : s6kv(`ลัคนาอยู่ราศี${RS[K.lag]} (ราศีธาตุ${el})${ch.p && ch.p.tAuto ? " · จากเวลาบันทึกดวง" : ""}`, S6B.kj.lag[K.lag], s6sub(S6B.kj.elt[el].t) + s6sub(`ยามใหญ่ที่ ${TH(K.yr.no)} ${K.yr.halfTxt} = ${TH(K.yamN)} · นับจากบุพเกณฑ์ไป ${TH(K.yamN)} ราศี`));
-  return `<div class="card"><h2>กรรมจักร <span>ตำรารอง · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>กรรมจักร <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">ผูกดวงจากเกณฑ์ตั้งดวงของตำรารอง วางดาวลงราศีทั้ง ๑๒ · (๗) = เสาร์สลักเพชร · ๙ = บุพเกณฑ์ · ○ = ญาณทัศนะ · x = ตนุเศษ · ลั. = ลัคนา</div>
 ${grid}${tb}
 <div class="kv sub" style="font-size:var(--fs6)">${K.lock === 9 ? "✓ " : "✗ "}${esc(MK.lock.t)}</div>
@@ -7561,7 +7614,7 @@ function s6Sn(ch) {
   if (ch.synth || !ch.hasTime || !ch.born || !ch.lunar) return null;
   return s6SnCalc(ch.dayNum, ch.born.getHours() * 60 + ch.born.getMinutes(), ch.lunar.phase === "ขึ้น", ch.lunar.kham);
 }
-const s6Hd = t => `<h2>${t} <span>ตำรารอง · ไม่คิดคะแนน</span></h2>`;
+const s6Hd = t => `<h2>${t} <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>`;
 // ข้อตัดสิน 87–89: การ์ดแรกของแท็บ · ผังกำเนิดและภูมิทักษากำเนิดที่ทุกการ์ดในแท็บใช้
 function s6BaseCard(ch) {
   if (!s6On()) return "";
@@ -7611,14 +7664,14 @@ ${JT ? s6kv(`ดาวจุติ ${s6Pn(JT.j)} (${TH(JT.j)}) อยู่ต�
 function s6RefCard(ch) {
   if (!s6On3()) return "";
   const G = s6G(ch), C = S6C;
-  if (!G) return `<div class="card"><h2>ความหมายจากตำรารอง <span>ภพ ๒๑ · ปัจจัย ๑๙ · ภูมิทักษา · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
+  if (!G) return `<div class="card"><h2>ความหมายประกอบ ☸ <span>ภพ ๒๑ · ปัจจัย ๑๙ · ภูมิทักษา · ไม่คิดคะแนน</span></h2><div class="kv sub">ต้องใช้วันเกิดจริง (วัน เดือน พ.ศ.)</div></div>`;
   const R = G.R, hn = (r, c) => S6_HS[r][c];
   const bh = ["day", "month", "year"].map(r => `<div class="s6h3">${esc(C.bh.base[r].t)}</div>` + R[r].map((n, c) => s6kv(`${hn(r, c)} ดาว${PNAME[n]} (${TH(n)})`, C.bh.house[hn(r, c)])).join("")).join("");
   const B8 = s6Bh8(G), b8t = b => b.same ? `หักเจ็ดได้ ${TH(b.v)} ดาวเดียวกับจุติ` : `หักเจ็ดได้ ${TH(b.v)} กับจุติ ${TH(b.j)}: ${b.ty.length ? "คู่" + b.ty.join(" และคู่") : "ไม่เข้าคู่ ๔ ประเภท"}`;
   const pj = R.sum.map((v, c) => s6kv(`หลักที่ ${TH(c + 1)} ฐานบวก ${TH(v)}`, C.pj.v[v], s6sub(C.bh.col[c + 1].t) + s6sub(b8t(B8[c])))).join("");
   const RO = G.B ? G.B.role : {};
   const tk = TAKSA_ROLE.map(role => { const n = Object.keys(RO).map(Number).find(k => RO[k] === role); return s6kv(`${role}${n ? ` ดาว${s6Pn(n)} (${TH(n)})` : ""}`, C.tk[role]); }).join("");
-  return `<div class="card"><h2>ความหมายจากตำรารอง <span>ภพ ๒๑ · ปัจจัย ๑๙ · ภูมิทักษา · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>ความหมายประกอบ ☸ <span>ภพ ๒๑ · ปัจจัย ๑๙ · ภูมิทักษา · ไม่คิดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">คำอธิบายของตำรารองสำหรับภพ ฐานบวก และภูมิทักษา ในผังสัตตาภิธรรมกำเนิด (การ์ดแรกของแท็บ)</div>
 <div class="s6h">เทียบผลรวมหลักกับจุติ</div>${s6ChartH(G, { bh8: B8 })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>${s6kv("วิธีอ่าน (S6-BH-008)", C.pj.bh8)}
 <details><summary>ปัจจัย ๑๙ · ฐานบวกทั้ง ๗ หลัก</summary><div class="kv sub" style="font-size:var(--fs6)">${esc(C.pj.intro.t)}</div>${pj}</details>
@@ -7654,8 +7707,8 @@ function s6Tab(ch) {
   const c3 = s6Box("ทักษาหลวงและตำหนิร่างกาย", [{ b: M.b.slice(iT).replace(/^<div class="s6h">ทักษาหลวง/, '<div class="s6h" style="margin-top:4px;padding-top:0;border-top:0">ทักษาหลวง'), src: "ดูที่มาในการ์ดจุติ ปฏิสนธิ พระพุทธรักษา (S6-TH · S6-TH-019)" }]);
   const kj = P(s6KjCard(ch), "กรรมจักร"), sn = P(s6SnCard(ch), "เสาสิเนรุกำเนิด");
   const c5 = s6Box("กรรมจักรและเสาสิเนรุกำเนิด", [Object.assign(kj, { b: sec("กรรมจักร") + kj.b }), Object.assign(sn, { b: sec("เสาสิเนรุกำเนิด") + sn.b })]);
-  const s5Intro = `<div class="card"><h2>☸ ปกิณกะ · สัตตาภิธรรมพยากรณ์ <span>มุมมองตำรารอง · ไม่คิดคะแนน</span></h2>
-<div class="kv sub" style="font-size:var(--fs6)">รวมผังและศาสตร์ประกอบสายสัตตาภิธรรม แบ่งเป็น ๕ หมวดหลักด้านล่าง · คะแนนหลักของแอปยึดตำราหลักทั้งหมด ${refTag("S6")}</div>
+  const s5Intro = `<div class="card"><h2>☸ ปกิณกะ · สัตตาภิธรรมพยากรณ์ <span>มุมมองเสริม · ไม่คิดคะแนน</span></h2>
+<div class="kv sub" style="font-size:var(--fs6)">รวมผังและศาสตร์ประกอบสายสัตตาภิธรรม แบ่งเป็น ๕ หมวดหลักด้านล่าง · อ่านประกอบเพิ่มเติม ไม่กระทบคะแนนหลัก</div>
 <div class="s5-nav"><span class="s5-pill"><em>๑</em> ผังกำเนิด · สัมพันธ์ภพ · ภพ ๒๑</span><span class="s5-pill"><em>๒</em> จุติ · ปฏิสนธิ · พระพุทธรักษา</span><span class="s5-pill"><em>๓</em> ทักษาหลวง · ตำหนิร่างกาย</span><span class="s5-pill"><em>๔</em> ดาวเสวยอายุ · ดาวแทรก</span><span class="s5-pill"><em>๕</em> กรรมจักร · เสาสิเนรุกำเนิด</span></div>
 ${refIndexBox(["S6"])}</div>`;
   return [s5Intro, c1, c2, c3, s6DsCard(ch), c5].filter(Boolean);
@@ -7741,7 +7794,7 @@ const s6Lay = (X, B) => `<div style="display:grid;grid-template-columns:repeat(3
     return `<div><div class="sub" style="font-size:var(--fs6);text-align:center">ชั้นที่ ${TH(k + 1)}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">${G.flat().map(n => `<div ${S6_CELL}${n === l.bor ? ' data-x="1"' : ""}><b>${TH(n)}</b>${n === 9 ? "" : `<br><span style="font-size:calc(var(--k)*10px)">${esc(l.role[n] || "")}${n === l.bor ? " ✕" : ""}</span>`}</div>`).join("")}</div></div>`; }).join("") + `</div>`;
 function s6AskCard(ch, now) {
   if (!s6On4()) return "";
-  const X = s6Yu(now), C = S6L4, hd = `<h2>ดวงตามเวลาถาม <span>ตำรารอง · เวลาระบบ · ไม่คิดคะแนน</span></h2>`;
+  const X = s6Yu(now), C = S6L4, hd = `<h2>ดวงตามเวลาถาม <span>☸ เวลาระบบ · ไม่คิดคะแนน</span></h2>`;
   if (!X) return `<div class="card">${hd}<div class="kv sub">วันนี้อยู่นอกช่วงปฏิทินจันทรคติในตัวแอป จึงตั้งดวงตามเวลาถามไม่ได้</div></div>`;
   const A = X.A, hf = X.Y.isDay ? "กลางวัน" : "กลางคืน", D = s6Dy(now, ch);
   const head = `<div class="kv"><b>เวลาถาม ${esc(DAYS[A.dayIdx])} ${TH(A.t.getDate())} ${esc(S6_MON[A.t.getMonth()])} ${TH(A.t.getFullYear() + 543)} · ${s6Clock(A.t)}</b><br><span class="sub">วันโหร${esc(DAYS[A.dayIdx])} · ${esc(A.L.phase)} ${TH(A.L.kham)} ค่ำ · ยามใหญ่ที่ ${TH(X.Y.i + 1)} ${hf} = ${TH(X.big)} · ยามย่อยที่ ${TH(X.Y.j + 1)} = ${TH(X.small)}</span><br>
@@ -7773,7 +7826,7 @@ function s6AskCard(ch, now) {
   }
   // ข้อตัดสิน 62 (PJ · BH · TK "เอาสิ"): ความหมายตำรารองของดวงเวลาถาม · ผังจากยามอุบัติกาล · ไม่คิดคะแนน
   const hq = (r, c) => { const h = HOUSES[r][c]; return r === "year" && (h === "ทาสา" || h === "ทาสี") ? "ทาสี/ทาสา" : h; }, RQ = { day: X.r1, month: X.r2, year: X.r3 };
-  const ref = `<div class="kv"><b>ความหมายจากตำรารองของดวงเวลาถาม</b></div>`
+  const ref = `<div class="kv"><b>ความหมายประกอบของดวงเวลาถาม ☸</b></div>`
     + `<details><summary>ปัจจัย ๑๙ · ฐานบวกทั้ง ๗ หลัก</summary>${X.sum.map((v, c) => s6kv(`หลักที่ ${TH(c + 1)} ฐานบวก ${TH(v)}`, S6C.pj.v[v], s6sub(S6C.bh.col[c + 1].t))).join("")}</details>`
     + `<details><summary>ภพ ๒๑ · ดาวในแต่ละภพ</summary>${["day", "month", "year"].map(r => `<div class="kv"><b>${esc(S6C.bh.base[r].t)}</b></div>` + RQ[r].map((n, c) => s6kv(`${hq(r, c)} ดาว${PNAME[n]} (${TH(n)})`, S6C.bh.house[hq(r, c)])).join("")).join("")}</details>`
     + `<details><summary>ภูมิทักษาของเวลาถาม (${X.B.night ? "กลางคืน" : "กลางวัน"} ${X.B.up ? "ข้างขึ้น" : "ข้างแรม"})</summary>${TAKSA_ROLE.map(role => { const n = +Object.keys(X.B.role).find(k => X.B.role[k] === role); return s6kv(`${role}${n ? ` ดาว${s6Pn(n)} (${TH(n)})` : ""}`, S6C.tk[role]); }).join("")}</details>`;
@@ -7850,7 +7903,7 @@ function s6dCheck() {
     if (!X || X.sum.some(v => !S6C.pj.v[v]) || Object.values(X.B.role).some(r => !S6C.tk[r]) || !S6.jati[X.jr] || !S6C.ps.star[X.ps] || !S6B.ds.star[X.ds] || !S6C.sn.tus[X.sn.small] || X.lay.some(l => Object.keys(l.role).length !== 8)) bad++; }
   T(!bad, `ดวงตามเวลาถามคิดได้ทุกเวลา (${TH(n)} เวลาในปี ๒๕๖๙ · ทั้งกลางวันกลางคืน ขึ้นแรม) · มีคำอ่านครบ`);
   [["1975-01-21", "14:30"], ["", ""]].forEach(([iso, time], k) => { const c = k ? null : natalChart({ iso, time, name: "x", sex: "" }); const h = s6AskCard(c || { synth: true }, new Date(Date.UTC(2026, 10, 22, 3, 15))); H.push(h); if (/undefined|NaN/.test(h)) bad++; });
-  T(!bad && H[0].indexOf("ยามอุบัติกาล") >= 0 && H[0].indexOf("ฉัตรสามชั้น") >= 0 && H[0].indexOf("ฐานที่ ๑ จุติวัน (ดวงบุคคลบวกจุติของเจ้าชะตา)") >= 0 && H[1].indexOf("ถ้าบวกจุติของบุคคลเข้าไป") >= 0 && H[0].indexOf(`${SCHEME}asknow`) >= 0 && H[0].indexOf("ความหมายจากตำรารองของดวงเวลาถาม") >= 0 && H[0].indexOf("ปัจจัย ๑๙") >= 0, "การ์ดดวงตามเวลาถามแสดงได้ · มีปุ่มตั้งดวงใหม่ · มีภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษาของดวงเวลาถาม (ข้อ 62) · ดวงไม่มีวันเกิดจริงไม่บวกจุติบุคคล");
+  T(!bad && H[0].indexOf("ยามอุบัติกาล") >= 0 && H[0].indexOf("ฉัตรสามชั้น") >= 0 && H[0].indexOf("ฐานที่ ๑ จุติวัน (ดวงบุคคลบวกจุติของเจ้าชะตา)") >= 0 && H[1].indexOf("ถ้าบวกจุติของบุคคลเข้าไป") >= 0 && H[0].indexOf(`${SCHEME}asknow`) >= 0 && H[0].indexOf("ความหมายประกอบของดวงเวลาถาม ☸") >= 0 && H[0].indexOf("ปัจจัย ๑๙") >= 0, "การ์ดดวงตามเวลาถามแสดงได้ · มีปุ่มตั้งดวงใหม่ · มีภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษาของดวงเวลาถาม (ข้อ 62) · ดวงไม่มีวันเกิดจริงไม่บวกจุติบุคคล");
   const s5 = natalCards(natalChart({ iso: "1975-01-21", time: "14:30", name: "x", sex: "" })).SECS.find(x => x.id === "s5"), j5 = s5.cards.join("");
   T(j5.indexOf("ดวงตามเวลาถาม") < 0 && j5.indexOf("ผังสัตตาภิธรรมกำเนิด") >= 0, "แท็บ ☸ สัตตาภิธรรม ไม่มีการ์ดดวงตามเวลาถาม (อยู่ใน Yam7 · ข้อตัดสิน 89) · การ์ดแรกเป็นผังกำเนิด");
   return { ok, fail, text: `ตรวจสัตตาภิธรรม ระดับ ๔ (ดวงตามเวลาถาม) ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
@@ -8008,7 +8061,7 @@ function natalCards0(ch) {
       cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), carCard(ch), pdCard(ch), yamCard(ch), dithiCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
     { id: "s5", ic: "☸", nav: "ปกิณกะ", n: "ปกิณกะ · สัตตาภิธรรมพยากรณ์ (ตำรารอง)", h: "ผังกำเนิด สัมพันธ์ภพ ภพ ๒๑ ปัจจัย ๑๙ · จุติ วิบาก ปฏิสนธิ พระพุทธรักษา ดาวเรียง คู่ดาว · ทักษาหลวง ตำหนิร่างกาย · ดาวเสวยอายุ ดาวแทรก · กรรมจักร เสาสิเนรุกำเนิด · ไม่คิดคะแนน", open: false,
-      cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาตำรารอง</div></div>`]; })() }
+      cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาเพิ่มเติม</div></div>`]; })() }
   ];
   return { SECS, T, HL: HLREG };
 }
@@ -8706,8 +8759,8 @@ function r43Check() {
       && MT_READ["1/5"][1][0] === "และลูกเมีย" && shown > 20 && !left, `R97 มหาทักษาแยกตามเรื่องตัดคำเชื่อมนำหน้า ๑๒ วลี · ตารางไม่เปลี่ยน · ตรวจ ${TH(shown)} หน้า ไม่เหลือคำเชื่อม (ข้อ 142)`);
     const N4 = PAK_S8.nang[4], N5 = PAK_S8.nang[5], h4 = s8Pak("nang", 4), h5 = s8Pak("nang", 5);
     T([N4, N5].every(e => e.l === "C" && e.parts.length === 2 && e.parts[0].l === "B" && e.parts[1].l === "C" && e.parts[1].topic === "ความรัก") && Object.keys(PAK_S8).every(k => Object.keys(PAK_S8[k]).filter(n => PAK_S8[k][n].parts).length === (k === "nang" ? 2 : 0))
-      && [h4, h5].every(h => (h.match(/📗/g) || []).length === 2 && h.indexOf("ตำรารองเล่ม ๘</b> · นิสัย อาชีพ ฐานะ <small>ไม่คิดคะแนน</small>") > 0 && h.indexOf("ตำรารองต่างจากตำราหลัก</b> · ความรัก <small>ไม่คิดคะแนน · คะแนนยึดตำราหลัก</small>") > 0)
-      && h4.indexOf("งกเงิน") < h4.indexOf("รักเพศเดียวกัน") && (s8Pak("nang", 1).match(/📗/g) || []).length === 1, "R97 ที่นั่ง ๔ ๕ ตำรารองเล่ม ๘ แยก ๒ บรรทัด: B นิสัย อาชีพ ฐานะ · C ความรัก คะแนนยึดตำราหลัก (ข้อ 130.1)"); }
+      && [h4, h5].every(h => (h.match(/◇/g) || []).length === 2 && h.indexOf("สำนวนเทียบเคียง</b> · นิสัย อาชีพ ฐานะ <small>ไม่คิดคะแนน</small>") > 0 && h.indexOf("มุมมองต่างจากเกณฑ์หลัก</b> · ความรัก <small>ไม่คิดคะแนน · ยึดเกณฑ์หลัก</small>") > 0)
+      && h4.indexOf("งกเงิน") < h4.indexOf("รักเพศเดียวกัน") && (s8Pak("nang", 1).match(/◇/g) || []).length === 1, "R97 ที่นั่ง ๔ ๕ ตำรารองเล่ม ๘ แยก ๒ บรรทัด: B นิสัย อาชีพ ฐานะ · C ความรัก คะแนนยึดตำราหลัก (ข้อ 130.1)"); }
   { const c98 = natalChart({ id: "r98", iso: "1992-12-12", time: "10:50", name: "ทดสอบ", sex: "f" }), a0 = new Date(2026, 10, 22, 12, 0);   // รอบ ๑๕ เลิกโหมดจำลอง · ตัดวันจร ยามจร
     const h = mpRender(mpBuild(c98, a0), { r: "tab", k: "s3", y: 0 }, "s3"), all = ["s1", "s2", "s4", "s5"].map(k => mpRender(mpBuild(c98, null), { r: "tab", k, y: 0 }, k)).join("");
     const bar = (h.match(/<div class="mode tmb" id="mode">[\s\S]*?<\/div>/) || [""])[0];
@@ -8764,7 +8817,7 @@ function r43Check() {
     const hasChart = P100.indexOf('id="chc"') > 0 && P100.indexOf("ตารางสัตตเลข") > 0;
     const hasHero = P100.indexOf("ภาพรวมดวงชะตา") > 0 && P100.indexOf("ดวงนี้ในประโยคเดียว") < 0 && P100.indexOf('class="kn-gauge kna-ring') > 0 && P100.indexOf('class="kna-h"') > 0;
     const noDupPjt = P100.indexOf("<b>นิสัยใจคอ</b>") < 0 && P100.indexOf("<b>วิธีพูด</b>") < 0 && P100.indexOf("<b>ความเป็นอยู่</b>") < 0;
-    const hasDim3 = P100.indexOf('id="kn-base"') > 0 && P100.indexOf("⚖️ ปาก · ใจ · ที่นั่ง") > 0 && P100.indexOf("🏛 ระดับพื้นดวง") > 0 && P100.indexOf("📗 มุมมองตำรารอง") > 0;
+    const hasDim3 = P100.indexOf('id="kn-base"') > 0 && P100.indexOf("⚖️ ปาก · ใจ · ที่นั่ง") > 0 && P100.indexOf("🏛 ระดับพื้นดวง") > 0 && P100.indexOf("◇ มุมมองเสริมในพื้นดวง") > 0;
     const hasTp2 = P100.indexOf('class="kn-tp2 kna-tp"') > 0 && (P100.match(/class="kn-tpi kna-li [gbm]"/g) || []).length === 6;
     // รอบ 36 แบบ A: บทที่ ๑–๖ เรียงตามลำดับ · ประโยคสรุปมีคำเด่น (เขียว) และคำระวัง (แดง)
     const chs = ["ตัวตน", "พื้นฐานชีวิต", "เรื่องเด่น", "ต้องระวัง", "ภพและดาว", "วัน · ยาม · ดิถีเกิด"].map(h => P100.indexOf(`<h3>${h}</h3>`));
@@ -10058,11 +10111,11 @@ function mcCheck() {
     const allMbox = tpList.map(tp => masterTopicBox(ch, { tp })).filter(Boolean);
     const emptyOccTx = allMbox.some(h => /class="occ-it"[\s\S]*?class="mc-tx"><\/div>/.test(h));
     const hasBadSub = allMbox.some(h => /class="(?:kb00-it|occ-it)"[^>]*>[\s\S]*?class="sub"/.test(h));
-    T(allMbox.length > 0 && allMbox.every(h => h.includes("มุมมองบูรณาการ") && h.includes("mc-tx")) && !emptyOccTx && !hasBadSub, `masterTopicBox สร้างกล่องบูรณาการครบ (${TH(allMbox.length)} เรื่อง) ใช้ .mc-tx และไม่มีข้อ SP1 ว่าง`);
+    T(allMbox.length > 0 && allMbox.every(h => h.includes("◈ คำอ่านขยายความและจุดเด่น–จุดระวัง") && h.includes("mc-tx")) && !emptyOccTx && !hasBadSub, `masterTopicBox สร้างกล่องบูรณาการครบ (${TH(allMbox.length)} เรื่อง) ใช้ .mc-tx และไม่มีข้อ SP1 ว่าง`);
     const tr0 = trNow(ch, new Date("2026-12-07T12:00:00+07:00"));
     const trBox = tr0 && tr0.Y ? masterTrBox(ch, { tp: tpList[0] }, tr0.Y, tr0.Y.yb) : "";
     const emptyTrOcc = /class="occ-it"[\s\S]*?class="mc-tx"><\/div>/.test(trBox);
-    T(typeof trBox === "string" && (!trBox || (trBox.includes("มุมมองบูรณาการดวงจร") && trBox.includes("mc-tx"))) && !emptyTrOcc, `masterTrBox สร้างกล่องบูรณาการดวงจรได้ปกติและไม่มีข้อ SP1 ว่าง`);
+    T(typeof trBox === "string" && (!trBox || (trBox.includes("◈ คำอ่านขยายความดวงจร") && trBox.includes("mc-tx"))) && !emptyTrOcc, `masterTrBox สร้างกล่องบูรณาการดวงจรได้ปกติและไม่มีข้อ SP1 ว่าง`);
   } catch (e) { T(false, "ทดสอบ Master Canon / SP1 บนดวงตัวอย่างพลาด: " + ((e && e.message) || e)); }
   // 7. กฎ Normalize ตัวอักษร 7 ชั้น (--fs0–--fs6) และความเข้ม 3 ระดับ (400/600/700)
   const allCss = [CSS, GLOSS_CSS, TOTOP_CSS, BAR_PIN_CSS].join("\n");
@@ -10075,7 +10128,7 @@ function mcCheck() {
   try {
     const ch58 = natalChart({ name: "mc58", iso: "1992-12-12", time: "10:50", sex: "f" });
     const d7 = kb00DimSummary(ch58), d7Card = masterDim7Card(ch58);
-    T(d7 && d7.dims.length === 7 && d7Card.includes("mc-d7-row") && d7Card.includes("mc-print-open") && d7Card.includes("คงคะแนนหลักเดิม"), `ภาพรวม ๗ มิติจุดเด่น–จุดระวัง (S0): ครบ ๗ มิติ · ใช้ mc-print-open · คงคะแนนหลักเดิม`);
+    T(d7 && d7.dims.length === 7 && d7Card.includes("mc-d7-row") && d7Card.includes("mc-print-open") && d7Card.includes("คงคะแนนเดิม"), `ภาพรวม ๗ มิติจุดเด่น–จุดระวัง (S0): ครบ ๗ มิติ · ใช้ mc-print-open · คงคะแนนหลักเดิม`);
   } catch (e) { T(false, "ทดสอบภาพรวม ๗ มิติพลาด: " + ((e && e.message) || e)); }
   T(allCss.includes("@media print") && allCss.includes(".mc-uni") && allCss.includes("break-inside:avoid"), `CSS @media print รองรับกล่องบูรณาการและภาพรวม ๗ มิติ (break-inside:avoid)`);
   // 9. รอบ 62: ประโยคเชื่อมบริบท (masterBridgeLine) ใน masterTopicBox (ไม่พับย่อ)
@@ -10087,7 +10140,7 @@ function mcCheck() {
     const ch63 = natalChart({ name: "mc63", iso: "1992-12-12", time: "10:50", sex: "f" });
     const tr63 = trNow(ch63, new Date("2026-12-07T12:00:00+07:00"));
     const tro = masterTrOverviewHTML(ch63, tr63.Y, "ปีจร");
-    T(typeof tro === "string" && (!tro || (tro.includes("คู่ภพจรเชื่อมโยง (S0)") && tro.includes("คงคะแนนดวงจรหลักเดิม") && tro.includes("mc-tx"))), `masterTrOverviewHTML แสดงคู่ภพจร S0 ในภาพรวม s3 โดยคงคะแนนดวงจรหลักเดิม`);
+    T(typeof tro === "string" && (!tro || (tro.includes("◈ คู่ภพจรเชื่อมโยง") && tro.includes("คงคะแนนดวงจรเดิม") && tro.includes("mc-tx"))), `masterTrOverviewHTML แสดงคู่ภพจร S0 ในภาพรวม s3 โดยคงคะแนนดวงจรหลักเดิม`);
   } catch (e) { T(false, "ทดสอบรอบ 63 พลาด: " + ((e && e.message) || e)); }
   // 11. รอบ 64: กวาดคำผิด/สำนวนเก่า KB00.rel
   const relBad = relEntries.filter(([, v]) => /นักแล(?!ะ)|รายรื่น|ชีวิตคู้|จังไม่|อุบัติเหต(?!ุ)|อุบัติครั้ง|ดูเอาใจใส่|ตบตี|ชะตาชีวิตมัน/.test(String((v && v.t) || ""))).map(([k]) => k);
@@ -10185,7 +10238,7 @@ function mcCheck() {
   try {
     const ch75 = natalChart({ name: "mc75", iso: "1992-12-12", time: "10:50", sex: "f" });
     const mp75 = masterProfileHTML(ch75), sc75 = selfCard(ch75, natalRead(ch75));
-    T(!mp75.includes("<details") && sc75.includes("ฐาน ๘–๙ · กาลโยค · ปาก-ใจ-ที่นั่ง") && sc75.includes("ภาพรวมจุดเด่น (S10)"), `รอบ 75: แยกการ์ด S10 เป็นพับระดับเดียวกันใน selfCard (ไม่ซ้อน <details> ใน masterProfileHTML)`);
+    T(!mp75.includes("<details") && sc75.includes("ฐาน ๘–๙ · กาลโยค · โชคใหญ่ &amp; กลุ่มฐาน ๔ ◇") && sc75.includes("ภาพรวมจุดเด่น ◇"), `รอบ 75: แยกการ์ด S10 เป็นพับระดับเดียวกันใน selfCard (ไม่ซ้อน <details> ใน masterProfileHTML)`);
     const trd75 = trTopic28Detail(ch75, trTopics28(ch75, trNow(ch75, new Date("2026-12-08T12:00:00+07:00")).Y)[0]);
     T(!trd75.includes("var(--bd)"), `รอบ 75: ไม่มีตัวแปร CSS ที่ไม่มีนิยาม var(--bd) เหลือในหน้ารายเรื่องดวงจร`);
   } catch (e) { T(false, "ทดสอบรอบ 75 พลาด: " + ((e && e.message) || e)); }
@@ -10200,10 +10253,21 @@ function mcCheck() {
     const noDoubleRing = !allCss.includes("inset 0 0 0 3px var(--card),inset 0 0 0 4.5px");
     const ch77 = natalChart({ name: "mc77", iso: "1992-12-12", time: "10:50", sex: "f" });
     const sc77 = selfCard(ch77, natalRead(ch77));
-    const s1First = sc77.indexOf("โปรไฟล์บูรณาการ ๕ ภพหลัก") > 0 && sc77.indexOf("โปรไฟล์บูรณาการ ๕ ภพหลัก") < sc77.indexOf("รายละเอียดเรือนตัวตนตามตำราหลัก");
+    const s1First = sc77.indexOf("อัตตะ") > 0 && sc77.indexOf("โปรไฟล์ ๕ ภพหลัก ◈") > sc77.indexOf("อัตตะ");
     const tp77 = topicDetail(ch77, natTopics(ch77).list[0]);
     const s2First = !tp77.includes("mc-uni") || (tp77.indexOf("mc-uni") < tp77.indexOf('class="s7d why s7o"'));
-    T(noDoubleRing && s1First && s2First, `รอบ 77: กรอบ .spb/.spr เป็น ๑ ชั้น (แบบ A) และยกคำทำนายบูรณาการขึ้นเป็นตัวหลักทั้ง s1 / s2 / s3 เรียบร้อย`);
+    T(noDoubleRing && s1First && s2First, `รอบ 77: กรอบ .spb/.spr เป็น ๑ ชั้น (แบบ A) และจัดลำดับคำทำนายหลักใน s1 / s2 / s3 เรียบร้อย`);
+  // 22. รอบ 78: ซ่อนป้าย S0/S10 และคำว่าตำราหลัก/ตำรารอง/บูรณาการใน UI · Redesign s10ProfileHTML · คืนตำแหน่งเรือนตัวตนใน selfCard
+  try {
+    const ch78 = natalChart({ name: "mc78", iso: "1992-12-12", time: "10:50", sex: "f" });
+    const sc78 = selfCard(ch78, natalRead(ch78));
+    const s10h78 = s10ProfileHTML(ch78);
+    const visSc = sc78.replace(/<div class="refonly">[\s\S]*?<\/div>/g, "").replace(/<div class="foot">[\s\S]*?<\/div>/g, "");
+    const noCodes = !visSc.includes("(S0)") && !visSc.includes("(S10)") && !visSc.includes("ตำราหลัก") && !visSc.includes("ตำรารอง") && !visSc.includes("บูรณาการ");
+    const hasRedesign = s10h78.includes("s10-ky4") && s10h78.includes("s10-pjt") && s10h78.includes("s10-pairs") && s10h78.includes("s10-pair");
+    const flowOk = sc78.indexOf("อัตตะ") > 0 && sc78.indexOf("อัตตะ") < sc78.indexOf("โปรไฟล์ ๕ ภพหลัก ◈") && sc78.indexOf("โปรไฟล์ ๕ ภพหลัก ◈") < sc78.indexOf("ภาพรวม ๗ มิติจุดเด่น–จุดระวัง ◈") && sc78.indexOf("ภาพรวม ๗ มิติจุดเด่น–จุดระวัง ◈") < sc78.indexOf("ฐาน ๘–๙ · กาลโยค · โชคใหญ่");
+    T(noCodes && hasRedesign && flowOk, `รอบ 78: ซ่อนรหัส S0/S10 และคำว่าตำราหลัก/ตำรารอง/บูรณาการใน UI · Redesign หน้าฐาน ๘–๙/กาลโยคใหม่ · เรียงเรือนตัวตนต่อด้วยคำอ่านรวมครบถ้วน`);
+  } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
 }
