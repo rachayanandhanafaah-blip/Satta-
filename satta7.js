@@ -1288,7 +1288,7 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .cell.sm b{width:auto;min-width:36px;border-radius:99px;font-size:var(--fs1)}
 .cell .chn{display:block;max-width:100%;padding:0;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
 .cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
-.cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 .cell.sm{background:var(--tile)}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
@@ -1802,7 +1802,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .tkc>.transit-mark{inset:6px auto auto 6px}
 .tkc>.transit-mark.tr-Y{inset:auto 6px 6px auto}
 /* สัญลักษณ์จร/ศรี/กาลกิณีในผังสัตตเลข: อยู่ในช่อง ไม่ล้นไปทับเส้นแบ่ง */
-.cell .tki{top:3px;right:3px;font-size:calc(var(--k)*10px)}
+.cell .tki{top:4px;right:4px;display:inline-flex;align-items:center;gap:1px}.cell .tkis{display:block;width:calc(var(--k)*9px);height:calc(var(--k)*9px)}
 .cell .transit-stack{inset:4px auto auto 4px;max-width:calc(100% - 20px);flex-wrap:wrap}
 /* ---- รอบ 36 แบบ A “อ่านเป็นเรื่อง” (การ์ดรู้จักเจ้าชะตา) · ไม่มีกล่อง ใช้ตัวอักษรนำ · บทที่ ๑–๖ คั่นด้วยเส้นบาง ---- */
 .card.kna{padding-top:18px}
@@ -2421,6 +2421,8 @@ function chartTable(ch, T) {
   // v2.1 ผังตามแบบ yam7 (ภาพ IMG_4643): หัวแถว ๑–๙ · ชื่อเรือนใต้เลข · เส้นแบ่งหลัก ๓|๔|๕ และฐาน · ⭐🔥 ทุกแถว
   const tk = ch.taksa, big = bigOn();
   const roleOf = n => tk[n] || "";
+  const TKI_SVG = {"⭐":`<svg class="tkis" viewBox="0 0 16 16" aria-label="ศรี"><path fill="#d49400" d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z"/></svg>`,"🔥":`<svg class="tkis" viewBox="0 0 16 16" aria-label="กาลกิณี"><path fill="#d9481f" d="M8.7 1.2c.4 2.5-1.4 3.8-1.4 5.6 0 1 .7 1.7 1.5 1.7.9 0 1.6-.8 1.6-2.1 1.7 1.3 2.6 3.1 2.6 5 0 2.6-2.1 4.4-5 4.4s-5-1.9-5-4.6c0-2.6 1.8-4.7 3.7-6.8.7-.8 1.4-1.8 2-3.2z"/></svg>`};
+  const tkiH = s => [...String(s || "")].map(c => TKI_SVG[c] || esc(c)).join("");
   const icoN = n => GRID_ICON[roleOf(n)] || "";
   const icoS = v => Object.keys(SUM_OWN).filter(n => SUM_OWN[n].includes(v)).map(n => icoN(+n)).join("");
   const G = big ? { g: 64, s: 58, n: 46, cg: 5 } : { g: 58, s: 54, n: 42, cg: 6 }, GAP = 6, SEP = 16;
@@ -2436,7 +2438,7 @@ function chartTable(ch, T) {
   const cellOf = (v, i, k) => {
     const here = transits.filter(([key]) => T[key].row === k && T[key].col === i);
     const sum = k === "sum", hz = CH_HZ.includes(k) ? houseAt(k, i, ch) : sum ? sumShort(v) : "", lo = /^b[5-7]$/.test(k), ic = sum ? icoS(v) : icoN(v);
-    return `<div class="cell${sum ? ` sm sg-${SUMGRP(v)}` : ` p${v}`}${lo ? " lo" : ""}" id="${cid(k, i)}"><b>${TH(v)}</b>${hz ? `<span class="chn${chnCls(hz)}">${esc(hz)}</span>` : ""}${ic ? `<i class="tki">${ic}</i>` : ""}${here.length ? `<span class="transit-stack">${here.map(([key, short, name]) => `<span class="transit-mark tr-${key}" title="${name}" aria-label="${name}">${short}</span>`).join("")}</span>` : ""}</div>`;
+    return `<div class="cell${sum ? ` sm sg-${SUMGRP(v)}` : ` p${v}`}${lo ? " lo" : ""}" id="${cid(k, i)}"><b>${TH(v)}</b>${hz ? `<span class="chn${chnCls(hz)}">${esc(hz)}</span>` : ""}${ic ? `<i class="tki">${tkiH(ic)}</i>` : ""}${here.length ? `<span class="transit-stack">${here.map(([key, short, name]) => `<span class="transit-mark tr-${key}" title="${name}" aria-label="${name}">${short}</span>`).join("")}</span>` : ""}</div>`;
   };
   const rows = ORD.map(([k, t]) => `<div class="crow" style="top:${top[k]}px;height:${G[t]}px">${chRowVals(ch, k).map((v, i) => cellOf(v, i, k)).join("")}</div>`).join("");
   const rn = `<div class="rn" style="height:${y}px">${ORD.map(([k, t], i) => `<span style="top:${top[k]}px;height:${G[t]}px">${TH(i + 1)}</span>`).join("")}</div>`;
