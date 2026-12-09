@@ -332,8 +332,9 @@
           Object.defineProperty(pageWin, "__s7loc", { configurable: true, set: u => { setTimeout(() => go(u), 0); }, get: () => "" });
           pageWin.addEventListener("click", e => {   // รอให้สคริปต์ของหน้าทำงานก่อน (bubble) · ถ้าหน้าสั่ง preventDefault ไม่ไปต่อ เหมือน Scriptable
             if (e.defaultPrevented) return;
-            const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-            if (!a) { const s = e.target && e.target.closest ? e.target.closest(".s7d.src-inline > .s7s") : null; if (s && s.parentElement) s.parentElement.classList.toggle("s7o"); return; }
+            const el = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+            const a = el && el.closest ? el.closest("a[href]") : null;
+            if (!a) { const s = el && el.closest ? el.closest(".s7d.src-inline > .s7s") : null; if (s && s.parentElement) s.parentElement.classList.toggle("s7o"); return; }
             const h = a.getAttribute("href") || "";
             if (h.indexOf("satta7://") === 0) { e.preventDefault(); setTimeout(() => go(h), 0); }
             else if (/^https?:/i.test(h)) { e.preventDefault(); G.open(h, "_blank", "noopener"); }

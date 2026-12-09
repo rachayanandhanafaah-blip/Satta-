@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-08T18:00:00+07:00";
+const BUILD_AT = "2026-12-09T08:02:22+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1929,7 +1929,7 @@ const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2
 @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.totop,.bar.bot{display:none!important}.wrap{padding-bottom:12px!important}.mc-uni,.kb00-it,.occ-it,.mc-d7-row,.mc-d7-cf{break-inside:avoid;page-break-inside:avoid}.mc-uni{border:1px solid var(--line);border-inline-start:3px solid var(--acc)}}
 .s7print .totop,.s7print .bar.bot{display:none!important}.s7print .wrap{padding-bottom:12px!important}`;
 const TOTOP_HTML = `<a class="totop" id="s7top" href="satta7://top" title="กลับด้านบน" aria-label="กลับด้านบน">↑</a>`;
-const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(!b)return;var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();})();`;
+const TOTOP_JS = `;(function(){var b=document.getElementById("s7top");if(b){var f=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0,on=y>(window.innerHeight||600);if(on!==(b.className.indexOf(" on")>0))b.className="totop"+(on?" on":"");};window.addEventListener("scroll",f,{passive:true});f();}document.addEventListener("click",function(e){var t=e.target;if(t&&t.nodeType===3)t=t.parentElement;var s=t&&t.closest?t.closest(".s7d.src-inline > .s7s"):null;if(s&&s.parentElement){s.parentElement.classList.toggle("s7o");e.preventDefault();}});})();`;
 const page = (title, body, script, bar) => thaiHTML(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, shrink-to-fit=no, viewport-fit=cover">
 <title>${esc(title)}</title><style>${fontCSS(CSS)}${BAR_PIN && bar ? BAR_PIN_CSS : ""}${TOTOP_CSS}</style></head><body class="${[bigOn() ? "big" : fontOn() === "small" ? "fs-s" : "", themeCls(), BAR_PIN && bar ? "pin" : ""].filter(Boolean).join(" ")}"><div class="wrap">${tbFlat(body)}${bar ? bar.replace('<div class="bar">', '<div class="bar bot">') : ""}</div>${TOTOP_HTML}<script>${script || "/*หน้านี้ไม่มีสคริปต์*/"}${TOTOP_JS}</script></body></html>`);
@@ -2691,7 +2691,7 @@ function housesCard(ch, rd) {
   };
   return `<div class="card"><h2>คำอ่านรายเรือน ๓๕ ภพ <span>แตะแต่ละฐานเพื่อดูรายภพ</span></h2>
 <div class="h35-list">${NAT_ROWS.map(grp).join("")}</div>
-<details class="fold-inline"><summary>ที่มาและวิธีคิด</summary><div class="foot">ลำดับการอ่านตามตำรา ภาค ๒ หน้า ๑๘๒–๑๙๖ · ฐาน ๘ ๙ ใช้ฐานรองรับของเลขตัวเดียวกันในแถวปี และทำหน้าที่เป็นจุดสังเกต/ทิศทางประกอบบริบท ไม่บวกหรือหักคะแนน<br>คู่ดาวกับฐาน: ตำราหลัก ภาค ๑ ความสัมพันธ์ระหว่างดาวพระเคราะห์ และตารางดาวกับฐานบวก · คะแนนสรุป (ดาว ภพ ชน ฐาน): ไม่ชนเสียใช้ป้ายคำ ไม่มี % · ชนเสียแสดงโอกาสเกิดอุปสรรค (ฐานดีช่วยผ่อนหนักเป็นเบา ๐.๕ เท่า) · เหตุผลอธิบายด้วยความหมายเรือนและฐานตามตำราหลัก</div></details></div>`;
+<details><summary>ที่มาและวิธีคิด</summary><div class="foot">ลำดับการอ่านตามตำรา ภาค ๒ หน้า ๑๘๒–๑๙๖ · ฐาน ๘ ๙ ใช้ฐานรองรับของเลขตัวเดียวกันในแถวปี และทำหน้าที่เป็นจุดสังเกต/ทิศทางประกอบบริบท ไม่บวกหรือหักคะแนน<br>คู่ดาวกับฐาน: ตำราหลัก ภาค ๑ ความสัมพันธ์ระหว่างดาวพระเคราะห์ และตารางดาวกับฐานบวก · คะแนนสรุป (ดาว ภพ ชน ฐาน): ไม่ชนเสียใช้ป้ายคำ ไม่มี % · ชนเสียแสดงโอกาสเกิดอุปสรรค (ฐานดีช่วยผ่อนหนักเป็นเบา ๐.๕ เท่า) · เหตุผลอธิบายด้วยความหมายเรือนและฐานตามตำราหลัก</div></details></div>`;
 }
 
 // ================= รอบ ๒: ๒๘ เรื่องแบบพื้นดวง · กฎเฉพาะคู่เรือน · แตะเลข =================
