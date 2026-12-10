@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-10T23:55:00+07:00";
+const BUILD_AT = "2026-12-10T23:59:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1873,7 +1873,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna #kn-signals .kn-st.g .k{color:var(--good)}.kna #kn-signals .kn-st.b .k{color:var(--bad)}
 .kna #kn-signals .kn-st .x{display:inline;font-size:var(--fs4);font-weight:600;margin-right:10px}
 .kna .kn-subt{margin:0}
-.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}
+.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .s10-sec{font-size:var(--fs6);font-weight:700;letter-spacing:.04em;color:var(--tx3);display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -3746,7 +3746,7 @@ function seerCard(ch, tt) {
 <div class="us">กล่าวตามคติของตำรา ครอบคลุมการพยากรณ์ วิชาการ พิธีกรรม คนทรงเจ้า และไสยศาสตร์ ไม่ใช่หลักยืนยันความสามารถหรือเหตุเหนือธรรมชาติ</div>
 ${ids.length ? `<div class="nlab">ข้อที่เข้าเกณฑ์</div><div class="stw">${SEER6.filter(c => ids.includes(c.i)).map(st).join("")}</div>` : '<div class="kv">ไม่พบข้อที่เข้าเกณฑ์ตำราหลัก</div>'}
 ${phan ? phanH : ""}
-${ids.length < 6 || !ext.ok || !phan ? `<details class="grp seer-miss"><summary>เกณฑ์ที่ไม่เข้า (${TH(6 - ids.length)} ข้อหลัก${ext.ok && phan ? "" : ` · ${TH(Number(!ext.ok) + Number(!phan))} ข้อเสริม`})</summary><div class="sml">${SEER6.filter(c => !ids.includes(c.i)).map(missMain).join("")}${ext.ok ? "" : extraMiss}${phan ? "" : phanMiss}</div></details>` : ""}
+${ids.length < 6 || !ext.ok || !phan ? `<details class="grp fold-inline seer-miss"><summary>เกณฑ์ที่ไม่เข้า (${TH(6 - ids.length)} ข้อหลัก${ext.ok && phan ? "" : ` · ${TH(Number(!ext.ok) + Number(!phan))} ข้อเสริม`})</summary><div class="sml">${SEER6.filter(c => !ids.includes(c.i)).map(missMain).join("")}${ext.ok ? "" : extraMiss}${phan ? "" : phanMiss}</div></details>` : ""}
 <details><summary>กฎผสมของตำรา</summary><div class="foot">
 เข้าเกณฑ์ข้อใดข้อหนึ่ง → มักเรียนวิชาหมอดูได้ · ตรงหลายข้อ → ยิ่งเรียนได้ดีขึ้น<br>
 มีแต่ข้อ ๕ อย่างเดียว → เก่งทฤษฎี เขียนตำราเก่ง แต่การพยากรณ์ไม่เก่ง<br>
@@ -4623,7 +4623,7 @@ const BB_LVCLS = { "สูง": "g", "กลาง": "", "ต่ำ": "b" };
 function bbLevelCard(ch, rd) {
   const L = bbLevel(ch), sc = ch._score ? ch._score : null;
   const row = x => `<tr><td>เลข${esc(x.t)} (${TH(x.n)})</td><td>${x.occ.map(o => `${esc(o.h)}${BB_BADH.includes(o.h) ? " ✗" : ""}`).join(" · ")}</td><td>${[...new Set(x.occ.map(o => `${TH(o.sum)} ${sumName(o.sum)}`))].join(" · ")}</td></tr>`;
-  return `<div class="card"><h2>ระดับพื้นดวง สูง กลาง ต่ำ</h2>
+  return `<div class="card"><h2>ระดับกำลังพื้นดวง</h2>
 <div class="kv">• ระดับของพื้นดวงนี้ = <b class="${BB_LVCLS[L.lv]}">ระดับ${esc(L.lv)}</b> <span class="pill">วัดจาก ๑,๐๐๘ ผัง: สูง ๓% · กลาง ๔๔% · ต่ำ ๕๓%</span></div>
 <div class="kv"><span class="hl">${esc(BB_LVTXT[L.lv])}</span></div>
 ${rd && rd.self ? `<div class="kv" style="font-size:var(--fs6);color:var(--sub)">ⓘ ระดับนี้วัดต้นทุนชีวิต (เลขเกิดทั้งสามไปตกภพเสียหรือไม่ และฐานบวกที่รองรับ) · คนละเรื่องกับคะแนนตัวเจ้าชะตา ${TH(rd.self.total)}/${TH(200)} ${esc(rd.self.word)} ในการ์ดภาพรวมซึ่งวัดกำลังของอัตตะกับตนุ ผลสองอย่างจึงต่างกันได้ ให้อ่านคู่กัน: ตัวตนเป็นอย่างไร กับต้องออกแรงแค่ไหน</div>` : ""}
@@ -5696,10 +5696,10 @@ function s11RulesCard(ch) {
   })() : "";
   const gCnt = R.rules.filter(x => x.lv === "g").length;
   const rCnt = R.rules.filter(x => x.lv === "r").length;
-  return `<div class="card"><h2>เกณฑ์เฉพาะทางเสริมและกฎภาคสนาม ◇ <span>คัดเฉพาะข้อที่ตรงผังนี้ · ไม่คิดคะแนน</span></h2>
+  return `<div class="card"><h2>เกณฑ์เฉพาะทาง &amp; กฎเจาะลึกประจำผัง ◇ <span>คัดเฉพาะข้อที่ตรงผังนี้ · ไม่คิดคะแนน</span></h2>
 ${tongHtml}
 <div class="lab2">เกณฑ์เฉพาะทางเสริม (${TH(R.special.length)} ข้อที่พบ)</div>${spHtml}
-<details class="grp"${R.rules.length <= 6 ? " open" : ""}><summary>กฎภาคสนามและเกณฑ์ผสมจากผังจริง <span class="sm2">${TH(R.rules.length)} ข้อ · จุดหนุน ${TH(gCnt)} · ระวัง ${TH(rCnt)}</span></summary>${rlHtml}</details>
+<details class="grp"${R.rules.length <= 6 ? " open" : ""}><summary>กฎเจาะลึกและเกณฑ์ผสมประจำผัง <span class="sm2">${TH(R.rules.length)} ข้อ · จุดหนุน ${TH(gCnt)} · ระวัง ${TH(rCnt)}</span></summary>${rlHtml}</details>
 ${b3b4Html}
 ${p3Html}
 ${ccHtml}
@@ -5793,7 +5793,7 @@ function vayajornCard(ch, nowIn, Y) {
       : `<div class="kv">• ปีจรนี้ไม่เข้าเกณฑ์จรเฉพาะเรื่องเร่งด่วน ใช้จังหวะวัยจรและสัญญาณด้านบนเป็นหลัก</div>`;
     return `<details class="grp" open><summary>เกณฑ์จรเฉพาะเรื่อง ๖ หมวด · ทักษาคู่ตรงข้าม · ย้ำคู่แนวดิ่ง ◇ <span class="sm2">${TH(yd.topics.length)} เกณฑ์ที่ตรงปีนี้</span></summary>${trBlock}${vtBlock}${tpBlocks}</details>`;
   })() : "";
-  return `<div class="card"><h2>วัยจร ๕ ระดับ (สูตร Checksum ๘๔ ปี) &amp; สัญญาณปีจร ◇ <span>รวมครบ ${TH(V.checksum)} ปี · มุมมองเสริม</span></h2>
+  return `<div class="card"><h2>วัยจร ๘๔ ปี &amp; สัญญาณรอบปีจร ◇ <span>ไล่วัยจร ๕ ระดับครบ ${TH(V.checksum)} ปี · มุมมองเสริม</span></h2>
 ${curHtml}
 ${sigHtml}
 ${ydHtml}
@@ -5833,7 +5833,7 @@ function s11MantraCard(ch) {
     const rm = S11_REMEDY[x.st];
     return `<div class="mc"><div class="mc-top"><b>เสริมดวงดาว${esc(P[x.st].n)} (${TH(x.st)})</b><span class="pill b">กำลัง ${TH(rm.เลขกำลัง)}</span></div><div class="mc-m">${esc(rm.สิ่งศักดิ์สิทธิ์)}</div><div class="mc-t">${esc(rm.แก้เคล็ด)}</div></div>`;
   }).join("");
-  return `<div class="card"><h2>การจัดการชีวิตให้เป็นมงคล &amp; แนวทางเสริมดวง ◇ <span>เลขนำโชค สีเสื้อ อัญมณี จากผังจริง</span></h2>
+  return `<div class="card"><h2>เสริมดวงชะตา &amp; แนวทางปรับสมดุลชีวิต ◇ <span>เลขมงคล สีเสื้อ อัญมณี และหลักสมดุลจากผังจริง</span></h2>
 <div class="kv">• <b>เลข สี และอัญมณีที่หนุนดวง (ปลอดเรือนเสีย):</b><br>• ${goodNums}</div>
 <div class="kv">• <b>เลขและสีที่ควรเลี่ยง (ชนเรือนเสีย):</b><br>• ${badNums}</div>
 ${mronaNote}
@@ -6078,7 +6078,7 @@ function extra3Card(ch, now) {
   const ageFull = (!ch.synth && ch.born) ? Math.max(0, ageYang(ch.born, t) - 1) : 24;
   const st = saiThianCalc(ch, ageFull);
   const tmStr = `${TH(String(hh).padStart(2,"0"))}.${TH(String(mm).padStart(2,"0"))} น.`;
-  return `<div class="card"><h2>วิชาเสริม ๓ ตัว (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) <span>หน้า ๔๒๐–๔๓๓</span></h2>
+  return `<div class="card"><h2>ศาสตร์เสริม ๓ แขนง (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) <span>หน้า ๔๒๐–๔๓๓</span></h2>
 <div class="kv">• <b>๑. ยามวิเศษ ๗ ตัว ๙ ฐาน</b> (เวลา ${esc(tmStr)} · ${esc(yw.layerName)} · ช่วง ${TH((yw.seg10+1)*10)} นาที) → ดาว ${TH(yw.targetNum)} (${esc(PNAME[yw.targetNum])}) ช่อง ${esc(yw.targetHouse)} ฐาน ${TH(yw.targetSum)}</div>
 <div class="kv">• <b>๒. ไส้เทียน</b> (อายุเต็ม ${TH(ageFull)} ปี) → เศษ ${TH(st.rem7)} ${st.broken ? `<span class="r">ขาดดวงชะตา</span>` : `ดาว${esc(PNAME[st.star])}`} · ดูการ์ดพยากรณ์ไส้เทียนด้านล่าง</div>
 <div class="kv">• <b>๓. ยามตัดสินดวง</b> (ยาม ${TH(yd.n)} ${esc(PNAME[yd.n])} · ${esc(yd.layerName)}) → คู่แนวตั้ง ${yd.pairNums.map(TH).join("-")} (${esc(yd.houses.join(" / "))}) ฐาน ${TH(yd.sum)}</div>
@@ -6339,21 +6339,27 @@ function starBaseCard(ch, mode) {
   if (!rows.length) return "";
   const featured = rows.filter(x => x.score >= 3 || x.badH.length > 0 || [9, 11, 13, 14, 16, 18, 19].includes(x.sup.sum)).slice(0, 4);
   const shown = featured.length ? featured : rows.slice(0, 3);
-  const renderMc = x => { const bNm = x.sup.name.replace(/^ฐาน(?!\s*[๐-๙0-9])/, ""); const chonLine = x.badH.length ? `<b class="bad">ชนเสีย:</b> ${esc(x.badH.join(" · "))}` : `<b class="good">ไม่ชนภพเสีย</b>`; const topLine = isS2 && x.tagTopics.length ? ` · ${esc(x.tagTopics.join(" · "))}` : ""; return `<div class="spc ${x.cls}"><div class="sph1"><div class="spb"><b>${TH(x.n)}</b><i></i><b>${TH(x.sup.sum)}</b></div><div class="spm"><div class="spt">${esc(PNAME[x.n])} <em>บน${esc(bNm)}</em></div><div class="sps">ตั้งที่ ${esc(x.hList.join(" · "))}</div></div><span class="spk ${x.cls}">${x.toneLabel}</span></div><div class="spl">${chonLine}${topLine}</div><div class="spx">${esc(x.txt)}</div></div>`; };
+  const SB_MAP = [["fin", "การเงิน"], ["wrk", "การงาน"], ["lov", "คู่ครอง"], ["lnd", "ที่ดิน/อสังหาฯ"], ["hlth", "สุขภาพ"], ["law", "คดีความ/อุปสรรค"]];
+  const renderMc = x => {
+    const bNm = x.sup.name.replace(/^ฐาน(?!\s*[๐-๙0-9])/, "");
+    const chonLine = x.badH.length ? `<b class="bad">ชนเสีย:</b> ${esc(x.badH.join(" · "))}` : `<b class="good">ไม่ชนภพเสีย</b>`;
+    const topLine = isS2 && x.tagTopics.length ? ` · ${esc(x.tagTopics.join(" · "))}` : "";
+    const catCls = isS2 ? SB_MAP.filter(([, lb]) => x.tagTopics.includes(lb)).map(([k]) => `sb-${k}`).join(" ") : "";
+    return `<div class="spc ${x.cls}${catCls ? " " + catCls : ""}"><div class="sph1"><div class="spb"><b>${TH(x.n)}</b><i></i><b>${TH(x.sup.sum)}</b></div><div class="spm"><div class="spt">${esc(PNAME[x.n])} <em>บน${esc(bNm)}</em></div><div class="sps">ตั้งที่ ${esc(x.hList.join(" · "))}</div></div><span class="spk ${x.cls}">${x.toneLabel}</span></div><div class="spl">${chonLine}${topLine}</div><div class="spx">${esc(x.txt)}</div></div>`;
+  };
   const allRows = rows.map(renderMc).join("");
-  const title = isS2 ? "สรุปผลรายเรื่องจากดาว × ฐานบวก" : "ดาวสัมพันธ์ฐานบวกเด่นในพื้นดวง (ดาว × ฐานบวก)";
-  const sub = isS2 ? "จัดกลุ่มคู่ดาว/ฐานสำคัญตามหมวดเรื่อง · ภาค ๑–๒" : "สรุปคู่เด่น ๗ ตัว × ฐานบวก · ไม่ต้องกดเข้าทีละหลัก";
-  let mainBody = shown.map(renderMc).join("");
+  const title = isS2 ? "ดาวคู่ฐานบวกแยกตามหมวดเรื่อง" : "ดาวคู่ฐานบวกเด่นในพื้นดวง";
+  const sub = isS2 ? "แตะเลือกหมวดเพื่อกรอง · ครบทั้ง ๗ ดาวไม่ซ้ำ" : "สรุปคู่เด่น ๗ ดาว × ฐานบวก · ไม่ต้องกดเข้าทีละหลัก";
   if (isS2) {
-    const SB_CATS = ["การเงิน", "การงาน", "คู่ครอง", "ที่ดิน/อสังหาฯ", "สุขภาพ", "คดีความ/อุปสรรค"];
-    const byCat = SB_CATS.map(cat => {
-      const xs = rows.filter(x => x.tagTopics.includes(cat));
-      return xs.length ? `<div class="lab2">${esc(cat)} (${TH(xs.length)} ดาว)</div>${xs.map(renderMc).join("")}` : "";
-    }).join("");
-    const general = rows.filter(x => !x.tagTopics.length);
-    const genH = general.length ? `<div class="lab2">ภาพรวมทั่วไป (${TH(general.length)} ดาว)</div>${general.map(renderMc).join("")}` : "";
-    if (byCat || genH) mainBody = byCat + genH;
+    const gN = rows.filter(x => x.tone > 0).length, bN = rows.filter(x => x.tone < 0).length;
+    const activeCats = SB_MAP.filter(([, lb]) => rows.some(x => x.tagTopics.includes(lb)));
+    const radios = `<input type="radio" name="sbf" id="sbf-all" class="kn-r" checked>` + activeCats.map(([k]) => `<input type="radio" name="sbf" id="sbf-${k}" class="kn-r">`).join("");
+    const labels = `<label for="sbf-all" class="sb-fb">ทั้งหมด (${TH(rows.length)})</label>` + activeCats.map(([k, lb]) => `<label for="sbf-${k}" class="sb-fb">${esc(lb)} (${TH(rows.filter(x => x.tagTopics.includes(lb)).length)})</label>`).join("");
+    return `<div class="card"><h2>${title} <span>${sub}</span></h2>
+<div class="lab2">ภาพรวม ๗ ดาว · ทางดี ${TH(gN)} · ทางต้องระวัง ${TH(bN)}</div>
+<div class="sb-w">${radios}<div class="sb-fbar">${labels}</div>${allRows}</div></div>`;
   }
+  const mainBody = shown.map(renderMc).join("");
   return `<div class="card"><h2>${title} <span>${sub}</span></h2>
 ${mainBody}
 <details><summary>ดูครบทั้ง ๗ ดาวในดวงนี้ (${TH(rows.length)} คู่)</summary><div class="foot">${allRows}</div></details></div>`;
@@ -8300,15 +8306,109 @@ function secPlaces(ch) {
   }
   const res = { byTopic, moved, moved7, extra }; secPlaceCache.set(ch,res); return res;
 }
+const S9_CROSS_PLAIN = {
+  "พึ่งตัวเองหรือคิดอย่างไรทำอย่างนั้น": "เป็นคนพึ่งพาตนเองได้ดี ตรงไปตรงมา คิดอย่างไรก็ลงมือทำอย่างนั้น",
+  "บุคลิกจริต สีผิว รูปและอารมณ์": "เด่นเรื่องบุคลิกภาพ เสน่ห์เฉพาะตัว และความละเอียดอ่อนทางอารมณ์",
+  "ลมหรือเครื่องมือเป็นภาพของความเสียหายในบทเรียน": "ควรระวังความใจร้อน อุบัติเหตุเล็กน้อยจากเครื่องมือ ของมีคม หรือการทำงานรีบเร่ง",
+  "หัวไวหรือฉวยจังหวะ": "ไหวพริบดี เรียนรู้เร็ว และมองเห็นจังหวะโอกาสได้ไวกว่าคนรอบข้าง",
+  "ปัญหาสะสมในที่ลับหรือสุขภาพ": "ระวังปัญหาเรื้อรังที่สะสมเงียบ ๆ หรือความเหนื่อยล้าด้านสุขภาพ ควรดูแลแต่เนิ่น ๆ",
+  "รู้ประมาณ แบ่งส่วนหรือกลาง ๆ": "รู้จักประมาณตน ชอบความพอดีและการแบ่งปันอย่างสมดุล ไม่สุดโต่ง",
+  "ฉวยจังหวะเป็นบางครั้ง": "รู้จักปรับตัวและคว้าจังหวะเฉพาะหน้าได้ดีในบางช่วงเวลา",
+  "ทำเร็ว คว้าโอกาส": "ตัดสินใจไว กล้าลงมือทำและคว้าโอกาสได้ทันท่วงที",
+  "เก็บตัว": "มีโลกส่วนตัวสูง ชอบความสงบและการคิดทบทวนตามลำพัง",
+  "สันโดษหรือซ่อนความคิด": "ชอบความเป็นส่วนตัว มักเก็บความคิดและแผนการไว้กับตัว ไม่ค่อยเปิดเผยทั้งหมด",
+  "เรื่องน้ำหรือของเหลว การพรากหรือภาวะกาย": "ควรใส่ใจสุขภาพระบบน้ำ/ภูมิแพ้ และอาจมีช่วงเดินทางโยกย้ายหรือห่างไกลจากที่คุ้นเคย",
+  "แยกผลเสียจากฉวยจังหวะกับข้ามขั้น": "ระวังการเร่งรัดหรือทำข้ามขั้นตอน เพราะอาจทำให้เกิดข้อผิดพลาดตามมาได้",
+  "พ่อหรือแม่หรือหัวหน้าเป็นผู้ให้แรงหนุน": "มักได้รับแรงสนับสนุนหรือคำแนะนำที่ดีจากผู้ใหญ่ในครอบครัวหรือหัวหน้างาน",
+  "เสียฉับพลันหรือถูกฉวยทรัพย์": "ควรรอบคอบเรื่องทรัพย์สินและข้อตกลง ระวังรายจ่ายกะทันหันหรือการถูกเอาเปรียบ",
+  "ใช้อารมณ์หรือใจนักสู้": "มีพลังใจนักสู้ กล้าลุยเต็มที่ แต่ควรระวังอารมณ์ร้อนหรือความหุนหันพลันแล่น",
+  "สิ้นกรอบเดิม": "มักก้าวออกจากกรอบความคิดหรือวิถีชีวิตแบบเดิม เพื่อสร้างแนวทางใหม่ให้ตนเอง",
+  "ทำต่างวิธี": "มีแนวคิดและวิธีทำงานเฉพาะตัว ไม่ชอบเดินตามแบบแผนเดิม ๆ",
+  "จากถิ่น เฉียดอันตรายหรือพลิกวิถี": "มีเกณฑ์โยกย้ายเปลี่ยนถิ่นฐานหรือปรับเปลี่ยนวิถีชีวิต ควรไม่ประมาทในการเดินทาง",
+  "ช่วยหรือมีคนช่วย": "มีน้ำใจชอบช่วยเหลือผู้อื่น และยามติดขัดมักมีคนยื่นมือเข้ามาช่วยเสมอ",
+  "ชอบแนวไม่ตามแบบ": "รักอิสระ ชอบคิดนอกกรอบและทำสิ่งต่าง ๆ ในสไตล์ของตนเอง",
+  "เหตุเร้นที่ไม่เป็นแบบ": "อาจพบเรื่องราวเบื้องหลังหรือเหตุการณ์ที่คาดไม่ถึง ควรใช้สติและข้อมูลรองรับ",
+  "เปลี่ยนตนหรือวิถี": "มีจุดเปลี่ยนสำคัญที่ทำให้ปรับมุมมอง บุคลิก หรือแนวทางการใช้ชีวิต",
+  "ร้อน มีเกียรติ มั่นใจ": "มีความมั่นใจในตนเองสูง รักศักดิ์ศรีและเกียรติยศ แต่ควรลดความใจร้อนลงบ้าง",
+  "เก็บตัว เรื่องเร้น ต่างประเทศ": "มีมุมโลกส่วนตัว สนใจเรื่องลึกซึ้ง หรือมีจังหวะเกี่ยวข้องกับต่างถิ่นต่างแดน",
+  "ทำคลาดแบบในที่ลับหรืออยู่ไกล": "มักทำงานเบื้องหลังหรือต่างถิ่นโดยใช้วิธีพลิกแพลงเฉพาะตัว ควรคุมให้รอบคอบ",
+  "ฝืนหรือสุขภาพทรุด": "ระวังการทำงานหนักเกินกำลังหรือฝืนร่างกายจนอ่อนล้า ควรพักผ่อนให้เพียงพอ",
+  "ความช่วยเหลือแลกหนี้บุญคุณ": "ความช่วยเหลือที่ได้รับอาจมีเงื่อนไขหรือภาระใจผูกพันตามมา ควรตกลงให้ชัดเจน",
+  "รู้จักพอ": "มีความสมถะ รู้จักพอประมาณ และบริหารชีวิตได้อย่างสมดุล",
+  "ความพอดีหรือส่วนแบ่งในบริบทเร้น": "มักจัดการแบ่งปันหรือประนีประนอมอย่างเงียบ ๆ เบื้องหลังโดยไม่โอ้อวด",
+  "ความพอดีถูกรบกวน": "ความสมดุลในชีวิตอาจถูกรบกวนจากเรื่องเบื้องหลังหรือความกังวล ควรจัดเวลาพักใจ",
+  "สิ่งไม่ดีจบแล้วกลับดีได้": "แม้ผ่านช่วงอุปสรรคหรือเรื่องไม่สบายใจ แต่เมื่อคลี่คลายแล้วมักพลิกกลับมาดีขึ้นได้"
+};
+function s9CrossClean(raw) {
+  let t = String(raw || "").trim();
+  if (!t) return "";
+  t = t.replace(/;\s*(?:ตรวจดาวและฐานก่อนพูดสถานภาพ|ไม่เหมือนตนุ–มหาโจรที่อาจทำต่อหน้าได้|เมื่อเล่าเรื่องปลายชีวิตยกสงบหรือสมเกียรติเป็นคติ|มาตาใช้หัวหน้าหญิงเมื่อโจทย์งาน|ถ้าชอบความต่างไม่ใช่ความผิด)[^.]*$/g, "").trim();
+  const core = t.replace(/^มีแนวโน้มไปทาง/, "").replace(/^[๓-๙0-9]+[–-][๓-๙0-9]+\s*/, "").trim();
+  if (S9_CROSS_PLAIN[core]) return S9_CROSS_PLAIN[core];
+  if (t.includes("พฤติกรรมหรือความคิดสวนแบบ")) return "มีความคิดและสไตล์เฉพาะตัวไม่ตามกระแส ชอบทดลองแนวทางใหม่ ๆ";
+  if (t.includes("ฉวยประโยชน์ระดับเบา")) return "รู้จักปรับตัวหาจังหวะได้เปรียบเล็ก ๆ น้อย ๆ และอาจมีมุมความสัมพันธ์แบบเงียบ ๆ";
+  if (t.includes("ผู้ใหญ่คิดต่าง ทำไม่ตามขั้น")) return "ผู้ใหญ่หรือหัวหน้าอาจมีแนวคิดเฉพาะตัวและสั่งงานข้ามขั้นตอน ควรสื่อสารให้ชัดเจน";
+  if (t.includes("ผู้ช่วยหายไปหรือไม่มีเส้นสาย")) return "มักต้องลงมือทำด้วยตนเองมากกว่าพึ่งเส้นสาย แต่สร้างความภูมิใจและมั่นคงได้ในระยะยาว";
+  if (t.includes("เพิ่มความเร้นให้จังหวะที่ฉวย")) return "มักคิดและวางแผนเงียบ ๆ เบื้องหลังเพื่อรอจังหวะที่เหมาะสม";
+  if (t.includes("จังหวะผิดพลาด ความฉับพลัน จุดจบของการฉวย")) return "ระวังการตัดสินใจกะทันหันหรือความผิดพลาดจากความรีบเร่ง รวมถึงการเดินทางแบบฉุกเฉิน";
+  if (t.includes("การจากหรือการเปลี่ยนแบบผิดขั้น")) return "อาจมีการเปลี่ยนแปลงหรือการโยกย้ายที่เกิดขึ้นกะทันหันเกินคาดหมาย";
+  if (t.includes("ความสัมพันธ์หรือส่วนแบ่งไม่เป็นไปตามลำดับ")) return "เรื่องส่วนแบ่งหรือข้อตกลงอาจไม่เป็นไปตามลำดับที่คาดไว้ ควรตรวจสอบให้รอบคอบ";
+  if (t.includes("ถูกช่วยให้เรื่องง่ายขึ้น")) return "มักมีคนคอยช่วยผ่อนแรง หรือเป็นฝ่ายหยิบยื่นความช่วยเหลือให้ผู้อื่นอยู่เสมอ";
+  if (t.includes("ผู้เคยช่วยสร้างภาระ")) return "ระวังความเกรงใจหรือหนี้บุญคุณที่อาจกลายเป็นภาระในภายหลัง";
+  if (t.includes("พ่อหรือแม่หรือหัวหน้าชายหรือหญิงทำเร็ว")) return "ผู้ใหญ่หรือหัวหน้ามักตัดสินใจรวดเร็วและสร้างจุดเปลี่ยนในเรื่องงาน";
+  if (t.includes("ได้ความช่วยเหลือยามเดือดร้อน")) return "ยามคับขันหรืออยู่ต่างถิ่นมักมีคนเข้ามาช่วยคลี่คลายสถานการณ์ได้ทันเวลา";
+  if (t.includes("อยู่ต่างประเทศ มีโลกส่วนตัว")) return "เหมาะกับงานหรือชีวิตในต่างถิ่นต่างแดน มีโลกส่วนตัวสูง ควรระวังความเครียดสะสม";
+  return t.replace(/^มีแนวโน้มไปทาง/, "มักแสดงออกในด้าน");
+}
+function s9CrossPos(lead) {
+  return String(lead || "")
+    .replace(/^ดาว[ก-๙]+\s*\([๐-๙0-9]+\)\s*/, "")
+    .replace(/^ภพ\s*([ก-๙]+)\s*มีดาว[ก-๙]+\s*\([๐-๙0-9]+\)\s*บน/, "ภพ$1 บน")
+    .replace(/\s*ส่งผลให้\s*$/, "")
+    .replace(/^ในภพ\s+/, "ภพ")
+    .replace(/\s+สัมพันธ์กับ\s+/, " เชื่อมภพ")
+    .trim();
+}
+function s9RenderCrossReadable(cross, extra) {
+  const byStar = new Map();
+  cross.forEach(({ c, lines }) => {
+    lines.forEach(x => {
+      const n = x.n || 0;
+      const cleanTxt = s9CrossClean(x.text);
+      if (!cleanTxt) return;
+      const pos = s9CrossPos(x.lead);
+      const cells = s9Cells(x);
+      if (!byStar.has(n)) byStar.set(n, new Map());
+      const bucket = byStar.get(n);
+      const prev = bucket.get(cleanTxt);
+      if (prev) {
+        if (pos && !prev.posList.includes(pos)) prev.posList.push(pos);
+        cells.forEach(cid => { if (!prev.cells.includes(cid)) prev.cells.push(cid); });
+      } else {
+        bucket.set(cleanTxt, { text: cleanTxt, posList: pos ? [pos] : [], cells: [...cells] });
+      }
+    });
+  });
+  const starCards = [...byStar.entries()].sort((a, b) => a[0] - b[0]).map(([n, bucket]) => {
+    const starTitle = n && P[n] ? `ดาว${P[n].n} (${TH(n)})` : "ข้อสังเกตทั่วไป";
+    const items = [...bucket.values()].map(it => {
+      const posLine = it.posList.length ? `<div class="mc-m">${esc(it.posList.slice(0, 2).join(" · "))}${it.cells.length ? ` ${secGo(it.cells.slice(0, 4))}` : ""}</div>` : "";
+      return `<div class="kb00-it">${posLine}<div class="mc-t">${esc(it.text)}</div></div>`;
+    }).join("");
+    return `<div class="mc"><div class="mc-top"><b>${esc(starTitle)}</b><span class="pill m">${TH(bucket.size)} ประเด็น</span></div>${items}</div>`;
+  }).join("");
+  const extraH = extra && extra.length ? `<div class="mc"><div class="mc-top"><b>เกร็ดสังเกตเพิ่มเติม</b><span class="pill b">${TH(extra.length)} ข้อ</span></div>${extra.join("")}</div>` : "";
+  return starCards + extraH;
+}
 function secTopicsCard(ch) {
   const place = secPlaces(ch);
   const rest = s9EvalAll(ch).matched.map(q => ({ c:q.c, lines:place.moved.get(q) })).filter(q => q.lines.length);
   const pairs = rest.filter(x => x.c.t === "pair"), cross = rest.filter(x => x.c.t !== "pair");
   const body = pairs.map(x=>s9RenderItem(x.c,x.lines)).join("");
-  const other = cross.map(x=>s9RenderItem(x.c,x.lines)).concat(place.extra).join("");
-  return `<!--sec-s2-->${body || other ? `<div class="card"><h2>◇ คำอ่านข้ามหมวด</h2><div class="kv sub">เฉพาะคู่ดาวและข้อที่ไม่มีเรื่องหลักให้จัดเข้าชัดเจน · ไม่คิดคะแนน</div>
+  const other = s9RenderCrossReadable(cross, place.extra);
+  return `<!--sec-s2-->${body || other ? `<div class="card"><h2>◇ คำอ่านข้ามหมวด</h2><div class="kv sub">เฉพาะคู่ดาวและข้อสังเกตเสริมที่เชื่อมหลายเรื่อง · ไม่คิดคะแนน</div>
 ${body ? `<details class="grp"><summary>คู่ดาวที่ไม่จำกัดเรื่อง</summary>${body}</details>` : ""}
-${other ? `<details class="grp"><summary>ข้อสังเกตที่ไม่เข้าหมวดเดียว</summary>${other}</details>` : ""}</div>` : ""}${refIndexBox()}<!--/sec-s2-->`;
+${other ? `<details class="grp"><summary>ข้อสังเกตเสริมข้ามหมวด</summary>${other}</details>` : ""}</div>` : ""}${refIndexBox()}<!--/sec-s2-->`;
 }
 
 // ================= v3.9.22 สัมพันธ์ภพ ๓ ภพ (ตำรารอง S6 สัตตาภิธรรม น.๙๙–๑๑๕ · S6-RL-002..017 · ข้อตัดสิน 27–29) =================
@@ -9399,7 +9499,7 @@ function mpExplode(html, pk, tab, nodes, HL, rt, seq) {
       out += `<details class="${cls}"><summary>${sum}</summary><div class="s7b">${inner}</div></details>`;
       i = e; continue;
     }
-    if (/(?:^| )(?:seer-miss|src-inline|s9-other|why|akd|trnote)(?: |$)/.test(cls)) {
+    if (/(?:^| )(?:src-inline|s9-other|why|akd|trnote)(?: |$)/.test(cls)) {
       const inner = body.indexOf("<details") < 0 ? mpHLLinks(body, HL) : mpExplode(body, `${pk}-${seq.n++}`, tab, nodes, HL, rt);
       out += `<div class="s7d${cls ? " " + cls : ""} s7o"><div class="s7s">${sum}</div><div class="s7b">${inner}</div></div>`;
       i = e; continue;
@@ -9481,7 +9581,7 @@ function mpBuild0(ch) {
         `<div class="tp-fbar"><label for="s2f-all" class="tp-fb">ทั้งหมด</label><label for="s2f-z1" class="tp-fb">๒๘ เรื่องหลัก</label><label for="s2f-z2" class="tp-fb">สุขภาพ &amp; เกณฑ์เฉพาะทาง</label><label for="s2f-z3" class="tp-fb">ดาว×ฐานบวก &amp; ข้ามหมวด ◇</label></div>` +
         `<div class="s2-z s2-z1">${z1}</div>` +
         `<div class="s2-z s2-z2"><div class="sec-div">สุขภาพและเกณฑ์เฉพาะทาง</div>${z2}</div>` +
-        `<div class="s2-z s2-z3"><div class="sec-div">สรุปดาว × ฐานบวกตามหมวด &amp; คำอ่านข้ามหมวด ◇</div>${z3}</div>`;
+        `<div class="s2-z s2-z3"><div class="sec-div">ดาวคู่ฐานบวก &amp; คำอ่านข้ามหมวด ◇</div>${z3}</div>`;
     } else if (x.id === "s4" && parts.length >= 8) {
       const g1 = parts.slice(0, 3), g2 = parts.slice(3, 6), g3 = parts.slice(6);
       html = `<input type="radio" name="s4f" id="s4f-all" class="kn-r" checked><input type="radio" name="s4f" id="s4f-tk" class="kn-r"><input type="radio" name="s4f" id="s4f-rk" class="kn-r"><input type="radio" name="s4f" id="s4f-pd" class="kn-r">` +
@@ -11547,7 +11647,7 @@ function mcCheck() {
     T(vj85 && vj85.slots.length === 21 && vj85.checksum === 84, `รอบ 85: vayajornOf ไล่ครบ ๒๑ ช่องและ Checksum = ๘๔ ปีพอดี (${TH(vj85 && vj85.checksum)})`);
     T(mp85 && mp85.cells.length === 7 && mp85.mine && mp85.rem >= 1 && mp85.rem <= 7, `รอบ 85: mahaphutiOf คำนวณผังมหาภูติพม่าครบ ๗ ตำแหน่ง (จ.ศ. ${TH(mp85 && mp85.me)} เศษ ${TH(mp85 && mp85.rem)})`);
     T(pattrOk85 && Object.keys(S11_REMEDY).length === 9 && Array.isArray(r85.special) && Array.isArray(r85.rules), "รอบ 85: PATTR อัญมณี/แก้เคล็ด (ดาว ๑–๙) และ s11RulesOf ทำงานครบถ้วน");
-    T(t2_84.includes("เกณฑ์เฉพาะทางเสริมและกฎภาคสนาม") && t3_85.includes("วัยจร ๕ ระดับ") && t4_84.includes("ผังมหาภูติพม่า") && t4_84.includes("การจัดการชีวิตให้เป็นมงคล"), "รอบ 85: การ์ดใหม่ทั้ง ๔ ใบแสดงครบในแท็บ s2 / s3 / s4");
+    T(t2_84.includes("เกณฑ์เฉพาะทาง &amp; กฎเจาะลึกประจำผัง") && t3_85.includes("วัยจร ๘๔ ปี &amp; สัญญาณรอบปีจร") && t4_84.includes("ผังมหาภูติพม่า") && t4_84.includes("เสริมดวงชะตา &amp; แนวทางปรับสมดุลชีวิต"), "รอบ 85: การ์ดใหม่ทั้ง ๔ ใบแสดงครบในแท็บ s2 / s3 / s4");
     // 27. รอบ 86 (ระยะที่ 3 + ระยะที่ 4): ตารางดาว 1–7 × 21 เรือนภพ (147 ช่อง S2-PH) · กรองซ้ำผ่าน masterDedupSec · คนเล่นดาว · เลขตอง 111–777 · 9 ฤกษ์ในยามอัฐกาล
     const phTbl = S11_PH147_DATA();
     const phHouses = Object.keys(phTbl);
@@ -11638,11 +11738,22 @@ function mcCheck() {
       "รอบ 92: ปิดจ๊อบผสาน ๓ แหล่งใหม่ระยะที่ ๓ ครบ ๑๐๐% (ภูเขาน้ำแข็ง · ดาวบริวาร · คู่สัมพันธ์ ๒๘ คู่ · เชื่อมฐาน ๔ · เลือกคู่วันเกิด · เลขมงคลโลกธรรม · ปลอดคำต้องห้าม)");
     // 34. รอบ 93: ตรวจรับ UI/UX หลังผสานครบ ๑๑ แหล่ง (ไร้ inline style ในการ์ด S11 · ไฮไลต์ .vj-cur · สรุปจำนวนกฎและพับอัตโนมัติเมื่อ > ๖ ข้อ)
     const noInline93 = ![rc92, vj91, mt92].some(h => /style="/.test(h));
-    const hasFold93 = r90A.rules.length > 6 ? !rc92.includes('<details class="grp" open><summary>กฎภาคสนามและเกณฑ์ผสมจากผังจริง') : true;
+    const hasFold93 = r90A.rules.length > 6 ? !rc92.includes('<details class="grp" open><summary>กฎเจาะลึกและเกณฑ์ผสมประจำผัง') : true;
     T(noInline93 && hasFold93 && rc92.includes("· จุดหนุน ") && rc92.includes("· ระวัง ")
       && allCss.includes(".vj-cur{font-weight:700;color:var(--acc)") && allCss.includes(".mc-sub{margin-top:4px}")
       && vj91.includes("vj-cur"),
       "รอบ 93: ตรวจรับ UI/UX หลังผสานครบ ๑๑ แหล่งผ่านครบ (ไร้ inline style · ไฮไลต์วัยจร .vj-cur · สรุปจำนวนกฎและพับอัตโนมัติบนจอมือถือ)");
+    // 35. รอบ 94: ตรวจรับ UI/UX จากภาพจริง ๔ จุด (พับเกณฑ์ที่ไม่เข้าใน seerCard · ข้อสังเกตเสริมข้ามหมวดอ่านรู้เรื่องไม่ซ้ำ · ดาวคู่ฐานบวก ๗ ใบกรอง CSS ล้วน · หัวข้อใหม่สง่าไร้ศัพท์เทคนิค)
+    const seerM94 = mpBuild(ch88Seer, null);
+    const s2Tab94 = mpRender(seerM94, { r: "tab", k: "s2", y: 0 }, "s2");
+    const sb2_94 = starBaseCard(ch88Seer, "s2");
+    const sbCardCnt94 = (sb2_94.match(/class="spc /g) || []).length;
+    const sec94 = secTopicsCard(ch88Seer);
+    T(s2Tab94.includes('<details class="grp fold-inline seer-miss">')
+      && sbCardCnt94 <= 7 && sb2_94.includes('class="sb-fbar"')
+      && (!sec94.includes("ข้อสังเกตที่ไม่เข้าหมวดเดียว")) && (!sec94.includes("ในบริบทเร้น"))
+      && !vj91.includes("Checksum") && vj91.includes("วัยจร ๘๔ ปี &amp; สัญญาณรอบปีจร"),
+      "รอบ 94: แก้ไข UI/UX จากภาพจริง ๔ จุดครบ (พับเกณฑ์ที่ไม่เข้า · ข้อสังเกตเสริมข้ามหมวดอ่านง่าย · ดาวคู่ฐานบวก ≤๗ การ์ดกรอง CSS ล้วน · หัวข้อใหม่ไร้ศัพท์เทคนิค)");
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
