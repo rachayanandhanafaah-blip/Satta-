@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-10T23:59:00+07:00";
+const BUILD_AT = "2026-12-11T01:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -414,15 +414,15 @@ const s9Pk = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 // ---- v5.3.0 เฟส A: ระบบอ้างอิงตำรารอง ๒ ชั้น (รหัส Ref ย่อท้ายข้อ + กล่องพับสารบัญอ้างอิงตำรา) ----
 const REF_BOOKS = [
   { k: "B",  code: "B",  name: "เล่ม B · วิชาการทำนายด้วยเลข ๗ ตัว", author: "พรชัย ดวงมาลัย", scope: "ระดับพื้นดวง สูง/กลาง/ต่ำ และธาตุเสีย·โรค" },
-  { k: "S4", code: "S4", name: "ตำรารองเล่ม ๔ · คู่เรือนสัมพันธ์เพิ่มเติม", author: "KB S4-HP1", scope: "คู่เรือนอัตตะ–กัมมะ ที่เสริมจากตำราหลัก" },
-  { k: "S6", code: "S6", name: "ตำรารองเล่ม ๖ · สัตตาภิธรรมพยากรณ์", author: "KB S6", scope: "ผังสัตตาภิธรรม สัมพันธ์ภพ ปัจจัย ๑๙ ดาวเสวยอายุ และกรรมจักร (แท็บปกิณกะ)" },
-  { k: "S7", code: "S7", name: "ตำรารองเล่ม ๗ · เกร็ดการพยากรณ์", author: "KB mp12", scope: "เกร็ดข้อสังเกตและเกณฑ์เฉพาะตามผัง" },
-  { k: "S8", code: "S8", name: "ตำรารองเล่ม ๘ · การพยากรณ์ ปาก–ใจ–ที่นั่ง", author: "KB mp27", scope: "ถ้อยคำเทียบปาก–ใจ–ที่นั่ง (พับไว้ในการ์ดตัวเจ้าชะตา)" },
-  { k: "S9", code: "S9", name: "ตำรารองเล่ม ๙ · คัมภีร์คู่มือพยากรณ์ระดับสูง", author: "KB mp30", scope: "ภพสัมพันธ์ คู่ดาว สมการเรือนต่อเรือน ดวงจร (P4) และยามย่อย (P5)" },
+  { k: "S4", code: "S4", name: "สายเสริม ◇ · คู่เรือนสัมพันธ์เพิ่มเติม", author: "KB S4-HP1", scope: "คู่เรือนอัตตะ–กัมมะ ที่เสริมจากตำราหลัก" },
+  { k: "S6", code: "S6", name: "สายเสริม ☸ · สัตตาภิธรรมพยากรณ์", author: "KB S6", scope: "ผังสัตตาภิธรรม สัมพันธ์ภพ ปัจจัย ๑๙ ดาวเสวยอายุ และกรรมจักร (แท็บปกิณกะ)" },
+  { k: "S7", code: "S7", name: "สายเสริม ◇ · เกร็ดการพยากรณ์", author: "KB mp12", scope: "เกร็ดข้อสังเกตและเกณฑ์เฉพาะตามผัง" },
+  { k: "S8", code: "S8", name: "สายเสริม ◇ · การพยากรณ์ ปาก–ใจ–ที่นั่ง", author: "KB mp27", scope: "ถ้อยคำเทียบปาก–ใจ–ที่นั่ง (พับไว้ในการ์ดตัวเจ้าชะตา)" },
+  { k: "S9", code: "S9", name: "สายเสริม ◇ · คัมภีร์คู่มือพยากรณ์ระดับสูง", author: "KB mp30", scope: "ภพสัมพันธ์ คู่ดาว สมการเรือนต่อเรือน ดวงจร (P4) และยามย่อย (P5)" },
   { k: "SP1", code: "SP1", name: "ตำราพิเศษ · คัมภีร์เกณฑ์สิ่งลี้ลับและไสยศาสตร์", author: "รวมเกณฑ์สายเลข ๗ ตัว ๙ ฐาน ประยุกต์", scope: "เกณฑ์ดาว ภพ ฐานรองรับ การชนภพ ยามอัฐกาล และดวงจร ด้านความเชื่อเรื่องสิ่งลี้ลับและพลังงานแฝง (มุมมองเสริมเฉพาะเรื่อง · ไม่คิดคะแนน)" },
   { k: "S0", code: "S0", name: "คลังภพสัมพันธ์และการทำนายจร (ไฟล์ ๐๐)", author: "คลังข้อมูลบูรณาการ · ระยะ ๑", scope: "คู่ภพสัมพันธ์ ๑๔๗ คู่พร้อมน้ำหนัก ๗ มิติ, ตารางทำนายจร ๒๑ ภพ และคำอ่านดาว ๑–๗ ใน ๕ ภพหลัก (เสริมคำบรรยายและจัดลำดับจุดเด่น–จุดระวัง · ไม่เปลี่ยนคะแนนหลัก)" },
-  { k: "S10", code: "S10", name: "ตำรารองเล่ม ๑๐ · คู่มือเลข ๗ ตัว ๔ ฐานและ ๙ ฐาน (ฉบับรวมสำนัก)", author: "รวมสคริปต์ชุด ๑–๓ (อ.ศ. ดุสิต · อ.ส. ทรงโยธิน · อ.ขนิษฐา · อ.พัฒน์ · อ.ชมบงกฏ · อ.เจษฎา)", scope: "คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (๔๙ คู่ครบ ๗ ดาวอาตมา), กลุ่มกำลังพระเคราะห์ฐาน ๔ (๑๒ กลุ่ม), หลักแยก ๔ ภพการเงิน–โชคใหญ่ และแนวพับดวง/เช็กลิสต์พยากรณ์ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" },
-  { k: "S11", code: "S11", name: "ตำรารองเล่ม ๑๑ · คลังบูรณาการ ๑๑ แหล่ง (ระยะ ๑–๓)", author: "สาย อ.พล · ชั้นรอง เล่ม ๑–๓ · สคริปต์ชุด ๑–๓ · สคริปต์ใหม่ ชุด ๑–๓", scope: "เกณฑ์เฉพาะทางเสริม, กฎภาคสนาม, คัมภีร์ปัตนิ ๑๔ ภพ+๘ ทักษา, สูตรความรักและกฎหลังคา, เกณฑ์เจ้าของกิจการ ๑๓/SWOT อาชีพ ๓ ด่าน, สูตรโรคภัยเฉพาะทาง, ทฤษฎีกาลีมหาคุณ/ปรับสมดุลแบบตื่นรู้, วัยจร ๕ ระดับ (Checksum ๘๔ ปี), มหาภูติพม่า และดัชนีจุดเห็นต่างสำนัก ๒๖ ข้อ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" }
+  { k: "S10", code: "S10", name: "สายเสริม ◇ · คู่มือเลข ๗ ตัว ๔ ฐานและ ๙ ฐาน (ฉบับรวมสำนัก)", author: "รวมสคริปต์ชุด ๑–๓ (อ.ศ. ดุสิต · อ.ส. ทรงโยธิน · อ.ขนิษฐา · อ.พัฒน์ · อ.ชมบงกฏ · อ.เจษฎา)", scope: "คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (๔๙ คู่ครบ ๗ ดาวอาตมา), กลุ่มกำลังพระเคราะห์ฐาน ๔ (๑๒ กลุ่ม), หลักแยก ๔ ภพการเงิน–โชคใหญ่ และแนวพับดวง/เช็กลิสต์พยากรณ์ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" },
+  { k: "S11", code: "S11", name: "สายเสริม ◇ · คลังบูรณาการ ๑๒ แหล่ง (ระยะ ๑–๔)", author: "สาย อ.พล · ชั้นรอง เล่ม ๑–๓ · สคริปต์ชุด ๑–๓ · สคริปต์ใหม่ ชุด ๑–๔", scope: "เกณฑ์เฉพาะทางเสริม, กฎเจาะลึกประจำผัง, คัมภีร์ปัตนิ ๑๔ ภพ+๘ ทักษา, กฎดูราหูเมื่อไม่มี ๑๒, เปรียบเทียบ ๓ ฐานผู้นำ ๑๓/๑๔/๑๘, คัมภีร์กัมมะ ๗ ดาว, เกณฑ์ธนโชคและมือหนึ่ง–มือสอง, โครงสร้างบ้านพรหมชาติ, ผังร่างกายซีกซ้าย–ขวา, คู่สมพล ๒๗, วัยจร ๘๔ ปี, มหาภูติพม่า และดัชนีจุดเห็นต่างสำนัก ๒๙ ข้อ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" }
 ];
 const refTag = code => code ? `<span class="reftag">[${esc(code)}]</span>` : "";
 function refIndexBox(codes) {
@@ -741,14 +741,22 @@ function s9RenderItem(c, lines) {
   const body = [...groups.values()].map(x => {
     if (!x.pair) return secReading(x.lead, s9Full(x.text), s9ReviewRefs(c.id), badge, s9Cells(x));
     const [[main, mainCells], ...also] = [...x.positions];
-    const lead = x.plain ? `${main} เป็น${x.plain.type}` : main;
+    const [p1, p2] = String(x.pair || "").split("-").map(Number);
+    const pairTitle = (p1 && p2 && P[p1] && P[p2])
+      ? `ดาว${P[p1].n} (${TH(p1)}) คู่ดาว${P[p2].n} (${TH(p2)})${x.plain && x.plain.type ? ` เป็น${x.plain.type}` : ""}`
+      : (x.plain ? `${main} เป็น${x.plain.type}` : main);
     const detail = s9PairDetail(c.id, x.pair) || (c.id === "S9-P3-005" && S9_KB_OTHER[x.pair]);
     const text = x.plain ? `จึง${x.plain.result}` : detail || x.text;
     const refs = detail ? [c.id, "KB · R1-10 / R2-01 · คู่ดาวหลายบทบาท"] : [c.id];
-    const why = x.plain ? `<div class="s9-why"><b>เหตุผล:</b> ${esc(x.plain.why)}</div>` : "";
-    const pos = also.length ? `<details class="s9-other"><summary>พบคู่นี้อีก ${TH(also.length)} ตำแหน่ง</summary><ul>${also.map(([p, cells]) => `<li>${readingLead(p, cells)} ${secGo(cells)}</li>`).join("")}</ul></details>` : "";
+    const bdgTxt = SEC_BADGE(badge);
+    const bdgH = bdgTxt ? `<span class="pill g">${esc(bdgTxt)}</span>` : "";
+    const posClean = String(main || "").replace(/^ดาว[ก-๙]+\s*\([๐-๙0-9]+\)\s*/, "").trim();
+    const goH = mainCells && mainCells.length ? ` ${secGo(mainCells)}` : "";
+    const refH = refs.map(refTag).join(" ");
+    const why = x.plain ? `<div class="s9-why"><b>หลักเหตุผล:</b> ${esc(x.plain.why)}</div>` : "";
+    const pos = also.length ? `<details class="s9-other"><summary>พบคู่นี้อีก ${TH(also.length)} ตำแหน่ง</summary><div class="s9-ol">${also.map(([p, cells]) => `<div class="s9-oi"><span>${readingLead(p, cells)}</span>${secGo(cells)}</div>`).join("")}</div></details>` : "";
     const extra = x.extra ? `<div class="s9-sat"><span class="s9-sat-lb">☸ มุมมองสัตตาภิธรรม</span><div class="s9-sat-tx">${esc(s9Unlabel(x.extra.t))}</div><div class="s9-sat-rf">${x.extra.s.map(refTag).join(" ")}</div></div>` : "";
-    return `<article class="s9-pair">${secReading(lead, text, refs, badge, mainCells)}${why}${extra}${pos}</article>`;
+    return `<article class="s9-pair"><div class="s9-ph"><b>${esc(pairTitle)}</b>${bdgH}</div><div class="s9-pm"><span>${esc(posClean || main)}</span>${goH}</div><div class="s9-pt">${esc(text)}${refH ? ` ${refH}` : ""}</div>${why}${extra}${pos}</article>`;
   }).join("");
   return `<div class="kv s9c">${body}${guide ? secReading("หลักรวม", guide[0], [c.id, guide[1]]) : ""}</div>`;
 }
@@ -811,7 +819,7 @@ function s9Card(ch) {
   return `<!--s9--><div class="card"><h2>มุมมองเสริม ◇ <span>ข้อที่ให้แต้มระบุในรายละเอียดคะแนน</span></h2>
 <div class="kv sub" style="font-size:var(--fs6)">ภพสัมพันธ์ คู่ดาว และสมการเรือนต่อเรือน ◇ · แสดงเฉพาะข้อที่เงื่อนไขตรงผังนี้พร้อมพิกัดผัง (${TH(nHit)} จาก ${TH(nTotal)} ข้อที่ตรวจอัตโนมัติได้) · คะแนนและคำทายหลักยึดเกณฑ์หลัก ✦ ทั้งหมด</div>
 ${body || `<div class="kv">ไม่มีมุมมองเสริมที่เข้าเงื่อนไขในดวงนี้</div>`}
-<details><summary>ที่มาของตำรารองเล่ม ๙</summary><div class="foot">คัมภีร์คู่มือพยากรณ์ระดับสูง — เลข ๗ ตัว ๙ ฐาน ฉบับสมบูรณ์ · KB mp30 · คำอ่านคู่ดาวประกอบด้วยสัตตาภิธรรมพยากรณ์ (S6-PP, S6-PG) · แสดงเฉพาะคำอ่านที่เข้ากับผัง</div></details></div><!--/s9-->`;
+<details><summary>หลักการและขอบเขต (คู่ดาวและภพสัมพันธ์ ◇)</summary><div class="foot">คัมภีร์คู่มือพยากรณ์ระดับสูง — เลข ๗ ตัว ๙ ฐาน ฉบับสมบูรณ์ · KB mp30 · คำอ่านคู่ดาวประกอบด้วยสัตตาภิธรรมพยากรณ์ (S6-PP, S6-PG) · แสดงเฉพาะคำอ่านที่เข้ากับผัง</div></details></div><!--/s9-->`;
 }
 const S9_TR_TEXT = {
   "S9-P4-012": "เรื่องที่กำลังดำเนินอาจตึงมือหรือไม่ลงตัว",
@@ -1625,7 +1633,7 @@ body .kn-sig-midlist{display:flex;flex-wrap:wrap;gap:6px 14px}body .kn-sig-midli
 .kn-tpan .sub{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:4px;margin-bottom:0}
 .kn-tpan h3,.kn-stlist h3{margin:0 0 3px;font-size:var(--fs4)}
 
-.s9-section{margin:10px 0}.s9-section h3{margin:0 0 5px;font-size:var(--fs4);color:var(--acc)}.s9-pair{padding:7px 0;border-bottom:1px solid var(--line)}.s9-why,.s9-other{margin:4px 0 0 8px;color:var(--sub);font-size:var(--fs5)}.s9-other ul{padding-inline-start:20px;margin-top:3px}
+.s9-section{margin:10px 0}.s9-section h3{margin:0 0 5px;font-size:var(--fs4);color:var(--acc)}.s9-pair{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.s9-why{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:var(--tile);border-left:3px solid var(--line);color:var(--sub);font-size:var(--fs5);line-height:1.6}.s9-other{margin:8px 0 0;color:var(--sub);font-size:var(--fs5)}
 .kn-sig-mid h3{margin-bottom:5px}.kn-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}.kn-sig-col{min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:11px;padding:8px 10px}.kn-sig-col h3,.kn-sig-col h4{margin:3px 0 5px}.kn-sig-col h4{color:var(--tx);border-top:1px solid var(--line);padding-top:5px;font-size:var(--fs5)}.kn-sig-col ul{list-style:none;padding:0;margin:0}.kn-sig-col li,.kn-sig-star{padding:4px 0;border-bottom:1px solid var(--line)}.kn-sig-col li:last-child,.kn-sig-star:last-child{border-bottom:0}.kn-sig-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px;color:var(--tx)}.kn-sig-label small,.kn-sig-text{color:var(--sub);font-size:var(--fs6);line-height:1.55}.kn-sig-star summary{color:var(--tx);cursor:pointer;font-size:var(--fs4)}.kn-sig-star .chip{display:inline-block;margin-top:5px}.kn-sig-mid{margin-top:5px}.kn-sig-text.sub{margin:4px 0}
 /* ---- v5.3.0 เฟส B: แท็บดวงจร s3 (ไทม์ไลน์ ๓ จังหวะ · ปฏิทินจร ๑๒ เดือน · ป้ายตรงตำรารอง) ---- */
 .tr-tl3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 11px}
@@ -1735,7 +1743,6 @@ body .kv,body .hl,body .say,body .say.tqe,body .say.tqc,body .s9-sat-tx,body .kn
 body .sub,body .foot,body .lg,body .pe,body .hint2,body .tph2,body .variant-cap,body .reading-position{font-size:var(--fs6);line-height:1.6}
 body .kv+.kv,body .kv+.say,body .say+.kv,body .say+.say,body .kv+.hl,body .hl+.kv,body .s9-pair+.s9-pair,body .sec-reading+.sec-reading,body .s9-sat+.sec-reading{margin-top:8px}
 body .say{margin-top:8px;margin-bottom:0}
-body .s9-pair{padding:8px 0}
 body details{margin-top:12px}
 body .card{padding-top:16px;padding-bottom:16px}
 body .card h2{margin:0 0 12px}
@@ -1873,7 +1880,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna #kn-signals .kn-st.g .k{color:var(--good)}.kna #kn-signals .kn-st.b .k{color:var(--bad)}
 .kna #kn-signals .kn-st .x{display:inline;font-size:var(--fs4);font-weight:600;margin-right:10px}
 .kna .kn-subt{margin:0}
-.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}
+.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-bi b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .s10-sec{font-size:var(--fs6);font-weight:700;letter-spacing:.04em;color:var(--tx3);display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -2417,7 +2424,7 @@ function trPane(t, ch) {
   const h = `<div class="tans"><div class="ubox lv" style="--lv:${col}"><div class="ut">${esc(t.kind)} ${mkW(t.word)}</div>${mech}<div class="um"><div class="uf" style="width:${Math.max(3, gd)}%"></div></div><div class="us">ผลรวม ${TH(gd)} จาก ๑๐๐</div>${scoringHTML(t.secondary)}</div>
 <div class="fg">${grid}</div>
 <div class="hl hsay"><b>ส่งผลให้</b>${trSay(t).replace(/^<div class="say"><span class="lb">คำทำนายรวม ✎<\/span>/, "").replace(/<\/div>$/, "")}</div></div>
-${spWrap("คู่ดาว · เลขจรและเลขคู่", "ไม่คิดคะแนนซ้ำ", (ch ? starPairCards(ch, { n: t.n, m: t.pair, sum: t.sum, grp: g, cn: t.chon, k: t.row, col: t.col, house: t.house }) : ""))}
+${spWrap("คู่ดาว · เลขจรและเลขคู่", "แนวโน้มเหตุการณ์ในรอบนี้ · ไม่คิดคะแนนซ้ำ", (ch ? starPairCards(ch, { n: t.n, m: t.pair, sum: t.sum, grp: g, cn: t.chon, k: t.row, col: t.col, house: t.house, isTr: true, trKind: t.kind }) : ""))}
 <div class="s7d why s7o"><div class="s7s">เหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦ · คะแนน)</div><div class="s7b">${bec}${mk}<div class="refonly">${esc(CHING_TR_NOTE)}</div></div></div>
 <div class="refonly"><span class="pk">แตะเลขอื่นเพื่ออ่านพื้นดวง · แตะช่องเดิมเพื่อกลับมาที่จรนี้</span></div>`;
   return { h, p: lid(t.L1), b: lid(t.L2), pc: [cid(TR_PAIR[t.row], t.col)], s: [cid("sum", t.col)], f: cid(t.row, t.col) };
@@ -3450,11 +3457,27 @@ function starPairCards(ch, o) {
   const gTx = grp ? GRP_TH[["bad", "mid", "good"].indexOf(grp)] : "", rowL = TP_ROW[o.k] || "", hk = CHING_PAIR[o.k], hv = spHeavy(cn, n);
   const nBad = hv.length > 0, pb = sum ? pairBase(n, sum, grp, nBad) : null, sp = sum ? spbOf(n, sum, nBad) : null;
   let A = "", B = "";
-  if (sum && (pb || sp) && !o.noA) {
+  const trKey = sum ? `${n}/${sum}` : "";
+  const trRaw = trKey && typeof TSUM !== "undefined" ? TSUM[trKey] : null;
+  const trEv = (trRaw && (Array.isArray(trRaw) ? trRaw[1] : trRaw)) || (trKey && PSUM[trKey] ? PSUM[trKey][1] : "");
+  if (sum && (pb || sp || (o.isTr && trEv)) && !o.noA) {
     const tone = nBad || (pb && pb.kind === "foe") ? "bad" : pb && pb.kind === "good" ? "good" : "mid", rd = sp && (sp.t || sp.g);
-    A = `<div class="spc ${tone}"><div class="sph1"><div class="spb"><b>${TH(n)}</b><i></i><b>${TH(sum)}</b></div><div class="spm"><div class="spt">${esc(P[n].n)} ${TH(n)} บน${esc(sumName(sum))} ${TH(sum)}</div><div class="sps">${o.at && o.at.length > 1 ? o.at.map(esc).join("<br>") : `หลัก ${TH(o.col + 1)} · ${esc(rowL)} ↔ ฐานรวม · ${esc(o.house)}`}</div></div><span class="spk ${tone}">${{ bad: "ต้องระวัง", good: "ดี", mid: "กลาง" }[tone]}</span></div>${pb ? `<div class="spy">${esc(pb.type)}${pb.nick ? ` · ${esc(pb.nick)}` : ""}${pb.flip ? " (กลับชนิดเพราะดาวตกเรือนเสีย)" : ""}</div>` : ""}${rd ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(rd)}</div>` : ""}
+    const trLead = o.isTr ? (() => {
+      const who = o.trKind || "รอบจรนี้";
+      const hNm = o.house ? `ภพ${o.house}` : "จุดนี้";
+      const evLine = trEv ? `<div class="sptr-ev"><b>แนวโน้มเหตุการณ์เมื่อ${esc(who)}เข้าจุดนี้:</b> ${esc(trEv)}</div>` : "";
+      const impact = hv.length
+        ? (grp === "good"
+          ? `แม้ฐานรองรับ ${TH(sum)} (${sumName(sum)}) จะเปิดโอกาสทางดี แต่เพราะดาว${P[n].n}จรชนภพเสีย (${hv.join(" · ")}) ผลดีจึงมักมาพร้อมเงื่อนไขหรืออุปสรรค ควรรอบคอบเรื่องสัญญา การตัดสินใจ และไม่ประมาท`
+          : `ดาว${P[n].n}จรตก${hNm}และชนภพเสีย (${hv.join(" · ")}) บนฐาน${gTx} รอบนี้จึงควรชะลอการเสี่ยง วางแผนสำรอง และดูแลจุดเปราะบางในเรื่องที่เกี่ยวข้องเป็นพิเศษ`)
+        : (grp === "good"
+          ? `ดาว${P[n].n}จรตก${hNm}บนฐานดี (${sumName(sum)} ${TH(sum)}) และไม่ชนภพเสีย เป็นจังหวะเปิดทางให้ลงมือเดินหน้าเรื่องที่เกี่ยวข้องได้อย่างมั่นใจ`
+          : `ดาว${P[n].n}จรตก${hNm}บนฐาน${gTx} แม้ไม่ชนภพเสียหนักแต่ควรเดินเกมแบบค่อยเป็นค่อยไป ประเมินความคุ้มค่าก่อนตัดสินใจใหญ่`);
+      return `<div class="sptr">${evLine}<div class="sptr-im"><b>ผลต่อชีวิตในรอบนี้:</b> ${esc(impact)}</div></div>`;
+    })() : "";
+    A = `<div class="spc ${tone}"><div class="sph1"><div class="spb"><b>${TH(n)}</b><i></i><b>${TH(sum)}</b></div><div class="spm"><div class="spt">${esc(P[n].n)} ${TH(n)} บน${esc(sumName(sum))} ${TH(sum)}</div><div class="sps">${o.at && o.at.length > 1 ? o.at.map(esc).join("<br>") : `หลัก ${TH(o.col + 1)} · ${esc(rowL)} ↔ ฐานรวม · ${esc(o.house)}`}</div></div><span class="spk ${tone}">${{ bad: "ต้องระวัง", good: "ดี", mid: "กลาง" }[tone]}</span></div>${pb ? `<div class="spy">${esc(pb.type)}${pb.nick ? ` · ${esc(pb.nick)}` : ""}${pb.flip ? " (กลับชนิดเพราะดาวตกเรือนเสีย)" : ""}</div>` : ""}${trLead}${rd ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(rd)}</div>` : ""}
 <div class="spl"><b>ฐานรองรับ ${esc(sumName(sum))} ${TH(sum)}</b>${sumWhat(sum) ? ` · ${esc(sumWhat(sum))}` : ""} (ฐาน${esc(gTx)})</div>
-<div class="spl"><b>ชนเสีย</b> · ${hv.length ? `${esc(hv.join(" "))} · ตัวชนเสียมีแต่เรื่องเสีย` : "ไม่ชนเสียหนัก"}</div>${hv.length && sp && sp.cut ? `<div class="spl">เมื่อชนเสีย: ${esc(sp.cut)}</div>` : ""}
+<div class="spl"><b>สถานะภพเสีย</b> · ${hv.length ? `ชน ${esc(hv.join(" "))} — ลดทอนด้านดีและเพิ่มเรื่องต้องระวัง` : "ไม่ชนภพเสียหนัก"}</div>${hv.length && sp && sp.cut ? `<div class="spl"><b>ข้อควรระวังเมื่อชนเสีย:</b> ${esc(sp.cut)}</div>` : ""}
 ${o.at && o.at.length > 1 ? `<div class="spl sm2">เลข ${TH(n)} อยู่ ${TH(o.at.length)} ตำแหน่ง บนฐานรองรับ ${TH(sum)} และชนเสียเหมือนกัน คำอ่านดาวบนฐานจึงเหมือนกัน แสดงครั้งเดียว · คู่ดาวจับคู่ต่างกันตามหลัก ดูใบถัดไป</div>` : ""}<div class="spf">▼ เรือนที่เลข ${TH(n)} ไปปรากฏ<br>${esc(spPlace(ch, n))}</div>${o.foot ? `<div class="spn">${o.foot}</div>` : ""}</div>`;
   }
   if (m && m !== n && hk) {
@@ -3463,11 +3486,14 @@ ${o.at && o.at.length > 1 ? `<div class="spl sm2">เลข ${TH(n)} อยู�
       const ty = tys.map(x => x.type), kind = pairKindOf(ty[0]), e = PBX[`${n}/${m}`], mixed = tys.length > 1 || / และ /.test(ty[0]);
       const pos = clamp((mixed ? 50 : PG_BASE[kind]) + (grp ? PG_GRP[grp] : 0), 6, 94), tone = nBad || mH.length || kind === "foe" ? "bad" : kind === "good" ? "good" : "mid";
       const mix = sum ? (PBX_MIX[kind] || {})[grp] || "" : "", mean = tys.map(x => x.mean).join(" · "), nick = e && !nBad ? e[1] : "";
+      const trPairNote = o.isTr
+        ? `<div class="sptr"><div class="sptr-im"><b>เมื่อจรจับคู่ดาว${esc(P[m].n)} (${TH(m)}):</b> รอบนี้เหตุการณ์จะดึงเรื่องของดาว${esc(P[m].n)}เข้ามาเกี่ยวข้องด้วย (${esc(ty.join(" · "))})${mix ? ` — ${esc(mix)}` : ""}${hv.length || mH.length ? " แต่เนื่องจากมีดาวชนภพเสีย ควรสื่อสารให้ชัดและลดแรงปะทะ" : " ช่วยเสริมทิศทางให้เห็นผลเป็นรูปธรรมมากขึ้น"}</div></div>`
+        : "";
       B = `<div class="spc pr ${tone}"><div class="sph1"><div class="spr"><s>${TH(n)}</s><b>${TH(m)}</b></div><div class="spm"><div class="spt">${esc(P[n].n)} (${TH(n)}) จับคู่ ${esc(P[m].n)} (${TH(m)}) : <em>${esc(ty.join(" · "))}</em></div><div class="sps">หลัก ${TH(o.col + 1)} · ${esc(rowL)} ↔ ฐาน ${TH(+hk[1])} · ${esc(o.house)}</div></div></div>
 <div class="spg"><div class="spgl"><span>ไม่ดี</span><span>ปานกลาง</span><span>ดี</span></div><div class="spgt"><i style="left:${pos}%"></i></div></div>
-${sum ? `<div class="spl">ฐานรองรับ <b class="${grp}">${TH(sum)} ${esc(sumName(sum))} · ฐาน${esc(gTx)}</b>${mix ? ` → ${esc(mix)}` : ""}${hv.length ? " · ชนเสีย" : ""}</div>` : ""}
-${mean ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(mean)}${hv.length ? " · ตัวชนเสียมีแต่เรื่องเสีย" : ""}</div>` : ""}${nick ? `<div class="spy">${esc(nick)}</div>` : ""}
-<div class="spl"><b>ชนเสีย</b> · ${hv.length || mH.length ? esc([...hv, ...mH].join(" ")) : "ไม่ชนเสียหนัก"}</div>
+${trPairNote}${sum ? `<div class="spl">ฐานรองรับ <b class="${grp}">${TH(sum)} ${esc(sumName(sum))} · ฐาน${esc(gTx)}</b>${mix ? ` → ${esc(mix)}` : ""}${hv.length ? " · ชนเสีย" : ""}</div>` : ""}
+${mean ? `<div class="spx">${tone === "bad" ? "⚠" : "✓"} ${esc(mean)}${hv.length ? " (มีดาวชนภพเสีย จึงควรเพิ่มความรอบคอบ)" : ""}</div>` : ""}${nick ? `<div class="spy">${esc(nick)}</div>` : ""}
+<div class="spl"><b>สถานะภพเสีย</b> · ${hv.length || mH.length ? `ชน ${esc([...hv, ...mH].join(" "))}` : "ไม่ชนภพเสียหนัก"}</div>
 <div class="spf">▼ เรือนที่เลข ${TH(n)} ${TH(m)} ไปปรากฏ<br>${esc(spPlace(ch, n))} · ${esc(spPlace(ch, m))}</div></div>`;
     }
   }
@@ -3712,7 +3738,7 @@ function topicsCard(ch, tt) {
 การศึกษาใช้ ๓ ดาวประกอบกันตามภาค ๑ หน้า ๑๓๔–๑๓๕ · ญาณใช้เกณฑ์ดวงชะตาหมอดู ๖ ข้อ ภาค ๑ หน้า ๑๗๓–๑๗๔ (ข้อ ๑–๔ ข้อละ ๑๕ · ข้อ ๕ ๖ ข้อละ ๓ · กฎผสมเพิ่มข้อละ ๔)<br>
 กฎเฉพาะที่เข้าเงื่อนไขจะบวกหรือลบคะแนนของเรื่องที่เกี่ยวข้อง และแสดงไว้ในรายละเอียดของเรื่องนั้น (กฎที่ตำราไม่ได้ให้ผลดีร้ายชัด แสดงไว้เฉย ๆ ไม่คิดคะแนน) · ที่มาของกฎ: ภาค ๑ หน้า ๑๐๕–๑๑๒ ๑๓๔–๑๓๕ · ภาค ๒ หน้า ๑๘๖–๒๔๐<br>
 ระดับคำตัดสิน: ดี ≥ ${TH(TCAL.g2)} · ค่อนดี ${TH(TCAL.g1)}–${TH(TCAL.g2 - 1)} · กลาง ${TH(TCAL.m)}–${TH(TCAL.g1 - 1)} · ควรระวัง ${TH(TCAL.b1)}–${TH(TCAL.m - 1)} · ต้องระวัง &lt; ${TH(TCAL.b1)} (จูนให้การกระจายของ ๑,๐๐๘ แบบผังอยู่ในเป้า ดี ≈ ๒๘% กลาง ≈ ๔๓% ควรระวัง/ต้องระวัง ≈ ๒๙%)<br>
-<br>ตำรารองปรับได้ไม่เกิน ±๔ คะแนนต่อรายการ ใช้เฉพาะเกณฑ์ที่ตรวจเงื่อนไขและระบุทิศทางได้ ข้อยืนยันซ้ำและข้อขัดกับตำราหลักไม่เพิ่มแต้ม<br>ถ้อยคำรายเรื่องเรียบเรียงจากความหมายเรือนและคำทายในตำรา ไม่ใช่คำตำราคำต่อคำ
+<br>เกณฑ์เสริม ◇ ปรับได้ไม่เกิน ±๔ คะแนนต่อรายการ ใช้เฉพาะเกณฑ์ที่ตรวจเงื่อนไขและระบุทิศทางได้ ข้อยืนยันซ้ำและข้อขัดกับเกณฑ์หลักไม่เพิ่มแต้ม<br>ถ้อยคำรายเรื่องเรียบเรียงจากความหมายเรือนและคำทายในตำรา ไม่ใช่คำตำราคำต่อคำ
 </div></details></div>`;
 }
 // ---- การ์ดเกณฑ์ดวงชะตาหมอดู ๖ ข้อ (ภาค ๑ หน้า ๑๗๓–๑๗๔) ----
@@ -3730,7 +3756,7 @@ function seerCard(ch, tt) {
   const hs = seer6(ch), ids = hs.map(x => x.c.i), v = seerVerdict(hs);
   const sr = tt ? tt.byKey["ญาณ ศาสตร์ลึกลับ"] : null;
   const ext = seerExtra(ch);
-  const extra = `<div class="kv sec-inline"><b>◇ เกณฑ์เสริม · ไม่คิดคะแนน</b><div>${esc(SEER_EXTRA.label)} ${secGo(ext.cells)}</div><div class="refonly">${esc(SEER_EXTRA.ref)}</div><div class="sub">เป็นเงื่อนไขย่อยของข้อ ๔ ไม่ใช่เกณฑ์ใหม่สำหรับนับคะแนน</div><div>พบดาว${esc(P[ext.nums[0]].n)} (${TH(ext.nums[0])}) ครบสามภพ ตำรารองตีความว่าอาจสนใจธรรมะหรือวิชาพยากรณ์หลังผ่านความลำบาก</div></div>`;
+  const extra = `<div class="kv sec-inline"><b>◇ เกณฑ์เสริม · ไม่คิดคะแนน</b><div>${esc(SEER_EXTRA.label)} ${secGo(ext.cells)}</div><div class="refonly">${esc(SEER_EXTRA.ref)}</div><div class="sub">เป็นเงื่อนไขย่อยของข้อ ๔ ไม่ใช่เกณฑ์ใหม่สำหรับนับคะแนน</div><div>พบดาว${esc(P[ext.nums[0]].n)} (${TH(ext.nums[0])}) ครบสามภพ มุมมองเสริม ◇ ตีความว่าอาจสนใจธรรมะหรือวิชาพยากรณ์หลังผ่านความลำบาก</div></div>`;
   const phan = numAtH(ch,"month","พันธุ") === 5;
   const phanH = `<div class="kv sec-inline"><b>◇ เกณฑ์เสริม · ไม่คิดคะแนน</b><div>${readingLead("ดาวพฤหัสบดี (๕) อยู่ภพพันธุ", [cidH("month","พันธุ",ch)])} ${secGo([cidH("month","พันธุ",ch)])}</div><div class="refonly">เล่ม ๗ · เกร็ดการพยากรณ์ (R8-04) · หัวข้อกฎเกณฑ์ของคนร่างทรง</div><div>เกร็ดยกไว้เป็นอีกตำแหน่งในการอ่านเรื่องร่างทรงและการเรียนศาสตร์ลึกลับตามคติของเล่มนี้ ส่วนพฤหัสในสุภะ กัมมะ และลาภะซ้ำกับข้อ ๕ จึงไม่แสดงซ้ำ</div></div>`;
   const missMain = c => `<div class="smi"${hlA("se" + c.i, hlSeerItem(ch, c, null))}><div class="smi-h"><span class="smi-no">${TH(c.i)}</span><div class="smi-b"><div class="smi-t">${esc(c.n)}</div><div class="smi-m">${c.grp === "core" ? "กลุ่มการพยากรณ์ (ข้อ ๑–๔)" : "กลุ่มประกอบ (ข้อ ๕ วิชาการ · ข้อ ๖ พิธีกรรม)"} · พบใน ${esc(c.freq)} ของแบบผังทั้งหมด</div></div><span class="smi-st">ไม่เข้า</span></div></div>`;
@@ -4813,11 +4839,28 @@ function specRulesOf(ch) {
         ["มีดาว ๓ หรือ ๗ ได้ฐานดี (๙/๑๑/๑๔/๑๕/๑๖/๑๙)", [9,11,14,15,16,19].includes((supOf(3)||{}).sum) || [9,11,14,15,16,19].includes((supOf(7)||{}).sum)]
       ] }
   ];
+  const SPEC_DESC = {
+    "ล้มละลาย": "บ่งชี้จังหวะที่กระแสเงินสดและทรัพย์สินผันผวนสูง เก็บเงินไม่อยู่หรือหมุนเงินหนักหากขยายตัวเร็วเกินกำลัง ควรวางวินัยกันเงินสำรอง แยกบัญชีส่วนตัวกับธุรกิจ และหลีกเลี่ยงการค้ำประกันหรือลงทุนเสี่ยงสูง",
+    "โรคไม่หายขาด": "มีแนวโน้มเกิดอาการเรื้อรังหรือโรคประจำตัวที่ต้องดูแลต่อเนื่องระยะยาว ควรตรวจสุขภาพสม่ำเสมอ ปรับพฤติกรรมการพักผ่อนและโภชนาการเชิงป้องกันตั้งแต่เนิ่นๆ",
+    "หลอดเลือดสมอง": "ควรใส่ใจระบบความดันโลหิต หลอดเลือด และความเครียดสะสมเป็นพิเศษ หลีกเลี่ยงการพักผ่อนน้อยหรืออารมณ์ตึงเครียดต่อเนื่อง และตรวจเช็กความดัน–ไขมันในเลือดเป็นประจำ",
+    "อายุยืน": "พื้นดวงมีกำลังฟื้นตัวและโครงสร้างสุขภาพโดยรวมแข็งแรง มีเกณฑ์ยืนยาวและประคองคุณภาพชีวิตได้ดีหากรักษาสมดุลการกินอยู่และอารมณ์สม่ำเสมอ",
+    "CP": "เกณฑ์สถิติเชิงระบบประสาทและสมองตามตำราโบราณ ใช้เพื่อการเฝ้าระวังและดูแลพัฒนาการหรือระบบประสาทอย่างใกล้ชิด ไม่ใช่คำวินิจฉัยทางการแพทย์",
+    "ไฟไหม้บ้าน": "ควรระมัดระวังอุบัติเหตุจากฟืนไฟ ไฟฟ้าลัดวงจร หรือความเสียหายต่อที่อยู่อาศัยและทรัพย์สิน แนะนำตรวจเช็กระบบไฟฟ้าในบ้านสม่ำเสมอและทำประกันอัคคีภัยป้องกันไว้",
+    "เพศสัมพันธ์": "มีแรงดึงดูดและพลังความต้องการด้านความใกล้ชิดค่อนข้างสูง อารมณ์ความรู้สึกผูกพันกับคู่ได้ง่าย ควรรู้จักบริหารขอบเขตความสัมพันธ์และความสมดุลทางใจเพื่อไม่ให้เกิดปัญหาซ้อน",
+    "อนุภรรยา": "ชีวิตคู่มีแนวโน้มเผชิญบททดสอบเรื่องมือที่สาม ความสัมพันธ์ซ้อน หรือความไม่ชัดเจนในสถานะ ควรยึดความซื่อสัตย์ เปิดอกสื่อสาร และวางกติการ่วมกันให้ชัด",
+    "กินคู่": "ความสัมพันธ์ระยะยาวมักมีบททดสอบจากการห่างไกล ความพลัดพราก หรือการเปลี่ยนแปลงใหญ่ของคู่ครอง แนะนำหมั่นดูแลสุขภาพของกันและกันและถนอมน้ำใจในชีวิตคู่",
+    "ผ่าคลอด": "มีแนวโน้มคลอดบุตรด้วยวิธีผ่าตัดหรือจำเป็นต้องดูแลครรภ์อย่างใกล้ชิดตามคำแนะนำแพทย์ ซึ่งเป็นเรื่องปกติในทางการแพทย์ปัจจุบัน ควรฝากครรภ์สม่ำเสมอ",
+    "กะเทย": "มีลักษณะอ่อนโยน ละเอียดอ่อน หรือมีรสนิยมและอัตลักษณ์ที่เปิดกว้างไม่ยึดกรอบเดิม มักเด่นด้านศิลปะ การสื่อสาร และความเข้าใจผู้อื่น",
+    "ทอม": "มีบุคลิกเข้มแข็ง กล้าตัดสินใจ พึ่งพาตนเองสูง และมีความเป็นผู้นำชัดเจน มักรับบทบาทผู้ดูแลปกป้องคนรอบข้างได้ดี",
+    "หญิงยศสูง": "มีเกณฑ์โดดเด่นด้านเกียรติยศ ตำแหน่งหน้าที่ การเป็นที่ยอมรับในสังคม หรือได้รับความไว้วางใจให้รับผิดชอบงานระดับบริหาร",
+    "นักประพันธ์": "เด่นด้านภาษา การสื่อสาร การเรียบเรียงความคิด และการถ่ายทอดเรื่องราว เหมาะกับงานเขียน สื่อสารมวลชน วิชาการ หรือการผลิตคอนเทนต์",
+    "จิตรกร": "มีพรสวรรค์ด้านสายตา สุนทรียศาสตร์ งานออกแบบ ศิลปะ งานฝีมือ หรือการสร้างสรรค์สิ่งที่เป็นรูปธรรมจับต้องได้"
+  };
   const all = cats.map(c => {
     const skipSex = c.sexReq && sex && c.sexReq !== sex;
     const hitList = c.checks.filter(x => x[1]).map(x => x[0]);
     const ok = !skipSex && hitList.length >= c.min;
-    return { ...c, skipSex, hitCount: hitList.length, total: c.checks.length, hitList, ok };
+    return { ...c, desc: SPEC_DESC[c.k] || "", skipSex, hitCount: hitList.length, total: c.checks.length, hitList, ok };
   });
   return { soonSib, matched: all.filter(x => x.ok), all };
 }
@@ -5180,6 +5223,137 @@ function s11RulesOf(ch) {
   const badDayList = [...badDaySet].map(st => `วัน${WD_TH[st]}`);
   pushRule("c-matchday", "เกณฑ์เลือกคู่วันเกิด (๓ ช่องทรัพย์ vs ๔ ช่องเสีย)", "g",
     `วันเกิดที่ช่วยหนุนทรัพย์และส่งเสริมกัน: ${goodDayList.length ? goodDayList.join(" · ") : "ดูความสมพงษ์ของดาวปัตนิร่วมกันเป็นหลัก"} | วันเกิดที่ควรเพิ่มความเข้าใจและปรับตัว (ตรง ๔ ภพเสีย): ${badDayList.join(" · ")}`);
+  // รอบ 95 (ผสานแหล่งที่ ๑๒): กฎดูราหูเมื่อไม่มี ๑๒ · เปรียบเทียบ ๓ ฐานผู้นำ ๑๓/๑๔/๑๘ · คัมภีร์กัมมะ ๗ ดาว · ธนโชคและมือหนึ่ง–มือสอง · โครงบ้านพรหมชาติ · ผังร่างกายซีกซ้าย–ขวา · หมอดูพฤหัสฐาน ๑๓ · ๕ เกณฑ์ดูแลบุตร
+  const tkNat95 = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+  const kali95 = Number(Object.keys(tkNat95).find(k => tkNat95[k] === "กาลกิณี") || 0);
+  const BAD4_95 = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+  const starBadMap95 = st => {
+    const hs = [];
+    for (let c = 0; c < 7; c++) {
+      if (r.day[c] === st && BAD4_95.has(H1[c])) hs.push(H1[c]);
+      if (r.month[c] === st && BAD4_95.has(H2[c])) hs.push(H2[c]);
+      if (r.year[c] === st && BAD4_95.has(H3[c])) hs.push(H3[c]);
+    }
+    return hs;
+  };
+  // 1) กฎดูราหูเมื่อไม่มีฐาน ๑๒
+  const col12 = r.sum.indexOf(12);
+  if (col12 >= 0) {
+    pushRule("c-rahu4", "จุดอ่านพลังราหูแท้ (ฐาน ๑๒ ในผัง)", "b",
+      `ผังนี้มีฐาน ๑๒ (ราหูแท้) อยู่ที่หลัก ${TH(col12 + 1)} (${H1[col12]}–${H2[col12]}–${H3[col12]}) เด่นด้านวิวัฒนาการ ความทันสมัย และงานสื่อสารยุคใหม่ แต่ควรคุมอารมณ์ไม่ตัดสินใจวู่วาม`);
+  } else {
+    const c4 = r.day.indexOf(4);
+    pushRule("c-rahu4", "กฎดูราหูเมื่อไม่มีฐาน ๑๒ (อ่านแทนที่ดาวพุธ ๔)", "b",
+      `ผังนี้ไม่มีฐาน ๑๒ ในฐานผลบวก บางสายวิชาให้ดูอิทธิพลราหูแทนที่ดาวพุธ (๔${c4 >= 0 ? ` · ภพ${H1[c4]}` : ""}) แทน ส่วนฐาน ๘ ให้อ่านเป็นกำลังดาวอังคารโดยตรงเพื่อไม่สับสนทิศทาง`);
+  }
+  // 2) เปรียบเทียบ ๓ ฐานผู้นำ (๑๓ · ๑๔ · ๑๘) และฐาน ๑๔/๑๘ กระทบภพ
+  const leadNotes = [];
+  r.sum.forEach((sm, c) => {
+    const h3 = H3[c];
+    if (sm === 13) leadNotes.push(`ฐาน ๑๓ มหาอุด (หลัก ${TH(c + 1)} ${h3}): ปกครองด้วยพระเดช เด็ดขาด จัดการกิจการเบ็ดเสร็จและประมวลความรู้เดิมได้ดีเยี่ยม`);
+    if (sm === 14) {
+      const sp14 = h3 === "พยายะ" ? "ให้คุณแบบอยู่เบื้องหลัง ควรผลักดันทีมและเลี่ยงการออกหน้าปะทะ"
+        : h3 === "ลาภะ" ? "ดูแลผลประโยชน์และเครดิตดีเยี่ยม"
+        : h3 === "กัมมะ" ? "รับผิดชอบงานสูง มีชื่อเสียงและเครดิตเด่น"
+        : h3 === "สุภะ" ? "เด่นบทบาทนักวางแผนและกุนซือ"
+        : h3 === "มรณะ" ? "มีเกณฑ์มรดกหรือรุ่งเรืองต่างถิ่น"
+        : "ปกครองด้วยพระคุณ เครดิต และความรับผิดชอบสูง";
+      leadNotes.push(`ฐาน ๑๔ จักรพรรดิ (หลัก ${TH(c + 1)} ${h3}): ${sp14}`);
+    }
+    if (sm === 18) {
+      const sp18 = h3 === "กัมมะ" ? "รื้อระบบงานใหม่และแก้โจทย์ยากได้อย่างลึกซึ้ง"
+        : h3 === "สุภะ" ? "นักวางแผนเด็ดขาดและมีพลังบุกเบิกสร้างองค์กร"
+        : h3 === "ลาภะ" ? "สร้างรายได้จากแนวทางริเริ่มใหม่ แม้ต้องลงแรงหนักก่อน"
+        : "พลังปฏิรูป บุกเบิกสิ่งใหม่มีเอกลักษณ์ไม่เลียนแบบใคร (ต้องทุ่มเทแรงกายใจสูง)";
+      leadNotes.push(`ฐาน ๑๘ มหาจักรพรรดิ (หลัก ${TH(c + 1)} ${h3}): ${sp18}`);
+    }
+  });
+  if (leadNotes.length) {
+    pushRule("c-lead3", `เปรียบเทียบฐานผู้นำและกิจการ (${TH(leadNotes.length)} จุดเด่น)`, "g", leadNotes.join(" · "));
+  }
+  // 3) คัมภีร์ภพกัมมะครบ ๗ ดาว (พฤติกรรมแก้ปัญหาวิกฤต + สูตรเลือกอาชีพที่ทำแล้วรวยที่สุด)
+  const KAMMA7 = {
+    1: "แก้ปัญหาวิกฤตด้วยภาวะผู้นำ ศักดิ์ศรี และความชัดเจน (สายงานเด่น: บริหาร เทคโนโลยี ไฟฟ้า งานสาธารณะ)",
+    2: "แก้ปัญหาด้วยความนุ่มนวลและประนีประนอม แต่บางครั้งลังเลควรมีที่ปรึกษาช่วยตัดสินใจ (สายงานเด่น: บริการ การโรงแรม สุขภาพ ความงาม)",
+    3: "แก้ปัญหาด้วยการลงมือลุยทันที กล้าตัดสินใจ ควรคุมอารมณ์ไม่เร่งร้อนเกินไป (สายงานเด่น: วิศวกรรม ช่างเทคนิค กฎหมาย งานภาคสนาม)",
+    4: "แก้ปัญหาด้วยการเจรจา สื่อสาร และข้อมูล (สายงานเด่น: บัญชี การเงิน เอกสาร นายหน้า การทูต สื่อสาร)",
+    5: "แก้ปัญหาด้วยสติ ปัญญา และหลักวิชาการเป็นระบบ (สายงานเด่น: ครู แพทย์ ที่ปรึกษา นักวิชาการ โหราศาสตร์)",
+    6: "แก้ปัญหาโดยเลือกทางที่ลงตัวและสร้างความสบายใจให้ทุกฝ่าย (สายงานเด่น: การเงิน แฟชั่น อัญมณี ศิลปะ อาหาร)",
+    7: "แก้ปัญหาด้วยการคิดวิเคราะห์ละเอียดรอบคอบทุกมิติ ควรระวังความเครียดสะสม (สายงานเด่น: ก่อสร้าง อสังหาฯ โครงสร้าง องค์กรขนาดใหญ่ การค้า)"
+  };
+  const kStar = r.year[2];
+  const finClean = [...new Set([r.day[2], r.month[1], r.year[3]])].filter(st => st !== kali95 && starBadMap95(st).length === 0);
+  const kExtra = [];
+  if (kStar === r.day[0] || kStar === r.month[0]) kExtra.push("กัมมะเชื่อมอัตตะ/ตนุ: มักทำงานเฉพาะทางที่คนอื่นทำแทนได้ยาก");
+  if (kStar === kali95 || starBadMap95(kStar).some(h => h === "หินะ" || h === "อริ")) kExtra.push("กัมมะชนภพทดสอบ: เหมาะกับงานโปรเจกต์ งานแก้ปัญหาเฉพาะเคส หรืองานอิสระมากกว่างานประจำซ้ำเดิม");
+  if (finClean.length) kExtra.push(`ดาวการเงินที่ปลอดภพเสีย (${finClean.map(st => `ดาว${P[st].n} ${TH(st)}`).join(" · ")}): เหมาะต่อยอดเป็นอาชีพหลักสร้างรายได้ระยะยาว`);
+  pushRule("c-kamma7", `คัมภีร์ภพกัมมะ ดาว${P[kStar].n} (${TH(kStar)}) & แนวทางแก้ปัญหาวิกฤต`, "g",
+    `${KAMMA7[kStar] || ""}${kExtra.length ? " | " + kExtra.join(" · ") : ""}`);
+  // 4) เกณฑ์ธนโชค & กฎทรัพย์สินมือหนึ่ง–มือสอง
+  const fin3 = [r.day[2], r.month[1], r.year[3]]; // ธนัง, กดุมภะ, ลาภะ
+  const isThanaChok = fin3[0] === fin3[1] || fin3[1] === fin3[2] || fin3[0] === fin3[2];
+  const phokaSt = r.day[5];
+  const phokaBad = phokaSt === kali95 || starBadMap95(phokaSt).length > 0;
+  const sahaSt = r.month[2];
+  const sahaClean = sahaSt !== kali95 && starBadMap95(sahaSt).length === 0;
+  const finParts = [];
+  if (isThanaChok) finParts.push("เข้าเกณฑ์ «ธนโชค» (ภพธนัง–กดุมภะ–ลาภะมีดาวซ้ำกัน): หาทรัพย์เก่ง เงินไม่ขาดมือ หมดช่องทางหนึ่งมักมีอีกช่องทางหนุน");
+  if (phokaBad) {
+    finParts.push(`ภพโภคา (ดาว${P[phokaSt].n}) ชนจุดทดสอบ: การสะสมหลักทรัพย์ขนาดใหญ่เหมาะกับทรัพย์มือสอง ทรัพย์ปรับปรุง หรือมรดกจะถือครองได้มั่นคงกว่า${sahaClean ? " (ส่วนรถยนต์ภพสหัชชะปลอดเสีย ออกมือหนึ่งได้)" : ""}`);
+  } else {
+    finParts.push(`ภพโภคา (ดาว${P[phokaSt].n}) ปลอดภพเสียหลัก: ถือครองทรัพย์สินและอสังหาริมทรัพย์มือหนึ่งได้มั่นคง`);
+  }
+  pushRule("c-fin4b", isThanaChok ? "เกณฑ์ธนโชค & แนวทางถือครองทรัพย์สิน" : "แนวทางถือครองทรัพย์สิน (มือหนึ่ง vs มือสอง)", isThanaChok ? "g" : (phokaBad ? "r" : "g"), finParts.join(" · "));
+  // 5) โครงสร้างบ้านฐาน ๔ พรหมชาติ (เสา ๓ · ผนัง ๓ · หลังคา ๒)
+  const ge10 = r.sum.map(s => s >= 10);
+  const pillars = [ge10[0], ge10[3], ge10[6]].filter(Boolean).length;
+  const walls = [ge10[1], ge10[2], ge10[5]].filter(Boolean).length;
+  const roof = [ge10[0], ge10[1]].filter(Boolean).length;
+  const houseTxt = `โครงสร้างฐาน ๔ (นับหลักที่มีกำลังตั้งแต่ ๑๐ ขึ้นไป): เสาหลักความมั่นคง ${TH(pillars)}/๓ เสา · ฝาผนังเกราะกันถูกเอาเปรียบ ${TH(walls)}/๓ ผนัง · หลังคาความอดทนต่อสภาพแวดล้อม ${TH(roof)}/๒ ช่อง` +
+    (pillars === 3 && walls === 3 ? " — โครงสร้างฐานชีวิตแข็งแรง มั่นคงระยะยาวและป้องกันการถูกเอาเปรียบได้ดี" :
+      roof === 0 ? " — ควรสร้างความอดทนต่อสภาพแวดล้อมงานหรืออาศัยแรงหนุนจากคู่ครอง/ครอบครัวช่วยประคอง" :
+      walls <= 1 ? " — ควรรอบคอบเรื่องสัญญาและคนใกล้ชิดเพื่อลดโอกาสเสียเปรียบ" :
+      " — ฐานชีวิตอยู่ในเกณฑ์ประคองตัวและต่อยอดสร้างความมั่นคงได้ต่อเนื่อง");
+  pushRule("c-house5", "โครงสร้างบ้านฐาน ๔ (ความมั่นคง · เกราะป้องกัน · ความอดทน)", pillars >= 2 && walls >= 2 ? "g" : "b", houseTxt);
+  // 6) ผังตำแหน่งดูแลร่างกายซีกซ้าย–ขวา & คู่ครอง
+  const BODY_LR = [
+    ["ปิตา", r.day[3], "ศีรษะและระบบประสาท"],
+    ["ธนัง", r.day[2], "แขนขวาและมือขวา"],
+    ["มาตา", r.day[4], "แขนซ้ายและมือซ้าย"],
+    ["พันธุ", r.month[3], "ลำตัวและช่องท้อง"],
+    ["สหัชชะ", r.month[2], "หน้าอกและชายโครงซีกขวา"],
+    ["ปุตตะ", r.month[4], "หน้าอกและชายโครงซีกซ้าย"],
+    ["กัมมะ", r.year[2], "ช่วงขาขวา"],
+    ["พยายะ", r.year[4], "ช่วงขาซ้าย"],
+    ["ลาภะ", r.year[3], "ระบบภายในและลำไส้"]
+  ];
+  const watchBody = BODY_LR.filter(([, st]) => st === kali95 || starBadMap95(st).length >= 2).slice(0, 3);
+  if (watchBody.length) {
+    pushRule("c-bodylr", "ผังตำแหน่งดูแลร่างกายซีกซ้าย–ขวาเชิงป้องกัน", "b",
+      `จุดที่ควรใส่ใจดูแลเป็นพิเศษตามตำแหน่งดาว: ${watchBody.map(([h, st, area]) => `${area} (ภพ${h} · ดาว${P[st].n})`).join(" · ")} — หากดูแลสม่ำเสมอและตรวจสุขภาพตามวัยจะช่วยป้องกันได้ดี`);
+  }
+  // 7) เกณฑ์หมอดู/นักพยากรณ์สายพฤหัสฐาน ๑๓ & ฐาน ๙ เกตุ
+  const col5y = r.year.indexOf(5);
+  const b5_13 = col5y >= 0 && r.sum[col5y] === 13;
+  const ketAt = r.sum[0] === 9;
+  if (b5_13 || ketAt) {
+    const p5Bad = col5y >= 0 && (BAD4_95.has(H1[col5y]) || BAD4_95.has(H2[col5y]) || BAD4_95.has(H3[col5y]));
+    const sNotes = [];
+    if (b5_13) sNotes.push(p5Bad ? "พฤหัสบดีฐาน ๑๓ มหาอุดเชื่อมภพทดสอบ: เด่นด้านการคิดค้น พลิกแพลง และต่อยอดองค์ความรู้ใหม่ได้ด้วยตนเอง" : "พฤหัสบดีฐาน ๑๓ มหาอุดปลอดภพเสีย: เด่นด้านการเรียนรู้ลึกซึ้ง ถ่ายทอดวิชา และสร้างชื่อเสียงด้านการพยากรณ์");
+    if (ketAt) sNotes.push("ฐาน ๙ พระเกตุกุมหลักอัตตะ–ตนุ: มีลางสังหรณ์แม่นยำและสัมผัสความละเอียดอ่อนได้ดี");
+    pushRule("c-seer13", "เกณฑ์นักพยากรณ์สายพฤหัสฐาน ๑๓ & ฐาน ๙ พระเกตุ", "g", sNotes.join(" · "));
+  }
+  // 8) ข้อควรใส่ใจเรื่องบุตรและการดูแลครรภ์ (๕ เกณฑ์ · สำนวนสุภาพเชิงป้องกัน)
+  const puttaSt = r.month[4];
+  const puttaFlags = [];
+  if (puttaSt === kali95) puttaFlags.push("ปุตตะเป็นกาลกิณีเดิม");
+  if (puttaSt === r.year[0]) puttaFlags.push("ปุตตะเชื่อมภพมรณะ");
+  if (puttaSt === r.day[1]) puttaFlags.push("ปุตตะเชื่อมภพหินะ");
+  if (puttaSt === r.year[4]) puttaFlags.push("ปุตตะเชื่อมภพพยายะ");
+  if (puttaFlags.length >= 2) {
+    pushRule("c-putta5", `ข้อควรใส่ใจเรื่องบุตรและการดูแลครรภ์ (${TH(puttaFlags.length)} จุดสังเกต)`, "r",
+      `พบสัญญาณ ${puttaFlags.join(" · ")} — ในการวางแผนมีบุตรหรือช่วงตั้งครรภ์ควรดูแลสุขภาพและพบแพทย์อย่างใกล้ชิด (ตามคติโบราณนิยมทำบุญเสริมสิริมงคลหรือฝากบุตรเป็นบุตรบุญธรรมผู้ใหญ่ที่เคารพเพื่อความอุ่นใจ)`);
+  }
   return { special, rules };
 }
 
@@ -5195,7 +5369,15 @@ const S11_RULE_TOPICS = {
   "c-roof": ["บ้าน ที่อยู่", "บิดา ผู้ใหญ่ชาย"],
   "c-biz13": ["งาน อาชีพ", "ชื่อเสียง ตำแหน่ง"],
   "c-swot": ["งาน อาชีพ"],
-  "c-hlth11": ["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"]
+  "c-hlth11": ["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"],
+  "c-rahu4": ["งาน อาชีพ", "เงิน ทรัพย์"],
+  "c-lead3": ["งาน อาชีพ", "ชื่อเสียง ตำแหน่ง"],
+  "c-kamma7": ["งาน อาชีพ"],
+  "c-fin4b": ["เงิน ทรัพย์", "ที่ดิน อสังหา", "โชคลาภ ผลกำไร"],
+  "c-house5": ["บ้าน ที่อยู่", "ที่ดิน อสังหา", "ครอบครัว ญาติ"],
+  "c-bodylr": ["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"],
+  "c-seer13": ["ญาณ ศาสตร์ลึกลับ", "งาน อาชีพ"],
+  "c-putta5": ["บุตร บริวาร"]
 };
 function s11RulesForTopic(ch, tpKey) {
   if (!ch || !tpKey) return [];
@@ -5692,7 +5874,23 @@ function s11RulesCard(ch) {
         `<div class="mc-t">ใช้แยกความละเอียดเฉพาะบุคคลเมื่อรหัสวัน–เดือน–ปีซ้ำกัน: แรงหนุนและสภาพแวดล้อมหลักของผังนี้เชื่อมโยงกับภพ${esc(p3.bri.house)} (ดาว${esc(p3.bri.starName)} · ใช้นับขยาย ${TH(p3.bri.star)} ช่องจากภพที่ต้องการเจาะลึก)</div></div>`
       : "";
     const prH = p3.keyPairs.map(x => `<div class="mc"><div class="mc-top"><b>${esc(x.lb)} · คู่ ${TH(x.a)}${TH(x.b)} (${esc(x.info.n)})</b><span class="pill b">คู่สัมพันธ์</span></div><div class="mc-t">${esc(x.info.t)}</div></div>`).join("");
-    return `<details class="grp"><summary>ภูเขาน้ำแข็ง · ดาวบริวารกำเนิด · ดาวคู่สัมพันธ์ ๒๘ คู่ ◇ <span class="sm2">เจาะลึกตัวตนและคู่ดาวหลัก</span></summary>${ice}${briH}${prH}</details>`;
+    const SOMPON27 = [[1, 6, "อาทิตย์ (๖) + ศุกร์ (๒๑) = ๒๗", "เสน่ห์ความน่าเชื่อถือและศิลปะการเจรจา ช่วยให้ผู้ใหญ่และคู่ค้าเปิดใจง่าย"],
+      [2, 8, "จันทร์ (๑๕) + ราหู (๑๒) = ๒๗", "ไหวพริบการตลาดและการประสานงานเก่ง ปรับตัวเข้ากับคนได้หลากหลาย"],
+      [3, 5, "อังคาร (๘) + พฤหัสบดี (๑๙) = ๒๗", "พลังลงมือทำผสานหลักเหตุผล เหมาะกับการบริหารทีมและงานที่ต้องการความเด็ดขาด"],
+      [4, 7, "พุธ (๑๗) + เสาร์ (๑๐) = ๒๗", "วาจาหนักแน่นและวางแผนระยะยาวเก่ง เด่นด้านเอกสาร สัญญา และการเจรจาธุรกิจ"]];
+    const has12 = ch.rows.sum.includes(12);
+    const sp27Hits = SOMPON27.filter(([a, b]) => {
+      if (b === 8) return has12 && ch.rows.day.includes(a);
+      for (let c = 0; c < 7; c++) {
+        const col = [ch.rows.day[c], ch.rows.month[c], ch.rows.year[c]];
+        if (col.includes(a) && col.includes(b)) return true;
+      }
+      return false;
+    });
+    const sp27H = `<div class="mc"><div class="mc-top"><b>คู่สมพล ๒๗ (กำลังดาวฤกษ์) &amp; น้ำหนักทักษา ๘ ภูมิ</b><span class="pill g">${sp27Hits.length ? `พบ ${TH(sp27Hits.length)} คู่ในผัง` : "หลักทักษา"}</span></div>` +
+      `<div class="mc-t">${sp27Hits.length ? sp27Hits.map(x => `• <b>${esc(x[2])}:</b> ${esc(x[3])}`).join("<br>") + "<br>" : ""}` +
+      `• <b>น้ำหนักคุณ–โทษทักษา:</b> ศรี (+๑๐๐%) · เดช/มนตรี (+๘๐%) · มูละ (+๕๐%) · อุตสาหะ (+๔๐%) · บริวาร/อายุ (+๓๐%) · กาลกิณี (−๑๐๐%)</div></div>`;
+    return `<details class="grp"><summary>ภูเขาน้ำแข็ง · ดาวบริวารกำเนิด · ดาวคู่สัมพันธ์ ๒๘ คู่ ◇ <span class="sm2">เจาะลึกตัวตนและคู่ดาวหลัก</span></summary>${ice}${briH}${sp27H}${prH}</details>`;
   })() : "";
   const gCnt = R.rules.filter(x => x.lv === "g").length;
   const rCnt = R.rules.filter(x => x.lv === "r").length;
@@ -5819,59 +6017,87 @@ function s11MantraCard(ch) {
     else if (badH.every(h => h === "มรณะ")) mronaOnly.push({ st, hs });
     else bad.push({ st, badH });
   }
-  const evalExtra = (label, bases) => {
+  const evalExtraBox = (numThai, bases) => {
     const cols = [];
     for (let c = 0; c < 7; c++) if (bases.includes(r.sum[c])) cols.push(c);
-    if (!cols.length) return `${label}: ไม่ปรากฏในฐานผลบวก (ถือเป็นกลาง)`;
+    if (!cols.length) return `<div class="rm-bx mid"><div class="rm-bn">เลข ${numThai}</div><span class="pill m">เป็นกลาง</span><div class="rm-bd">ไม่ปรากฏบนฐานผลบวก</div></div>`;
     const hitBad = cols.some(c => BAD4.has(HOUSES.day[c]) || BAD4.has(HOUSES.month[c]) || BAD4.has(HOUSES.year[c]));
-    return `${label}: ปรากฏบนฐาน ${cols.map(c => TH(r.sum[c])).join(",")} — ${hitBad ? "กระทบเรือนเสีย ควรเลี่ยงใช้เป็นเลขเด่น" : "กระทบเรือนดี สามารถนำมาใช้เสริมได้"}`;
+    return `<div class="rm-bx ${hitBad ? "bad" : "good"}"><div class="rm-bn">เลข ${numThai}</div><span class="pill ${hitBad ? "r" : "g"}">${hitBad ? "ควรเลี่ยง" : "ใช้เสริมได้"}</span><div class="rm-bd">ฐาน ${cols.map(c => TH(r.sum[c])).join(",")} · ${hitBad ? "กระทบเรือนเสีย" : "กระทบเรือนดี"}</div></div>`;
   };
-  const goodNums = good.length ? good.map(x => `<b>${TH(x.st)}</b> (ดาว${esc(P[x.st].n)} · สี${esc(S11_REMEDY[x.st].สีเสริม)} · ${esc(S11_REMEDY[x.st].อัญมณี)})`).join("<br>• ") : "ไม่มีดาวที่ปลอดเรือนเสียทั้งหมด ให้เลือกดาวที่ชนเสียน้อยที่สุด";
-  const badNums = bad.length ? bad.map(x => `<b>${TH(x.st)}</b> (${esc(P[x.st].n)} · ชน${esc(x.badH.join("/"))} · เลี่ยงสี${esc(S11_REMEDY[x.st].สีเสริม)})`).join("<br>• ") : "ไม่มีดาวที่ชนเรือนเสียหลัก";
-  const mronaNote = mronaOnly.length ? `<div class="kv">• <b>ข้อยกเว้นเรือนมรณะ (ดาว${mronaOnly.map(x => TH(x.st)).join(", ")}):</b> บางตำราว่าสีของดาวเรือนมรณะใช้กระตุ้นการเปลี่ยนแปลงได้ในคนทั่วไป แต่ควรงดเว้นในผู้สูงอายุหรือผู้มีปัญหาสุขภาพ</div>` : "";
+  const goodCards = good.length
+    ? good.map(x => `<div class="rm-c good"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b></div><div class="rm-cl"><b>สีเสริม:</b> ${esc(S11_REMEDY[x.st].สีเสริม)}</div><div class="rm-cl"><b>อัญมณี:</b> ${esc(S11_REMEDY[x.st].อัญมณี)}</div></div>`).join("")
+    : `<div class="kv">ไม่มีดาวที่ปลอดเรือนเสียทั้งหมด ให้เลือกใช้ดาวที่ชนเสียน้อยที่สุดเป็นหลัก</div>`;
+  const badCards = bad.length
+    ? bad.map(x => `<div class="rm-c bad"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b><span class="pill r">ชน${esc(x.badH.join("/"))}</span></div><div class="rm-cl">เลี่ยงใช้เป็นเลขเด่น และลดโทนสี${esc(S11_REMEDY[x.st].สีเสริม)}</div></div>`).join("")
+    : `<div class="kv">ไม่มีดาวที่ชนเรือนเสียหลักในผังนี้</div>`;
+  const mronaNote = mronaOnly.length
+    ? `<div class="rm-note"><b>หมายเหตุเรือนมรณะ (ดาว${mronaOnly.map(x => TH(x.st)).join(", ")}):</b> สีของดาวเรือนมรณะใช้กระตุ้นการเปลี่ยนแปลงได้ในคนทั่วไป แต่ควรงดเว้นในผู้สูงอายุหรือผู้ที่มีปัญหาสุขภาพ</div>`
+    : "";
   const remList = bad.slice(0, 4).map(x => {
     const rm = S11_REMEDY[x.st];
     return `<div class="mc"><div class="mc-top"><b>เสริมดวงดาว${esc(P[x.st].n)} (${TH(x.st)})</b><span class="pill b">กำลัง ${TH(rm.เลขกำลัง)}</span></div><div class="mc-m">${esc(rm.สิ่งศักดิ์สิทธิ์)}</div><div class="mc-t">${esc(rm.แก้เคล็ด)}</div></div>`;
   }).join("");
-  return `<div class="card"><h2>เสริมดวงชะตา &amp; แนวทางปรับสมดุลชีวิต ◇ <span>เลขมงคล สีเสื้อ อัญมณี และหลักสมดุลจากผังจริง</span></h2>
-<div class="kv">• <b>เลข สี และอัญมณีที่หนุนดวง (ปลอดเรือนเสีย):</b><br>• ${goodNums}</div>
-<div class="kv">• <b>เลขและสีที่ควรเลี่ยง (ชนเรือนเสีย):</b><br>• ${badNums}</div>
-${mronaNote}
-<div class="kv">• <b>เลข ๘ · ๙ · ๐ จากฐานผลบวก:</b><br>– ${esc(evalExtra("เลข ๘", [8, 12]))}<br>– ${esc(evalExtra("เลข ๙", [9]))}<br>– ${esc(evalExtra("เลข ๐", [10, 20]))}</div>
-${remList ? `<details class="grp" open><summary>แนวทางทำบุญและปรับสมดุลเฉพาะดาวที่ชนเสีย <span class="sm2">${TH(Math.min(bad.length, 4))} ดาว</span></summary>${remList}</details>` : ""}
-${(() => {
-    const tkNat = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
-    const kaliKey = Object.keys(tkNat).find(k => tkNat[k] === "กาลกิณี");
-    const kaliNum = kaliKey ? Number(kaliKey) : 0;
-    const KALI_GIFT = {
-      1: "เติมภาวะผู้นำ ความชัดเจน และการใช้เหตุผลตัดสินใจ (ช่วยแก้ความโลเลอ่อนไหว)",
-      2: "เติมความนุ่มนวล การรับฟัง และศิลปะการประสานใจ (ช่วยลดความแข็งกร้าวหรือความกดดัน)",
-      3: "เติมความกล้าลงมือทำและความเด็ดขาด (ช่วยแก้ความลังเลหรือคิดวนซ้ำ)",
-      4: "เติมการรับรู้ข้อมูล การสื่อสาร และการวางแผนเป็นระบบ (ช่วยคลายความทุกข์เก็บกด)",
-      5: "เติมสติ ปัญญา และหลักเหตุผล (ช่วยแก้ความใจเร็วด่วนได้หรือความประมาท)",
-      6: "เติมความสุนทรีย์ ความผ่อนคลาย และการเห็นคุณค่าของปัจจุบัน (ช่วยลดความเครียดและทิฐิ)",
-      7: "เติมความอดทน วินัย และการถอดเหตุแห่งปัญหาทีละประเด็น (ช่วยแก้ความฟุ้งซ่าน)",
-      8: "เติมความกล้าพลิกแพลงและมองมุมต่างอย่างมีขอบเขต (ช่วยปลดล็อกกรอบความคิดเดิม)"
-    };
-    const kaliName = kaliNum === 8 ? "ราหู" : (P[kaliNum] ? P[kaliNum].n : "");
-    const kaliGift = KALI_GIFT[kaliNum] || "นำคุณสมบัติเชิงสร้างสรรค์ของดาวกาลกิณีมาฝึกเติมเต็มอย่างมีสติ";
-    const kaliHtml = `<details class="grp"><summary>ทฤษฎีกาลีมหาคุณ &amp; กาลีย้อนกลับทวนเข็มทักษา ◇ <span class="sm2">${kaliNum ? `กาลีเดิม ดาว${esc(kaliName)} (${TH(kaliNum)})` : "พลิกจุดอ่อนเป็นพลัง"}</span></summary>` +
-      `<div class="mc"><div class="mc-top"><b>กาลีมหาคุณ — เติมส่วนขาดอย่างมีสติ</b><span class="pill g">${kaliNum ? `ดาว${esc(kaliName)} (${TH(kaliNum)})` : "สมดุล"}</span></div>` +
-      `<div class="mc-t">ในมุมมองเชิงพัฒนา กาลกิณีคือ «ส่วนขาดหรือจุดแพ้ทาง» ที่นำมาฝึกเติมเต็มเพื่อแก้จุดอ่อนได้ตรงจุดที่สุด — สำหรับผังนี้แนะนำ: ${esc(kaliGift)}</div></div>` +
-      `<div class="mc"><div class="mc-top"><b>สูตรกาลีย้อนกลับ (เดินทวนเข็มทักษา)</b><span class="pill m">๗ ขั้นคลี่คลาย</span></div>` +
-      `<div class="mc-t">เมื่อเผชิญความทุกข์หนักหรือสับสน ให้เดินย้อนทวนเข็มทักษาทีละขั้น: <b>ตั้งสติ (๕) → ถอดเหตุแห่งทุกข์ทีละข้อ (๗) → วางแผนรับรู้ปัญหา (๔) → ลงมือแก้จริง (๓) → รักษาอารมณ์ให้นิ่ง (๒) → วางจุดยืนให้ชัด (๑) → เกิดความสุขเป็นรูปธรรม (๖)</b></div></div></details>`;
-    const awakeHtml = `<details class="grp"><summary>แนวทางปรับสมดุลแบบตื่นรู้ (ไม่พึ่งพิธีกรรม) ◇ <span class="sm2">๓ หลักปฏิบัติ</span></summary>` +
-      `<div class="mc"><div class="mc-top"><b>๑. กฎแห่งการโฟกัสของจิต (เติมน้ำสะอาดไล่น้ำขุ่น)</b><span class="pill g">ปรับจิต</span></div><div class="mc-t">ลดการจดจ่ออยู่กับความกังวลหรือความผิดพลาดในอดีต แล้วเติมกิจกรรมสร้างสรรค์ที่ถูกจริตเข้ามาแทนที่อย่างต่อเนื่อง เพื่อเปลี่ยนทิศทางพลังงานในชีวิตประจำวัน</div></div>` +
-      `<div class="mc"><div class="mc-top"><b>๒. เปลี่ยนมุมมองภายในและซ่อมนิสัยตรงจุด</b><span class="pill m">รู้ทันดาว</span></div><div class="mc-t">ใช้ผังดวงเป็นเครื่องสะท้อนใจ เมื่อรู้ว่าดาวใดชนเสียหรือตกกาลี ให้ฝึกปรับนิสัยและวิธีตอบสนองต่อเหตุการณ์ในจุดนั้นแทนการรอให้สิ่งแวดล้อมเปลี่ยนก่อน</div></div>` +
-      `<div class="mc"><div class="mc-top"><b>๓. สองหลักคิดตื่นรู้ประจำวัน</b><span class="pill g">ฝึกทุกวัน</span></div><div class="mc-t">• <b>«ทุกสิ่งที่เกิดขึ้นล้วนให้บทเรียน»</b> — มองอุปสรรคเป็นประสบการณ์ที่ช่วยพัฒนาตนเอง<br>• <b>«ยังดีที่...»</b> — ฝึกมองหาจุดที่ยังโชคดีและประคองต่อได้ในทุกสถานการณ์</div></div></details>`;
-    const lokHtml = `<details class="grp"><summary>เลขมงคลโลกธรรม (๔๕๖) &amp; แผนผังสมดุลชีวิต ◇ <span class="sm2">ทางสายกลางด้วยดาวพฤหัสบดี (๕)</span></summary>` +
-      `<div class="mc"><div class="mc-top"><b>ชุดเลขมงคลโลกธรรม (๔๕๖ · ๕๖ · ๕๙)</b><span class="pill g">สมดุลทางโลก–ทางธรรม</span></div>` +
-      `<div class="mc-t">ชุดเลข <b>๔๕๖</b> (วิชาการ + โลกธรรม) และ <b>๕๖</b> (ปัญญา + ความสุขทรัพย์) มีความสมดุลสูง ส่วน <b>๕๙</b> เด่นด้านสติและการคุ้มครอง · ข้อสังเกต: กลุ่มเลขผันผวนสูงอย่าง <b>๗๘๙</b> หรือ <b>๒๘๙</b> แม้มีพลังแรงแต่แฝงแรงเหวี่ยงหรือภาระหนี้ได้ง่าย จึงควรใช้ควบคู่ความรอบคอบ</div></div>` +
-      `<div class="mc"><div class="mc-top"><b>แผนผังสมดุล ๑–๙ → สุข (๖) / ทุกข์ (๗) → สติ (๕)</b><span class="pill m">มัชฌิมาปฏิปทา</span></div>` +
-      `<div class="mc-t">ปัจจัยภายนอก (๑ ชื่อเสียง · ๒ สังคม · ๓ อำนาจ · ๔ การงาน) และอารมณ์ภายใน (๖ ความสุข · ๗ ความทุกข์ · ๘ ความหลง · ๙ ศรัทธา) ล้วนจบลงที่ความสุขหรือความทุกข์ โดยมี <b>ดาวพฤหัสบดี (๕) = สติและปัญญา</b> เป็นแกนกลางคอยรักษาใจให้สุขไม่หลงสุข และทุกข์ไม่จมทุกข์</div></div></details>`;
-    return kaliHtml + awakeHtml + lokHtml;
-  })()}
-<div class="kna-note">คัดกรองจากตำแหน่งดาวและฐานผลบวกในพื้นดวงจริง เพื่อใช้เลือกเลขทะเบียนรถ สีเครื่องแต่งกาย อัญมณี แนวทางสร้างกุศล และวิธีปรับสมดุลชีวิตอย่างมีสติ</div></div>`;
+  const tkNat = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+  const kaliKey = Object.keys(tkNat).find(k => tkNat[k] === "กาลกิณี");
+  const kaliNum = kaliKey ? Number(kaliKey) : 0;
+  const KALI_GIFT = {
+    1: "เติมภาวะผู้นำ ความชัดเจน และการใช้เหตุผลตัดสินใจ (ช่วยแก้ความโลเลอ่อนไหว)",
+    2: "เติมความนุ่มนวล การรับฟัง และศิลปะการประสานใจ (ช่วยลดความแข็งกร้าวหรือความกดดัน)",
+    3: "เติมความกล้าลงมือทำและความเด็ดขาด (ช่วยแก้ความลังเลหรือคิดวนซ้ำ)",
+    4: "เติมการรับรู้ข้อมูล การสื่อสาร และการวางแผนเป็นระบบ (ช่วยคลายความทุกข์เก็บกด)",
+    5: "เติมสติ ปัญญา และหลักเหตุผล (ช่วยแก้ความใจเร็วด่วนได้หรือความประมาท)",
+    6: "เติมความสุนทรีย์ ความผ่อนคลาย และการเห็นคุณค่าของปัจจุบัน (ช่วยลดความเครียดและทิฐิ)",
+    7: "เติมความอดทน วินัย และการถอดเหตุแห่งปัญหาทีละประเด็น (ช่วยแก้ความฟุ้งซ่าน)",
+    8: "เติมความกล้าพลิกแพลงและมองมุมต่างอย่างมีขอบเขต (ช่วยปลดล็อกกรอบความคิดเดิม)"
+  };
+  const kaliName = kaliNum === 8 ? "ราหู" : (P[kaliNum] ? P[kaliNum].n : "");
+  const kaliGift = KALI_GIFT[kaliNum] || "นำคุณสมบัติเชิงสร้างสรรค์ของดาวกาลกิณีมาฝึกเติมเต็มอย่างมีสติ";
+  const revSteps = [
+    ["๕", "ตั้งสติ"], ["๗", "ถอดเหตุ"], ["๔", "วางแผน"], ["๓", "ลงมือแก้"],
+    ["๒", "นิ่งอารมณ์"], ["๑", "ชัดจุดยืน"], ["๖", "เกิดสุข"]
+  ].map(([num, lb]) => `<span class="rm-st"><b>${num}</b>${lb}</span>`).join(`<span class="rm-ar">→</span>`);
+
+  return `<div class="card"><h2>เสริมดวงชะตา &amp; แนวทางปรับสมดุลชีวิต ◇ <span>คู่มือเลข สี อัญมณี และหลักฝึกใจเฉพาะผัง</span></h2>
+<div class="rm-sec">
+  <div class="rm-sh"><b>๑. เลข สี และอัญมณีที่หนุนดวง</b><span class="pill g">ปลอดเรือนเสีย ${TH(good.length)} ดาว</span></div>
+  <div class="rm-grid">${goodCards}</div>
+</div>
+<div class="rm-sec">
+  <div class="rm-sh"><b>๒. เลขและสีที่ควรเลี่ยง</b><span class="pill r">ชนเรือนเสีย ${TH(bad.length)} ดาว</span></div>
+  <div class="rm-grid">${badCards}</div>
+  ${mronaNote}
+</div>
+<div class="rm-sec">
+  <div class="rm-sh"><b>๓. ตรวจเลข ๘ · ๙ · ๐ จากฐานผลบวก</b></div>
+  <div class="rm-b3">${evalExtraBox("๘", [8, 12])}${evalExtraBox("๙", [9])}${evalExtraBox("๐", [10, 20])}</div>
+</div>
+${remList ? `<div class="rm-sec"><div class="rm-sh"><b>๔. แนวทางสร้างกุศลและปรับสมดุลเฉพาะดาวที่ชนเสีย</b><span class="pill b">${TH(Math.min(bad.length, 4))} ดาว</span></div>${remList}</div>` : ""}
+<div class="rm-sec">
+  <div class="rm-sh"><b>๕. ทฤษฎีกาลีมหาคุณ &amp; สูตร ๗ ขั้นทวนเข็มทักษา ◇</b><span class="pill g">${kaliNum ? `กาลีเดิม ดาว${esc(kaliName)} (${TH(kaliNum)})` : "พลิกจุดอ่อนเป็นพลัง"}</span></div>
+  <div class="mc gold"><div class="mc-top"><b>กาลีมหาคุณ — เติมส่วนขาดอย่างมีสติ</b><span class="pill g">จุดพัฒนาหลัก</span></div>
+  <div class="mc-t">ในมุมมองเชิงพัฒนา กาลกิณีคือ «ส่วนขาดหรือจุดแพ้ทาง» ที่นำมาฝึกเติมเต็มเพื่อแก้จุดอ่อนได้ตรงจุดที่สุด — สำหรับผังนี้แนะนำ: ${esc(kaliGift)}</div></div>
+  <div class="mc"><div class="mc-top"><b>สูตรกาลีย้อนกลับ (เดินทวนเข็มทักษาเมื่อทุกข์หนักหรือสับสน)</b><span class="pill m">๗ ขั้นคลี่คลาย</span></div>
+  <div class="rm-flow">${revSteps}</div></div>
+</div>
+<div class="rm-sec">
+  <div class="rm-sh"><b>๖. แนวทางปรับสมดุลแบบตื่นรู้ (ไม่พึ่งพิธีกรรม) ◇</b><span class="pill m">๓ หลักปฏิบัติ</span></div>
+  <div class="rm-aw">
+    <div class="rm-ac"><b>๑. กฎโฟกัสของจิต (เติมน้ำสะอาดไล่น้ำขุ่น)</b><span>ลดการจดจ่ออยู่กับความกังวลเดิม แล้วเติมกิจกรรมสร้างสรรค์ที่ถูกจริตเข้ามาแทนที่อย่างต่อเนื่อง</span></div>
+    <div class="rm-ac"><b>๒. รู้ทันดาวและซ่อมนิสัยตรงจุด</b><span>ใช้ผังดวงเป็นกระจกสะท้อนใจ ฝึกปรับวิธีตอบสนองต่อเหตุการณ์ในจุดที่ดาวชนเสียแทนการรอให้สิ่งแวดล้อมเปลี่ยน</span></div>
+    <div class="rm-ac"><b>๓. สองคำฝึกใจประจำวัน</b><span>• <b>«ทุกสิ่งที่เกิดขึ้นล้วนให้บทเรียน»</b> — เปลี่ยนอุปสรรคเป็นประสบการณ์<br>• <b>«ยังดีที่...»</b> — มองหาจุดที่ยังประคองต่อได้ในทุกสถานการณ์</span></div>
+  </div>
+</div>
+<div class="rm-sec">
+  <div class="rm-sh"><b>๗. เลขมงคลโลกธรรม (๔๕๖) &amp; แผนผังสมดุลชีวิต ◇</b><span class="pill g">มัชฌิมาปฏิปทา</span></div>
+  <div class="mc"><div class="mc-top"><b>ชุดเลขสมดุลทางโลก–ทางธรรม</b><span class="pill g">๔๕๖ · ๕๖ · ๕๙</span></div>
+  <div class="mc-t">ชุดเลข <b>๔๕๖</b> (วิชาการ + โลกธรรม) และ <b>๕๖</b> (ปัญญา + ความสุขทรัพย์) มีความสมดุลสูง ส่วน <b>๕๙</b> เด่นด้านสติและการคุ้มครอง · ข้อสังเกต: กลุ่มเลขผันผวนสูงอย่าง <b>๗๘๙</b> หรือ <b>๒๘๙</b> แม้มีพลังแรงแต่แฝงแรงเหวี่ยงหรือภาระหนี้ได้ง่าย จึงควรใช้ควบคู่ความรอบคอบ</div></div>
+  <div class="rm-bal">
+    <div class="rm-bi"><b>ปัจจัยภายนอก (๑–๔)</b><span>๑ ชื่อเสียง · ๒ สังคม · ๓ อำนาจ · ๔ การงาน</span></div>
+    <div class="rm-bi"><b>อารมณ์ภายใน (๖–๙)</b><span>๖ ความสุข · ๗ ความทุกข์ · ๘ ความหลง · ๙ ศรัทธา</span></div>
+    <div class="rm-bi core"><b>แกนกลาง: ดาวพฤหัสบดี (๕) = สติและปัญญา</b><span>คอยประคองใจให้อยู่ในทางสายกลาง — สุขไม่หลงสุข และทุกข์ไม่จมทุกข์</span></div>
+  </div>
+</div>
+<div class="kna-note">คัดกรองจากตำแหน่งดาวและฐานผลบวกในพื้นดวงจริง เพื่อใช้เลือกเลข สีเครื่องแต่งกาย อัญมณี แนวทางสร้างกุศล และวิธีปรับสมดุลชีวิตอย่างมีสติ</div></div>`;
 }
 
 function mahaphutiOf(ch) {
@@ -5884,13 +6110,48 @@ function mahaphutiOf(ch) {
   const SEQ = [1, 4, 7, 3, 6, 2, 5];
   const idx0 = SEQ.indexOf(rem);
   const HOUSES_MP = [
-    { k: "bhinga", n: "ภังคะ (อริ)", tier: "bot", lv: "r", desc: "ตำแหน่งเหนื่อยและอุปสรรคมากที่สุด ต้องอดทนและแก้ปัญหาด้วยสติ" },
-    { k: "mayana", n: "มรณะ", tier: "bot", lv: "r", desc: "ตำแหน่งการเปลี่ยนแปลง โยกย้าย หรือห่างถิ่นเดิม ควรดูแลสุขภาพ" },
-    { k: "loka", n: "โลกา (อธุน)", tier: "bot", lv: "r", desc: "ตำแหน่งเป็นตัวของตัวเองสูง ดื้อเงียบ ทำอะไรตามแนวคิดตน ควรลดทิฐิ" },
-    { k: "puti", n: "ปุติ (ธงชัย)", tier: "mid", lv: "b", desc: "ตำแหน่งเริ่มต้น สร้างชื่อเสียง และพัฒนาความก้าวหน้าด้วยตนเอง" },
-    { k: "thike", n: "ขุมทรัพย์", tier: "top", lv: "g", desc: "ตำแหน่งแห่งโภคทรัพย์ ความมั่นคง และการสั่งสมผลประโยชน์" },
-    { k: "yaza", n: "ราชา", tier: "top", lv: "g", desc: "ตำแหน่งเกียรติยศ ชื่อเสียง และการเปลี่ยนแปลงสถานะสู่ระดับสูง" },
-    { k: "adipati", n: "อธิบดี", tier: "top", lv: "g", desc: "ตำแหน่งผู้นำ ความโดดเด่น และความสำเร็จอันมั่นคง" }
+    { k: "bhinga", n: "ภังคะ (อริ)", tier: "bot", lv: "r",
+      desc: "ตำแหน่งเหนื่อยและอุปสรรคมากที่สุด ต้องอดทนและแก้ปัญหาด้วยสติ",
+      core: "ชีวิตมักเติบโตจากการฝ่าฟันด้วยลำแข้งตนเอง ไม่ค่อยได้อะไรมาง่ายๆ แต่ยิ่งผ่านบททดสอบยิ่งแกร่งและเชี่ยวชาญ",
+      strength: "อึด ทนทาน แก้ปัญหาเฉพาะหน้าเก่ง และเข้าใจความจริงของงานลึกกว่าคนทั่วไป",
+      watch: "ระวังความเหนื่อยล้าสะสม การแบกรับภาระแทนคนอื่น หรืออารมณ์ท้อเมื่อเจอแรงต้านซ้ำๆ",
+      guide: "แบ่งเป้าหมายใหญ่เป็นก้าวเล็กๆ หาตัวช่วยหรือระบบรองรับ และพักฟื้นพลังใจสม่ำเสมอ" },
+    { k: "mayana", n: "มรณะ", tier: "bot", lv: "r",
+      desc: "ตำแหน่งการเปลี่ยนแปลง โยกย้าย หรือห่างถิ่นเดิม ควรดูแลสุขภาพ",
+      core: "ดวงชะตามีจังหวะเปลี่ยนผ่าน โยกย้ายที่อยู่ เปลี่ยนสายงาน หรือเติบโตได้ดีเมื่อเปิดรับสิ่งใหม่และถิ่นอื่น",
+      strength: "ปรับตัวเก่ง มองเห็นโอกาสจากการเปลี่ยนแปลง และมักได้ดีเมื่อทำงานเชื่อมต่างถิ่นหรือต่างประเทศ",
+      watch: "ระวังสุขภาพพักผ่อนไม่พอ ความไม่แน่นอนระยะสั้น หรือการยึดติดรูปแบบเดิมมากเกินไป",
+      guide: "วางแผนสำรองล่วงหน้า ดูแลสุขภาพเป็นระบบ และใช้ความเปลี่ยนแปลงเป็นจังหวะยกระดับชีวิต" },
+    { k: "loka", n: "โลกา (อธุน)", tier: "bot", lv: "r",
+      desc: "ตำแหน่งเป็นตัวของตัวเองสูง ดื้อเงียบ ทำอะไรตามแนวคิดตน ควรลดทิฐิ",
+      core: "มีความเป็นตัวของตัวเองสูง มีมุมมองเฉพาะตัว ไม่ชอบถูกบังคับ และมักสร้างเส้นทางชีวิตในแบบของตนเอง",
+      strength: "คิดอิสระ มีเอกลักษณ์ชัดเจน ไม่ไหลตามกระแส และลงมือทำสิ่งที่ไม่เหมือนใครได้โดดเด่น",
+      watch: "ระวังความดื้อเงียบ การสื่อสารที่ตรงเกินไป หรือความขัดแย้งกับผู้ใหญ่เพราะไม่ยอมลดทิฐิ",
+      guide: "เปิดใจรับฟังมุมมองรอบข้างควบคู่จุดยืนของตน จะเปลี่ยนความอิสระให้กลายเป็นเสน่ห์และโอกาส" },
+    { k: "puti", n: "ปุติ (ธงชัย)", tier: "mid", lv: "b",
+      desc: "ตำแหน่งเริ่มต้น สร้างชื่อเสียง และพัฒนาความก้าวหน้าด้วยตนเอง",
+      core: "เป็นตำแหน่งแห่งการบุกเบิกและสร้างตัว เติบโตแบบค่อยเป็นค่อยไปแต่ก้าวหน้าต่อเนื่องด้วยฝีมือตนเอง",
+      strength: "ขยันพัฒนาตัวเอง สร้างชื่อเสียงและเครือข่ายได้ดี เหมาะกับการเริ่มต้นโครงการใหม่",
+      watch: "ระวังความใจร้อนอยากเห็นผลไวเกินไป หรือกระจายแรงไปหลายทางพร้อมกันจนล้า",
+      guide: "ปักหมุดเป้าหมายหลักทีละเรื่องแล้วทำต่อเนื่อง ชื่อเสียงและผลลัพธ์จะค่อยๆ สะสมมั่นคง" },
+    { k: "thike", n: "ขุมทรัพย์", tier: "top", lv: "g",
+      desc: "ตำแหน่งแห่งโภคทรัพย์ ความมั่นคง และการสั่งสมผลประโยชน์",
+      core: "เด่นด้านการสร้างฐานะ การจัดการทรัพยากร และการสั่งสมความมั่นคงระยะยาว มีสายตาทางเศรษฐกิจดี",
+      strength: "หาโอกาสสร้างรายได้เก่ง รู้จักต่อยอดทรัพย์สิน และสร้างความมั่นคงให้ครอบครัวได้ดี",
+      watch: "ระวังความกังวลเรื่องเงินมากเกินไป หรือความเครียดจากการแบกความคาดหวังด้านความมั่นคง",
+      guide: "กระจายการออมและการลงทุนอย่างมีวินัย ควบคู่การแบ่งปันเพื่อเสริมเสน่ห์และเครือข่าย" },
+    { k: "yaza", n: "ราชา", tier: "top", lv: "g",
+      desc: "ตำแหน่งเกียรติยศ ชื่อเสียง และการเปลี่ยนแปลงสถานะสู่ระดับสูง",
+      core: "มีเสน่ห์ด้านเกียรติยศ การเป็นที่ยอมรับ และมีโอกาสเลื่อนสถานะหรือได้รับการสนับสนุนจากผู้ใหญ่",
+      strength: "บุคลิกน่าเชื่อถือ สร้างบารมีและชื่อเสียงได้ไว เหมาะกับงานที่ต้องออกหน้าและนำเสนอ",
+      watch: "ระวังการยึดติดภาพลักษณ์หรือศักดิ์ศรีมากเกินไปจนปฏิเสธคำแนะนำที่มีประโยชน์",
+      guide: "รักษาคำพูดและความโปร่งใส ใช้บารมีสร้างคุณค่าให้คนรอบข้าง สถานะจะยิ่งมั่นคง" },
+    { k: "adipati", n: "อธิบดี", tier: "top", lv: "g",
+      desc: "ตำแหน่งผู้นำ ความโดดเด่น และความสำเร็จอันมั่นคง",
+      core: "มีพลังความเป็นผู้นำสูง มักได้รับความไว้วางใจให้คุมงานใหญ่ เป็นเสาหลักของทีมหรือครอบครัว",
+      strength: "ตัดสินใจเด็ดขาด มีวิสัยทัศน์ สร้างความสำเร็จระยะยาวได้ด้วยความน่าเชื่อถือและวินัย",
+      watch: "ระวังความกดดันจากการแบกทุกอย่างไว้คนเดียว หรือความเข้มงวดเกินไปกับคนใกล้ตัว",
+      guide: "ฝึกกระจายงานและเปิดพื้นที่ให้ทีมเติบโต จะช่วยให้ความสำเร็จยืนยาวโดยไม่เหนื่อยเกินกำลัง" }
   ];
   const cells = HOUSES_MP.map((h, i) => ({ ...h, star: SEQ[(idx0 + i) % 7] }));
   const dayStar = ch.rows.day[0];
@@ -5901,34 +6162,54 @@ function mahaphutiOf(ch) {
 function mahaphutiCard(ch) {
   const M = mahaphutiOf(ch);
   if (!M) return "";
+  const MP_AREA = {
+    1: "เกียรติยศ ตำแหน่ง ภาวะผู้นำ และผู้ใหญ่",
+    2: "อารมณ์ ความอ่อนโยน บริการ และความสัมพันธ์ใกล้ชิด",
+    3: "ความกล้า แรงลงมือทำ การแข่งขัน และความเร่งรีบ",
+    4: "การสื่อสาร เอกสาร การค้าขาย และการเจรจา",
+    5: "ปัญญา การเรียนรู้ ศีลธรรม และผู้ให้คำปรึกษา",
+    6: "การเงิน ความสุข ความรัก และงานศิลปะ–ความงาม",
+    7: "ความอดทน งานระยะยาว ภาระรับผิดชอบ และอสังหาฯ"
+  };
   const top = M.cells.filter(x => x.tier === "top");
   const mid = M.cells.filter(x => x.tier === "mid");
   const bot = M.cells.filter(x => x.tier === "bot");
+  const cellHint = x => {
+    const area = MP_AREA[x.star] || "";
+    if (x.tier === "top") return `พลังหนุนของผังนี้มาจากเรื่อง${area}`;
+    if (x.tier === "mid") return `จุดต่อยอดสร้างชื่อเสียงมาจากเรื่อง${area}`;
+    return `เรื่องที่มักต้องใช้สติและรับมือให้ดีคือ${area}`;
+  };
   const cellBox = x => {
     const isMe = x.star === M.dayStar;
-    return `<div class="mc${isMe ? " gold" : ""}" style="margin:0"><div class="mc-top"><b>${esc(x.n)}</b><span class="pill ${x.lv}">${TH(x.star)} · ${esc(P[x.star].n)}${isMe ? " ★" : ""}</span></div><div class="mc-m">${esc(x.desc)}</div></div>`;
+    return `<div class="mc${isMe ? " gold" : ""}" style="margin:0"><div class="mc-top"><b>${esc(x.n)}</b><span class="pill ${x.lv}">${TH(x.star)} · ${esc(P[x.star].n)}${isMe ? " ★ ตัวคุณ" : ""}</span></div><div class="mc-m">${esc(x.desc)}</div><div class="mc-t">${esc(cellHint(x))}</div></div>`;
   };
+  const m = M.mine;
   return `<div class="card"><h2>ผังมหาภูติพม่า ◇ <span>จ.ศ. ${TH(M.me)} · เศษ ${TH(M.rem)} · ตำรับโบราณ</span></h2>
-<div class="kv">• <b>ดาววันเกิด (${esc(P[M.dayStar].n)} · ${TH(M.dayStar)}) ตกตำแหน่ง “${esc(M.mine.n)}”</b> — ${esc(M.mine.desc)}</div>
-<div class="lab2">แถวบน ๓ ตำแหน่ง (ฝ่ายหนุนนำและเกียรติยศ)</div>
+<div class="kv sub">ผังมหาภูติพม่าจัดวางดาวทั้ง ๗ ตามปีเกิดเป็น ๓ ชั้น เพื่อชี้ว่า <b>ตัวตนของคุณอยู่ระดับใด</b> · <b>ดาวใดหนุนนำชีวิต</b> (แถวบน) · และ <b>เรื่องใดเป็นบททดสอบที่ควรใช้สติ</b> (แถวล่าง)</div>
+<div class="mc gold">
+  <div class="mc-top"><b>ตำแหน่งประจำตัวของคุณ: “${esc(m.n)}”</b><span class="pill ${m.lv}">ดาววันเกิด ${esc(P[M.dayStar].n)} (${TH(M.dayStar)}) ★</span></div>
+  <div class="mc-t"><b>แก่นชีวิต:</b> ${esc(m.core)}<br><b>จุดแข็งและโอกาส:</b> ${esc(m.strength)}<br><b>จุดที่ควรระวัง:</b> ${esc(m.watch)}<br><b>แนวทางใช้พลังให้เกิดผลดี:</b> ${esc(m.guide)}</div>
+</div>
+<div class="lab2">แถวบน ๓ ตำแหน่ง — ฝ่ายหนุนนำ โอกาส และเกียรติยศ</div>
 <div style="display:grid;gap:6px">${top.map(cellBox).join("")}</div>
-<div class="lab2">แถวกลาง (จุดเชื่อมกำลังและชื่อเสียง)</div>
+<div class="lab2">แถวกลาง — จุดเชื่อมกำลังและการสร้างตัว</div>
 <div style="display:grid;gap:6px">${mid.map(cellBox).join("")}</div>
-<div class="lab2">แถวล่าง ๓ ตำแหน่ง (ฝ่ายทดสอบและข้อควรระวัง)</div>
+<div class="lab2">แถวล่าง ๓ ตำแหน่ง — ฝ่ายทดสอบและเรื่องที่ควรระวัง</div>
 <div style="display:grid;gap:6px">${bot.map(cellBox).join("")}</div>
-<div class="kna-note" style="margin-top:10px">คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เอาเศษตั้งต้นที่ภังคะแล้วเดินตามลำดับดาว ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</div></div>`;
+<div class="kna-note" style="margin-top:10px">วิธีใช้จริง: ดึงเรื่องของดาวแถวบน ๓ ดวงมาเป็นจุดขายและแนวทางสร้างโอกาส ส่วนดาวแถวล่าง ๓ ดวงให้รู้เท่าทันเพื่อวางแผนรับมือล่วงหน้า · คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เดินลำดับ ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</div></div>`;
 }
 
 function specRulesCard(ch) {
   const S = specRulesOf(ch);
   const ssHtml = S.soonSib.length
-    ? S.soonSib.map(p => `<div class="mc bad"><div class="mc-top"><b>กฎสูญสิบ: ช่วงอายุ ${esc(p.age)}</b><span class="pill r">พบเกณฑ์</span></div><div class="mc-t">${esc(p.h1)} ${TH(p.n1)} + ${esc(p.h2)} ${TH(p.n2)} = ๑๐ · หน้า ๓๕๖</div></div>`).join("")
-    : `<div class="mc"><div class="mc-top"><b>กฎสูญสิบ ๕ ช่วงอายุ</b><span class="pill g">ไม่พบ</span></div><div class="mc-m">อัตตะ+ตนุ · ตนุ+มรณะ · ธนัง+โภคา · สหัชชะ+อริ · กัมมะ+ทาสา</div></div>`;
+    ? S.soonSib.map(p => `<div class="mc bad"><div class="mc-top"><b>กฎสูญสิบ: ช่วงอายุ ${esc(p.age)}</b><span class="pill r">พบเกณฑ์</span></div><div class="mc-t">ช่วงอายุนี้มีแรงเปลี่ยนผ่านหรือจุดทดสอบสำคัญของชีวิต ควรวางแผนสำรองทั้งด้านการงาน การเงิน และสุขภาพให้รัดกุมเป็นพิเศษ</div></div>`).join("")
+    : `<div class="mc"><div class="mc-top"><b>กฎสูญสิบ ๕ ช่วงอายุ</b><span class="pill g">ไม่พบ</span></div><div class="mc-t">ไม่พบคู่ภพผลรวมเท่ากับ ๑๐ ในทั้ง ๕ ช่วงวัยของผังนี้ จังหวะเปลี่ยนผ่านวัยจึงไม่มีแรงกระแทกจากเกณฑ์สูญสิบ</div></div>`;
   const mHtml = S.matched.length
-    ? S.matched.map(x => `<div class="mc gold"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill b">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">${esc(x.pg)}</div><div class="mc-t">${esc(x.hitList.join(" · "))}</div></div>`).join("")
+    ? S.matched.map(x => `<div class="mc gold"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill b">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-t">${esc(x.desc)}</div></div>`).join("")
     : `<div class="kv">• ไม่เข้าเกณฑ์เฉพาะทางทั้ง ๑๕ หมวดตามเกณฑ์ขั้นต่ำ</div>`;
   const detIn = S.all.filter(x => x.ok), detOut = S.all.filter(x => !x.ok);
-  const detRow = x => `<div class="mc${x.ok ? " gold" : " off"}"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill${x.ok ? " b" : " n"}">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">เกณฑ์ขั้นต่ำ ≥ ${TH(x.min)} ข้อ${x.skipSex ? " · ข้ามตามเพศ" : ""}${x.pg ? ` · ${esc(x.pg)}` : ""}</div>${x.ok && x.hitList && x.hitList.length ? `<div class="mc-t">${esc(x.hitList.join(" · "))}</div>` : ""}</div>`;
+  const detRow = x => `<div class="mc${x.ok ? " gold" : " off"}"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill${x.ok ? " b" : " n"}">เข้า ${TH(x.hitCount)}/${TH(x.total)}</span></div><div class="mc-m">เกณฑ์ขั้นต่ำ ≥ ${TH(x.min)} ข้อ${x.skipSex ? " · ข้ามตามเพศ" : ""}</div>${x.desc ? `<div class="mc-t">${esc(x.desc)}</div>` : ""}</div>`;
   const spGrps = [
     ["การเงิน & เหตุการณ์", /ล้มละลาย|ไฟไหม้/],
     ["สุขภาพ & อายุขัย", /โรค|เส้นโลหิต|อายุยืน|พิการ|ผ่าคลอด/],
@@ -5941,11 +6222,19 @@ function specRulesCard(ch) {
   }).join("");
   const restOut = detOut.filter(x => !spGrps.some(([, re]) => re.test(x.title)));
   const det = `${detIn.length ? `<div class="lab2">เข้าเกณฑ์ในดวงนี้ (${TH(detIn.length)} หมวด)</div>` + detIn.map(detRow).join("") : ""}${groupedOut}${restOut.length ? `<div class="lab2">หมวดอื่น (${TH(restOut.length)})</div>` + restOut.map(detRow).join("") : ""}`;
-  return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๕ หมวด &amp; กฎสูญสิบ <span>หน้า ๓๕๓–๔๑๓</span></h2>
+  const ssRef = S.soonSib.length
+    ? S.soonSib.map(p => `• <b>กฎสูญสิบ (${esc(p.age)}):</b> ${esc(p.h1)} (${TH(p.n1)}) + ${esc(p.h2)} (${TH(p.n2)}) = ๑๐`).join("<br>")
+    : "• <b>กฎสูญสิบ ๕ ช่วงอายุ:</b> ตรวจผลรวมคู่ภพ อัตตะ+ตนุ · ตนุ+มรณะ · ธนัง+โภคา · สหัชชะ+อริ · กัมมะ+ทาสา เท่ากับ ๑๐ (ไม่พบในผังนี้)";
+  const hitRefs = S.matched.length
+    ? S.matched.map(x => `• <b>${esc(x.title)} (เข้า ${TH(x.hitCount)}/${TH(x.total)}):</b> ${esc(x.hitList.join(" · "))}`).join("<br>")
+    : "• ไม่มีหมวดใดเข้าเกณฑ์ขั้นต่ำในผังนี้";
+  const refBlock = `<div class="refonly"><b>หลักเกณฑ์ที่ตรวจพบในผังนี้</b><br>${ssRef}<br>${hitRefs}<br>เกณฑ์เฉพาะทางทั้ง ๑๕ หมวดประเมินจากโครงสร้างการชนภพเสีย ฐานรองรับ คู่ดาว×ฐาน และดิถีเกิด เพื่อใช้เป็นข้อมูลประกอบเชิงสถิติ ไม่นำไปรวมคะแนนหลัก</div>`;
+  return `<div class="card"><h2>เกณฑ์เฉพาะทาง ๑๕ หมวด &amp; กฎสูญสิบ</h2>
 ${ssHtml}
 ${mHtml}
 <details><summary>ดูสรุปครบทั้ง ๑๕ หมวด (แบ่ง ๔ กลุ่ม)</summary>${det}</details>
-<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ใช้ประกอบการอ่านตามเกณฑ์สถิติของตำรา ไม่นำไปรวมคะแนนหลัก</div></div>`;
+${refBlock}
+<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ใช้ประกอบการอ่านตามเกณฑ์สถิติของผัง ไม่นำไปรวมคะแนนหลัก</div></div>`;
 }
 
 // ---- วิชาเสริม ๓ ตัว (หน้า ๔๒๐–๔๓๓) ----
@@ -6378,24 +6667,23 @@ function tsCard(ch, nowIn) {
   const yrRows = [...Array(8)].map((_, i) => ({ t: trYear(ch, age + i), i })).map(({ t, i }) => {
     const r = tsRead(t); return r ? `<tr${i === 0 ? ' style="font-weight:600"' : ""}><td>${TH(t.age)}</td><td>${esc(r.key)}</td><td class="${TS_CLS[r.tone]}">${esc(TS_TONE_TH[r.tone])}</td><td>${esc(r.emph)}</td></tr>` : "";
   }).join("");
-  return `<div class="card"><h2>ดาวจรกระทบฐานบวก <span>ตำรา ภาค ๒ หน้า ๒๘๙–๒๙๙</span></h2>
+  return `<div class="card"><h2>ดาวจรกระทบฐานบวก</h2>
 <div class="sub">เกณฑ์เฉพาะ (ดาวจรกระทบฐานบวก) · อ่านประกอบ ไม่รวมในคะแนนหลัก</div>
 ${main.map(t => { const ix = [Y, M, D, Ym].indexOf(t); return TM(["year", "month", "day", "yam"][ix], hlWrap(["tsY", "tsM", "tsD", "tsYm"][ix], hlTr(t), tsLine(tsRead(t)))); }).join("")}
 ${pairs.length ? `<details><summary>เลขคู่ของจรแต่ละชนิด</summary><div class="foot">${pairs.map(tsLine).join("")}
-ตำราเขียนกฎนี้ไว้กับ "ดาวจร" เป็นหลัก ส่วนเลขคู่อยู่หลักเดียวกันจึงใช้ฐานบวกค่าเดียวกัน แอปแสดงไว้เป็นข้อประกอบ</div></details>` : ""}
+หลักการนี้ใช้กับ "ดาวจร" เป็นแกน ส่วนเลขคู่อยู่หลักเดียวกันจึงใช้ฐานบวกค่าเดียวกัน แสดงไว้เป็นข้อมูลประกอบ</div></details>` : ""}
 ${TM("year", `<details><summary>ฐานบวกของปีจร ๘ ปีข้างหน้า</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>อายุย่าง</th><th>ดาว/ฐาน</th><th>โทน</th><th>น้ำหนักหลังชนภพ</th></tr>${yrRows}</table></div>
 </div></details>`)}
-<details><summary>กฎปรับน้ำหนักตามภพที่ดาวจรชน (ตารางหน้า ๒๙๙)</summary><div class="foot">
+<details><summary>กฎปรับน้ำหนักตามภพที่ดาวจรชน</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ภพที่ดาวจรชน</th><th>เหตุการณ์ทางดี</th><th>เรื่องที่ควรระวัง</th></tr>
 ${TSUM_MOD.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table></div>
-<br>ตำราย้ำว่าเหตุการณ์ในตารางฐานบวกเป็น "ลักษณะกว้าง ๆ" ต้องดูต่อว่าดาวจรชนภพอะไร แอปจึงแปลงตารางนี้เป็นน้ำหนักสองด้าน (ด้านดี · ด้านต้องระวัง) แล้วติดไว้ท้ายคำอ่านทุกบรรทัด
+<br>เหตุการณ์จากฐานบวกเป็นกรอบกว้าง ต้องดูต่อว่าดาวจรชนภพใด แอปจึงแปลงหลักนี้เป็นน้ำหนักสองด้าน (ด้านดี · ด้านต้องระวัง) แนบท้ายคำอ่านทุกบรรทัด
 </div></details>
-<details><summary>ที่มาและขอบเขต</summary><div class="foot">
-ชุดคำอ่าน ๙๑ ช่อง = ๗ ดาว × ๑๓ ค่าฐาน · ช่วงของแต่ละดาวคือ ดาว+๒ ถึง ดาว+๑๔ ซึ่งเป็นช่วงที่เกิดได้จริงทั้งหมด เพราะฐานบวก = ดาวจร + เลขอีกสองแถวที่เป็น ๑–๗ จึงไม่มีช่องว่างในตาราง<br>
-ภาค ๑ หน้า ๕๕–๖๗ (ชุด PSUM ที่แอปใช้กับพื้นดวง) ให้ ๙๑ ช่องเดียวกัน แต่สำนวนย่อกว่า — แอปใช้สำนวนภาค ๒ ในการ์ดนี้ และใช้โทนดี/กลาง/ร้ายของภาค ๑ เป็นตัวบอกว่าช่องนั้นเป็นเรื่องดีหรือร้าย<br>
-การ์ดนี้ไม่แก้คะแนนจร เพราะตำราวางไว้เป็น "คำอ่านเพิ่ม" จากลักษณะดาวและเรือน ไม่ใช่เกณฑ์ตัดสินใหม่ (หน้า ๒๘๙ ๒๙๙)<br>
-ฐานบวก = ฐานกำลังพระเคราะห์ = ฐานรองรับที่การ์ดดวงจรใช้อยู่แล้ว (ฐาน ๔ ของหลักนั้น)
+<details><summary>หลักการและขอบเขต</summary><div class="foot">
+ชุดคำอ่าน ๙๑ ช่องเกิดจาก ๗ ดาว × ๑๓ ค่าฐานที่เป็นไปได้จริง (ดาว+๒ ถึง ดาว+๑๔) เพราะฐานบวก = ดาวจร + เลขอีกสองแถว (๑–๗)<br>
+คำอ่านในการ์ดนี้ขยายรายละเอียดเหตุการณ์สำหรับการอ่านจรโดยเฉพาะ โดยอ้างอิงโทนดี/กลาง/ระวังคู่กับตารางดาว×ฐานของพื้นดวง<br>
+การ์ดนี้เป็นคำอ่านเสริมจากลักษณะดาวและเรือน ไม่นำไปปรับคะแนนดวงจรหลัก โดยใช้ฐานบวก (ฐาน ๔) ของหลักที่ดาวจรตก
 </div></details></div>`;
 }
 
@@ -7195,7 +7483,7 @@ function s7Card(ch, nowIn) {
 <div class="kv sub" style="font-size:var(--fs6)">คะแนนและคำทายหลักยึดเกณฑ์หลัก ✦ ทั้งหมด · ข้อที่ขึ้นป้าย "มุมมองต่างจากเกณฑ์หลัก" คือจุดที่อีกมุมมองเห็นต่าง ให้อ่านประกอบกัน</div>
 ${lines || `<div class="kv">ไม่มีเกร็ดพยากรณ์เสริมที่เข้าเงื่อนไขในดวงนี้</div>`}
 ${bg.length ? `<div class="kv g"><b>สอดคล้องเกณฑ์หลัก ✦</b> ${bg.map(x => esc(s7BgLine(x))).join(" · ")}</div>` : ""}
-<details><summary>ที่มาของตำรารองเล่ม ๗</summary><div class="foot">เกร็ดการพยากรณ์ · KB mp12 · แสดงเฉพาะคำอ่านที่เข้ากับผัง · เกณฑ์ดาวเสาร์แสดงในเรื่องความรักและคู่ครอง</div></details></div>`;
+<details><summary>หลักการและขอบเขต (เกร็ดพยากรณ์ ◇)</summary><div class="foot">เกร็ดการพยากรณ์ · KB mp12 · แสดงเฉพาะคำอ่านที่เข้ากับผัง · เกณฑ์ดาวเสาร์แสดงในเรื่องความรักและคู่ครอง</div></details></div>`;
 }
 // v5.3.0 เฟส C: การ์ดรวม "📗 มุมมองตำรารอง" บนแท็บ s2 (ยุบรวม s7Card + s9Card แบ่งตามหมวดเรื่อง + Ref + สารบัญอ้างอิง)
 // A house is evidence, not a topic: e.g. Venus alone does not turn a money reading into romance.
@@ -7274,7 +7562,7 @@ function scoringOverlay(primary, evidence, band = [0, 100]) {
 function scoringHTML(x) {
   if (!x) return "";
   const ref = x.rules.length ? `<div class="refonly">รหัสอ้างอิงคะแนนรอง: ${x.rules.map(r => refTag(r.id)).join(" · ")}</div>` : "";
-  return `<div class="s7d src-inline s7o"><div class="s7s">คะแนนหลัก ${TH(x.primary)} · ตำรารอง ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</div><div class="s7b"><div class="foot">${x.rules.length ? x.rules.map(r => `${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์รองที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></div></div>${ref}`;
+  return `<div class="s7d src-inline s7o"><div class="s7s">คะแนนหลัก ${TH(x.primary)} · แต้มเสริม ◇ ${x.delta ? sgn(x.delta) : "๐"} · รวม ${TH(x.total)}</div><div class="s7b"><div class="foot">${x.rules.length ? x.rules.map(r => `${esc(r.why)} (${sgn(r.d)} ก่อนจำกัดแต้ม)`).join("<br>") : "ไม่มีเกณฑ์เสริมที่ให้แต้มในรายการนี้"}${x.conflicts.length ? `<br>หลักฐานกลุ่มเดียวกันให้ผลสวนทาง จึงไม่ปรับ: ${esc(x.conflicts.join(" · "))}` : ""}<br>${SCORE_EXPL}</div></div></div>${ref}`;
 }
 const TOPIC_SUP7 = {
   "โชคลาภ ผลกำไร": [["S7-KR-026", -2, "ทุกข์ลาภ: มีภาระหรือเรื่องตามมาหลังรับลาภ"]],
@@ -7594,7 +7882,7 @@ function kb00InlineHTML(res) {
 // รอบ 54 (ระยะที่ ๒): ชั้นสังเคราะห์กลาง «ตำราหลักฉบับบูรณาการ» (๕ ชั้นองค์ความรู้เดียวจากทั้ง ๙ แหล่ง)
 const MASTER_CANON_META = {
   version: "1.1.0",
-  round: 92,
+  round: 95,
   kbSources: [
     "สาย อ.พล (๗๘ ไฟล์บรรยายและตำราอ้างอิง)",
     "ตำราหลัก เลข ๗ ตัว ๙ ฐาน ครบ ๔ ภาค",
@@ -7606,7 +7894,8 @@ const MASTER_CANON_META = {
     "สคริปต์ชุด ๓ (อ.ส. ทรงโยธิน · อ.ชมบงกฏ · อ.ขนิษฐา · อ.เจษฎา)",
     "สคริปต์ใหม่ ชุด ๑ (สัตตเลขภาคสนาม · ซีรีส์ครูต้นปาล์ม)",
     "สคริปต์ใหม่ ชุด ๒ (ซีรีส์ อ.โชค · กาลีมหาคุณ · SWOT อาชีพ)",
-    "สคริปต์ใหม่ ชุด ๓ (ดาวบริวาร · อ.โม ทิพพจักขุ · ๗ ตัวพิสดาร)"
+    "สคริปต์ใหม่ ชุด ๓ (ดาวบริวาร · อ.โม ทิพพจักขุ · ๗ ตัวพิสดาร)",
+    "สคริปต์ใหม่ ชุด ๔ (คอร์สครบวงจร อ.โม ทิพพจักขุ · ๑๓/๑๔/๑๘ · ธนโชค · กัมมะ ๗ ดาว · โครงบ้านพรหมชาติ)"
   ],
   layers: [
     { id: 1, name: "แกนคะแนนและฐาน", sources: ["หลัก", "S0"], rule: "สูตรคะแนนตำราหลัก ปรับสมดุลน้ำหนักรอบ 66 (ยังผ่านผังตัวอย่างในตำราทุกข้อ) · ใช้น้ำหนัก ๗ มิติของ S0 จัดลำดับจุดเด่น–จุดระวังเท่านั้น ไม่เปลี่ยนคะแนน" },
@@ -7641,7 +7930,10 @@ const MASTER_CANON_META = {
     { pair: "เกณฑ์วันเปลี่ยนปีนักษัตร (สงกรานต์ vs เดือน ๕)", core: "ใช้ปฏิทินจันทรคติในตัวแอปตามเกณฑ์มาตรฐานเลข ๗ ตัว", alt: "สาย อ.โม ทิพพจักขุเปลี่ยนปีนักษัตรที่มหาสงกรานต์ (๑๓ เม.ย.) ขณะที่สาย อ.โชคเปลี่ยนที่ขึ้น ๑ ค่ำ เดือน ๕", policy: "ยึดปฏิทินจันทรคติมาตรฐานของแอปเป็นแกนเดียวเพื่อให้ผลสอบเทียบคงที่" },
     { pair: "การนับทักษาเมื่อตกตากลาง (ภูมิพระเกตุ)", core: "ยึดระบบทักษา ๘ ทิศมาตรฐานตามวันเกิดและอายุย่าง", alt: "บางสำนักเมื่อตกตากลางถือเสาร์เป็นกาลีตายตัว ขณะที่สาย อ.โม ทิพพจักขุและสายสัตตเลขมีสูตรแยกเฉพาะ", policy: "คงการคำนวณทักษาและมหาทักษามาตรฐานในแอป ไม่เปลี่ยนสูตรหลัก" },
     { pair: "การแก้ปมรหัสดวงซ้ำ", core: "ใช้เวลาตกฟาก นามกำเนิด และดวงแฝดช่วยแยกความละเอียด", alt: "สายใหม่ใช้วิชาดาวบริวาร การวางลัคนาด้วยยามเวลาเกิด หรือผสานมหาภูติ–กลยก–ทักษาช่วยแยกดวงซ้ำ", policy: "คงระบบดวงแฝด–นามกำเนิด และเปิดทางต่อยอดโมดูลเสริมในระยะถัดไป" },
-    { pair: "ธาตุตัดกันในคู่สมพล ๓–๕ (อังคาร–พฤหัสบดี)", core: "จัดคู่ ๓–๕ เป็นคู่สมพลที่เสริมพลังกัน", alt: "สาย ๗ ตัวพิสดารชี้ว่าธาตุดิน (๕) กับธาตุลม (๓) ตัดกัน ต้องมีแรงจูงใจหรือเงื่อนไขชัดเจนจึงจะเกื้อหนุนกันเต็มที่", policy: "คงการจัดกลุ่มคู่สมพลหลัก · เพิ่มข้อสังเกตเชิงธาตุในคลังอ้างอิง" }
+    { pair: "ธาตุตัดกันในคู่สมพล ๓–๕ (อังคาร–พฤหัสบดี)", core: "จัดคู่ ๓–๕ เป็นคู่สมพลที่เสริมพลังกัน", alt: "สาย ๗ ตัวพิสดารชี้ว่าธาตุดิน (๕) กับธาตุลม (๓) ตัดกัน ต้องมีแรงจูงใจหรือเงื่อนไขชัดเจนจึงจะเกื้อหนุนกันเต็มที่", policy: "คงการจัดกลุ่มคู่สมพลหลัก · เพิ่มข้อสังเกตเชิงธาตุในคลังอ้างอิง" },
+    { pair: "กฎดูราหูเมื่อดวงไม่มีเลข ๑๒", core: "อ่านฐาน ๘ เป็นกำลังอังคารและบางสายอ่านแฝงราหูควบคู่กัน", alt: "สาย อ.โม ทิพพจักขุยืนยันว่าฐาน ๘ คือกำลังอังคารเท่านั้น ราหูคือ ๑๒ และหากไม่มี ๑๒ ให้อ่านราหูที่ดาวพุธ (๔) แทน", policy: "คงการอ่านฐาน ๘ หลักเดิม และแสดงกฎดูราหูแทนที่ดาวพุธ (๔) เป็นมุมมองเสริม" },
+    { pair: "ที่มาทางคณิตศาสตร์ของกำลังดาว ๘ ดวง", core: "ใช้ค่ากำลังพระเคราะห์มาตรฐาน (๖, ๘, ๑๐, ๑๒, ๑๕, ๑๗, ๑๙, ๒๑) ตามตำราหลัก", alt: "สาย อ.โม อธิบายที่มาจากการนับวนมหาทักษาเริ่มที่ดาวพุธ (๔) รอบแรกได้กำลังบาปพระเคราะห์ (เกิดเร็ว) รอบสองได้ศุภเคราะห์ (มั่นคงระยะยาว)", policy: "คงตารางกำลังพระเคราะห์เดิมทั้งหมด และเสริมมุมมองจังหวะเกิดเร็ว–ยั่งยืน" },
+    { pair: "ฐาน ๑๓ มหาอุดในดวงหมอดูและเลขศาสตร์", core: "มองฐาน ๑๓ เป็นกำลังผู้นำและประมวลความรู้เดิมอย่างเข้มแข็ง", alt: "สาย อ.โม ชี้ว่าหากพฤหัสฐาน ๑๓ ตกภพเสีย (เช่น มรณะ) จะพลิกเป็นนักคิดค้นสร้างองค์ความรู้ใหม่ได้เอง และเลข ๑๓ ไม่ได้ร้ายเสมอไป", policy: "คงสูตรคะแนนเดิม · เพิ่มมุมมองวิเคราะห์พฤหัสฐาน ๑๓ แยกตามตำแหน่งภพ" }
   ]
 };
 
@@ -8160,8 +8452,8 @@ function masterCanonAboutCard() {
   const layers = MASTER_CANON_META.layers.map(l => `<div class="kb00-it"><b>ชั้นที่ ${TH(l.id)} · ${esc(l.name)}</b> <span class="sub">(${esc(l.sources.join(" · "))})</span><div class="mc-tx">${esc(l.rule)}</div></div>`).join("");
   const cfs = MASTER_CANON_META.conflicts.map(c => `<div class="kb00-it"><b>${esc(c.pair)}</b><div class="mc-tx">แกนหลัก: ${esc(c.core)} · มุมมองต่างสาย: ${esc(c.alt)} → <i>${esc(c.policy)}</i></div></div>`).join("");
   const s10m = (S10_DATA().methods || []).map(m => `<div class="kb00-it"><b>${esc(m.title)}</b><div class="mc-tx">${esc(m.body)}</div></div>`).join("");
-  return `<div class="card"><h2>📖 คัมภีร์ตำราหลักฉบับบูรณาการ <span>Master Canon v${esc(MASTER_CANON_META.version)} · ๕ ชั้น · ๑๑ แหล่ง</span></h2>
-<div class="kv sub">สังเคราะห์จุดแข็งจากตำราทั้ง ๑๑ แหล่งเป็นโครงสร้างเดียว โดยใช้สูตรคะแนนตำราหลัก (ปรับสมดุลน้ำหนักรอบ 66 · ผ่านผังตัวอย่างในตำราทุกข้อ)</div>
+  return `<div class="card"><h2>📖 คัมภีร์ตำราหลักฉบับบูรณาการ <span>Master Canon v${esc(MASTER_CANON_META.version)} · ๕ ชั้น · ๑๒ แหล่ง</span></h2>
+<div class="kv sub">สังเคราะห์จุดแข็งจากตำราทั้ง ๑๒ แหล่งเป็นโครงสร้างเดียว โดยใช้สูตรคะแนนตำราหลัก (ปรับสมดุลน้ำหนักรอบ 66 · ผ่านผังตัวอย่างในตำราทุกข้อ)</div>
 <details class="grp" open><summary>โครงสร้าง ๕ ชั้นองค์ความรู้ <span class="sm2">แกนคะแนน · คู่ภพ · โปรไฟล์ · จร · เกณฑ์พิเศษ</span></summary>${layers}</details>
 <details class="grp"><summary>หลักวิชาและเช็กลิสต์พยากรณ์ (S10 · รวมสำนัก) <span class="sm2">${TH((S10_DATA().methods || []).length)} หัวข้อ</span></summary>${s10m}</details>
 <details class="grp"><summary>กติกาตัดสินเมื่อตำราเห็นต่าง <span class="sm2">${TH(MASTER_CANON_META.conflicts.length)} ประเด็น</span></summary>${cfs}</details>
@@ -8438,7 +8730,7 @@ function rl3Card(ch, force) {
 <div class="kv sub" style="font-size:var(--fs6)">อ่านเรือนทั้งสามฐานที่มีดาวเลขเดียวกับอัตตะ และกับตนุ ในผังสัตตาภิธรรมกำเนิด</div>
 ${s6ChartH(G, { mark: n => n === a ? "a" : n === t ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", `ดาว ${TH(a)} ของอัตตะ`)} ${a !== t ? s6Lg("g", `ดาว ${TH(t)} ของตนุ`) : ""}</div>
 ${ks.map(li).join("") || `<div class="kv">ไม่พบชุดสัมพันธ์ภพในดวงนี้</div>`}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรม น.๙๙–๑๑๕ (KB S6-RL-002..017 · ตรวจภาพต้นฉบับครบ · KB mp13) · ผังและภพตามตำรารอง (ข้อตัดสิน 87) · เรียบเรียงสำนวนใหม่ ตัดคำตัดสินเด็ดขาดเรื่องความตาย โรค และการมีบุตร · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรม ☸ · สัมพันธ์ภพ ๓ ภพ (KB S6-RL-002..017 · ตรวจภาพต้นฉบับครบ · KB mp13) · ผังและภพตามตำรารอง (ข้อตัดสิน 87) · เรียบเรียงสำนวนใหม่ ตัดคำตัดสินเด็ดขาดเรื่องความตาย โรค และการมีบุตร · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
 // v3.9.24 ⑥ ข้อ 31: ตรวจคอลัมน์เสริมของปฏิทิน · จุดอ้างอิงจาก myhora และไฟล์ thai_lunar_calendar.csv
 function calCheck() {
@@ -8572,7 +8864,7 @@ function s6Card(ch, force, now) {
 <div class="s6h">พระพุทธรักษา</div>${s6PrH(X.PR, per)}${pr}<div class="kv sub" style="font-size:var(--fs6)">${esc(S6.pr_age.t)}${X.age === null ? "" : ` · เจ้าชะตาอายุ ${TH(X.age)} ปี`}</div>${drh}
 <div class="s6h">ทักษาหลวง (๘ ภพในหลัก ๓–๕ × ภูมิทักษากำเนิด)</div>${th}
 <div class="s6h">ตำหนิร่างกายตามภพ</div>${bd}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เกณฑ์ตั้งดวง น.๘๖ · ทักษาหลวง น.๑๑๖–๑๒๓ (S6-TH) · จุติ น.๑๒๖–๑๓๕ (S6-JT) · วิบาก น.๑๔๒–๑๔๕ (S6-VB) · พระพุทธรักษา น.๑๕๒–๑๖๒ (S6-PR) · ตำหนิร่างกาย น.๑๒๔ (S6-TH-019) · KB mp16<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · เกณฑ์ตั้งดวง น.๘๖ · ทักษาหลวง น.๑๑๖–๑๒๓ (S6-TH) · จุติ น.๑๒๖–๑๓๕ (S6-JT) · วิบาก น.๑๔๒–๑๔๕ (S6-VB) · พระพุทธรักษา น.๑๕๒–๑๖๒ (S6-PR) · ตำหนิร่างกาย น.๑๒๔ (S6-TH-019) · KB mp16<br>
 ดาวเรียง น.๔๗–๔๙ (S6-DR · ข้อตัดสิน 94): หลักที่ ๔ เป็นดาวชุดเดียวกับองค์พระ จึงใช้ผังองค์พระร่วมกัน · หลักที่มีอาทิตย์อยู่บนหรือล่างไม่เข้า ๔ แบบ<br>
 ตำหนิร่างกาย: ผังไม่แสดงตำแหน่งอวัยวะ บอกตำแหน่งในคำทำนาย (ข้อตัดสิน 96–97 · น.๑๒๔) · เล่มว่า "ภพทั้ง ๘" แต่ให้ผัง ๙ ภพ (รวมพันธุช่องกลาง) แอปใช้ครบ ๙ · ไม่ขึ้นกับภูมิทักษา<br>
 ทุกส่วนใช้ผังสัตตาภิธรรมกำเนิดของตำรารอง (ข้อตัดสิน 87) จึงต่างจากผังในแท็บอื่น · วันใช้วันโหร (เริ่ม ๐๖:๐๐) · เดือนและ พ.ศ. ตามปฏิทินสุริยคติ · ไม่บวกอธิกมาส<br>
@@ -8873,7 +9165,7 @@ function s6PairCard(ch) {
           p.ty.map(t => s6sub(S6B.pp.type[t].t)).join(""))).join("");
   return `<div class="card"><h2>คู่ดาว <span>☸ มุมมองเสริม · ไม่คิดคะแนน</span></h2>
 <div class="s6h">ดาวจุติกับพระพุทธรักษา</div>${pr}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ดาราสัมพันธ์ (S6-PP · S6-PG) · จุติกับพระพุทธรักษา (S6-JT-024 · ข้อตัดสิน 42)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · ดาราสัมพันธ์ (S6-PP · S6-PG) · จุติกับพระพุทธรักษา (S6-JT-024 · ข้อตัดสิน 42)<br>
 ดาวจุติและพระพุทธรักษาใช้ผังสัตตาภิธรรมกำเนิด (ข้อตัดสิน 87) · ดาวเรียงย้ายไปอยู่ใต้พระพุทธรักษาในการ์ดสัตตาภิธรรม (ข้อตัดสิน 94)<br>
 คู่ ๒–๕ เล่มจัดเป็นทั้งคู่ศัตรูและคู่ธาตุ · เรียบเรียงสำนวนใหม่ ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
@@ -8894,7 +9186,7 @@ ${c.s === st ? `<div class="kv"><b>ตอนนี้ (${s6dS(c.a)} – ${s6dS(c
 <details><summary>ดาวเสวยอายุ ๙ ปีข้างหน้า</summary><div class="foot">${X.next.map(y => `อายุย่าง ${TH(y.age)}: <b>${s6Pn(y.s)} (${TH(y.s)})</b>`).join(" · ")}</div></details>
 <details open><summary>ภูมิทักษากำเนิดและภูมิทักษาของปีนี้</summary>${s6BhH(X.B, null, [X.B.bor])}<div class="foot">กำเนิด: ภูมิ${X.night ? "กลางคืน" : "กลางวัน"} · ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ · บริวาร = ${s6Pn(X.B.bor)} (${TH(X.B.bor)})${X.noTime ? " · ไม่ระบุเวลาเกิด ใช้ภูมิกลางวัน" : ""}</div>
 <div class="foot">ปีนี้: ${X.yRole ? `${s6Pn(st)}เป็นบริวาร ภูมิอื่นเวียนตาม (S6-DS-005)` : "ตำราไม่ได้ให้ภูมิของปีเกตุ · เหตุผล: เล่มวางเกตุ (๙) ไว้กลางผังภูมิทักษา (น.๑๗๔ · S6-DS-005) ไม่ได้ครองภูมิใดใน ๘ ภูมิรอบผัง ปีที่เกตุเสวยจึงไม่มีภูมิให้เวียนตาม"}</div>${X.yRole ? s6BhH(X.B, X.yRole, [st], true) : ""}</details>
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ดาวเสวยอายุ น.๑๗๒–๑๗๔ (S6-DS-001–006) · ดาวแทรกและตารางดาวเดิน น.๑๗๕–๑๗๗ (S6-DS-007–011) · คำพยากรณ์ น.๑๗๘–๑๘๕ (S6-DS-012–027)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · ดาวเสวยอายุ น.๑๗๒–๑๗๔ (S6-DS-001–006) · ดาวแทรกและตารางดาวเดิน น.๑๗๕–๑๗๗ (S6-DS-007–011) · คำพยากรณ์ น.๑๗๘–๑๘๕ (S6-DS-012–027)<br>
 ใช้วิธีนับของตำรารอง (ข้อตัดสิน 44 · ยกเว้นกติการอบ 29) จึงต่างจากทักษาจรรายปีในแท็บดวงจร: ภูมิทักษากำเนิดแบบตำรารอง (ภูมิกลางวัน/กลางคืนตามเวลาเกิด · นับดิถีจากอาทิตย์) · เริ่มที่บริวาร นับตามขึ้นแรม เวียนเข้าเกตุระหว่าง ๑ กับ ๘<br>
 ดาวแทรกเริ่มวันเกิด เรียงตามลำดับเดียวกัน · ช่วงสุดท้ายยืดถึงวันก่อนวันเกิดปีถัดไป · เกตุเสวยแล้วดาวอื่นแทรก ใช้คำอ่านเรียบเรียงใหม่ ดาวที่แทรกเป็นหลัก เกณฑ์เกตุประกอบ (ข้อตัดสิน 85) · เกตุแทรกดาวอื่น ใช้คำอ่านยกภูมิทักษาทับผังกำเนิด เรียบเรียงใหม่ (ข้อตัดสิน 91.1) · ภพที่ดาวเสวยตกใช้ผังกำเนิดตามตำรารอง (ข้อตัดสิน 87)<br>
 เรียบเรียงสำนวนใหม่ ตัดคำบรรยายรูปร่างลักษณะบุคคล และผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
@@ -8917,7 +9209,7 @@ ${grid}${tb}
 <div class="kv sub" style="font-size:var(--fs6)">${K.lock === 9 ? "✓ " : "✗ "}${esc(MK.lock.t)}</div>
 ${lag}
 ${s6kv(`ญาณทัศนะอยู่ราศี${RS[K.nana]}`, MK.nana, s6NxH(K.nana))}${s6kv(`ตนุเศษอยู่ราศี${RS[K.tanu]}`, MK.tanu)}${s6kv(`บุพเกณฑ์อยู่ราศี${RS[K.bup]}`, MK.bup)}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · กรรมจักรราศีสนธิชาตา น.๒๓๒–๒๔๑ (S6-KJ-001–016) · ตัวอย่างดวง น.๒๓๓–๒๓๕ ตรงทุกตำแหน่ง (ชุดตรวจ ☸²)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · กรรมจักรราศีสนธิชาตา น.๒๓๒–๒๔๑ (S6-KJ-001–016) · ตัวอย่างดวง น.๒๓๓–๒๓๕ ตรงทุกตำแหน่ง (ชุดตรวจ ☸²)<br>
 ลัคนาใช้ยามใหญ่ตามตารางยามอัฐกาลของตำรารอง น.๗๔–๗๖ (ตรวจภาพแล้ว · ข้อตัดสิน 93) · ๐๙.๐๐ น. เป็นปลายยามที่ ๒ ตรงกับตาราง น.๗๕ และ น.๒๐๗ · ตัวอย่าง น.๒๓๕ (เกิด ๐๙.๐๐ น. ลัคนากรกฎ) นับเป็นยามที่ ๓ จึงต่างจากตาราง · ไม่ระบุเวลาเกิดใช้เวลาบันทึกดวง (ข้อตัดสิน 46–47 แทนตนุเศษของ S6-KJ-010)<br>
 ธาตุราศี (ไฟ เมษ สิงห์ ธนู · ดิน พฤษภ กันย์ มกร · ลม มิถุน ตุล กุมภ์ · น้ำ กรกฎ พิจิก มีน) ใช้หลักทั่วไป เล่มไม่ได้ให้ตาราง · บุพเกณฑ์เศษ ๐ ใช้ ๗<br>ตนุเศษ (S6-KJ-010): ตั้งจากตำแหน่งช่องที่ ๒ ที่ลงในผังกรรมจักร แล้วนับตามจำนวนค่ำของวันเกิด (ข้างขึ้นนับไปทางหนึ่ง ข้างแรมนับกลับทาง) · เล่มให้ความหมายไว้เพียงว่าเป็นความชอบลึก ๆ และอุปนิสัยส่วนลึก<br>บุพเกณฑ์ (S6-KJ-012): นับจากตนุเศษไป ${TH(K.bupN)} ราศีสำหรับดวงนี้ · จำนวนที่นับคิดจากจำนวนรอบ ๑๐๓ ปีนับจาก พ.ศ. ๑๑๘๑ (รวมตำแหน่งตนุเศษ) คูณ ๒ แล้วหักเจ็ด ถ้าเศษเป็น ๐ ใช้ ๗ · ตรวจกับตัวอย่างในเล่ม: เกิดก่อน พ.ศ. ๒๕๐๗ ได้ ๓ ตั้งแต่ พ.ศ. ๒๕๒๐ ได้ ๕ · เล่มให้ความหมายไว้เพียงว่าเป็นกรรมในอดีตที่ติดตัวมา เป็นได้ทั้งกุศลและอกุศล<br>
 คำทายลัคนาเรียบเรียงจากกลอนในเล่มเป็นภาษาปัจจุบัน ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
@@ -8964,7 +9256,7 @@ function s6BaseCard(ch) {
 <div class="kv sub" style="font-size:var(--fs6)">ฐาน ๑ สัตตเกณฑ์ วัน${esc(DAYS[ch.dayIdx])} = ${TH(x.a)} · ฐาน ๒ มาสเกณฑ์ เดือน${esc(S6_MON[G.m - 1])} = ${TH(x.b)} · ฐาน ๓ ศักราชเกณฑ์ พ.ศ. ${TH(G.be)} = ${TH(x.c)} · ตั้งหลักแรกแล้วนับเพิ่มหลักละ ๑</div>
 ${s6ChartH(G, { hl: [0, 3], bh8: s6Bh8(G) })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", "หลัก ๑ จุติ · หลัก ๔ ปฏิสนธิ พระพุทธรักษา")} คู่จุติ: ${s6Lg("g", "มิตร ธาตุ")} ${s6Lg("w", "สมพล")} ${s6Lg("b", "ศัตรู")}</div>
 ${G.B ? s6BhH(G.B, null, [G.B.bor]) + `<div class="kv sub" style="font-size:var(--fs6)">${tm} · ${esc(ch.lunar.phase)} ${TH(ch.lunar.kham)} ค่ำ · นับดิถีจากอาทิตย์ บริวาร = ${s6Pn(G.B.bor)} (${TH(G.B.bor)})</div>` : `<div class="kv sub">ภูมิทักษาต้องใช้ข้างขึ้นแรมของวันเกิด</div>`}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เกณฑ์ตั้งดวง น.๘๖ (S6-SYS-002 · ตรวจภาพ 086.jpg) · ตัวอย่างผัง S6-SYS-001 BH-001 DS-004 · ภพ ๒๑ น.๙๐–๙๘ · ภูมิกลางวัน/กลางคืน S6-TK-004 · การนับดิถี S6-TK-014 015<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · เกณฑ์ตั้งดวง น.๘๖ (S6-SYS-002 · ตรวจภาพ 086.jpg) · ตัวอย่างผัง S6-SYS-001 BH-001 DS-004 · ภพ ๒๑ น.๙๐–๙๘ · ภูมิกลางวัน/กลางคืน S6-TK-004 · การนับดิถี S6-TK-014 015<br>
 ข้อตัดสิน 87: สัตตาภิธรรมแยกจากตำราหลักทั้งหมด · ข้อตัดสิน 89: แท็บนี้เก็บเฉพาะศาสตร์ที่ใช้วันเดือนปีเกิดและเวลาเกิด ศาสตร์ตามเวลาถามอยู่ในแอป Yam7<br>
 กลางวัน ๐๖.๐๐.๐๑–๑๘.๐๐.๐๐ น. ตามบทยาม น.๗๔ (แอปนับเป็นนาที จึงเป็น ๐๖.๐๑–๑๘.๐๐) · วันใช้วันโหร (เริ่ม ๐๖:๐๐ น. ตามการเปลี่ยนวันทางพระพุทธศาสนา น.๗๔) · ข้างขึ้นแรมตามปฏิทินจันทรคติของแอป (ข้อตัดสิน 93)</div></details></div>`;
 }
@@ -8978,7 +9270,7 @@ function s6PsCard(ch) {
 <div class="kv sub" style="font-size:var(--fs6)">${esc(C.intro.t)}</div>
 ${s6ChartH(X.G, { hl: [3], mark: n => n === X.star ? "g" : "" })}<div class="kv sub" style="font-size:var(--fs6)">${s6Lg("a", "หลักที่ ๔")} ${s6Lg("g", `ดาวปฏิสนธิ ${TH(X.star)}`)}</div>
 ${s6kv(`ดาวปฏิสนธิ ${PNAME[X.star]} (${TH(X.star)}) · ภาพลักษณ์ที่คนอื่นเห็น`, C.star[X.star])}${pk}
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ปฏิสนธิ น.๑๖๓–๑๖๗ (S6-PS-001–011)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · ปฏิสนธิ น.๑๖๓–๑๖๗ (S6-PS-001–011)<br>
 ใช้ผังสัตตาภิธรรมกำเนิด (ข้อตัดสิน 87) · ปฏิสนธิปกรณ์ใช้ภพที่ดาวปฏิสนธิอยู่ในผังกำเนิด แบบเดียวกับจุติปกรณ์ · เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
 function s6SnCard(ch) {
@@ -8994,7 +9286,7 @@ ${s6kv(`ตุสิตัง (ลัคนาในเสา) ดาว${s6Pn(t
 ${s6SnH(X, C, JT)}
 ${JT ? s6kv(`ดาวจุติ ${s6Pn(JT.j)} (${TH(JT.j)}) อยู่ตำแหน่ง${JT.pos} · ภูมิ${JT.role}`, JT.warn ? C.jt : C.jt0) : ""}
 <details><summary>เสาทั้ง ๘ ตำแหน่ง (คำทายเฉพาะตุสิตัง)</summary><div class="kv sub" style="font-size:var(--fs6)">${esc(C.no7.t)}</div>${rows}</details>
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · เสาสิเนรุ น.๗๗–๘๓ (S6-SN-001–013)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · เสาสิเนรุ น.๗๗–๘๓ (S6-SN-001–013)<br>
 ยามใหญ่และยามย่อยตามตารางยามอัฐกาล น.๗๔–๗๖ (ตรวจภาพแล้ว · ข้อตัดสิน 93) · ภูมิทักษานับแบบตำรารองเหมือนดาวเสวยอายุ (ข้อตัดสิน 44) · เล่มให้คำทายเฉพาะตุสิตัง ตำแหน่งอื่นแสดงความหมายตำแหน่งกับความหมายพิเศษของดาว<br>
 เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
@@ -9015,7 +9307,7 @@ function s6RefCard(ch) {
 <details><summary>ปัจจัย ๑๙ · ฐานบวกทั้ง ๗ หลัก</summary><div class="kv sub" style="font-size:var(--fs6)">${esc(C.pj.intro.t)}</div>${pj}</details>
 <details><summary>ภพ ๒๑ · ดาวในแต่ละภพ</summary>${bh}</details>
 <details><summary>ภูมิทักษา · ความหมายของภูมิทั้ง ๘</summary>${tk}</details>
-<details><summary>ที่มา</summary><div class="foot">ตำรารอง สัตตาภิธรรมพยากรณ์ · ภพ ๒๑ น.๙๐–๙๘ (S6-BH) · ปัจจัย ๑๙ น.๑๔๖–๑๔๙ (S6-PJ) · ภูมิทักษา น.๕๘–๖๕ (S6-TK)<br>
+<details><summary>ที่มา</summary><div class="foot">สัตตาภิธรรมพยากรณ์ ☸ · ภพ ๒๑ น.๙๐–๙๘ (S6-BH) · ปัจจัย ๑๙ น.๑๔๖–๑๔๙ (S6-PJ) · ภูมิทักษา น.๕๘–๖๕ (S6-TK)<br>
 ผัง ภพ ฐานบวก และภูมิทักษากำเนิดตามตำรารอง (ข้อตัดสิน 87)${G.noTime ? " · ดวงนี้ไม่มีเวลาเกิด แอปใช้ภูมิกลางวัน" : ""} · เทียบผลรวมหลักกับจุติตาม S6-BH-008 ใช้ตารางประเภทคู่ดาว S6-PP (ข้อตัดสิน 91.3) · เรียบเรียงสำนวนใหม่ ผ่อนคำแรง · ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
 // ===== ข้อตัดสิน 97: รวมการ์ด · ตัดหัวการ์ด ผังกำเนิดซ้ำ และที่มา ออกจากการ์ดย่อย แล้วต่อเป็นหัวข้อในการ์ดเดียว =====
@@ -9170,7 +9462,7 @@ function s6AskCard(ch, now) {
     + `<details><summary>ภูมิทักษาของเวลาถาม (${X.B.night ? "กลางคืน" : "กลางวัน"} ${X.B.up ? "ข้างขึ้น" : "ข้างแรม"})</summary>${TAKSA_ROLE.map(role => { const n = +Object.keys(X.B.role).find(k => X.B.role[k] === role); return s6kv(`${role}${n ? ` ดาว${s6Pn(n)} (${TH(n)})` : ""}`, S6C.tk[role]); }).join("")}</details>`;
   return `<div class="card">${hd}${head}${yu}${ds}${chq}${snq}${dy}${ref}
 <details><summary>ที่มา</summary><div class="foot">ดาวแทรก ยกภูมิทักษาทับผัง เกตุแทรก (S6-YX-002–008 · รอบ 74): ยามอุบัติกาล ดาวแทรกดวงแรก = ดาวถัดจากดาวเสวยอายุตามทิศภูมิ คู่ ๑ กับ ๘ เวียนเข้าเกตุ · ยามใหญ่ ดาวแทรก = ดาวภูมิอายุ ไม่เวียนเข้าเกตุ (น.๑๙๖) · ผังภูมิทับหลัก ๓–๕ ช่องต่อช่อง (น.๑๗๓ ๑๗๖)<br>
-ตำรารอง สัตตาภิธรรมพยากรณ์ · ยามอุบัติกาล น.๒๐๑–๒๐๙ (S6-YU-001–013) · ฉัตรสามชั้น น.๑๙๘–๑๙๙ (S6-CH-001–005) · เสาสิเนรุ น.๗๗–๘๓ · สัตตาภิธรรมวันและยามใหญ่ น.๑๘๘–๑๙๖ (S6-DY · S6-DS-003) · ตารางเกณฑ์ น.๘๖ (S6-SYS-002)<br>
+สัตตาภิธรรมพยากรณ์ ☸ · ยามอุบัติกาล น.๒๐๑–๒๐๙ (S6-YU-001–013) · ฉัตรสามชั้น น.๑๙๘–๑๙๙ (S6-CH-001–005) · เสาสิเนรุ น.๗๗–๘๓ · สัตตาภิธรรมวันและยามใหญ่ น.๑๘๘–๑๙๖ (S6-DY · S6-DS-003) · ตารางเกณฑ์ น.๘๖ (S6-SYS-002)<br>
 ผู้ใช้สั่งให้จับเวลาในระบบมาคำนวณ (ข้อตัดสิน 59) · แอปตั้งดวงตอนเปิดแท็บ กดปุ่ม ⟳ เพื่อตั้งใหม่ · ยามใหญ่ใช้ตารางตำราหลัก (ข้อตัดสิน 58) · ยามย่อยตามตัวอย่างในเล่ม · ศุภ/บาปคิดตามตำราหลัก (ข้อตัดสิน 60) · ภพ ๒๑ ปัจจัย ๑๙ ภูมิทักษา ของดวงเวลาถาม (ข้อตัดสิน 62 · น.๙๐–๙๘ ๑๔๖–๑๔๙ ๕๘–๖๕) · เรียบเรียงสำนวนใหม่ ถ้อยคำเดิมเก็บไว้ใน KB</div></details></div>`;
 }
 // ===== รอบ 74 ชุดตรวจ ☸⁵ s6x: S6 ส่วนขยาย (S6-YX-002–010) · ตัวอย่างในเล่ม + เวกเตอร์ชุดเล็กจาก mp24/s6yx_vectors.json =====
@@ -9536,27 +9828,48 @@ function foldSources(html) {
   visible += clean.slice(at);
   const restore = t => t.replace(/<!--origin:(\d+)-->/g, (_, i) => keep[+i]);
   const take = raw => { notes.add(raw); return ""; };
+  const page = '(?:(?:ตำรา(?:หลัก|รอง)?\\s*)?(?:ภาค\\s+[๑๒12]\\s+)?(?:ตาราง|ราว)?(?:หน้า|น\\.)\\s*[๐-๙0-9]+(?:[–—\\- ,·]+(?:หน้า|น\\.)?\\s*[๐-๙0-9]+)*)';
+  const stripPages = s => String(s || "")
+    .replace(/\s*\[B:น\.[^\]]*\]/g, "")
+    .replace(new RegExp('\\s*\\([^()<>]*?' + page + '[^()<>]*?\\)', 'g'), "")
+    .replace(new RegExp('(?:\\s*·\\s*)?' + page + '(?:\\s*·\\s*เลขหน้าอาจไม่ตรงกับตำราเดิม)?', 'g'), "")
+    .replace(/\(\s*[·,\-\s]*\)/g, "")
+    .replace(/(?:\s*·\s*){2,}/g, " · ")
+    .replace(/^\s*·\s*|\s*·\s*$/g, "")
+    .trim();
+  const cleanSrcHtml = h => h.split(/(<[^>]*>)/g).map((ch, i) => i % 2 ? ch : stripPages(ch)
+    .replace(/ตำรารองเล่ม\s*[๐-๙0-9]+/g, "เกณฑ์เสริม ◇")
+    .replace(/ตำรารอง/g, "เกณฑ์เสริม ◇")
+    .replace(/ตำราหลัก/g, "เกณฑ์หลัก ✦")
+    .replace(/ตำราบูรณาการ/g, "หลักบูรณาการ ◈")
+    .replace(/เกณฑ์รอง/g, "เกณฑ์เสริม ◇")).join("");
+  const takeClean = raw => {
+    const c = cleanSrcHtml(raw);
+    if (c.replace(/<[^>]+>/g, "").trim()) notes.add(c);
+    return "";
+  };
   let body = visible
     .replace(/<span class="pill">พบใน [^<>]*?ของแบบผัง(?:ทั้งหมด)?<\/span>/g, "")
-    .replace(/<span class="reftag">([^<>]+)<\/span>/g, (_, tag) => { tags.add(tag); return ""; })
-    .replace(/<div class="(?:lg|refonly)">[\s\S]*?<\/div>/g, take)
-    .replace(/<div class="pe">[^<>]*(?:หน้า|น\.|ภาค|รหัสท้ายข้อ)[^<>]*<\/div>/g, take)
-    .replace(/<span class="foot">((?:(?:ตำรา )?ภาค [๑๒] ·? ?)?(?:หน้า|น\.) [^<>]+)<\/span>/g, (_, t) => take(`<div class="foot">${t}</div>`))
-    .replace(/(?:<br>)?<span class="foot">(ตำรารองเล่ม [^<>()]*\(S[0-9๐-๙]-[^<>]*)<\/span>/g, (_, t) => take(`<div class="foot">${t}</div>`));
-  const page = '(?:(?:ตำรา )?ภาค\\s+[๑๒12]\\s+)?(?:หน้า|น\\.)\\s*[๐-๙0-9]+(?:[–—\\- ,·]+(?:หน้า )?[๐-๙0-9]+)*';
+    .replace(/<span class="reftag">([^<>]+)<\/span>/g, (_, tag) => { if (!/^\[B:น\./.test(tag)) tags.add(tag); return ""; })
+    .replace(/<div class="(?:lg|refonly)">[\s\S]*?<\/div>/g, takeClean)
+    .replace(/<div class="pe">[^<>]*(?:หน้า|น\.|ภาค|รหัสท้ายข้อ)[^<>]*<\/div>/g, takeClean)
+    .replace(/<span class="foot">((?:(?:ตำรา )?ภาค [๑๒] ·? ?)?(?:หน้า|น\.) [^<>]+)<\/span>/g, "")
+    .replace(/(?:<br>)?<span class="foot">(ตำรารองเล่ม [^<>()]*\(S[0-9๐-๙]-[^<>]*)<\/span>/g, (_, t) => takeClean(`<div class="foot">${t}</div>`));
   // Transform text nodes only; never rewrite link targets, class names or markup.
   body = body.split(/(<[^>]*>)/g).map((chunk, i) => i % 2 ? chunk : chunk
     .replace(/(?: ?· )?พบใน [^()<>]*?ของแบบผัง(?:ทั้งหมด)?/g, "")
-    .replace(/(?:ตำรา)?เล่ม [AB] ว่า\s*/g, t => take(`<div class="foot">${t.trim().replace(/ ว่า$/, "")}</div>`))
+    .replace(/(?:ตำรา)?เล่ม [AB] ว่า\s*/g, "")
     .replace(/ ?\[((?:S[4-9]|R[1-8])-[A-Z0-9-]+)\]/g, (_, tag) => { tags.add(`[${tag}]`); return ""; })
     .replace(/ ?\((S[0-9๐-๙]-[A-Z]{2,3}(?:-[0-9๐-๙]{1,3})?(?:[–-][0-9๐-๙]{1,3})?)\)/g, (_, c) => { tags.add(`[${c}]`); return ""; })
     .replace(/ ?\((ข้อตัดสิน [0-9๐-๙.–-]+)\)/g, (_, c) => { tags.add(c); return ""; })
     .replace(/ ?ตาม(ข้อตัดสิน [0-9๐-๙.–-]+)/g, (_, c) => { tags.add(c); return ""; })
-    .replace(new RegExp(' ?\\(([^()<>]*?' + page + '[^()<>]*?)\\)', 'g'), (_, t) => take(`<div class="foot">${t}</div>`))
-    .replace(new RegExp('(?: ?· )?' + page, 'g'), t => take(`<div class="foot">${t.replace(/^\s*·\s*/, "")}</div>`))).join("");
+    .replace(new RegExp(' ?\\(([^()<>]*?' + page + '[^()<>]*?)\\)', 'g'), "")
+    .replace(new RegExp('(?: ?· )?' + page, 'g'), "")).join("");
   body = body.replace(/(<h2>[^<]*)<span>[ ·]*<\/span>/g, "$1");
-  if (!(src.length || notes.size || tags.size)) return restore(body);
-  const fold = `<div class="s7d src-inline"><div class="s7s">📚 ที่มาและวิธีคิด</div><div class="s7b">${src.map(t => `<div class="src-note"><b>${esc(t.s)}</b>${t.b}</div>`).join("")}${[...notes].join("")}${tags.size ? `<div class="foot">รหัสอ้างอิง: ${[...tags].join(" · ")}</div>` : ""}</div></div>`;
+  const cleanSrc = src.map(t => ({ s: stripPages(t.s).replace(/ตำรารอง/g, "เกณฑ์เสริม ◇").replace(/ตำราหลัก/g, "เกณฑ์หลัก ✦"), b: cleanSrcHtml(t.b) }))
+    .filter(t => t.b.replace(/<[^>]+>/g, "").trim());
+  if (!(cleanSrc.length || notes.size || tags.size)) return restore(body);
+  const fold = `<div class="s7d src-inline"><div class="s7s">📚 ที่มาและวิธีคิด</div><div class="s7b">${cleanSrc.map(t => `<div class="src-note"><b>${esc(t.s)}</b>${t.b}</div>`).join("")}${[...notes].join("")}${tags.size ? `<div class="foot">รหัสอ้างอิง: ${[...tags].join(" · ")}</div>` : ""}</div></div>`;
   const root = /^(?:<!--[^>]*-->\s*)*<div class="card\b/.exec(body);
   const end = root ? mpClose(body, body.lastIndexOf("<div", root[0].length), "div") : -1;
   return restore(end > 0 && /^(?:\s|<!--[^>]*-->)*$/.test(body.slice(end)) ? body.slice(0, end-6) + fold + body.slice(end-6) : body + fold);
@@ -10100,7 +10413,7 @@ function r43Check() {
     const ws = g.match(/<div class="mtw [gbm]"><div class="mtt"><span>แทรก <b>[^<]+<\/b><\/span><span class="pill [^"]*">[\s\S]*?<\/span><\/div><div class="mt0">เริ่ม [^<]+<\/div><div class="mtv">/g) || [], gs = g.match(/<div class="mtg">[^<]+เสวย<\/div><div class="mtl">/g) || [];
     T(ws.length === 8 && gs.length >= 1 && gs.length <= 2 && g.indexOf("mtl") > g.indexOf("mtg") && h89.indexOf("<b>๘ ช่วงถัดไป</b>") > 0 && h89.indexOf("ช่วงข้างหน้า ๘ ช่วง") < 0 && /\.mtl:before\{[^}]*background:var\(--line\)/.test(CSS) && /\.mtw\.g:before\{background:var\(--good\)\}\.mtw\.b:before\{background:var\(--bad\)\}/.test(CSS), "R89 ๘ ช่วงถัดไป แบบ ก: ไทม์ไลน์แนวตั้งแบ่งกลุ่มตามดาวเสวย (" + TH(gs.length) + " กลุ่ม) · จุดสีตามผล · แทรก + ป้ายบรรทัดเดียวกัน · วันเริ่ม ไอคอน คำตำรา (ข้อตัดสิน แบบ ก)"); }
   { const c90 = natalChart({ id: "r90", iso: "1992-12-12", time: "10:50", name: "x", sex: "f" }), M90 = mpBuild(c90, null, null), P90 = mpRender(M90, { r: "tab", k: "s3", y: 0 }, "s3");
-    T(/<h2>ดวงจร\s*<\/h2>/.test(P90) && P90.includes("หน้า ๑๙๘–๒๒๖") && P90.indexOf("ดวงจรวันนี้") < 0, "R90 หัวการ์ดแท็บดวงจรเป็น \"ดวงจร\" (ไม่มีคำว่า วันนี้ · ข้อตัดสิน 117)"); }
+    T(/<h2>ดวงจร\s*<\/h2>/.test(P90) && !P90.includes("หน้า ๑๙๘–๒๒๖") && P90.indexOf("ดวงจรวันนี้") < 0, "R90 หัวการ์ดแท็บดวงจรเป็น \"ดวงจร\" (ไม่มีคำว่า วันนี้ และไม่มีเลขหน้า · ข้อตัดสิน 117 + รอบ 96)"); }
   { let ok = 0, bad = []; const KT = { ปาก: "pak", ใจ: "jai", ที่นั่ง: "nang" };
     for (let y = 1950; y < 2010; y += 3) { const c = natalChart({ id: "r91", iso: `${y}-0${1 + y % 9}-1${y % 9}`, time: "", name: "x", sex: "m" }), h = selfCard(c, natalRead(c));
       pakRead(c).forEach(p => { const e = PAK_S8[KT[p.lab]][p.n]; const et = e && (e.parts ? e.parts[0].t : e.t); if (e && h.indexOf(esc(et)) > 0 && h.indexOf(esc(p.t)) < h.indexOf(esc(et))) ok++; else bad.push(p.lab + p.n); }); }
@@ -11448,7 +11761,7 @@ function mcCheck() {
   T(JSON.stringify(cfKeys) === JSON.stringify(cfExpected) && cfHtml.includes("บางตำราว่า:") && cfHtml.includes("บางตำราว่าเด่น"), `กติกาจุดเห็นต่าง (หินะ–มรณะ · อริ–มรณะ): ติดแฟล็ก cf และแสดงคำนำหน้า "บางตำราว่า:"`);
   // 5. โครงสร้าง Master Canon 5 ชั้น + หน้าเกี่ยวกับ
   const aboutMc = masterCanonAboutCard();
-  T(MASTER_CANON_META.layers.length === 5 && MASTER_CANON_META.conflicts.length === 26 && aboutMc.includes("คัมภีร์ตำราหลักฉบับบูรณาการ"), `Master Canon ครบ ๕ ชั้น · ๒๖ ประเด็นเห็นต่าง · การ์ดคัมภีร์ในหน้าเกี่ยวกับพร้อมแสดง`);
+  T(MASTER_CANON_META.layers.length === 5 && MASTER_CANON_META.conflicts.length >= 26 && aboutMc.includes("คัมภีร์ตำราหลักฉบับบูรณาการ"), `Master Canon ครบ ๕ ชั้น · ๒๖ ประเด็นเห็นต่าง · การ์ดคัมภีร์ในหน้าเกี่ยวกับพร้อมแสดง`);
   // 6. ทดสอบบนดวงตัวอย่าง (occEval, masterProfile, masterDedupSec, masterTopicBox, masterTrBox)
   try {
     const ch = natalChart({ name: "mc", iso: "1992-12-12", time: "10:50", sex: "f" });
@@ -11536,7 +11849,7 @@ function mcCheck() {
     T(b4Entries.length === 12 && b4Entries.every(([, v]) => v && v.name && v.t), `S10.b4grp ครบ ๑๒ กลุ่มกำลังพระเคราะห์ฐาน ๔ (${TH(b4Entries.length)}/๑๒)`);
     const ch69 = natalChart({ name: "mc69", iso: "1992-12-12", time: "10:50", sex: "f" });
     const p69 = s10Base89Of(ch69), g69 = s10B4GroupOf(ch69), f69 = s10Fin4Of(ch69);
-    T(p69.length === 7 && !!g69 && !!f69 && aboutMc.includes("๑๑ แหล่ง") && aboutMc.includes("S10") && aboutMc.includes("S11"), `s10Base89Of/s10B4GroupOf/s10Fin4Of และหน้าเกี่ยวกับ S10–S11 ทำงานครบถ้วน`);
+    T(p69.length === 7 && !!g69 && !!f69 && aboutMc.includes("๑๒ แหล่ง") && aboutMc.includes("S10") && aboutMc.includes("S11"), `s10Base89Of/s10B4GroupOf/s10Fin4Of และหน้าเกี่ยวกับ S10–S11 ทำงานครบถ้วน`);
   } catch (e) { T(false, "ทดสอบ S10 รอบ 69 พลาด: " + ((e && e.message) || e)); }
   // 14. รอบ 70: ปิดจุดค้าง var(--tx2) และ overflow-wrap ของ .mc-tx
   try {
@@ -11707,7 +12020,7 @@ function mcCheck() {
     const mantra90 = s11MantraCard(ch88Seer);
     const noLeak90 = [r90A, r90B].every(R => R.rules.every(x => !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|S2-PH|\b(?:S0|S4|S5|S6|S7|S8|S9|S10|S11|SP1|KB00|F\d{2}|N[1-3]-\d{2})\b/.test(x.title + " " + x.text)))
       && !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|\b(?:F\d{2}|N[1-3]-\d{2})\b/.test(mantra90);
-    T(Array.isArray(MASTER_CANON_META.kbSources) && MASTER_CANON_META.kbSources.length === 11 && MASTER_CANON_META.conflicts.length === 26
+    T(Array.isArray(MASTER_CANON_META.kbSources) && MASTER_CANON_META.kbSources.length >= 11 && MASTER_CANON_META.conflicts.length >= 26
       && hasId(r90A, "c-pat14") && hasId(r90A, "c-biz13") && hasId(r90A, "c-swot")
       && boxLove90.includes("คัมภีร์ปัตนิเชื่อมภพและทักษา")
       && boxWork90.includes("ฐาน ๑๓ มหาอุด") && boxWork90.includes("SWOT อาชีพ ๓ ด่าน")
@@ -11754,6 +12067,31 @@ function mcCheck() {
       && (!sec94.includes("ข้อสังเกตที่ไม่เข้าหมวดเดียว")) && (!sec94.includes("ในบริบทเร้น"))
       && !vj91.includes("Checksum") && vj91.includes("วัยจร ๘๔ ปี &amp; สัญญาณรอบปีจร"),
       "รอบ 94: แก้ไข UI/UX จากภาพจริง ๔ จุดครบ (พับเกณฑ์ที่ไม่เข้า · ข้อสังเกตเสริมข้ามหมวดอ่านง่าย · ดาวคู่ฐานบวก ≤๗ การ์ดกรอง CSS ล้วน · หัวข้อใหม่ไร้ศัพท์เทคนิค)");
+    // 36. รอบ 95 (ผสานแหล่งที่ ๑๒ ครบ ๑๐๐%): ๑๒ แหล่ง · ๒๙ จุดเห็นต่าง · กฎดูราหูเมื่อไม่มี ๑๒ · ฐานผู้นำ ๑๓/๑๔/๑๘ · กัมมะ ๗ ดาว · ธนโชค/มือหนึ่ง–สอง · โครงบ้านฐาน ๔ · ซีกซ้าย–ขวา · คู่สมพล ๒๗
+    const ch95Poon = natalChart({ name: "สอบเทียบแหล่ง ๑๒", iso: "1975-04-27", time: "05:30", sex: "f" });
+    const r95Poon = s11RulesOf(ch95Poon);
+    const rc95Poon = s11RulesCard(ch95Poon);
+    const noLeak95 = r95Poon.rules.every(x => !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|(?:S0|S10|S11|S12|SP1|KB00|F\d{2}|N[1-4]-\d{2})/.test(x.title + " " + x.text))
+      && !/style="/.test(rc95Poon);
+    T(MASTER_CANON_META.kbSources.length === 12 && MASTER_CANON_META.conflicts.length === 29
+      && hasId(r95Poon, "c-rahu4") && hasId(r95Poon, "c-kamma7") && hasId(r95Poon, "c-fin4b") && hasId(r95Poon, "c-house5")
+      && rc95Poon.includes("คู่สมพล ๒๗") && noLeak95,
+      "รอบ 95: ผสานองค์ความรู้แหล่งที่ ๑๒ ครบ ๑๐๐% (๑๒ แหล่ง · ๒๙ จุดเห็นต่าง · กฎราหู/ผู้นำ/กัมมะ/ธนโชค/โครงบ้าน/คู่สมพล ๒๗ · ปลอดคำต้องห้ามและไร้ inline style)");
+    // 37. รอบ 96: ปรับปรุง UI/UX จากตรวจรับหน้าจอจริง ๘ จุด
+    const sp96 = foldSources(specRulesCard(ch88Seer));
+    const mp96 = mahaphutiCard(ch88Seer);
+    const mt96 = s11MantraCard(ch88Seer);
+    const ts96 = foldSources(tsCard(ch88Seer, new Date(2026, 11, 11, 12, 0)));
+    const sc96 = scoringHTML({ primary: 60, total: 60, delta: 0, rules: [], conflicts: [] });
+    const trY96 = trYear(ch88Seer, ageYang(ch88Seer.born, new Date(2026, 11, 11, 12, 0)));
+    const trP96 = trY96 ? trPane(trY96, ch88Seer).h : "";
+    const noPage96 = !/หน้า\s*[๐-๙0-9]/.test(sp96 + " " + ts96);
+    const noSecLbl96 = !/ตำรารอง|เกณฑ์รอง/.test(sc96);
+    const ok96 = noPage96 && noSecLbl96 && sp96.includes("หลักเกณฑ์ที่ตรวจพบในผังนี้")
+      && mp96.includes("ตำแหน่งประจำตัวของคุณ") && mp96.includes("จุดแข็งและโอกาส")
+      && mt96.includes("rm-grid") && mt96.includes("rm-flow") && mt96.includes("rm-bal")
+      && trP96.includes("ผลต่อชีวิตในรอบนี้:");
+    T(ok96, "รอบ 96: ปรับการ์ดคู่ดาว · เกณฑ์เฉพาะทางอธิบายภาษาคน · ปลอดเลขหน้าในที่มา · ดาวจรอ่านเหตุการณ์ชัด · ปลอดคำว่าตำรารองในแถบคะแนน · ออกแบบเสริมดวงและมหาภูติพม่าใหม่ครบ");
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
