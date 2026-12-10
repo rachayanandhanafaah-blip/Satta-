@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-10T16:30:00+07:00";
+const BUILD_AT = "2026-12-10T23:55:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -422,7 +422,7 @@ const REF_BOOKS = [
   { k: "SP1", code: "SP1", name: "ตำราพิเศษ · คัมภีร์เกณฑ์สิ่งลี้ลับและไสยศาสตร์", author: "รวมเกณฑ์สายเลข ๗ ตัว ๙ ฐาน ประยุกต์", scope: "เกณฑ์ดาว ภพ ฐานรองรับ การชนภพ ยามอัฐกาล และดวงจร ด้านความเชื่อเรื่องสิ่งลี้ลับและพลังงานแฝง (มุมมองเสริมเฉพาะเรื่อง · ไม่คิดคะแนน)" },
   { k: "S0", code: "S0", name: "คลังภพสัมพันธ์และการทำนายจร (ไฟล์ ๐๐)", author: "คลังข้อมูลบูรณาการ · ระยะ ๑", scope: "คู่ภพสัมพันธ์ ๑๔๗ คู่พร้อมน้ำหนัก ๗ มิติ, ตารางทำนายจร ๒๑ ภพ และคำอ่านดาว ๑–๗ ใน ๕ ภพหลัก (เสริมคำบรรยายและจัดลำดับจุดเด่น–จุดระวัง · ไม่เปลี่ยนคะแนนหลัก)" },
   { k: "S10", code: "S10", name: "ตำรารองเล่ม ๑๐ · คู่มือเลข ๗ ตัว ๔ ฐานและ ๙ ฐาน (ฉบับรวมสำนัก)", author: "รวมสคริปต์ชุด ๑–๓ (อ.ศ. ดุสิต · อ.ส. ทรงโยธิน · อ.ขนิษฐา · อ.พัฒน์ · อ.ชมบงกฏ · อ.เจษฎา)", scope: "คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (๔๙ คู่ครบ ๗ ดาวอาตมา), กลุ่มกำลังพระเคราะห์ฐาน ๔ (๑๒ กลุ่ม), หลักแยก ๔ ภพการเงิน–โชคใหญ่ และแนวพับดวง/เช็กลิสต์พยากรณ์ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" },
-  { k: "S11", code: "S11", name: "ตำรารองเล่ม ๑๑ · คลังบูรณาการ ๘ แหล่ง (ระยะ ๑–๒)", author: "สาย อ.พล · ชั้นรอง เล่ม ๑–๓ · สคริปต์ชุด ๑–๓", scope: "เกณฑ์เฉพาะทางเสริม ๕ หมวด, กฎภาคสนามและกรณีศึกษา ๑๔ ข้อ, คัมภีร์เสริมดวง–สี–อัญมณี–เลขนำโชค (ดาว ๑–๙), วัยจร ๕ ระดับ (Checksum ๘๔ ปี), มหาภูติพม่า และดัชนีจุดเห็นต่างสำนัก ๑๑ ข้อ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" }
+  { k: "S11", code: "S11", name: "ตำรารองเล่ม ๑๑ · คลังบูรณาการ ๑๑ แหล่ง (ระยะ ๑–๓)", author: "สาย อ.พล · ชั้นรอง เล่ม ๑–๓ · สคริปต์ชุด ๑–๓ · สคริปต์ใหม่ ชุด ๑–๓", scope: "เกณฑ์เฉพาะทางเสริม, กฎภาคสนาม, คัมภีร์ปัตนิ ๑๔ ภพ+๘ ทักษา, สูตรความรักและกฎหลังคา, เกณฑ์เจ้าของกิจการ ๑๓/SWOT อาชีพ ๓ ด่าน, สูตรโรคภัยเฉพาะทาง, ทฤษฎีกาลีมหาคุณ/ปรับสมดุลแบบตื่นรู้, วัยจร ๕ ระดับ (Checksum ๘๔ ปี), มหาภูติพม่า และดัชนีจุดเห็นต่างสำนัก ๒๖ ข้อ (มุมมองเสริม · ไม่เปลี่ยนคะแนนหลัก)" }
 ];
 const refTag = code => code ? `<span class="reftag">[${esc(code)}]</span>` : "";
 function refIndexBox(codes) {
@@ -1205,7 +1205,7 @@ function validProfile(o) {
 const esc = s => String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CSS = `
 .updb{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:var(--acc2);color:var(--tx)}.updb .updm{flex:1;min-width:0;text-decoration:none;color:var(--tx);font-size:var(--fs5);line-height:1.45}.updb .updm b{color:var(--acc)}.updb .updm small{display:block;font-size:var(--fs6);color:var(--tx3)}.updb .updx{flex:none;font-size:var(--fs6);color:var(--tx3);text-decoration:none;padding:4px 6px}
-.variant-btn.off{opacity:.42;cursor:not-allowed}.variant-cap{margin:2px 0 6px;font-size:var(--fs6)}.hlgo{display:inline-block;margin:4px 0 0;font-size:var(--fs6);font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}.s9-sat{margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-inline-start:4px solid var(--acc)}.s9-sat-lb{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);letter-spacing:.2px;margin-bottom:3px}.s9-sat-tx{font-size:var(--fs4);line-height:1.6;color:var(--tx)}.s9-sat-rf{margin-top:2px}.sec-jump{color:inherit;text-decoration:none}.sec-jump b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}.sec-jump span{color:var(--acc);white-space:nowrap}.sec-inline{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-block:8px}.sec-inline>small{display:block;color:var(--sub)}.occ-inline{border-inline-start:3px solid #7c3aed;background:color-mix(in srgb,#7c3aed 7%,var(--tile));border-radius:0 10px 10px 0;padding:8px 11px;margin-block:8px}.occ-inline>b{display:block;font-size:var(--fs5);color:var(--tx)}.occ-inline>small{display:block;font-size:var(--fs6);color:var(--sub);margin:2px 0 6px}.occ-it{padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.6}.occ-it:first-of-type{border-top:0;padding-top:2px}.occ-it b{color:var(--tx)}.occ-it .occ-tag{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 6px;border-radius:99px;margin-inline-end:4px;background:color-mix(in srgb,#7c3aed 15%,var(--card));color:var(--tx)}.occ-it .occ-tag.prot{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.kb00-inline{border-inline-start:3px solid #0284c7;background:color-mix(in srgb,#0284c7 7%,var(--tile));border-radius:0 10px 10px 0;padding:8px 11px;margin-block:8px}.kb00-inline>b{display:block;font-size:var(--fs5);color:var(--tx)}.kb00-inline>small{display:block;font-size:var(--fs6);color:var(--sub);margin:2px 0 6px}.kb00-it{padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.6}.kb00-it:first-of-type{border-top:0;padding-top:2px}.kb00-w{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 6px;border-radius:99px;margin-inline-start:4px}.kb00-w.pos{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.kb00-w.neg{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.kb00-w.cf{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--sub)}.mc-uni{border-inline-start:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--tile));border-radius:0 10px 10px 0;padding:9px 11px;margin-block:8px}.mc-uni-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}.mc-uni-h b{font-size:var(--fs5);color:var(--tx)}.mc-uni-h small{font-size:var(--fs6);color:var(--sub)}.mc-uni-sec{padding-top:6px;margin-top:6px;border-top:1px dashed var(--line)}.mc-uni-sec:first-of-type{padding-top:2px;margin-top:2px;border-top:0}.mc-uni-lb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 7px;border-radius:99px;margin-bottom:4px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.mc-tx{margin-top:2px;font-size:var(--fs4);font-weight:400;line-height:1.6;color:var(--tx);overflow-wrap:break-word}.mc-bridge{font-size:var(--fs5);font-weight:400;line-height:1.55;color:var(--tx);background:color-mix(in srgb,var(--acc) 8%,var(--card));border-inline-start:3px solid var(--acc);padding:7px 10px;border-radius:6px;margin:6px 0 4px}.mc-d7-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}.mc-d7-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--tile);border:1px solid var(--line)}.mc-d7-nm{font-size:var(--fs5);font-weight:700;color:var(--tx);line-height:1.25}.mc-d7-track{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 65%,var(--card));overflow:hidden}.mc-d7-fill{height:100%;border-radius:99px;min-width:4px}.mc-d7-fill.pos{background:var(--good)}.mc-d7-fill.neg{background:var(--bad)}.mc-d7-fill.neu{background:var(--sub)}.mc-d7-pair{grid-column:1/-1;font-size:var(--fs6);font-weight:400;color:var(--sub);line-height:1.45}.mc-d7-cf{margin-top:8px;padding:7px 9px;border-radius:8px;border-inline-start:3px solid var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}
+.variant-btn.off{opacity:.42;cursor:not-allowed}.variant-cap{margin:2px 0 6px;font-size:var(--fs6)}.hlgo{display:inline-block;margin:4px 0 0;font-size:var(--fs6);font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}.s9-sat{margin:8px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-inline-start:4px solid var(--acc)}.s9-sat-lb{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);letter-spacing:.2px;margin-bottom:3px}.s9-sat-tx{font-size:var(--fs4);line-height:1.6;color:var(--tx)}.s9-sat-rf{margin-top:2px}.sec-jump{color:inherit;text-decoration:none}.sec-jump b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}.sec-jump span{color:var(--acc);white-space:nowrap}.sec-inline{border-inline-start:2px solid var(--acc);padding-inline-start:10px;margin-block:8px}.sec-inline>small{display:block;color:var(--sub)}.occ-inline{border-inline-start:3px solid #7c3aed;background:color-mix(in srgb,#7c3aed 7%,var(--tile));border-radius:0 10px 10px 0;padding:8px 11px;margin-block:8px}.occ-inline>b{display:block;font-size:var(--fs5);color:var(--tx)}.occ-inline>small{display:block;font-size:var(--fs6);color:var(--sub);margin:2px 0 6px}.occ-it{padding:5px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.6}.occ-it:first-of-type{border-top:0;padding-top:2px}.occ-it b{color:var(--tx)}.occ-it .occ-tag{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 6px;border-radius:99px;margin-inline-end:4px;background:color-mix(in srgb,#7c3aed 15%,var(--card));color:var(--tx)}.occ-it .occ-tag.prot{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.kb00-inline{border-inline-start:3px solid #0284c7;background:color-mix(in srgb,#0284c7 7%,var(--tile));border-radius:0 10px 10px 0;padding:8px 11px;margin-block:8px}.kb00-inline>b{display:block;font-size:var(--fs5);color:var(--tx)}.kb00-inline>small{display:block;font-size:var(--fs6);color:var(--sub);margin:2px 0 6px}.kb00-it{padding:7px 0;border-top:1px dashed var(--line);font-size:var(--fs5);line-height:1.6}.kb00-it:first-of-type{border-top:0;padding-top:2px}.kb00-w{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 6px;border-radius:99px;margin-inline-start:4px}.kb00-w.pos{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.kb00-w.neg{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.kb00-w.cf{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--sub)}.mc-uni{border-inline-start:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--tile));border-radius:0 10px 10px 0;padding:9px 11px;margin-block:8px}.mc-uni-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}.mc-uni-h b{font-size:var(--fs5);color:var(--tx)}.mc-uni-h small{font-size:var(--fs6);color:var(--sub)}.mc-uni-sec{padding-top:8px;margin-top:8px;border-top:1px dashed var(--line)}.mc-uni-sec:first-of-type{padding-top:2px;margin-top:2px;border-top:0}.mc-uni-lb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:1px 7px;border-radius:99px;margin-bottom:4px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.mc-tx{margin-top:3px;font-size:var(--fs4);font-weight:400;line-height:1.6;color:var(--tx);overflow-wrap:break-word}.mc-bridge{font-size:var(--fs5);font-weight:400;line-height:1.55;color:var(--tx);background:color-mix(in srgb,var(--acc) 8%,var(--card));border-inline-start:3px solid var(--acc);padding:7px 10px;border-radius:6px;margin:6px 0 4px}.mc-d7-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}.mc-d7-row{display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--tile);border:1px solid var(--line)}.mc-d7-nm{font-size:var(--fs5);font-weight:700;color:var(--tx);line-height:1.25}.mc-d7-track{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 65%,var(--card));overflow:hidden}.mc-d7-fill{height:100%;border-radius:99px;min-width:4px}.mc-d7-fill.pos{background:var(--good)}.mc-d7-fill.neg{background:var(--bad)}.mc-d7-fill.neu{background:var(--sub)}.mc-d7-pair{grid-column:1/-1;font-size:var(--fs6);font-weight:400;color:var(--sub);line-height:1.45}.mc-d7-cf{margin-top:8px;padding:7px 9px;border-radius:8px;border-inline-start:3px solid var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}
 .star-lead{display:block;color:var(--tx)}.reading-position{font-weight:400;color:inherit}.src-inline{margin-top:7px}.src-inline>summary{color:var(--acc);font-size:var(--fs5);cursor:pointer}.src-inline[open]{border-top:1px solid var(--line);padding-top:5px}.src-note{margin-top:6px}.variant-bar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.variant-btn{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--sub);text-decoration:none;font-size:var(--fs5)}.variant-btn.on{background:var(--acc);color:var(--onacc)}.tr-sri,.tkc .tr-sri{color:var(--good)}.tr-kali,.tkc .tr-kali{color:var(--bad)}
 .transit-mark{display:inline-grid;place-items:center;min-width:15px;height:15px;padding-inline:2px;border-radius:4px;border:1px solid currentColor;font:700 calc(var(--k)*10px)/1 system-ui;color:var(--sub);background:var(--card);box-sizing:border-box}.tkc{position:relative}.transit-stack,.tkc>.transit-mark{position:absolute;inset:2px auto auto 3px;z-index:1;pointer-events:none}.transit-stack{display:flex;gap:2px}.transit-stack .transit-mark{min-width:12px;height:12px;padding:0;font-size:calc(var(--k)*9px)}.transit-mark.tr-Y{color:var(--onacc);background:var(--acc);border-color:var(--acc);border-radius:50%}.tkc>.transit-mark.tr-Y{min-width:17px;height:17px;font-size:calc(var(--k)*11px)}.transit-mark.tr-M{color:var(--good)}.transit-mark.tr-D{color:var(--tx)}.transit-legend{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--sub);font-size:var(--fs6);margin:6px 0}.tw-check{display:flex!important;align-items:center;gap:8px}.tw-check input{width:20px;height:20px;margin:0;accent-color:var(--acc)}#twin-fields:not([hidden]){margin-top:8px}
 
@@ -1418,10 +1418,10 @@ details.why{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}det
 .foot{font-size:var(--fs6);color:var(--tx3);line-height:1.7;margin-top:6px}
 .err{color:var(--bad);font-size:var(--fs5);margin-top:10px;min-height:19px}
 .lvm{font-size:var(--fs6);letter-spacing:-1px;font-style:normal}
-.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}.sml{display:flex;flex-direction:column;gap:8px;margin-top:8px}.smi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px}.smi.sub{border-left-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 3%,var(--card))}.smi-h{display:flex;align-items:flex-start;gap:10px}.smi-no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.smi-no.sub{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.smi-b{flex:1;min-width:0}.smi-t{font-size:var(--fs5);font-weight:600;color:var(--tx);line-height:1.45}.smi-m{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-top:2px}.smi-st{flex:none;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;color:var(--sub);background:var(--tile2);white-space:nowrap}.smi-d{margin-top:7px;font-size:var(--fs6);color:var(--tx);line-height:1.55;padding:6px 9px;border-radius:8px;background:var(--tile)}.smi-act,.smi>.hlgo{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.mc-top>b{font-size:var(--fs4);line-height:1.4}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:var(--fs6);color:var(--sub);margin-bottom:4px}.mc-t{font-size:var(--fs5);color:var(--tx);line-height:1.55}
+.mc{background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:9px 11px;margin:7px 0}.mc.bad{border-left-color:var(--bad)}.mc.gold{border-left-color:var(--acc)}.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}.sml{display:flex;flex-direction:column;gap:8px;margin-top:8px}.smi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px}.smi.sub{border-left-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 3%,var(--card))}.smi-h{display:flex;align-items:flex-start;gap:10px}.smi-no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.smi-no.sub{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.smi-b{flex:1;min-width:0}.smi-t{font-size:var(--fs5);font-weight:600;color:var(--tx);line-height:1.45}.smi-m{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-top:2px}.smi-st{flex:none;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;color:var(--sub);background:var(--tile2);white-space:nowrap}.smi-d{margin-top:7px;font-size:var(--fs6);color:var(--tx);line-height:1.55;padding:6px 9px;border-radius:8px;background:var(--tile)}.smi-act,.smi>.hlgo{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.mc-top>b{flex:1;min-width:0;font-size:var(--fs4);line-height:1.45}.mc-top>.pill{flex-shrink:0;margin-left:0;margin-top:1px}.mc.off{opacity:.62;border-left-color:var(--line)}.mc.off .mc-top>b{font-weight:600;color:var(--sub)}.mc-m{font-size:var(--fs6);color:var(--sub);margin-bottom:4px}.mc-t{font-size:var(--fs5);color:var(--tx);line-height:1.55}
 .sec-reading{padding:8px 0;border-bottom:1px solid var(--line)}.sec-reading:last-of-type{border-bottom:0}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--tile2);font-size:var(--fs6);margin-left:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill.g{color:var(--good)}.pill.b{color:var(--bad)}
+.pill.g{color:var(--good)}.pill.b{color:var(--bad)}.pill.r{color:var(--bad)}.pill.m{color:var(--mid)}
 .chip{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--tile2);font-size:var(--fs5);margin:3px 5px 3px 0;white-space:nowrap}
 .chip.g{color:var(--good)}.chip.b{color:var(--bad)}
 .tot{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
@@ -1435,7 +1435,7 @@ summary{font-size:var(--fs5);color:var(--sub);cursor:pointer;line-height:1.5}
 details.tp>summary{padding:7px 0;font-size:var(--fs4);color:var(--tx)}details.tp .ti{margin-right:4px}
 details.grp>summary{font-weight:700;margin-top:6px;font-size:var(--fs4);color:var(--tx)}
 .pane details.s9{margin-top:9px;border-top:1px dashed var(--ln,#ccc);padding-top:6px}.pane details.s9>summary{font-size:var(--fs5);font-weight:700;color:var(--sub)}.s9h{font-size:var(--fs6);font-weight:600;margin-top:8px;color:var(--tx)}.s9c{margin-top:8px}
-summary .sm2{font-weight:400;font-size:var(--fs6);color:var(--tx3);margin-left:6px}
+summary .sm2{display:inline-block;font-weight:400;font-size:var(--fs6);color:var(--tx3);margin-left:6px}
 details .foot{margin-top:8px}
 a.nl{text-decoration:none;color:inherit}
 /* ---- ปุ่มและแถบล่าง ---- */
@@ -1873,7 +1873,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna #kn-signals .kn-st.g .k{color:var(--good)}.kna #kn-signals .kn-st.b .k{color:var(--bad)}
 .kna #kn-signals .kn-st .x{display:inline;font-size:var(--fs4);font-weight:600;margin-right:10px}
 .kna .kn-subt{margin:0}
-.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;border-top:1px solid var(--line)}
+.kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .s10-sec{font-size:var(--fs6);font-weight:700;letter-spacing:.04em;color:var(--tx3);display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -4828,6 +4828,8 @@ function specRulesOf(ch) {
 // ============================================================================
 function s11RulesOf(ch) {
   const r = ch.rows;
+  const b8 = (ch.B && ch.B.b8) || ch.b8 || null;
+  const b9 = (ch.B && ch.B.b9) || ch.b9 || null;
   const H1 = HOUSES.day, H2 = HOUSES.month, H3 = HOUSES.year;
   const BAD4 = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
   const posOf = h => {
@@ -4848,10 +4850,10 @@ function s11RulesOf(ch) {
       if (r.year[c] === st) { hs.add(H3[c]); hit = true; }
       if (hit) { sums.add(r.sum[c]); cols.push(c); }
     }
-    if (ch.b8 && ch.b9) {
+    if (b8 && b9) {
       for (let c = 0; c < 7; c++) {
-        if (ch.b8[c] === st && H8[c]) hs.add(H8[c]);
-        if (ch.b9[c] === st && H9[c]) hs.add(H9[c]);
+        if (b8[c] === st && H8[c]) hs.add(H8[c]);
+        if (b9[c] === st && H9[c]) hs.add(H9[c]);
       }
     }
     return { hs, sums, cols };
@@ -4936,8 +4938,8 @@ function s11RulesOf(ch) {
       panBen ? "พื้นใจโน้มเอียงทางเมตตาและประนีประนอม เหมาะกับงานที่ต้องใช้ความไว้วางใจและการประสานงานระยะยาว"
              : "พื้นใจเด็ดขาด ตรงไปตรงมา และสู้ปัญหา เหมาะกับงานที่ต้องตัดสินใจฉับไวและมีขอบเขตหน้าที่ชัดเจน");
   }
-  if (ch.b9) {
-    const navStar = ch.b9[4];
+  if (b9) {
+    const navStar = b9[5];
     if (navStar) {
       const nh = starHouses(navStar).hs;
       const front = nh.has("หินะ") || nh.has("มรณะ");
@@ -4976,7 +4978,229 @@ function s11RulesOf(ch) {
   if (houseHitsHouse("มาตา", "มรณะ")) {
     pushRule("c-mm", "มาตาชนมรณะ — เสริมความราบรื่นด้วยความกตัญญู", "b", "บางตำราแนะนำให้ใส่ใจดูแลความสัมพันธ์และสุขภาพของมารดาหรือผู้ใหญ่ฝ่ายหญิง จะช่วยหนุนความราบรื่นในภพสุภะได้ดี");
   }
+  // รอบ 87: กฎผสม If-Then เฉพาะทาง ๔ ข้อ (เกณฑ์หมอดู/ครูโหร · สูตรรถ/ขนส่ง ๕ จุด · พยายะชนหินะ · ธนังมหาโจร/กดุมภะพยายะ)
+  const s5Sgl = ["สุภะ", "กัมมะ", "ลาภะ"].filter(h => starInHouse(5, h));
+  const s5Bad = starBadCount(5);
+  const s5Edu = ["ปิตา", "ปุตตะ", "สิทธิโชค", "มหาอุปถัมภ์"].filter(h => starInHouse(5, h));
+  if (s5Sgl.length > 0 && s5Bad <= 1) {
+    pushRule("c-seer", `ดาวพฤหัสบดี (๕) สถิต${s5Sgl.join("–")} — เกณฑ์หมอดู ครูโหร และที่ปรึกษา`, "g",
+      `ดาวพฤหัสบดี (๕) สถิตภพ${s5Sgl.join("–")} เด่นด้านปัญญา ญาณทัศนะ และการถ่ายทอดความรู้ บางตำราว่าเข้าเกณฑ์หมอดู ครูโหร หรือผู้ให้คำปรึกษาด้านโหราศาสตร์และการพัฒนาตนเองได้ดี`);
+  } else if (s5Bad === 0 && s5Edu.length > 0 && (starHasBase(5, 11) || starHasBase(5, 14)) && r.sum.includes(9)) {
+    pushRule("c-seer", "ดาวพฤหัสบดี (๕) บริสุทธิ์ร่วมฐาน ๙ — เกณฑ์หมอดูและครูโหร", "g",
+      `ดาวพฤหัสบดี (๕) ไม่ชนภพเสีย เชื่อมภพ${s5Edu.join("–")} บนฐานใหญ่ร่วมกำลังพระเกตุ (ฐาน ๙) บางตำราว่ามีแววหมอดู ครูโหร หรือผู้ถ่ายทอดวิชาโหราศาสตร์และให้คำปรึกษาอย่างมีหลักการ`);
+  }
+  const navStar5 = b9 ? b9[5] : null;
+  const sahStar5 = r.month[2], panStar5 = r.month[3], kamStar5 = r.year[2], lapStar5 = r.year[3];
+  const car5Pts = [
+    ["นาวัง (ยานพาหนะ)", !!(navStar5 && ([1, 3, 7].includes(navStar5) || ["กัมมะ", "ลาภะ", "ธนัง", "กดุมภะ", "สหัชชะ", "พันธุ"].some(h => starInHouse(navStar5, h))))],
+    ["สหัชชะ (การเดินทาง–ขนส่ง)", sahStar5 === kamStar5 || sahStar5 === lapStar5 || sahStar5 === navStar5],
+    ["พันธุ (ตัวรถ–ทรัพย์เคลื่อนที่)", panStar5 === lapStar5 || panStar5 === kamStar5 || panStar5 === navStar5],
+    ["ดาวจันทร์ (งานบริการ–รถบริการ)", ["ธนัง", "กดุมภะ", "กัมมะ", "ลาภะ", "สหัชชะ", "นาวัง"].some(h => starInHouse(2, h))],
+    ["ลาภะ (รายได้จากรถและขนส่ง)", lapStar5 === panStar5 || lapStar5 === sahStar5 || lapStar5 === navStar5 || lapStar5 === 2]
+  ];
+  const car5Hits = car5Pts.filter(x => x[1]).map(x => x[0]);
+  if (car5Hits.length >= 3) {
+    const carCare = (navStar5 === 1 || panStar5 === 1 || navStar5 === 3 || panStar5 === 3)
+      ? "ควรตรวจเช็กระบบไฟฟ้าภายในรถ เครื่องยนต์ และระบบระบายความร้อนสม่ำเสมอ"
+      : ((navStar5 === 7 || panStar5 === 7)
+        ? "ควรดูแลช่วงล่าง โครงสร้างตัวถัง และน้ำหนักบรรทุกอย่างสม่ำเสมอ"
+        : "ควรตรวจเช็กสภาพรถและระบบของเหลวตามระยะอย่างสม่ำเสมอ");
+    pushRule("c-car5", `สูตรรถและธุรกิจขนส่ง ๕ จุด (${TH(car5Hits.length)}/๕ จุด)`, "g",
+      `เชื่อมจุด${car5Hits.join(" · ")} — บางตำราว่าเข้าเกณฑ์ธุรกิจขนส่ง รถบรรทุก รถบริการ หรืองานโลจิสติกส์ที่ใช้การเดินทางเป็นแหล่งรายได้หลัก (${carCare})`);
+  }
+  if (r.year[4] === r.day[1]) {
+    const pyStar = r.year[4];
+    const pySelf = (r.day[0] === pyStar || r.month[0] === pyStar);
+    pushRule("c-pyhi", `พยายะชนหินะ (ดาว${P[pyStar].n}) — วัยเด็กรอดเหตุหนักหรือมีโรคประจำตัว`, "r",
+      `ภพพยายะและภพหินะเชื่อมถึงกันที่ดาว${P[pyStar].n} (${TH(pyStar)})${pySelf ? " และโยงถึงตัวตน" : ""} บางตำราว่าในวัยเด็กมักเคยผ่านเหตุเฉียดฉิว เจ็บป่วยหนักแล้วรอดตายมาได้ หรือมีแนวโน้มโรคประจำตัว/โรคเรื้อรังที่ต้องดูแลระยะยาว แนะนำตรวจสุขภาพสม่ำเสมอและไม่ประมาทเรื่องอุบัติเหตุ`);
+  }
+  const thJor = !!(b8 && r.day[2] === b8[4]);
+  const kdPy = (r.month[1] === r.year[4]);
+  if (thJor || kdPy) {
+    const cashTitle = (thJor && kdPy)
+      ? "ธนังชนมหาโจร (โจโร) และกดุมภะชนพยายะ — ควรแปลงเงินสดเป็นทรัพย์สิน"
+      : (thJor ? "ธนังชนมหาโจร (โจโร) — ระวังเงินรั่วไหลและควรแปลงเงินสดเป็นทรัพย์สิน"
+               : "กดุมภะชนพยายะ — เก็บเงินสดก้อนใหญ่ไม่อยู่ ควรแปลงเป็นทรัพย์สิน");
+    pushRule("c-cash", cashTitle, "r",
+      "บางตำราว่ามีเกณฑ์เก็บเงินสดก้อนใหญ่ไม่อยู่ ห้ามถือเงินสดไว้กับตัวมากเกินไปเพราะมักมีเหตุรายจ่ายฉุกเฉิน ถูกหยิบยืม หรือเสี่ยงโดนโกง แนะนำวางระบบออมแบบล็อกระยะยาวหรือแปลงเป็นทรัพย์สินที่มั่นคง เช่น ที่ดิน ทองคำ หรือสินทรัพย์ระยะยาว");
+  }
+  // รอบ 90 (ระยะที่ ๑ ของการผสาน ๓ แหล่งใหม่): ปัตนิ ๑๔ ภพ+๘ ทักษา · ความรัก/กฎหลังคา · เจ้าของกิจการ ๑๓/SWOT ๓ ด่าน · โรคภัยเฉพาะทาง
+  const tkMap = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+  const patStar = r.month[6];
+  if (patStar) {
+    const PAT_TOP = {
+      "อัตตะ": "คู่มีนิสัยคล้ายตนเอง เข้าใจกันง่าย หากใจร้อนก็มักพอกันควรช่วยกันถนอมใจ",
+      "หินะ": "คู่มีข้อจำกัดหรือผ่านประสบการณ์ชีวิตมาก่อน ควรให้เวลาเรียนรู้และสร้างความเชื่อใจ",
+      "ธนัง": "คู่มีฐานะหรือช่วยเสริมความมั่นคงด้านการเงินและการออม",
+      "ปิตา": "คู่มีวุฒิภาวะหรืออายุมากกว่า มีบทบาทเป็นผู้นำและคอยดูแลปกครอง",
+      "มาตา": "คู่คอยดูแลเอาใจใส่ใกล้ชิด หรือมีบทบาทกำกับดูแลเรื่องชีวิตประจำวัน",
+      "โภคา": "คู่มีหลักทรัพย์ บ้านที่ดิน หรืออยู่ร่วมกันแล้วช่วยกันสร้างความมั่นคง",
+      "มัชฌิมา": "คู่เป็นคนสายกลาง หรือมีโอกาสพบกันผ่านการเดินทางและสังคมส่วนกลาง"
+    };
+    const PAT_BOT = {
+      "มรณะ": "คู่ต่างถิ่น ต่างภูมิลำเนา หรือต่างวัฒนธรรม หากมีพื้นที่ส่วนตัวบ้างจะช่วยลดแรงขัดแย้ง",
+      "สุภะ": "คู่มีเกียรติ มีคุณธรรม บุคลิกดี และช่วยส่งเสริมความก้าวหน้าในสังคม",
+      "กัมมะ": "มีโอกาสพบคู่จากสายงานเดียวกัน หรือร่วมกันทำงานและสร้างกิจการ",
+      "ลาภะ": "คู่ช่วยหนุนโชคลาภและโอกาสดีๆ เข้ามาในชีวิต",
+      "พยายะ": "ความสัมพันธ์เหมาะกับรูปแบบเรียบง่ายไม่เปิดเผย คู่ต่างถิ่น หรือเน้นความผูกพันทางใจมากกว่าพิธีรีตอง",
+      "ทาสา": "คู่ขยันทำงานหนัก หรือต่างฝ่ายต่างต้องช่วยแบ่งเบาภาระดูแลกันอย่างต่อเนื่อง",
+      "ทาสี": "คู่คอยดูแลเอาใจใส่ หรือมีอายุและประสบการณ์น้อยกว่าที่ช่วยสนับสนุนกัน"
+    };
+    const PAT_TK = {
+      "บริวาร": "ต่างฝ่ายต่างดูแลเกื้อกูลกัน",
+      "อายุ": "มีเกณฑ์คบหาและอยู่ร่วมกันได้ยืนยาว",
+      "เดช": "คู่มีอำนาจต่อรองหรือบทบาทนำสูงกว่า",
+      "ศรี": "คู่นำโชคลาภและเสน่ห์ความราบรื่นมาให้",
+      "มูละ": "คู่มีหลักทรัพย์หรือช่วยสร้างฐานะมั่นคง",
+      "อุตสาหะ": "คู่ขยันขันแข็งและพร้อมเหนื่อยสร้างอนาคตร่วมกัน",
+      "มนตรี": "คู่คอยอุปถัมภ์สนับสนุนและเป็นที่ปรึกษาที่ดี",
+      "กาลกิณี": "ความสัมพันธ์มีบททดสอบหรือแรงกระทบ ควรสื่อสารด้วยสติและไม่รีบร้อนผูกพัน"
+    };
+    const cDay = r.day.indexOf(patStar), cYr = r.year.indexOf(patStar);
+    const hTop = cDay >= 0 ? H1[cDay] : "", hBot = cYr >= 0 ? H3[cYr] : "";
+    const patRole = tkMap[patStar] || "";
+    const parts = [];
+    if (hTop && PAT_TOP[hTop]) parts.push(`ปัตนิ–${hTop}: ${PAT_TOP[hTop]}`);
+    if (hBot && PAT_BOT[hBot]) parts.push(`ปัตนิ–${hBot}: ${PAT_BOT[hBot]}`);
+    if (patRole && PAT_TK[patRole]) parts.push(`ทักษา${patRole}: ${PAT_TK[patRole]}`);
+    const patLv = (patRole === "กาลกิณี" || hTop === "หินะ" || hBot === "มรณะ" || hBot === "พยายะ") ? "b" : "g";
+    if (parts.length) {
+      pushRule("c-pat14", `คัมภีร์ปัตนิเชื่อมภพและทักษา (ดาว${P[patStar].n} · ${hTop}/${hBot} · ${patRole})`, patLv, parts.join(" · "));
+    }
+  }
+  const loveNotes = [];
+  const rightCol = [r.day[6], r.month[6], r.year[6], b9 ? b9[6] : null].filter(Boolean);
+  const rightCnt = {};
+  rightCol.forEach(x => { rightCnt[x] = (rightCnt[x] || 0) + 1; });
+  if (Object.values(rightCnt).some(c => c >= 2)) {
+    loveNotes.push("มีดาวซ้ำในแถวคู่ครอง–บริวาร: มีเสน่ห์ดึงดูด เวลามีความรักมักมีตัวเลือกเข้ามาพร้อมกันหลายคน");
+  }
+  const s6GoodB = [15, 16, 19, 21].some(b => starHasBase(6, b));
+  if (patStar && (starBadCount(patStar) > 0 || houseHasBase("ปัตนิ", 7)) && s6GoodB) {
+    loveNotes.push("อ่านความรักครบ ๒ ขา (ปัตนิ + ดาวศุกร์): แม้ภพปัตนิมีบททดสอบช่วงต้น แต่ดาวศุกร์ยืนฐานใหญ่ หากเลือกคู่ด้วยวุฒิภาวะและไม่รีบร้อนจะพบความสัมพันธ์ที่มั่นคง");
+  }
+  if (starInHouse(7, "ปุตตะ") && (starInHouse(7, "มรณะ") || starInHouse(7, "ปิตา"))) {
+    loveNotes.push("ดาวเสาร์เชื่อมปุตตะ–มรณะ/ปิตา: เปิดใจช้าและคัดกรองความไว้ใจหลายขั้นก่อนผูกพันจริงจัง");
+  }
+  if (houseHasBase("ปัตนิ", 13) || houseHitsHouse("ปัตนิ", "ปิตา") || houseHitsHouse("ปัตนิ", "มาตา")) {
+    loveNotes.push("ปัตนิยืนฐาน ๑๓ หรือเชื่อมปิตา/มาตา: คู่ครองมีบุคลิกเข้มแข็ง มีความเด็ดขาด หรือมีบทบาทนำในชีวิตคู่");
+  }
+  if (patStar === 2 && houseHasBase("ปัตนิ", 10)) {
+    loveNotes.push("ดาวจันทร์สถิตปัตนิบนฐาน ๑๐: ความรักช่วงต้นมักมีบททดสอบ เหมาะกับคู่ที่มีวุฒิภาวะหรือผ่านประสบการณ์ชีวิตมาก่อน");
+  }
+  if (loveNotes.length) {
+    pushRule("c-love2", "มุมมองความรัก ๒ ขาและโครงสร้างคู่ครอง", "b", loveNotes.join(" · "));
+  }
+  const pitaStar = r.day[3];
+  const pitaKali = !!(pitaStar && tkMap[pitaStar] === "กาลกิณี");
+  const pitaBad = !!(pitaStar && (starInHouse(pitaStar, "มรณะ") || starInHouse(pitaStar, "หินะ") || starInHouse(pitaStar, "อริ")));
+  if (pitaKali || pitaBad) {
+    pushRule("c-roof", `กฎหลังคาและชัยภูมิบ้าน (ปิตาดาว${P[pitaStar].n} · ${pitaKali ? "ทักษากาลกิณี" : "ชนภพเสีย"})`, "r",
+      "ตำแหน่งปิตาสัมพันธ์กับศีรษะและหลังคาบ้าน หากในพื้นดวงหรือปีจรปิตาตกกาลกิณีหรือชนภพเสีย ควรหลีกเลี่ยงการรื้อซ่อมหลังคาโดยพลการ วางแผนความปลอดภัยและดูแลสุขภาพศีรษะอย่างรอบคอบ");
+  }
+  const c13 = r.sum.indexOf(13);
+  if (c13 >= 0) {
+    const h13 = [H1[c13], H2[c13], H3[c13]];
+    const h13Set = new Set(h13);
+    let bizDesc = "มีพลังการตัดสินใจเด็ดขาด กล้าชนปัญหา และคุมทีมได้ดี เหมาะกับการเป็นเจ้าของกิจการหรือผู้บริหาร (ไม่จำเป็นต้องตรงภพกัมมะเสมอไป)";
+    if (h13Set.has("สุภะ") || h13Set.has("ปัตนิ") || h13Set.has("ธนัง")) {
+      bizDesc = "เหมาะกับกิจการที่ร่วมหุ้นกับคู่ครองหรือหุ้นส่วนที่ไว้ใจได้และต่อยอดเงินเก็บ (ควรตกลงบทบาทให้ชัด)";
+    } else if (h13Set.has("ปิตา") && (h13Set.has("กดุมภะ") || h13Set.has("ลาภะ"))) {
+      bizDesc = "มีเกณฑ์สืบทอดหรือต่อยอดกิจการจากผู้ใหญ่และเครือข่ายครอบครัว";
+    } else if (h13Set.has("มรณะ")) {
+      bizDesc = "เหมาะกับธุรกิจเฉพาะทาง ธุรกิจต่างถิ่นต่างแดน หรือสินค้าและบริการที่เปลี่ยนผ่านตามวัฏจักร";
+    } else if (h13Set.has("มัชฌิมา") || h13Set.has("ตนุ") || h13Set.has("กัมมะ")) {
+      bizDesc = "มีบทบาทดูแลและบริหารกิจการหลัก งานอิสระ หรือธุรกิจครอบครัวด้วยตนเอง";
+    }
+    pushRule("c-biz13", `เกณฑ์เจ้าของกิจการและผู้บริหาร ฐาน ๑๓ มหาอุด (${h13.join("–")})`, "g",
+      `ฐาน ๑๓ รองรับหลัก ${h13.join("–")} — ${bizDesc}`);
+  }
+  const axSelf = !houseHasBad("อัตตะ") || !houseHasBad("ตนุ");
+  const axSkill = [3, 4, 5].filter(st => starBadCount(st) === 0).length;
+  const axWork = ["สุภะ", "กัมมะ", "ลาภะ"].filter(h => !houseHasBad(h)).length;
+  const kam27 = (r.year[2] === 2 && (starInHouse(7, "กัมมะ") || houseHasBase("กัมมะ", 7) || houseHasBase("กัมมะ", 10)))
+    || (r.year[2] === 7 && (starInHouse(2, "กัมมะ") || houseHasBase("กัมมะ", 15)));
+  const swotExtra = kam27 ? " · กัมมะเชื่อมคู่จันทร์–เสาร์ เด่นงานเดินทาง อีเวนต์ หรืองานโครงการมากกว่างานประจำซ้ำเดิม" : "";
+  pushRule("c-swot", `ประเมินศักยภาพงาน ๓ แกน & SWOT อาชีพ ๓ ด่าน (ทักษะ ${TH(axSkill)}/๓ · งาน ${TH(axWork)}/๓)`, (axSkill >= 2 && axWork >= 2) ? "g" : "b",
+    `อย่ายึดอาชีพจากภพกัมมะเพียงจุดเดียว ให้ดูร่วมกันทั้ง ๓ แกน: ตัวตน (${axSelf ? "มั่นคง" : "ต้องเสริมวินัย"}), ดาวทักษะ ๓–๔–๕ ปลอดเสีย ${TH(axSkill)}/๓ ดาว, และสุภะ–กัมมะ–ลาภะปลอดเสีย ${TH(axWork)}/๓ ภพ${swotExtra} — คัดอาชีพที่ถนัดและผ่าน ๓ ด่านความแข็งแกร่ง (ทนภัยพิบัติ · ทนโรคระบาด · ทนวิกฤตเศรษฐกิจและสังคม)`);
+  const hlthPts = [];
+  if (starHasBase(6, 12) || (starBadCount(6) > 0 && has12)) hlthPts.push("คู่ศุกร์–ราหู (๖–๑๒): ดูแลระบบทางเดินหายใจและปอด");
+  if ((starHasBase(2, 12) || (starInHouse(2, "อริ") || starInHouse(2, "มรณะ"))) || (starInHouse(2, "อริ") && starInHouse(7, "อริ"))) {
+    hlthPts.push("ดาวจันทร์ชนเสีย/ฐาน ๑๒: ดูแลระบบฮอร์โมน ต่อมน้ำเหลือง เต้านม และอวัยวะที่เป็นคู่");
+  }
+  if (starHasBase(5, 12) && starBadCount(5) > 0) hlthPts.push("พฤหัสบดีฐาน ๑๒ ชนเสีย: ดูแลระบบตับ การย่อยอาหาร กระเพาะ และระบบประสาท");
+  if (starHasBase(1, 12) && starBadCount(1) > 0) hlthPts.push("อาทิตย์ฐาน ๑๒ ชนเสีย: ดูแลระบบโลหิต ความดัน สายตา และหัวใจ");
+  if ((starInHouse(3, "อริ") || starInHouse(3, "มรณะ")) && (starInHouse(7, "อริ") || starInHouse(7, "มรณะ") || starInHouse(1, "อริ") || starInHouse(1, "มรณะ"))) {
+    hlthPts.push("อังคาร–เสาร์/อาทิตย์ชนอริ–มรณะ: ระวังอุบัติเหตุ ของมีคม การผ่าตัด และอาการเฉียบพลัน");
+  }
+  if (starHasBase(7, 17) || starInHouse(7, "หินะ") || starInHouse(7, "มรณะ")) {
+    hlthPts.push("ดาวเสาร์ฐาน ๑๗ หรือชนหินะ–มรณะ: ดูแลกระดูก ข้อต่อ เส้นเอ็น กล้ามเนื้อ และการพักผ่อน");
+  }
+  if (starInHouse(6, "มรณะ") || starInHouse(6, "พยายะ")) {
+    hlthPts.push("ดาวศุกร์ตกมรณะ/พยายะ: ดูแลระบบฮอร์โมน ทางเดินปัสสาวะ และสุขภาพช่วงล่าง");
+  }
+  if (hlthPts.length) {
+    pushRule("c-hlth11", `เกณฑ์ดูแลสุขภาพเฉพาะทางเชิงป้องกัน (${TH(hlthPts.length)} จุด)`, "r",
+      `${hlthPts.join(" · ")} — ใช้เป็นแนวทางตรวจสุขภาพประจำปีและดูแลตนเองล่วงหน้า`);
+  }
+  const BAD5_RANK = ["พยายะ", "อริ", "มหาอุบาทว์", "หินะ", "มรณะ"];
+  const bad2xStars = [];
+  let hasUbatFlip = false;
+  for (let st = 1; st <= 7; st++) {
+    const sh = starHouses(st).hs;
+    const hit5 = BAD5_RANK.filter(h => sh.has(h));
+    if (hit5.length >= 2) {
+      bad2xStars.push(`ดาว${P[st].n} (${TH(st)} · ชน ${hit5.join("–")})`);
+      if (hit5.includes("มหาอุบาทว์")) hasUbatFlip = true;
+    }
+  }
+  if (bad2xStars.length) {
+    pushRule("c-bad2x", `กฎชนเสียหลายต่อ (${TH(bad2xStars.length)} ดาว · เรียงความแรง ๕ ภพ)`, "r",
+      `พบดาวชนภพเปราะบางตั้งแต่ ๒ ต่อขึ้นไป: ${bad2xStars.join(" · ")} (ลำดับความแรงจากเบาไปหนัก: พยายะ → อริ → มหาอุบาทว์ → หินะ → มรณะ) — วิธีคลี่คลายคือเพิ่มความรอบคอบและลงแรงมากกว่าปกติ${hasUbatFlip ? " · ข้อสังเกต: ภพมหาอุบาทว์สามารถพลิกเป็นความได้เปรียบได้เมื่อชิงวางแผนและลงมือก่อน" : ""}`);
+  }
+  // รอบ 92 (ระยะที่ ๓ — ปิดจ๊อบ ๓ แหล่งใหม่): เชื่อมภพข้ามฐาน ๔ (เฉลิมไตรภพ) · เกณฑ์เลือกคู่วันเกิด ๓ ช่องทรัพย์ vs ๔ ช่องเสีย
+  const PWR_TO_STAR = { 6: 1, 15: 2, 8: 3, 17: 4, 19: 5, 21: 6, 10: 7, 20: 7 };
+  const b4Links = [];
+  for (let c = 0; c < 7; c++) {
+    const sm = r.sum[c];
+    const targetSt = PWR_TO_STAR[sm];
+    if (targetSt) {
+      b4Links.push(`หลัก ${TH(c + 1)} (${H1[c]}–${H2[c]}–${H3[c]}) ฐาน ${TH(sm)} ชิ่งเชื่อมดาว${P[targetSt].n} (${TH(targetSt)})`);
+    }
+  }
+  if (b4Links.length) {
+    pushRule("c-b4link", `คัมภีร์เชื่อมภพข้ามฐาน ๔ (${TH(b4Links.length)} จุดกระทบชิ่ง)`, "b",
+      `${b4Links.slice(0, 4).join(" · ")} — เมื่อฐาน ๔ เป็นกำลังพระเคราะห์สามารถโยงความหมายต่อไปยังภพของดาวนั้นได้ (ส่วนฐาน ๙/๑๑/๑๒/๑๔ ให้อ่านจบที่หลักนั้นโดยตรง)`);
+  }
+  const WD_TH = { 1: "อาทิตย์", 2: "จันทร์", 3: "อังคาร", 4: "พุธ", 5: "พฤหัสบดี", 6: "ศุกร์", 7: "เสาร์" };
+  const badDaySet = new Set([r.day[1], r.month[5], r.year[0], r.year[4]]);
+  const wealthDays = [...new Set([r.day[2], r.month[1], r.year[3]])].filter(st => !badDaySet.has(st));
+  const goodBackup = [...new Set([r.year[1], r.day[5]])].filter(st => !badDaySet.has(st) && !wealthDays.includes(st));
+  const goodDayList = [...wealthDays, ...goodBackup].map(st => `วัน${WD_TH[st]}`);
+  const badDayList = [...badDaySet].map(st => `วัน${WD_TH[st]}`);
+  pushRule("c-matchday", "เกณฑ์เลือกคู่วันเกิด (๓ ช่องทรัพย์ vs ๔ ช่องเสีย)", "g",
+    `วันเกิดที่ช่วยหนุนทรัพย์และส่งเสริมกัน: ${goodDayList.length ? goodDayList.join(" · ") : "ดูความสมพงษ์ของดาวปัตนิร่วมกันเป็นหลัก"} | วันเกิดที่ควรเพิ่มความเข้าใจและปรับตัว (ตรง ๔ ภพเสีย): ${badDayList.join(" · ")}`);
   return { special, rules };
+}
+
+// รอบ 88–92: ผูกกฎผสม If-Then เฉพาะทางเข้ากับหน้าเจาะเรื่องที่ตรงหมวด (masterTopicBox)
+const S11_RULE_TOPICS = {
+  "c-seer": ["งาน อาชีพ", "ญาณ ศาสตร์ลึกลับ"],
+  "c-car5": ["เดินทาง ยานพาหนะ", "งาน อาชีพ"],
+  "c-pyhi": ["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"],
+  "c-cash": ["เงิน ทรัพย์", "ที่ดิน อสังหา"],
+  "c-pat14": ["ความรัก คู่ครอง", "หุ้นส่วน คู่สัญญา"],
+  "c-love2": ["ความรัก คู่ครอง"],
+  "c-matchday": ["ความรัก คู่ครอง", "หุ้นส่วน คู่สัญญา"],
+  "c-roof": ["บ้าน ที่อยู่", "บิดา ผู้ใหญ่ชาย"],
+  "c-biz13": ["งาน อาชีพ", "ชื่อเสียง ตำแหน่ง"],
+  "c-swot": ["งาน อาชีพ"],
+  "c-hlth11": ["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"]
+};
+function s11RulesForTopic(ch, tpKey) {
+  if (!ch || !tpKey) return [];
+  const R = s11RulesOf(ch);
+  return (R && R.rules ? R.rules : []).filter(x => S11_RULE_TOPICS[x.id] && S11_RULE_TOPICS[x.id].includes(tpKey));
 }
 
 
@@ -5163,9 +5387,274 @@ function s11Yam9RerkOf(dateOrMin) {
   };
 }
 
+
+// รอบ 91 (ระยะที่ ๒ ของการผสาน ๓ แหล่งใหม่): เกรดฐาน ๔ · คัมภีร์ดาวฐาน ๓ บนฐาน ๔ · ภพที่รายล้อม · เกณฑ์จรเฉพาะเรื่อง ๖ หมวด · ทักษาจรคู่ตรงข้าม · ปีจรย้ำคู่แนวดิ่ง
+const S11_B3B4 = {
+  "1|11": "ราชาโชค — เกียรติยศเด่น มีโอกาสเลื่อนตำแหน่งและเป็นที่ยอมรับ (ชนเสียดูแลสายตาและระบบประสาท)",
+  "1|12": "คู่สุริยฆาต — ระวังความใจร้อน สิ่งยั่วยวน และการใช้จ่ายเกินแผน ควรวางวินัยการเงินให้ชัด",
+  "1|13": "มหาอุด — มั่นคงแบบม้าตีนปลาย มักผ่านจุดหักเหก่อนตั้งหลักได้ เด่นงานค้าขายและติดต่อสังคม",
+  "1|14": "จักรพรรดิ — มีภาวะผู้นำ รักเกียรติ ปัญญาดีและฐานะมั่นคง ปีจรต้องทุ่มเทก่อนจึงสำเร็จสูง",
+  "1|15": "คู่ครอบครัว — สื่อสารเก่ง มีเสน่ห์ เด่นงานอาหารหรือกิจการส่วนตัว (ชนเสียดูแลหัวใจและสายตา)",
+  "2|4": "คู่มิตร — การเงินและการค้ามีคนอุปถัมภ์ไม่ตกอับ แต่ควรรอบคอบเรื่องคำพูดและเอกสารสัญญา",
+  "2|5": "คู่ธาตุดิน — เข้มแข็ง ซื่อสัตย์ ความเป็นอยู่ดี แต่ควรระวังอารมณ์น้อยใจกับผู้ใหญ่หรือคนใกล้ชิด",
+  "2|6": "คู่เสน่ห์และครอบครัว — มีเสน่ห์ดึงดูด การเงินคล่อง เด่นงานบริการ ศิลปะ และการสื่อสาร",
+  "2|7": "คู่พลัดพราก — ความรักต้องอาศัยความเข้าใจและพื้นที่ส่วนตัว เหมาะกับงานเดินทางหรือคู่ต่างถิ่น",
+  "2|8": "คู่กล้าได้กล้าเสีย — เด่นงานค้าขายของเหลว ต่างประเทศ หรือธุรกิจหมุนเร็ว แต่ต้องระวังข้อพิพาททางกฎหมาย",
+  "2|9": "คู่ญาณสัมผัส — มีเสน่ห์สุภาพ ลางสังหรณ์แม่น เด่นการเดินทางไกลและงานที่ต้องใช้ความละเอียดอ่อน",
+  "2|10": "คู่บททดสอบ — แรงกดดันและภาระทางใจสูง ควรดูแลสุขภาพและไม่แบกความคาดหวังเกินกำลัง",
+  "2|11": "ราชาโชค — มีเสน่ห์และโอกาสทางการเงินจากผู้ใหญ่หรือสังคม (ชนเสียดูแลฮอร์โมนและภูมิแพ้)",
+  "2|12": "คู่สมพล — เข้มแข็งแต่ควรคุมอารมณ์โลเล เลี่ยงการเสี่ยงเกินตัวและตรวจสอบข้อตกลงให้ชัด",
+  "2|13": "มหาอุด — มีความสามารถและชื่อเสียงโดดเด่น ต้องผ่านบทเรียนหักเหก่อนจึงมั่นคงระยะยาว",
+  "2|14": "จักรพรรดิ — มั่นคง เด่นงานบริการและการดูแลอย่างประณีต บั้นปลายมีความสุขสบาย",
+  "2|15": "กำลังจันทร์ — มั่นคงเด่นช่วงวัยกลางคน สื่อสารอ่อนหวาน เด่นงานอาหาร บริการ และความงาม",
+  "2|16": "โสฬสมงคล — วาสนาและบุญเก่าหนุนสูง หากินเก่ง มีเกณฑ์สะสมทรัพย์และดอกผลระยะยาว",
+  "3|5": "คู่สมพล — ยิ่งขยันเรียนรู้ยิ่งมั่นคง เหมาะงานวิศวกรรม เครื่องมือแพทย์ งานเทคนิค หรือสายบังคับใช้กฎหมาย",
+  "3|6": "สองมิติ (มิตร–แรงปะทะ) — มีเสน่ห์และแรงจูงใจสูง แต่ต้องระวังความเร่งรีบและอุบัติเหตุ",
+  "3|7": "คู่แรงต้าน — มักเจออุปสรรคหรือแรงคัดค้านจากผู้ใหญ่ ควรรอบคอบเรื่องเอกสารและชื่อเสียง",
+  "3|8": "กำลังอังคาร — พื้นดวงเข้มแข็งลุยงานหนักได้ แต่ช่วงปีจรควรระวังอุบัติเหตุ การผ่าตัด และข้อพิพาท",
+  "3|9": "นักรบผู้มีไหวพริบ — เด็ดเดี่ยว เด่นงานทางไกลและต่างประเทศ เอาตัวรอดจากสถานการณ์คับขันได้ดี",
+  "3|10": "คู่ภาระหนัก — อุปสรรคและความกดดันสูง ต้องค่อยๆ แก้ทีละเปลาะและไม่ตัดสินใจด้วยอารมณ์",
+  "3|11": "ราชาโชค — มีโอกาสได้ลาภผลต่อเนื่อง เด่นด้านการเดินทาง ยานพาหนะ และงานแดนไกล",
+  "3|12": "คู่ธาตุลม — พื้นดวงคล่องตัวสูง แต่ช่วงปีจรควรเพิ่มความระวังเรื่องการเดินทางและงานที่มีความเสี่ยง",
+  "3|13": "มหาอุด — พื้นดวงมั่นคงแต่จังหวะจรเปลี่ยนแปลงเร็ว ควรคุมอารมณ์และการสื่อสารกับคนใกล้ตัว",
+  "3|14": "จักรพรรดิ — เด่นงานช่าง เทคนิค และงานที่ต้องใช้ทั้งความขยันและไหวพริบ เหนื่อยก่อนแล้วสบายทีหลัง",
+  "3|15": "คู่เสน่หา — มีเสน่ห์และใจอ่อนเห็นใจคนง่าย ควรวางขอบเขตเรื่องความสัมพันธ์ให้ชัดเจน",
+  "3|16": "โสฬสมงคล — ฐานดีช่วยพยุงพลังดาว มีเครดิต การอุปถัมภ์ และความมั่นคงระยะยาว",
+  "3|17": "คู่ชิงเหลี่ยม — ปัญญาไว กล้าคิดกล้าลงมือทำ มีชั้นเชิงในการวางแผนโครงการและเจรจา",
+  "4|6": "คู่ไหวพริบ — ปฏิภาณเป็นเลิศ บุคลิกดี มีคนเมตตาช่วยเหลือ แต่ควรระวังเรื่องจุกจิกกวนใจ",
+  "4|7": "คู่สมพล — หนักแน่นมั่นคง คู่ครองหรือหุ้นส่วนมีฐานะสมดุลกัน ควรดูแลปอดและระบบย่อยอาหาร",
+  "4|8": "คู่แผนการ — วางแผนลึกซึ้งแก้เกมเก่ง แต่ควรระวังการสื่อสารคลาดเคลื่อนหรือคิดมากเกินจริง",
+  "4|9": "คู่ปัญญาและศรัทธา — ลางสังหรณ์แม่น เด่นด้านวิชาการ ปรัชญา ความเชื่อ และการถ่ายทอดความรู้",
+  "4|10": "คู่สมพลบนฐานกดดัน — มีแววเจ้าของกิจการ พูดจาหนักแน่น แต่ต้องรอบคอบเรื่องเอกสารและสุขภาพปอด/น้ำตาล",
+  "4|11": "ราชาโชค — ศิลปะการเจรจาเด่น ได้โอกาสจากคำพูดและผู้ใหญ่ เหมาะงานการเงิน การศึกษา และการลงทุน",
+  "4|12": "คู่ระวังเอกสาร — ต้องตรวจบัญชี สัญญา และเงื่อนไขการเงินอย่างละเอียดเพื่อเลี่ยงความคลาดเคลื่อน",
+  "4|13": "มหาอุด — ชีวิตพลิกผันแต่มั่นคงได้ เคล็ดลับธุรกิจคือกระจายสายงานหรือรายได้ ๒–๓ ทางควบคู่กัน",
+  "4|14": "จักรพรรดิ — การศึกษาและจุดยืนมั่นคง เด่นงานบัญชี คำนวณ เทคโนโลยี และบทบาทบริหาร",
+  "4|15": "คู่มิตรใหญ่ — มีเสน่ห์ในการเจรจา พูดจาสร้างรายได้ เหมาะงานขาย ประสานงาน และมีผู้ใหญ่หนุน",
+  "4|16": "โสฬสมงคล — ศุภเคราะห์บนฐานดีมาก โอกาสธุรกิจ โชคลาภ และการต่อยอดทรัพย์เด่นรอบด้าน",
+  "4|17": "กำลังพุธ — ความรู้ดี สื่อสารเฉียบคม พลิกแพลงแก้ปัญหาเฉพาะหน้าได้อย่างยอดเยี่ยม",
+  "4|18": "มหาจักรพรรดิ — จุดยืนธุรกิจและบารมีแข็งแกร่งมาก ตั้งสติวางแผนเป็นระบบจะคลี่คลายได้ทุกโจทย์",
+  "5|7": "คู่อัตตา — เชื่อมั่นในหลักการสูง ชอบศึกษาของเก่า ประวัติศาสตร์ หรือปรัชญา ควรลดความตึงเครียด",
+  "5|8": "สองมิติ (สมพล–บททดสอบศีลธรรม) — เอาตัวรอดเก่งและมีไหวพริบ แต่ควรยึดความโปร่งใสเป็นหลัก",
+  "5|9": "คู่ญาณบารมี — เด่นเรื่องการศึกษาขั้นสูง ต่างประเทศ ลางสังหรณ์แม่น ทำความดีจะเห็นผลหนุนไว",
+  "5|10": "คู่คิดรอบคอบ — ละเอียดถี่ถ้วนและศึกษาค้นคว้าได้ดี แต่ควรลดความกังวลและระวังฟืนไฟ",
+  "5|11": "ราชาโชค — ปัญญาและไหวพริบนำพาโอกาสดี ยิ่งพัฒนาความรู้โอกาสก้าวหน้ายิ่งเปิดกว้าง",
+  "5|12": "คู่บททดสอบความโปร่งใส — รู้ผิดชอบดีแต่มีสิ่งล่อใจง่าย ควรเลือกหุ้นส่วนและผลประโยชน์ที่ชัดเจน",
+  "5|13": "มหาอุด — ใจกล้ามีหลักการ พลิกสถานการณ์ยากให้มั่นคงได้ด้วยสติปัญญาและการศึกษา",
+  "5|14": "จักรพรรดิ — ปัญญาดี มีเกียรติยศ หน้าที่การงานและทรัพย์สินมั่นคงสูง",
+  "5|15": "คู่ธาตุดิน — การเงินหมุนเวียนไม่ขาด ผู้ใหญ่เมตตา แต่ควรรักษาความอ่อนโยนกับคนใกล้ตัว",
+  "5|16": "โสฬสมงคล — รักการเรียนรู้ วางตัวดี เชี่ยวชาญการบริหารเงินและมีโอกาสดีเข้ามาสม่ำเสมอ",
+  "5|17": "คู่วิชาการ — สติปัญญาและทักษะการสื่อสารประสานกันลงตัว เด่นงานสอน งานขาย และการประชาสัมพันธ์",
+  "5|18": "มหาจักรพรรดิ — ปัญญาสูง เป็นผู้นำและที่ปรึกษาที่น่านับถือ การงานมั่นคงระดับสูง",
+  "5|19": "กำลังพฤหัสบดี — เฉลียวฉลาด แก้ปัญหาเก่ง ชื่อเสียงดี และมีแรงคุ้มครองจากคุณธรรมความดี",
+  "6|8": "คู่มิตรแฝงราหู — มีเสน่ห์และฝีมือด้านศิลปะ/การสื่อสารสูง แต่ควรคุมรายจ่ายและขอบเขตความสัมพันธ์",
+  "6|9": "คู่เสน่ห์ลึกลับ — มีแรงดึงดูดเฉพาะตัว ได้ดีในต่างถิ่นหรือต่างประเทศ (ชนเสียดูแลสุขภาพช่วงล่าง)",
+  "6|10": "คู่สุข–ทุกข์ — หาเงินได้ดีแต่ใจมักกังวลหรือคาดหวังสูง ควรฝึกผ่อนคลายและดูแลสมดุลความรัก",
+  "6|11": "ราชาโชค — เด่นด้านเสน่ห์ โชคลาภ และการเงิน แต่ควรระวังความสัมพันธ์ซ้อนและดูแลสุขภาพภายใน",
+  "6|12": "คู่กิเลสและรายได้หมุนเร็ว — หาเงินคล่องแต่ใช้จ่ายไว ควรแยกบัญชีออมระยะยาวให้ชัดเจน",
+  "6|13": "มหาอุด — บุคลิกดีและก้าวหน้าในงาน แต่ความรักมักผ่านจุดเปลี่ยนก่อนลงตัว ต้องให้เวลากัน",
+  "6|14": "จักรพรรดิ — การเงินและจุดยืนดีมาก เหมาะงานศิลปะ บันเทิง อสังหาริมทรัพย์ และการบริหารสินทรัพย์",
+  "6|15": "คู่เสน่ห์อ่อนหวาน — รสนิยมดี สื่อสารนุ่มนวล เด่นงานอาหารและบริการ ควรรักษาขอบเขตเรื่องหัวใจ",
+  "6|16": "โสฬสมงคล — หากินเก่ง มีทรัพย์และโอกาสดีทั้งการเงินและความรัก ควรฝึกความพอดีและวางแผนออม",
+  "6|17": "คู่ธาตุน้ำ — หลักแหลม พูดจาไพเราะ ใช้เสน่ห์การสื่อสารสร้างความสำเร็จและรายได้ได้ดีมาก",
+  "6|18": "มหาจักรพรรดิ — บริหารการเงินเก่ง ตำแหน่งหน้าที่มั่นคงระดับสูง แต่ควรรอบคอบเรื่องกฎระเบียบ",
+  "6|19": "คู่โลกธรรม — ปัญญาดี หาเงินคล่อง การงานมั่นคง เรื่องคู่ครองหากเลือกด้วยวุฒิภาวะจะลงตัวมาก",
+  "6|20": "คู่แรงกดดันเรื่องใจ — มีศักยภาพสร้างทรัพย์สินและบ้านเรือนได้ดี แต่ต้องดูแลความอบอุ่นในครอบครัวและใจตนเอง",
+  "7|9": "คู่ศักดิ์สิทธิ์ — รักความสงบ ชอบศึกษาเรื่องจิตใจและสิ่งศักดิ์สิทธิ์ หมั่นดูแลบ้านเรือนและผู้มีพระคุณจะหนุนดวงดี",
+  "7|10": "กำลังเสาร์ — อดทนหนักแน่นไม่ยอมแพ้ แต่กดดันตนเองง่าย ควรดูแลกระดูก ข้อต่อ และความปลอดภัยจากไฟ",
+  "7|11": "ราชาโชค — หลักฐานมั่นคง ได้รับความไว้วางใจจากผู้ใหญ่และสร้างรายได้แบบสะสมต่อเนื่องระยะยาว",
+  "7|12": "คู่มิตรสายลุย — ตำแหน่งการงานขึ้นลงเร็ว กล้าชนปัญหา แต่ช่วงปีจรควรระวังอุบัติเหตุและข้อพิพาท",
+  "7|13": "มหาอุด — มีอิทธิพลและบริวารมาก แต่ระวังปากเสียงเรื่องผลประโยชน์และอุบัติเหตุเกี่ยวกับกระดูก",
+  "7|14": "จักรพรรดิ — ขยันมุ่งมั่น อายุยืน ฐานดีช่วยลดความหนักของเสาร์ เด่นทรัพย์ระยะยาวหรือของมีมูลค่า",
+  "7|15": "คู่พลัดพราก — เด่นงานเดินทางไกลและการขยายพื้นที่งาน แต่ควรเผื่อเวลาดูแลความสัมพันธ์และระวังการเดินทาง",
+  "7|16": "โสฬสมงคล — เด่นทรัพย์สินเก่า อสังหาริมทรัพย์ ของมีประวัติ หรือมรดกที่สร้างมูลค่าระยะยาว",
+  "7|17": "คู่สมพล — มีแววเจ้าของกิจการใหญ่ หนักแน่นและรอบคอบ มักสร้างความมั่นคงก่อนแล้วค่อยลงหลักปักฐาน",
+  "7|18": "มหาจักรพรรดิ — การงานและอสังหาริมทรัพย์มั่นคงระดับสูง มีอำนาจบริหาร ควรฝึกกระจายงานให้ทีม",
+  "7|19": "คู่ปราชญ์ — ลึกซึ้งด้านวิชาการ ภาษาต่างประเทศ หรือบริหารองค์กรใหญ่ ควรฝึกวางใจและแบ่งเบาภาระ",
+  "7|20": "กำลังเสาร์ทวีคูณ — ภาระและแรงกดดันสูงมาก ควรวางแผนสำรองเรื่องหลักทรัพย์ เอกสาร และดูแลกำลังใจสม่ำเสมอ",
+  "7|21": "คู่สุข–ทุกข์ระยะยาว — เกี่ยวข้องกับทรัพย์เก่าหรือธุรกิจบันเทิง ควรวางวินัยการใช้จ่ายและคัดกรองบริวาร"
+};
+function s11B4GradeOf(sum, hitBad) {
+  if ([14, 16, 18, 19].includes(sum)) {
+    return hitBad
+      ? { grade: "ฐานดีมาก (ชนเสียทอนเล็กน้อย)", lv: "g", desc: "ยังแข็งแรงและมีโอกาสสำเร็จสูง แม้ต้องออกแรงเพิ่ม" }
+      : { grade: "ฐานดีมาก", lv: "g", desc: "มีโอกาสดีและการเกื้อกูลสูง ถึงเหนื่อยก็สำเร็จ" };
+  }
+  if ([5, 9, 11, 13, 15, 17, 21].includes(sum)) {
+    return hitBad
+      ? { grade: "ฐานปานกลาง (ชนเสีย)", lv: "m", desc: "ได้–เสียใกล้เคียงกัน ขึ้นอยู่กับการวางแผนตั้งรับ" }
+      : { grade: "ฐานปานกลาง → ยกระดับดี", lv: "g", desc: "ไม่ชนภพเสีย จึงปรับน้ำหนักขึ้นเป็นค่อนข้างดี" };
+  }
+  return hitBad
+    ? { grade: "ฐานท้าทาย (ชนเสียหนัก)", lv: "r", desc: "แรงกดดันและอุปสรรคสูง ควรวางแผนสำรองและรอบคอบ" }
+    : { grade: "ฐานท้าทาย", lv: "m", desc: "มีภาระและบททดสอบที่ต้องอาศัยวินัยในการบริหาร" };
+}
+const S11_SURROUND = {
+  "ชื่อเสียง ตำแหน่ง": { center: "สุภะ", text: "ภพรายล้อมสุภะคือกัมมะ (เกียรติยศเกิดจากงาน), สหัชชะ (สังคมเพื่อนฝูง), กดุมภะ (ผลประโยชน์) และหินะ/มรณะ (ยิ่งเด่นยิ่งต้องบริหารความวุ่นวายให้รอบคอบ)" },
+  "งาน อาชีพ": { center: "กัมมะ", text: "ภพรายล้อมกัมมะคือสุภะ (ลำดับขั้นยศตำแหน่ง), ลาภะ (ผลตอบแทน), สหัชชะ (เพื่อนร่วมงาน), พันธุ (เครือข่ายองค์กร) และปุตตะ (ทีมงานและบริวาร)" },
+  "บุตร เด็ก": { center: "ปุตตะ", text: "ภพรายล้อมปุตตะคือปิตา–มาตา–พันธุ (สายเลือดครอบครัว), โภคา (ทรัพย์สินที่ส่งต่อ) และอริ–พยายะ–ทาสา (ทั้งความสุขและภาระการดูแลที่ต้องวางแผนร่วมกัน)" },
+  "เพื่อน": { center: "สหัชชะ", text: "ภพรายล้อมสหัชชะคือธนัง–กดุมภะ–ปิตา–พันธุ–กัมมะ–สุภะ และหินะ (มิตรภาพเชื่อมทั้งโอกาสงานและการลงทุน ควรคัดกรองเพื่อเลี่ยงความเสียหายทางการเงิน)" },
+  "อุปสรรค ศัตรู คดี หนี้": { center: "อริ", text: "ภพรายล้อมอริคือปัตนิ (คู่สัญญา), ปุตตะ (บริวาร), มาตา–โภคา (ญาติผู้ใหญ่/ทรัพย์สิน) และพยายะ–ทาสา–ทาสี (ปัญหาส่วนใหญ่มักมาจากความไม่ชัดเจนกับคนใกล้ตัว)" },
+  "บิดา ผู้ใหญ่ชาย": { center: "ปิตา", text: "ภพรายล้อมปิตาคือธนัง (ทรัพย์), มาตา (มารดา), สหัชชะ (สังคม), พันธุ (ครอบครัว) และปุตตะ (บุตรหลาน) สะท้อนบทบาทเชื่อมโยงทั้งบ้าน" }
+};
+function s11YearDeepOf(ch, nowIn, Y) {
+  const now = nowIn || appNow();
+  if (!ch || !ch.born || !ch.rows) return null;
+  const age = ageYang(ch.born, now);
+  if (!age || age < 1) return null;
+  const r = ch.rows;
+  const BAD4 = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+  const starBad = st => {
+    for (let c = 0; c < 7; c++) {
+      if ((r.day[c] === st && BAD4.has(HOUSES.day[c])) || (r.month[c] === st && BAD4.has(HOUSES.month[c])) || (r.year[c] === st && BAD4.has(HOUSES.year[c]))) return true;
+    }
+    return false;
+  };
+  // 1. ทักษาจรคู่ตรงข้าม (ศรีจร ↔ กาลีจร)
+  const T = tkTransit(ch, age);
+  const trTk = taksaOf(T.star);
+  const sriK = Object.keys(trTk).find(k => trTk[k] === "ศรี");
+  const kaliK = Object.keys(trTk).find(k => trTk[k] === "กาลกิณี");
+  const sriStar = sriK ? Number(sriK) : 0, kaliStar = kaliK ? Number(kaliK) : 0;
+  const pNm = n => n === 8 ? "ราหู" : (P[n] ? P[n].n : "");
+  let tradeNote = "ศรีจรคือพลังอารมณ์ที่เอื้อให้ลงมือทำจนเกิดผล ส่วนกาลีจรฝั่งตรงข้ามคือสิ่งที่ต้องวางหรือปรับสมดุลเพื่อแลกกับความก้าวหน้าในปีนี้";
+  if (sriStar === 1 && kaliStar === 7) tradeNote = "ปีนี้เด่นเรื่องตำแหน่งและภาพลักษณ์ (อาทิตย์ศรีจร) แต่ต้องยอมปล่อยภาระเก่าหรือความสัมพันธ์ที่ไม่เกื้อหนุน (เสาร์กาลีจร) เพื่อก้าวขึ้นอีกขั้น";
+  else if (sriStar === 7 && kaliStar === 1) tradeNote = "ปีนี้ความอดทนและการวางรากฐานมั่นคงเด่นขึ้น (เสาร์ศรีจร) ควรลดทิฐิและรับฟังคนรอบข้างมากขึ้น (อาทิตย์กาลีจร)";
+  else if (sriStar === 4 && kaliStar === 6) tradeNote = "ดาวพุธ (สื่อสาร/คันเร่ง) เป็นศรีจร ขณะที่ดาวศุกร์ (อารมณ์/เบรก) เป็นกาลีจร ควรดูแลอารมณ์ภายในให้สงบก่อนเจรจาหรือสื่อสารสำคัญ";
+  else if (sriStar === 6 && kaliStar === 4) tradeNote = "เด่นด้านเสน่ห์และการเงิน (ศุกร์ศรีจร) แต่ควรรอบคอบเรื่องคำพูดและเอกสารสัญญาเป็นพิเศษ (พุธกาลีจร)";
+  // 2. ปีจรย้ำคู่แนวดิ่ง (วน ๑–๒๑ บน ๓ ฐานบน แล้วย้ำคู่ฐาน ๕/๖/๗ บนฐาน ๔)
+  const idx21 = ((age - 1) % 21 + 21) % 21;
+  const rIdx = Math.floor(idx21 / 7), cIdx = idx21 % 7;
+  const rowKeys = ["day", "month", "year"], rowNames = ["ฐานวัน", "ฐานเดือน", "ฐานปี"];
+  const hArrs = [HOUSES.day, HOUSES.month, HOUSES.year];
+  const pairBases = [ch.B && ch.B.b5, ch.B && ch.B.b6, ch.B && ch.B.b7];
+  const pairNames = ["ฐาน ๕", "ฐาน ๖", "ฐาน ๗"];
+  const landStar = r[rowKeys[rIdx]][cIdx];
+  const landHouse = hArrs[rIdx][cIdx];
+  const pairStar = pairBases[rIdx] ? pairBases[rIdx][cIdx] : null;
+  const base4 = r.sum[cIdx];
+  const b4g = s11B4GradeOf(base4, BAD4.has(landHouse) || starBad(landStar));
+  // 3. เกณฑ์จรเฉพาะเรื่อง ๖ หมวดประจำปีนี้
+  const topics = [];
+  const isSriDej = st => trTk[st] === "ศรี" || trTk[st] === "เดช";
+  const isSri = st => trTk[st] === "ศรี";
+  const isKali = st => trTk[st] === "กาลกิณี";
+  const sSupa = r.year[1], sKam = r.year[2], sLap = r.year[3], sKdm = r.month[1], sPan = r.month[3], sPut = r.month[4], sPat = r.month[6], sTha = r.day[2];
+  const promoHits = [["สุภะ", sSupa], ["กัมมะ", sKam], ["ลาภะ", sLap], ["กดุมภะ", sKdm]].filter(x => isSriDej(x[1])).map(x => `${x[0]}(${trTk[x[1]]})`);
+  if (promoHits.length >= 2) {
+    topics.push({ id: "tr6-promo", lv: "g", title: "เกณฑ์เลื่อนตำแหน่งและขยับรายได้", text: `ปีนี้ภพงานและรายได้ได้กำลังดีพร้อมกัน (${promoHits.join(" · ")}) เหมาะแก่การเสนอผลงาน รับผิดชอบงานใหญ่ หรือเจรจาความก้าวหน้า` });
+  }
+  const chgHits = [["กัมมะ", sKam], ["ลาภะ", sLap], ["พันธุ", sPan]].filter(x => isKali(x[1])).map(x => x[0]);
+  if (chgHits.length) {
+    topics.push({ id: "tr6-job", lv: "r", title: "เกณฑ์ปรับเปลี่ยนงานหรือโครงสร้างงาน", text: `ภพ${chgHits.join("–")} ตกกาลีจร มีแนวโน้มเปลี่ยนบทบาท โยกย้าย หรือทบทวนสายงาน แนะนำมองหาจุดเริ่มต้นใหม่ตามทิศทางภพปุตตะ (ดาว${pNm(sPut)}) ร่วมกับดาวศรีจร (ดาว${pNm(sriStar)})` });
+  }
+  const natTk = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+  if (isKali(sPan) || natTk[sPan] === "กาลกิณี" || [r.year[0], r.year[4], r.day[1]].includes(sPan)) {
+    topics.push({ id: "tr6-move", lv: "m", title: "เกณฑ์ย้ายบ้านหรือปรับปรุงที่อยู่อาศัย", text: "ภพพันธุสัมพันธ์กาลีหรือภพเปลี่ยนแปลง มีโอกาสย้ายที่อยู่ ปรับปรุงบ้าน หรือเดินทางไปกลับต่างถิ่นบ่อยขึ้น" });
+  }
+  const loveTrHits = [];
+  if (isSri(sPat)) loveTrHits.push("ปัตนิเป็นศรีจร");
+  if (isSri(sPut)) loveTrHits.push("ปุตตะเป็นศรีจร (เริ่มความสัมพันธ์ใหม่)");
+  if (loveTrHits.length) {
+    topics.push({ id: "tr6-love", lv: "g", title: "เกณฑ์คนโสดพบคู่หรือความสัมพันธ์สดใส", text: `${loveTrHits.join(" · ")} — จังหวะเปิดใจรับมิตรภาพและสานสัมพันธ์ใหม่ได้ดี` });
+  }
+  const yHouse = (Y && Y.house) || landHouse;
+  if (["มรณะ", "สุภะ", "พยายะ"].includes(yHouse)) {
+    const yStar = (Y && Y.star) || landStar;
+    topics.push({ id: "tr6-travel", lv: isSri(yStar) ? "g" : "m", title: "เกณฑ์เดินทางไกลหรือติดต่อต่างประเทศ", text: `ปีจรพาดผ่านภพ${yHouse}${isSri(yStar) ? " พร้อมได้ทักษาศรีจรหนุน" : ""} เด่นเรื่องการเดินทางไกล การเรียนต่อ หรือการติดต่อข้ามถิ่น` });
+  }
+  if (!starBad(sLap) && !starBad(sTha) && (isSri(sLap) || isSri(sTha))) {
+    topics.push({ id: "tr6-luck", lv: "g", title: "เกณฑ์โชคลาภและผลประโยชน์เด่นประจำปี", text: `พื้นดวงภพลาภะ–ธนังปลอดภพเสีย และปีนี้ได้${isSri(sLap) ? "ลาภะ" : "ธนัง"}เป็นศรีจร เหมาะแก่การเก็บเกี่ยวผลตอบแทนจากการลงมือทำ` });
+  }
+  return {
+    age,
+    trade: { sriStar, sriName: pNm(sriStar), kaliStar, kaliName: pNm(kaliStar), note: tradeNote },
+    vert: { col: cIdx + 1, rowName: rowNames[rIdx], house: landHouse, star: landStar, starName: pNm(landStar), pairName: pairNames[rIdx], pairStar, pairStarName: pairStar ? pNm(pairStar) : "", base4, grade: b4g },
+    topics
+  };
+}
+
+
+// รอบ 92 (ระยะที่ ๓): ตารางดาวคู่สัมพันธ์ ๒๘ คู่ · โมเดลภูเขาน้ำแข็งและเลขเรียงซ้ำ · ดาวบริวารกำเนิดระบบจันทรคติ
+const S11_PAIR28 = {
+  "11": { n: "คู่ราชัน", t: "เชื่อมั่นในตนเองสูง รักศักดิ์ศรี ภายนอกเข้มแข็งภายในอ่อนไหว เติบโตด้วยลำแข้งตนเอง" },
+  "12": { n: "คู่เขยคู่ขวัญ", t: "มีแรงดึงดูดและปรองดองกันดี แม้มีเรื่องหงุดหงิดจุกจิกบ้างแต่มั่นคงระยะยาว" },
+  "13": { n: "คู่แข่งขัน", t: "ต่างฝ่ายต่างเข้มแข็ง พูดตรง ไม่ยอมกันง่ายๆ ด้านดีคือบากบั่นและส่งเสริมพลังให้กัน" },
+  "14": { n: "คู่วิชาการ", t: "ปัญญาไหวพริบเท่าทันกัน ชื่อเสียงเครดิตดี เจรจาแหลมคมและช่วยประเทืองปัญญา" },
+  "15": { n: "คู่มิตรเกื้อกูล", t: "ให้เกียรติกัน อ่านใจกันเก่ง ช่วยเหลือบนพื้นฐานความถูกต้อง เด่นด้านงานและผู้ใหญ่หนุน" },
+  "16": { n: "คู่ยศศักดิ์", t: "วางแผนการเงินเก่ง มีความสุขพร้อมเกียรติยศ ความสัมพันธ์เปิดเผยและสร้างฐานะร่วมกันได้ดี" },
+  "17": { n: "คู่ธาตุไฟ", t: "ฝ่ายหนึ่งบุกเร็วอีกฝ่ายอดทนรอบคอบ ช่วยกันวางกลยุทธ์และคุ้มครองดูแลกันได้ดี" },
+  "22": { n: "คู่สัมผัสไว", t: "มีลางสังหรณ์จากความรู้สึก อ่อนไหวละเอียดอ่อน ควรฝึกยืดหยุ่นรับฟังมุมมองรอบด้าน" },
+  "23": { n: "คู่เสน่หา", t: "แรงดึงดูดสูงและใส่ใจกันมาก ควรระวังความหึงหวงและรักษาความชัดเจนเรื่องขอบเขต" },
+  "24": { n: "คู่อุปถัมภ์", t: "ศุภเคราะห์ทั้งคู่ รักใคร่นับถือกัน สื่อสารอบอุ่น เป็นที่รักของผู้พบเห็น" },
+  "25": { n: "คู่ธาตุดิน", t: "หนักแน่นจริงใจและดูแลเอาใจใส่กันดี แม้ต้องเหนื่อยสร้างฐานะร่วมกันแต่มั่นคง" },
+  "26": { n: "คู่อภิรมย์", t: "นุ่มนวลมีรสนิยม ให้เกียรติกัน เด่นเรื่องความงาม ศิลปะ และการสร้างบรรยากาศที่ผ่อนคลาย" },
+  "27": { n: "คู่บททดสอบใจ", t: "นิสัยต่างกันและมีเกณฑ์ห่างเหินหรือเหนื่อยใจง่าย ต้องใช้ความอดทนและการสื่อสารอย่างตรงไปตรงมา" },
+  "33": { n: "คู่ธาตุลม", t: "รวดเร็ว เด็ดขาด กล้าได้กล้าเสีย ควรลดความใจร้อนและช่วยกันเบรกก่อนตัดสินใจเรื่องเสี่ยง" },
+  "34": { n: "คู่ทฤษฎี–ปฏิบัติ", t: "ฝ่ายหนึ่งวางแผนสื่อสาร อีกฝ่ายลงมือทำจริง ถกเถียงตรงไปตรงมาเพื่อให้งานเดินหน้า" },
+  "35": { n: "คู่สมพลบู๊–บุ๋น", t: "เกื้อกูลกันได้ดีและสำเร็จไว แต่ธาตุดิน–ลมตัดกัน จึงควรตกลงเงื่อนไขและบทบาทให้ชัดเจน" },
+  "36": { n: "คู่สร้างคู่สม", t: "คู่มิตรที่เติมเต็มกันได้อย่างลงตัว อบอุ่นมีชีวิตชีวา เด่นเรื่องการเริ่มต้นสิ่งใหม่และการสร้างครอบครัว" },
+  "37": { n: "คู่สู้คู่ทน", t: "แรงปะทะสูงและผันผวนง่าย ต้องคุมอารมณ์ให้เย็นและหลีกเลี่ยงการเอาชนะกันด้วยคำพูด" },
+  "44": { n: "คู่การค้าสื่อสาร", t: "คุยกันถูกคอ ติดต่อประสานงานไม่ขาดตอน ความสัมพันธ์เติบโตจากการพูดคุยและแลกเปลี่ยนความคิด" },
+  "45": { n: "คู่นักปราชญ์", t: "ดาวบุญทั้งคู่ สติปัญญาเฉียบแหลม ส่งเสริมกันไปในทางสร้างสรรค์และการค้าขายสุจริต" },
+  "46": { n: "คู่ธาตุน้ำ", t: "พูดจาไพเราะ ชื่นมื่น มีเสน่ห์และชื่อเสียงดี ช่วยกันสร้างความสุขและโอกาสทางสังคม" },
+  "47": { n: "คู่สมพลอุดหนุน", t: "ช่วยเหลือเกื้อกูลกันตามสัจจะและความจริงใจ โดยเฉพาะยามเผชิญภาระหรือบททดสอบ" },
+  "55": { n: "คู่คุณธรรม", t: "มั่นคง ยึดความยุติธรรม เลื่อมใสการเรียนรู้และมักมีเป้าหมายชีวิตระยะยาวร่วมกัน" },
+  "56": { n: "คู่โลกธรรม", t: "ผสานปัญญากับความสุขและทรัพย์สินได้สมดุล ผู้ใหญ่หนุนหลัง ทำสิ่งใดมักราบรื่น" },
+  "57": { n: "คู่ต่างมุมมอง", t: "ต่างฝ่ายต่างยึดหลักของตน ต้องวางข้อตกลงชัดเจน แต่ยามคับขันกล้าตัดสินใจร่วมกันได้ดี" },
+  "66": { n: "คู่สุขนิยม", t: "รสนิยมดี เมตตาต่อกัน ต่างคนต่างรักอิสระ ควรให้พื้นที่ส่วนตัวแล้วค่อยกลับมาเติมเต็มกัน" },
+  "67": { n: "คู่สุขปนทดสอบ", t: "มีทั้งความผูกพันและภาระความคาดหวัง ควรลดความกังวลและดูแลสุขภาพกายใจร่วมกัน" },
+  "77": { n: "คู่อดทนหนักแน่น", t: "อดทนและเก็บความรู้สึกเก่ง ควรฝึกเปิดใจสื่อสารเพื่อไม่ให้ความเครียดสะสมเกินจำเป็น" }
+};
+function s11Pair28Of(a, b) {
+  const k = a <= b ? `${a}${b}` : `${b}${a}`;
+  return S11_PAIR28[k] || null;
+}
+function s11Phase3ProfileOf(ch) {
+  if (!ch || !ch.rows) return null;
+  const r = ch.rows;
+  const a1 = r.day[0], a2 = r.month[0], a3 = r.year[0];
+  const age = ch.born ? ageYang(ch.born, appNow()) : null;
+  const stage = !age ? "ใช้รหัส ๓ ตัวอ่านพัฒนาการตัวตนต่อเนื่องตามช่วงวัย"
+    : age < 30 ? `อายุย่าง ${TH(age)} ปี — อยู่ในช่วงพัฒนาตัวตนจากอัตตะ (ภายใน) สู่ตนุ (การแสดงออกภายนอก)`
+    : age < 35 ? `อายุย่าง ${TH(age)} ปี — เข้าสู่ช่วงเปลี่ยนผ่านสู่วัยผู้ใหญ่เต็มตัว (อาตมะฐาน ๘) และเตรียมรับจุดเปลี่ยนวัย ๓๕ ปี`
+    : `อายุย่าง ${TH(age)} ปี — ผ่านจุดเปลี่ยนวัย ๓๕ ปีแล้ว ประสบการณ์ช่วยขัดเกลาตัวตน ควรอ่านความลึกของจิตใจร่วมกับไส้ชะตา (ฐาน ๕–๗)`;
+  const REP_TRAIT = {
+    1: "ยึดมั่นในศักดิ์ศรีและแนวทางของตนเองสูง",
+    2: "ยึดความรู้สึกของตนเองแบบนุ่มนวลและเงียบๆ",
+    3: "กล้าชน เด็ดขาด และไม่ยอมถอยง่ายๆ",
+    4: "ช่างคิด ช่างเจรจา และมักอธิบายเหตุผลละเอียด",
+    5: "ยึดมั่นในหลักการ เหตุผล และภูมิความรู้ของตน",
+    6: "รักความสุนทรีย์และยึดความสบายใจเป็นหลัก",
+    7: "อดทนหนักแน่นและยึดความเห็นเดิมอย่างมั่นคง"
+  };
+  const repHits = [];
+  for (let c = 0; c < 7; c++) {
+    if (r.day[c] === r.month[c]) repHits.push(`${HOUSES.day[c]}–${HOUSES.month[c]} (${TH(r.day[c])}${TH(r.day[c])}: ${REP_TRAIT[r.day[c]]})`);
+    else if (r.month[c] === r.year[c]) repHits.push(`${HOUSES.month[c]}–${HOUSES.year[c]} (${TH(r.month[c])}${TH(r.month[c])}: ${REP_TRAIT[r.month[c]]})`);
+  }
+  let bri = null;
+  if (ch.naksat && ch.lunar && ch.lunar.month && ch.lunar.kham) {
+    const H21 = [...HOUSES.day, ...HOUSES.month, ...HOUSES.year];
+    const S21 = [...r.day, ...r.month, ...r.year];
+    const idxNak = (ch.naksat - 1) % 21;
+    const stepMon = (ch.lunar.month - 5 + 12) % 12;
+    const day30 = (ch.lunar.phase === "แรม" ? 15 : 0) + ch.lunar.kham;
+    const idxBri = (idxNak + stepMon + (day30 - 1)) % 21;
+    bri = { house: H21[idxBri], star: S21[idxBri], starName: P[S21[idxBri]] ? P[S21[idxBri]].n : "" };
+  }
+  const keyPairs = [
+    { lb: "อัตตะ–ตนุ (ภายในกับภายนอก)", a: a1, b: a2 },
+    { lb: "อัตตะ–ปัตนิ (ตัวตนกับคู่ครอง)", a: a1, b: r.month[6] },
+    { lb: "ตนุ–กัมมะ (การกระทำกับการงาน)", a: a2, b: r.year[2] },
+    { lb: "ธนัง–ลาภะ (การเงินกับผลตอบแทน)", a: r.day[2], b: r.year[3] }
+  ].map(x => ({ ...x, info: s11Pair28Of(x.a, x.b) })).filter(x => x.info);
+  return { code3: `${TH(a1)}-${TH(a2)}-${TH(a3)}`, a1, a2, a3, stage, repHits, bri, keyPairs };
+}
+
 function s11RulesCard(ch) {
   const R = s11RulesOf(ch);
-  const pillCls = lv => lv === "g" ? "g" : lv === "r" ? "r" : "b";
+  const pillCls = lv => lv === "g" ? "g" : lv === "r" ? "r" : "m";
   const spHtml = R.special.length
     ? R.special.map(x => `<div class="mc${x.lv === "r" ? " bad" : " gold"}"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill ${pillCls(x.lv)}">${esc(x.hit)}</span></div><div class="mc-t">${esc(x.text)}</div></div>`).join("")
     : `<div class="kv">• ไม่พบเกณฑ์เฉพาะทางเสริมที่เข้าเงื่อนไขในผังนี้</div>`;
@@ -5175,7 +5664,7 @@ function s11RulesCard(ch) {
   const tong = s11TongOf(ch);
   const tongHtml = tong ? `<div class="mc gold"><div class="mc-top"><b>${esc(tong.name)} ◇</b><span class="pill g">เลขตอง ${TH(tong.code)}</span></div>` +
     `<div class="mc-t"><b>จุดเด่น:</b> ${esc(tong.strength)}<br><b>ข้อควรระวัง:</b> ${esc(tong.watch)}</div>` +
-    `<div class="mc-m" style="margin-top:4px">${tong.struct.map(s => `• ${esc(s)}`).join("<br>")}</div></div>` : "";
+    `<div class="mc-m mc-sub">${tong.struct.map(s => `• ${esc(s)}`).join("<br>")}</div></div>` : "";
   const cc = s11CareerComboOf(ch);
   const ccHtml = `<details class="grp"><summary>ศาสตร์คนเล่นดาว — ผสมคู่ดาวอาชีพและธุรกิจ ◇ <span class="sm2">${TH(cc.combos.length)} แนวทางที่ตรงผัง</span></summary>` +
     `<div class="kv">• <b>ดาวงานหลัก (กัมมะ):</b> ดาว${esc(P[cc.leadStar].n)} (${TH(cc.leadStar)}) — ${esc(cc.leadItem)}</div>` +
@@ -5183,12 +5672,38 @@ function s11RulesCard(ch) {
       ? cc.combos.map(x => `<div class="mc"><div class="mc-top"><b>${esc(x.title)}</b><span class="pill b">คู่ดาวตรงผัง</span></div><div class="mc-m">${esc(x.note)}</div><div class="mc-t">${esc(x.detail)}</div></div>`).join("")
       : `<div class="kv">• ผังนี้เด่นแบบดาวเดี่ยวมากกว่าคู่ดาวเฉพาะทาง ใช้ดาวกัมมะและดาวเด่นในผังเป็นหลัก</div>`) +
     `</details>`;
+  const BAD4_R91 = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+  const b3b4Rows = ch.rows.year.map((st, c) => {
+    const sm = ch.rows.sum[c];
+    const hY = HOUSES.year[c];
+    const hitBad = BAD4_R91.has(HOUSES.day[c]) || BAD4_R91.has(HOUSES.month[c]) || BAD4_R91.has(hY);
+    const gr = s11B4GradeOf(sm, hitBad);
+    const tx = S11_B3B4[`${st}|${sm}`] || gr.desc;
+    return `<div class="mc${gr.lv === "r" ? " bad" : ""}"><div class="mc-top"><b>${esc(hY)} · ดาว${esc(P[st].n)} (${TH(st)}) บนฐาน ${TH(sm)}</b><span class="pill ${gr.lv}">${esc(gr.grade)}</span></div><div class="mc-t">${esc(tx)}</div></div>`;
+  }).join("");
+  const b3b4Html = `<details class="grp"><summary>คัมภีร์ดาวฐาน ๓ บนฐาน ๔ &amp; เกรดฐาน ๔ ◇ <span class="sm2">ครบทั้ง ๗ หลักของผังนี้</span></summary>${b3b4Rows}</details>`;
+  const p3 = s11Phase3ProfileOf(ch);
+  const p3Html = p3 ? (() => {
+    const ice = `<div class="mc"><div class="mc-top"><b>โมเดลภูเขาน้ำแข็ง รหัสเกิด ${esc(p3.code3)} (อัตตะ–ตนุ–มรณะ)</b><span class="pill m">ตัวตน ๓ ชั้น</span></div>` +
+      `<div class="mc-t">• <b>ใต้น้ำ (อัตตะ):</b> ดาว${esc(P[p3.a1].n)} (${TH(p3.a1)}) · <b>เหนือน้ำ (ตนุ):</b> ดาว${esc(P[p3.a2].n)} (${TH(p3.a2)}) · <b>บทเรียน (มรณะ):</b> ดาว${esc(P[p3.a3].n)} (${TH(p3.a3)})<br>• ${esc(p3.stage)}` +
+      (p3.repHits.length ? `<br>• <b>เลขเรียงซ้ำในผัง:</b> ${esc(p3.repHits.slice(0, 2).join(" · "))}` : "") + `</div></div>`;
+    const briH = p3.bri
+      ? `<div class="mc"><div class="mc-top"><b>ดาวบริวารกำเนิด (ระบบจันทรคติ)</b><span class="pill g">ภพ${esc(p3.bri.house)} · ดาว${esc(p3.bri.starName)} (${TH(p3.bri.star)})</span></div>` +
+        `<div class="mc-t">ใช้แยกความละเอียดเฉพาะบุคคลเมื่อรหัสวัน–เดือน–ปีซ้ำกัน: แรงหนุนและสภาพแวดล้อมหลักของผังนี้เชื่อมโยงกับภพ${esc(p3.bri.house)} (ดาว${esc(p3.bri.starName)} · ใช้นับขยาย ${TH(p3.bri.star)} ช่องจากภพที่ต้องการเจาะลึก)</div></div>`
+      : "";
+    const prH = p3.keyPairs.map(x => `<div class="mc"><div class="mc-top"><b>${esc(x.lb)} · คู่ ${TH(x.a)}${TH(x.b)} (${esc(x.info.n)})</b><span class="pill b">คู่สัมพันธ์</span></div><div class="mc-t">${esc(x.info.t)}</div></div>`).join("");
+    return `<details class="grp"><summary>ภูเขาน้ำแข็ง · ดาวบริวารกำเนิด · ดาวคู่สัมพันธ์ ๒๘ คู่ ◇ <span class="sm2">เจาะลึกตัวตนและคู่ดาวหลัก</span></summary>${ice}${briH}${prH}</details>`;
+  })() : "";
+  const gCnt = R.rules.filter(x => x.lv === "g").length;
+  const rCnt = R.rules.filter(x => x.lv === "r").length;
   return `<div class="card"><h2>เกณฑ์เฉพาะทางเสริมและกฎภาคสนาม ◇ <span>คัดเฉพาะข้อที่ตรงผังนี้ · ไม่คิดคะแนน</span></h2>
 ${tongHtml}
 <div class="lab2">เกณฑ์เฉพาะทางเสริม (${TH(R.special.length)} ข้อที่พบ)</div>${spHtml}
-<details class="grp" open><summary>กฎภาคสนามและเกณฑ์ผสมจากผังจริง <span class="sm2">${TH(R.rules.length)} ข้อที่ตรงผัง</span></summary>${rlHtml}</details>
+<details class="grp"${R.rules.length <= 6 ? " open" : ""}><summary>กฎภาคสนามและเกณฑ์ผสมจากผังจริง <span class="sm2">${TH(R.rules.length)} ข้อ · จุดหนุน ${TH(gCnt)} · ระวัง ${TH(rCnt)}</span></summary>${rlHtml}</details>
+${b3b4Html}
+${p3Html}
 ${ccHtml}
-<div class="kv sub" style="font-size:var(--fs6)">แสดงเป็นมุมมองเสริมเพื่อการวางแผนและเพิ่มความรอบคอบ ไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
+<div class="kna-note">แสดงเป็นมุมมองเสริมเพื่อการวางแผนและเพิ่มความรอบคอบ ไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
 }
 
 function vayajornOf(ch) {
@@ -5266,13 +5781,24 @@ function vayajornCard(ch, nowIn, Y) {
   const tblRows = V.slots.map(s => {
     const act = cur && cur.start === s.start && cur.end === s.end;
     const isBad = BAD4.has(s.house);
-    return `<div class="kv"${act ? ' style="font-weight:700;color:var(--acc)"' : ""}>${act ? "▶ " : "• "}อายุ ${TH(s.start)}–${TH(s.end)} ปี · หลัก ${TH(s.col)} ${esc(s.house)} · ดาว${esc(P[s.star].n)} (${TH(s.star)}) · ฐาน ${TH(s.base4)}${isBad ? " · ระวัง" : ""}</div>`;
+    return `<div class="kv${act ? " vj-cur" : ""}">${act ? "▶ " : "• "}อายุ ${TH(s.start)}–${TH(s.end)} ปี · หลัก ${TH(s.col)} ${esc(s.house)} · ดาว${esc(P[s.star].n)} (${TH(s.star)}) · ฐาน ${TH(s.base4)}${isBad ? " · ระวัง" : ""}</div>`;
   }).join("");
+  const yd = s11YearDeepOf(ch, now, Y);
+  const ydHtml = yd ? (() => {
+    const trBlock = `<div class="mc"><div class="mc-top"><b>ทักษาจรคู่ตรงข้ามประจำปี (ศรีจร ↔ กาลีจร)</b><span class="pill g">ศรี ดาว${esc(yd.trade.sriName)} · กาลี ดาว${esc(yd.trade.kaliName)}</span></div><div class="mc-t">${esc(yd.trade.note)}</div></div>`;
+    const v = yd.vert;
+    const vtBlock = `<div class="mc${v.grade.lv === "r" ? " bad" : ""}"><div class="mc-top"><b>ปีจรย้ำคู่แนวดิ่ง (หลัก ${TH(v.col)} · ${esc(v.rowName)} ${esc(v.house)})</b><span class="pill ${v.grade.lv}">${esc(v.grade.grade)}</span></div><div class="mc-t">ดาว${esc(v.starName)} (${TH(v.star)})${v.pairStar ? ` ย้ำคู่ ${esc(v.pairName)} ดาว${esc(v.pairStarName)} (${TH(v.pairStar)})` : ""} บนฐาน ${TH(v.base4)} — ${esc(v.grade.desc)}</div></div>`;
+    const tpBlocks = yd.topics.length
+      ? yd.topics.map(t => `<div class="mc${t.lv === "r" ? " bad" : ""}"><div class="mc-top"><b>${esc(t.title)}</b><span class="pill ${t.lv}">${t.lv === "g" ? "จังหวะเด่น" : t.lv === "r" ? "จุดปรับตัว" : "ข้อสังเกต"}</span></div><div class="mc-t">${esc(t.text)}</div></div>`).join("")
+      : `<div class="kv">• ปีจรนี้ไม่เข้าเกณฑ์จรเฉพาะเรื่องเร่งด่วน ใช้จังหวะวัยจรและสัญญาณด้านบนเป็นหลัก</div>`;
+    return `<details class="grp" open><summary>เกณฑ์จรเฉพาะเรื่อง ๖ หมวด · ทักษาคู่ตรงข้าม · ย้ำคู่แนวดิ่ง ◇ <span class="sm2">${TH(yd.topics.length)} เกณฑ์ที่ตรงปีนี้</span></summary>${trBlock}${vtBlock}${tpBlocks}</details>`;
+  })() : "";
   return `<div class="card"><h2>วัยจร ๕ ระดับ (สูตร Checksum ๘๔ ปี) &amp; สัญญาณปีจร ◇ <span>รวมครบ ${TH(V.checksum)} ปี · มุมมองเสริม</span></h2>
 ${curHtml}
 ${sigHtml}
+${ydHtml}
 <details class="grp"><summary>ตารางไล่วัยจรครบทั้ง ๒๑ ช่อง (อายุ ๑–๘๔ ปี) <span class="sm2">ไล่แนวดิ่งหลัก ๑→๗</span></summary><div class="foot">${tblRows}</div></details>
-<div class="kv sub" style="font-size:var(--fs6)">คำนวณโดยบวกสะสมค่าดาวแนวดิ่งจากฐานวัน→เดือน→ปี หลักที่ ๑ ถึงหลักที่ ๗ ผลรวมต้องเท่ากับ ๘๔ ปีเสมอ (ไม่รวมคะแนนดวงจรหลัก)</div></div>`;
+<div class="kna-note">คำนวณโดยบวกสะสมค่าดาวแนวดิ่งจากฐานวัน→เดือน→ปี หลักที่ ๑ ถึงหลักที่ ๗ ผลรวมต้องเท่ากับ ๘๔ ปีเสมอ (ไม่รวมคะแนนดวงจรหลัก)</div></div>`;
 }
 
 function s11MantraCard(ch) {
@@ -5313,7 +5839,39 @@ function s11MantraCard(ch) {
 ${mronaNote}
 <div class="kv">• <b>เลข ๘ · ๙ · ๐ จากฐานผลบวก:</b><br>– ${esc(evalExtra("เลข ๘", [8, 12]))}<br>– ${esc(evalExtra("เลข ๙", [9]))}<br>– ${esc(evalExtra("เลข ๐", [10, 20]))}</div>
 ${remList ? `<details class="grp" open><summary>แนวทางทำบุญและปรับสมดุลเฉพาะดาวที่ชนเสีย <span class="sm2">${TH(Math.min(bad.length, 4))} ดาว</span></summary>${remList}</details>` : ""}
-<div class="kv sub" style="font-size:var(--fs6)">คัดกรองจากตำแหน่งดาวและฐานผลบวกในพื้นดวงจริง เพื่อใช้เลือกเลขทะเบียนรถ สีเครื่องแต่งกาย อัญมณี และแนวทางสร้างกุศล</div></div>`;
+${(() => {
+    const tkNat = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+    const kaliKey = Object.keys(tkNat).find(k => tkNat[k] === "กาลกิณี");
+    const kaliNum = kaliKey ? Number(kaliKey) : 0;
+    const KALI_GIFT = {
+      1: "เติมภาวะผู้นำ ความชัดเจน และการใช้เหตุผลตัดสินใจ (ช่วยแก้ความโลเลอ่อนไหว)",
+      2: "เติมความนุ่มนวล การรับฟัง และศิลปะการประสานใจ (ช่วยลดความแข็งกร้าวหรือความกดดัน)",
+      3: "เติมความกล้าลงมือทำและความเด็ดขาด (ช่วยแก้ความลังเลหรือคิดวนซ้ำ)",
+      4: "เติมการรับรู้ข้อมูล การสื่อสาร และการวางแผนเป็นระบบ (ช่วยคลายความทุกข์เก็บกด)",
+      5: "เติมสติ ปัญญา และหลักเหตุผล (ช่วยแก้ความใจเร็วด่วนได้หรือความประมาท)",
+      6: "เติมความสุนทรีย์ ความผ่อนคลาย และการเห็นคุณค่าของปัจจุบัน (ช่วยลดความเครียดและทิฐิ)",
+      7: "เติมความอดทน วินัย และการถอดเหตุแห่งปัญหาทีละประเด็น (ช่วยแก้ความฟุ้งซ่าน)",
+      8: "เติมความกล้าพลิกแพลงและมองมุมต่างอย่างมีขอบเขต (ช่วยปลดล็อกกรอบความคิดเดิม)"
+    };
+    const kaliName = kaliNum === 8 ? "ราหู" : (P[kaliNum] ? P[kaliNum].n : "");
+    const kaliGift = KALI_GIFT[kaliNum] || "นำคุณสมบัติเชิงสร้างสรรค์ของดาวกาลกิณีมาฝึกเติมเต็มอย่างมีสติ";
+    const kaliHtml = `<details class="grp"><summary>ทฤษฎีกาลีมหาคุณ &amp; กาลีย้อนกลับทวนเข็มทักษา ◇ <span class="sm2">${kaliNum ? `กาลีเดิม ดาว${esc(kaliName)} (${TH(kaliNum)})` : "พลิกจุดอ่อนเป็นพลัง"}</span></summary>` +
+      `<div class="mc"><div class="mc-top"><b>กาลีมหาคุณ — เติมส่วนขาดอย่างมีสติ</b><span class="pill g">${kaliNum ? `ดาว${esc(kaliName)} (${TH(kaliNum)})` : "สมดุล"}</span></div>` +
+      `<div class="mc-t">ในมุมมองเชิงพัฒนา กาลกิณีคือ «ส่วนขาดหรือจุดแพ้ทาง» ที่นำมาฝึกเติมเต็มเพื่อแก้จุดอ่อนได้ตรงจุดที่สุด — สำหรับผังนี้แนะนำ: ${esc(kaliGift)}</div></div>` +
+      `<div class="mc"><div class="mc-top"><b>สูตรกาลีย้อนกลับ (เดินทวนเข็มทักษา)</b><span class="pill m">๗ ขั้นคลี่คลาย</span></div>` +
+      `<div class="mc-t">เมื่อเผชิญความทุกข์หนักหรือสับสน ให้เดินย้อนทวนเข็มทักษาทีละขั้น: <b>ตั้งสติ (๕) → ถอดเหตุแห่งทุกข์ทีละข้อ (๗) → วางแผนรับรู้ปัญหา (๔) → ลงมือแก้จริง (๓) → รักษาอารมณ์ให้นิ่ง (๒) → วางจุดยืนให้ชัด (๑) → เกิดความสุขเป็นรูปธรรม (๖)</b></div></div></details>`;
+    const awakeHtml = `<details class="grp"><summary>แนวทางปรับสมดุลแบบตื่นรู้ (ไม่พึ่งพิธีกรรม) ◇ <span class="sm2">๓ หลักปฏิบัติ</span></summary>` +
+      `<div class="mc"><div class="mc-top"><b>๑. กฎแห่งการโฟกัสของจิต (เติมน้ำสะอาดไล่น้ำขุ่น)</b><span class="pill g">ปรับจิต</span></div><div class="mc-t">ลดการจดจ่ออยู่กับความกังวลหรือความผิดพลาดในอดีต แล้วเติมกิจกรรมสร้างสรรค์ที่ถูกจริตเข้ามาแทนที่อย่างต่อเนื่อง เพื่อเปลี่ยนทิศทางพลังงานในชีวิตประจำวัน</div></div>` +
+      `<div class="mc"><div class="mc-top"><b>๒. เปลี่ยนมุมมองภายในและซ่อมนิสัยตรงจุด</b><span class="pill m">รู้ทันดาว</span></div><div class="mc-t">ใช้ผังดวงเป็นเครื่องสะท้อนใจ เมื่อรู้ว่าดาวใดชนเสียหรือตกกาลี ให้ฝึกปรับนิสัยและวิธีตอบสนองต่อเหตุการณ์ในจุดนั้นแทนการรอให้สิ่งแวดล้อมเปลี่ยนก่อน</div></div>` +
+      `<div class="mc"><div class="mc-top"><b>๓. สองหลักคิดตื่นรู้ประจำวัน</b><span class="pill g">ฝึกทุกวัน</span></div><div class="mc-t">• <b>«ทุกสิ่งที่เกิดขึ้นล้วนให้บทเรียน»</b> — มองอุปสรรคเป็นประสบการณ์ที่ช่วยพัฒนาตนเอง<br>• <b>«ยังดีที่...»</b> — ฝึกมองหาจุดที่ยังโชคดีและประคองต่อได้ในทุกสถานการณ์</div></div></details>`;
+    const lokHtml = `<details class="grp"><summary>เลขมงคลโลกธรรม (๔๕๖) &amp; แผนผังสมดุลชีวิต ◇ <span class="sm2">ทางสายกลางด้วยดาวพฤหัสบดี (๕)</span></summary>` +
+      `<div class="mc"><div class="mc-top"><b>ชุดเลขมงคลโลกธรรม (๔๕๖ · ๕๖ · ๕๙)</b><span class="pill g">สมดุลทางโลก–ทางธรรม</span></div>` +
+      `<div class="mc-t">ชุดเลข <b>๔๕๖</b> (วิชาการ + โลกธรรม) และ <b>๕๖</b> (ปัญญา + ความสุขทรัพย์) มีความสมดุลสูง ส่วน <b>๕๙</b> เด่นด้านสติและการคุ้มครอง · ข้อสังเกต: กลุ่มเลขผันผวนสูงอย่าง <b>๗๘๙</b> หรือ <b>๒๘๙</b> แม้มีพลังแรงแต่แฝงแรงเหวี่ยงหรือภาระหนี้ได้ง่าย จึงควรใช้ควบคู่ความรอบคอบ</div></div>` +
+      `<div class="mc"><div class="mc-top"><b>แผนผังสมดุล ๑–๙ → สุข (๖) / ทุกข์ (๗) → สติ (๕)</b><span class="pill m">มัชฌิมาปฏิปทา</span></div>` +
+      `<div class="mc-t">ปัจจัยภายนอก (๑ ชื่อเสียง · ๒ สังคม · ๓ อำนาจ · ๔ การงาน) และอารมณ์ภายใน (๖ ความสุข · ๗ ความทุกข์ · ๘ ความหลง · ๙ ศรัทธา) ล้วนจบลงที่ความสุขหรือความทุกข์ โดยมี <b>ดาวพฤหัสบดี (๕) = สติและปัญญา</b> เป็นแกนกลางคอยรักษาใจให้สุขไม่หลงสุข และทุกข์ไม่จมทุกข์</div></div></details>`;
+    return kaliHtml + awakeHtml + lokHtml;
+  })()}
+<div class="kna-note">คัดกรองจากตำแหน่งดาวและฐานผลบวกในพื้นดวงจริง เพื่อใช้เลือกเลขทะเบียนรถ สีเครื่องแต่งกาย อัญมณี แนวทางสร้างกุศล และวิธีปรับสมดุลชีวิตอย่างมีสติ</div></div>`;
 }
 
 function mahaphutiOf(ch) {
@@ -5358,7 +5916,7 @@ function mahaphutiCard(ch) {
 <div style="display:grid;gap:6px">${mid.map(cellBox).join("")}</div>
 <div class="lab2">แถวล่าง ๓ ตำแหน่ง (ฝ่ายทดสอบและข้อควรระวัง)</div>
 <div style="display:grid;gap:6px">${bot.map(cellBox).join("")}</div>
-<div class="kv sub" style="font-size:var(--fs6)">คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เอาเศษตั้งต้นที่ภังคะแล้วเดินตามลำดับดาว ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</div></div>`;
+<div class="kna-note" style="margin-top:10px">คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เอาเศษตั้งต้นที่ภังคะแล้วเดินตามลำดับดาว ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</div></div>`;
 }
 
 function specRulesCard(ch) {
@@ -7030,7 +7588,20 @@ function kb00InlineHTML(res) {
 // รอบ 54 (ระยะที่ ๒): ชั้นสังเคราะห์กลาง «ตำราหลักฉบับบูรณาการ» (๕ ชั้นองค์ความรู้เดียวจากทั้ง ๙ แหล่ง)
 const MASTER_CANON_META = {
   version: "1.1.0",
-  round: 85,
+  round: 92,
+  kbSources: [
+    "สาย อ.พล (๗๘ ไฟล์บรรยายและตำราอ้างอิง)",
+    "ตำราหลัก เลข ๗ ตัว ๙ ฐาน ครบ ๔ ภาค",
+    "ตำราชั้นรอง เล่ม ๑ (สายสัตตะนวดารา)",
+    "ตำราชั้นรอง เล่ม ๒ (มาตรฐาน ๔ ฐาน · ๑๔๗ ช่อง)",
+    "ตำราชั้นรอง เล่ม ๓ (การบริหารจัดการดวงชะตา)",
+    "สคริปต์ชุด ๑ (อ.ศ. ดุสิต · อ.ส. โยธิน)",
+    "สคริปต์ชุด ๒ (อ.พัฒน์ ณัฏฐพงศ์ · กรณีศึกษา)",
+    "สคริปต์ชุด ๓ (อ.ส. ทรงโยธิน · อ.ชมบงกฏ · อ.ขนิษฐา · อ.เจษฎา)",
+    "สคริปต์ใหม่ ชุด ๑ (สัตตเลขภาคสนาม · ซีรีส์ครูต้นปาล์ม)",
+    "สคริปต์ใหม่ ชุด ๒ (ซีรีส์ อ.โชค · กาลีมหาคุณ · SWOT อาชีพ)",
+    "สคริปต์ใหม่ ชุด ๓ (ดาวบริวาร · อ.โม ทิพพจักขุ · ๗ ตัวพิสดาร)"
+  ],
   layers: [
     { id: 1, name: "แกนคะแนนและฐาน", sources: ["หลัก", "S0"], rule: "สูตรคะแนนตำราหลัก ปรับสมดุลน้ำหนักรอบ 66 (ยังผ่านผังตัวอย่างในตำราทุกข้อ) · ใช้น้ำหนัก ๗ มิติของ S0 จัดลำดับจุดเด่น–จุดระวังเท่านั้น ไม่เปลี่ยนคะแนน" },
     { id: 2, name: "พื้นดวงและคู่ภพ ๑๔๗ คู่", sources: ["หลัก", "S0", "S9", "S4", "S10"], rule: "ผสานคำอ่านคู่ภพไม่ซ้ำซ้อน + คู่ล็อกฐาน ๘–๙ ปัจจุบันกรรม (S10) · จุดเห็นต่างยึดตำราหลักและขึ้นต้นด้วย 'บางตำราว่า:'" },
@@ -7049,7 +7620,22 @@ const MASTER_CANON_META = {
     { pair: "สีและเลขจากดาวเรือนมรณะ", core: "เลี่ยงดาวที่ตกเรือนเสียทั้ง ๔ (หินะ อริ มรณะ พยายะ)", alt: "บางสำนักอนุญาตให้ใช้สีดาวเรือนมรณะกระตุ้นการเปลี่ยนแปลงได้ในคนทั่วไป (ยกเว้นผู้ป่วยหนัก/ผู้สูงอายุ)", policy: "แสดงคำแนะนำแบบระมัดระวังพร้อมหมายเหตุข้อยกเว้นชัดเจน" },
     { pair: "การอ่านฐาน ๙ / ๑๑ / ๑๔ เมื่อชนภพเสีย", core: "ลดทอนน้ำหนักเมื่อตกภพเสีย", alt: "สาย อ.ขนิษฐา ระบุฐาน ๙/๑๑ เหลือกำลังครึ่งหนึ่ง ส่วนฐาน ๑๔ ยังสำเร็จได้แต่ต้องเหนื่อยหนัก", policy: "แสดงเป็นข้อสังเกตประกอบในดวงจร ไม่แก้คะแนนหลัก" },
     { pair: "สูตรตั้งฐาน ๕–๙ (คูณสองลบเจ็ด vs สัตตะนวดารา/ยามอัฏฐกาล)", core: "ใช้สูตร ๙ ฐานมาตรฐานของตำราหลัก", alt: "บางสำนักตั้งฐาน ๕–๙ ด้วยกำลังยามอัฏฐกาลหรือสายสัตตะนวดารา", policy: "ยึดผัง ๙ ฐานมาตรฐานเป็นแกนหลักของแอป" },
-    { pair: "เกณฑ์เสาร์เรื่องคู่และการแยกคบซ้อน", core: "อ่านปัตนิร่วมฐานกำลังและภพเสียตามปกติ", alt: "สาย อ.พล แยกความต่างระหว่างคบซ้อนพร้อมกัน (ต้องเข้า ≥๓/๕ ข้อ) กับเปลี่ยนคู่ทีละคน", policy: "แสดงในเกณฑ์เฉพาะทางเสริมพร้อมเงื่อนไขชัดเจน ไม่ตัดสินฟันธง" }
+    { pair: "เกณฑ์เสาร์เรื่องคู่และการแยกคบซ้อน", core: "อ่านปัตนิร่วมฐานกำลังและภพเสียตามปกติ", alt: "สาย อ.พล แยกความต่างระหว่างคบซ้อนพร้อมกัน (ต้องเข้า ≥๓/๕ ข้อ) กับเปลี่ยนคู่ทีละคน", policy: "แสดงในเกณฑ์เฉพาะทางเสริมพร้อมเงื่อนไขชัดเจน ไม่ตัดสินฟันธง" },
+    { pair: "ลำดับชื่อภพทาสาและทาสี", core: "ใช้ลำดับมาตรฐาน ทาสา–ทาสี ในแถวฐานปี", alt: "บางสายสลับลำดับเป็น ทาสี–ทาสา และแยกความหมายสังคมภายนอกกับเรื่องภายในบ้าน", policy: "ยึดลำดับ ทาสา–ทาสี ตามมาตรฐานแอป · เก็บมุมมองต่างสายไว้ในหมายเหตุวิชาการ" },
+    { pair: "การแปลภพมรณะในแง่บวกเมื่อได้ทักษาศรี", core: "ภพมรณะเป็นภพทุสถานะ เน้นการเปลี่ยนแปลงหรือระวังสุขภาพ", alt: "บางสายแปลภพมรณะที่ได้ทักษาศรีว่าหมายถึงมรดก รากฐาน หรือความมั่นคงของชีวิต", policy: "คงเกณฑ์คะแนนหลัก · แสดงมุมมองเชิงบวกเป็นข้อสังเกตเสริม" },
+    { pair: "การแยกฐาน ๔ กำลังเสาร์และจักรพรรดิ (๗/๑๐/๒๐ · ๑๔/๑๘)", core: "อ่านกำลังฐาน ๔ ตามตารางมาตรฐาน", alt: "สายครูต้นปาล์มแยก ๑๐ (เสาร์เล็ก) ต่างจาก ๒๐ (เสาร์ใหญ่) และ ๑๔ (รวดเร็ว) ต่างจาก ๑๘ (มีขั้นตอน) ขณะที่สายสัตตเลขเรียก ๑๘ ว่าราชาโชค", policy: "คงนิยามฐาน ๔ หลัก · แสดงรายละเอียดความต่างในคลังอ้างอิง" },
+    { pair: "การผสานระบบจักระเข้ากับดวงดาว", core: "เชื่อมโยงดาวกับอวัยวะตามหลักธาตุและกายวิภาคศาสตร์โหร", alt: "สายครูต้นปาล์มเชื่อมโยงดาวเข้ากับจักระ (เสาร์=จักระ ๑, ลาภะ=จักระ ๒, พุธ=จักระคอ, ศุกร์=จักระหัวใจ, จันทร์=จักระตาที่ ๓)", policy: "ใช้เป็นมุมมองเสริมด้านความเข้าใจตนเอง ไม่กระทบคะแนนหลัก" },
+    { pair: "ปรัชญาการแก้เคราะห์และปรับสมดุลชีวิต", core: "เน้นการทำบุญสร้างกุศลตามกำลังดาวและธาตุ", alt: "สายสัตตเลขภาคสนามเน้นพิธีกรรมปล่อยสัตว์/ถวายสังฆทาน ขณะที่สายครูต้นปาล์มเน้นการตื่นรู้ ปรับโฟกัสจิต และซ่อมนิสัยโดยไม่ใช้พิธีกรรม", policy: "แสดงทั้งแนวทางสร้างกุศลและแนวทางปรับสมดุลแบบตื่นรู้ให้ผู้ใช้เลือกตามความเหมาะสม" },
+    { pair: "ทฤษฎีกาลีมหาคุณและกาลีย้อนกลับ", core: "ถือดาวกาลกิณีเป็นจุดควรระวังและเลี่ยงใช้ในเรื่องมงคล", alt: "สาย อ.โชคมองกาลกิณีเป็น «ส่วนขาด» ที่นำมาฝึกเติมเต็มอย่างมีสติ และใช้การเดินทวนเข็มทักษาคลี่คลายปัญหา", policy: "คงคำเตือนกาลกิณีในตารางทักษาหลัก · เพิ่มทฤษฎีกาลีมหาคุณในการ์ดเสริมดวง" },
+    { pair: "ความหมายของฐาน ๑๓ มหาอุด", core: "กำลังมหาอุจจ์ แรงเหวี่ยงสูงและการเปลี่ยนแปลงใหญ่", alt: "สายครูต้นปาล์มเน้นการตัดเปลี่ยนเพื่อพัฒนา ขณะที่สาย อ.โชคนิยามเป็นม้าตีนปลายที่ผ่านจุดหักเหก่อนมั่นคง", policy: "ผสานทั้งมุมมองการเปลี่ยนแปลงและเกณฑ์เจ้าของกิจการ/ผู้บริหารเป็นมุมมองเสริม" },
+    { pair: "แกนปาก–ใจ–ที่นั่ง และเกณฑ์ตำหนิในที่ลับ", core: "ใช้ปาก–ใจ–ที่นั่งตรวจสอบบุคลิก และลาภะบาปเคราะห์ตามตำราเดิม", alt: "สาย อ.โชคชี้ว่าบางวันเกิดขัดแย้งกับแกนปาก–ใจ–ที่นั่ง แนะนำยึดลาภะเป็นจุดยืน และมองตำหนิในที่ลับเป็นกุศโลบายเก่า", policy: "คงการแสดงปาก–ใจ–ที่นั่งแบบพับไว้ · หลีกเลี่ยงการทายตำหนิในที่ลับแบบฟันธง" },
+    { pair: "การแปลเลข ๖ และ ๘ ในฐาน ๔ สองมิติ", core: "อ่านเลข ๖ เป็นกำลังอาทิตย์ และเลข ๘ เป็นกำลังอังคาร", alt: "สาย อ.โชคอ่านควบคู่ ๒ มิติ คือ ๖ แฝงดาวศุกร์ และ ๘ แฝงดาวราหู (เช่น ๕ ฐาน ๘ อ่านได้ทั้งคู่สมพลและคู่พระคู่โจร)", policy: "คงค่าน้ำหนักฐาน ๔ หลัก · บันทึกการอ่าน ๒ มิติเป็นความรู้เสริม" },
+    { pair: "การจรเดือน–จรวันระบบคลาสสิก vs ดวงยามสด", core: "คำนวณปีจร เดือนจร วันจร และยามอัฐกาลตามสูตรมาตรฐาน", alt: "สาย อ.โชคชี้จุดซ้ำรอบของจรเดือน–จรวันใน ๔/๙ ฐาน และแนะนำให้เสริมด้วยดวงยามสดตามบริบทปัจจุบัน", policy: "คงระบบจรมาตรฐานและยามอัฐกาลครบถ้วน · ระบุข้อสังเกตเชิงวิชาการ" },
+    { pair: "ลำดับความแรง ๕ ภพชนเสียและบทบาทภพอุบาทว์", core: "ให้น้ำหนักภพเสียทั้ง ๔ (หินะ อริ มรณะ พยายะ) และมหาอุบาทว์ตามสูตรหลัก", alt: "สาย อ.โชคเรียงความแรง พยายะ → อริ → อุบาทว์ → หินะ → มรณะ และชี้ว่าอุบาทว์พลิกเป็นคุณได้หากชิงลงมือก่อน", policy: "คงน้ำหนักคะแนนชั้น M เดิม · เก็บมุมมองพลิกแพลงของภพอุบาทว์เป็นข้อสังเกตเสริม" },
+    { pair: "เกณฑ์วันเปลี่ยนปีนักษัตร (สงกรานต์ vs เดือน ๕)", core: "ใช้ปฏิทินจันทรคติในตัวแอปตามเกณฑ์มาตรฐานเลข ๗ ตัว", alt: "สาย อ.โม ทิพพจักขุเปลี่ยนปีนักษัตรที่มหาสงกรานต์ (๑๓ เม.ย.) ขณะที่สาย อ.โชคเปลี่ยนที่ขึ้น ๑ ค่ำ เดือน ๕", policy: "ยึดปฏิทินจันทรคติมาตรฐานของแอปเป็นแกนเดียวเพื่อให้ผลสอบเทียบคงที่" },
+    { pair: "การนับทักษาเมื่อตกตากลาง (ภูมิพระเกตุ)", core: "ยึดระบบทักษา ๘ ทิศมาตรฐานตามวันเกิดและอายุย่าง", alt: "บางสำนักเมื่อตกตากลางถือเสาร์เป็นกาลีตายตัว ขณะที่สาย อ.โม ทิพพจักขุและสายสัตตเลขมีสูตรแยกเฉพาะ", policy: "คงการคำนวณทักษาและมหาทักษามาตรฐานในแอป ไม่เปลี่ยนสูตรหลัก" },
+    { pair: "การแก้ปมรหัสดวงซ้ำ", core: "ใช้เวลาตกฟาก นามกำเนิด และดวงแฝดช่วยแยกความละเอียด", alt: "สายใหม่ใช้วิชาดาวบริวาร การวางลัคนาด้วยยามเวลาเกิด หรือผสานมหาภูติ–กลยก–ทักษาช่วยแยกดวงซ้ำ", policy: "คงระบบดวงแฝด–นามกำเนิด และเปิดทางต่อยอดโมดูลเสริมในระยะถัดไป" },
+    { pair: "ธาตุตัดกันในคู่สมพล ๓–๕ (อังคาร–พฤหัสบดี)", core: "จัดคู่ ๓–๕ เป็นคู่สมพลที่เสริมพลังกัน", alt: "สาย ๗ ตัวพิสดารชี้ว่าธาตุดิน (๕) กับธาตุลม (๓) ตัดกัน ต้องมีแรงจูงใจหรือเงื่อนไขชัดเจนจึงจะเกื้อหนุนกันเต็มที่", policy: "คงการจัดกลุ่มคู่สมพลหลัก · เพิ่มข้อสังเกตเชิงธาตุในคลังอ้างอิง" }
   ]
 };
 
@@ -7566,13 +8152,13 @@ function masterTrOverviewHTML(ch, t, label) {
 
 function masterCanonAboutCard() {
   const layers = MASTER_CANON_META.layers.map(l => `<div class="kb00-it"><b>ชั้นที่ ${TH(l.id)} · ${esc(l.name)}</b> <span class="sub">(${esc(l.sources.join(" · "))})</span><div class="mc-tx">${esc(l.rule)}</div></div>`).join("");
-  const cfs = MASTER_CANON_META.conflicts.map(c => `<div class="kb00-it"><b>${esc(c.pair)}</b><div class="mc-tx">ตำราหลัก: ${esc(c.core)} · ทางเลือก S0: ${esc(c.alt)} → <i>${esc(c.policy)}</i></div></div>`).join("");
+  const cfs = MASTER_CANON_META.conflicts.map(c => `<div class="kb00-it"><b>${esc(c.pair)}</b><div class="mc-tx">แกนหลัก: ${esc(c.core)} · มุมมองต่างสาย: ${esc(c.alt)} → <i>${esc(c.policy)}</i></div></div>`).join("");
   const s10m = (S10_DATA().methods || []).map(m => `<div class="kb00-it"><b>${esc(m.title)}</b><div class="mc-tx">${esc(m.body)}</div></div>`).join("");
   return `<div class="card"><h2>📖 คัมภีร์ตำราหลักฉบับบูรณาการ <span>Master Canon v${esc(MASTER_CANON_META.version)} · ๕ ชั้น · ๑๑ แหล่ง</span></h2>
 <div class="kv sub">สังเคราะห์จุดแข็งจากตำราทั้ง ๑๑ แหล่งเป็นโครงสร้างเดียว โดยใช้สูตรคะแนนตำราหลัก (ปรับสมดุลน้ำหนักรอบ 66 · ผ่านผังตัวอย่างในตำราทุกข้อ)</div>
 <details class="grp" open><summary>โครงสร้าง ๕ ชั้นองค์ความรู้ <span class="sm2">แกนคะแนน · คู่ภพ · โปรไฟล์ · จร · เกณฑ์พิเศษ</span></summary>${layers}</details>
 <details class="grp"><summary>หลักวิชาและเช็กลิสต์พยากรณ์ (S10 · รวมสำนัก) <span class="sm2">${TH((S10_DATA().methods || []).length)} หัวข้อ</span></summary>${s10m}</details>
-<details class="grp"><summary>กติกาตัดสินเมื่อตำราเห็นต่าง <span class="sm2">${TH(MASTER_CANON_META.conflicts.length)} คู่ภพ</span></summary>${cfs}</details>
+<details class="grp"><summary>กติกาตัดสินเมื่อตำราเห็นต่าง <span class="sm2">${TH(MASTER_CANON_META.conflicts.length)} ประเด็น</span></summary>${cfs}</details>
 ${refIndexBox()}</div>`;
 }
 function masterTopicSynth(ch, s) {
@@ -7640,17 +8226,28 @@ function masterTopicBox(ch, s) {
     const items = m.occ.map(x => `<div class="occ-it"><span class="occ-tag${x.prot ? " prot" : ""}">${esc(x.cat)}</span><b>${esc(x.title)}</b> ${x.cells && x.cells.length ? secGo(x.cells) : ""}<div class="mc-tx">${esc(x.text)}</div><div class="refonly">ชั้น ๕ · SP1 · ${esc(x.id)}</div></div>`).join("");
     secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">เกณฑ์พิเศษเฉพาะดวง</span>${items}</div>`);
   }
-  const phList = s11Ph147ItemsForHouses(ch, [...(s.main || []), ...(s.sup || [])]).slice(0, 3);
+  const tpHouses89 = s && s.tp ? [...(s.tp.cells || []).map(c => c[1]), ...(s.tp.sup || []).map(c => c[1])] : [];
+  const phList = s11Ph147ItemsForHouses(ch, tpHouses89).slice(0, 3);
   if (phList.length) {
     const phItems = phList.map(x => `<div class="kb00-it"><b>${esc(x.h)} · ดาว${esc(P[x.n].n)} (${TH(x.n)})</b><div class="mc-tx">${esc(x.text)}</div><div class="refonly">ชั้นรอง เล่ม ๒ · ดาวในเรือน ๒๑ ภพ (กรองซ้ำแล้ว)</div></div>`).join("");
     secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">มุมมองเสริมดาวในเรือน ◇</span>${phItems}</div>`);
   }
-  if (s && s.n === "อาชีพ การงาน") {
+  if (s && s.tp && s.tp.k === "งาน อาชีพ") {
     const cc = s11CareerComboOf(ch);
     if (cc.combos.length) {
       const ccItems = cc.combos.slice(0, 3).map(x => `<div class="kb00-it"><b>${esc(x.title)}</b> (${esc(x.note)})<div class="mc-tx">${esc(x.detail)}</div><div class="refonly">ศาสตร์คนเล่นดาว · ผสมคู่ดาวอาชีพ</div></div>`).join("");
       secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">ศาสตร์คนเล่นดาว — คู่ดาวอาชีพที่ตรงผัง ◇</span>${ccItems}</div>`);
     }
+  }
+  const tpKey88 = s && s.tp && s.tp.k;
+  const r88Hits = tpKey88 ? s11RulesForTopic(ch, tpKey88) : [];
+  if (r88Hits.length) {
+    const r88Items = r88Hits.map(x => `<div class="kb00-it"><b>${esc(x.title)}</b> <span class="kb00-w ${x.lv === "g" ? "pos" : x.lv === "r" ? "neg" : ""}">${x.lv === "g" ? "จุดหนุน" : x.lv === "r" ? "ข้อควรระวัง" : "ข้อสังเกต"}</span><div class="mc-tx">${esc(x.text)}</div><div class="refonly">เกณฑ์ผสมเฉพาะทาง · ไม่คิดคะแนน</div></div>`).join("");
+    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">เกณฑ์ผสมเฉพาะทางประจำเรื่อง ◇</span>${r88Items}</div>`);
+  }
+  const sur91 = tpKey88 && S11_SURROUND[tpKey88];
+  if (sur91) {
+    secs.push(`<div class="mc-uni-sec"><span class="mc-uni-lb">มุมมองภพที่รายล้อมรอบภพเป้าหมาย ◇</span><div class="kb00-it"><b>ศูนย์กลางภพ${esc(sur91.center)}</b><div class="mc-tx">${esc(sur91.text)}</div><div class="refonly">เทคนิคภพรายล้อม · ไม่คิดคะแนน</div></div></div>`);
   }
   if (!secs.length) return "";
   const bridge = masterBridgeLine(s, m);
@@ -10751,7 +11348,7 @@ function mcCheck() {
   T(JSON.stringify(cfKeys) === JSON.stringify(cfExpected) && cfHtml.includes("บางตำราว่า:") && cfHtml.includes("บางตำราว่าเด่น"), `กติกาจุดเห็นต่าง (หินะ–มรณะ · อริ–มรณะ): ติดแฟล็ก cf และแสดงคำนำหน้า "บางตำราว่า:"`);
   // 5. โครงสร้าง Master Canon 5 ชั้น + หน้าเกี่ยวกับ
   const aboutMc = masterCanonAboutCard();
-  T(MASTER_CANON_META.layers.length === 5 && MASTER_CANON_META.conflicts.length === 11 && aboutMc.includes("คัมภีร์ตำราหลักฉบับบูรณาการ"), `Master Canon ครบ ๕ ชั้น · ๑๑ ประเด็นเห็นต่าง · การ์ดคัมภีร์ในหน้าเกี่ยวกับพร้อมแสดง`);
+  T(MASTER_CANON_META.layers.length === 5 && MASTER_CANON_META.conflicts.length === 26 && aboutMc.includes("คัมภีร์ตำราหลักฉบับบูรณาการ"), `Master Canon ครบ ๕ ชั้น · ๒๖ ประเด็นเห็นต่าง · การ์ดคัมภีร์ในหน้าเกี่ยวกับพร้อมแสดง`);
   // 6. ทดสอบบนดวงตัวอย่าง (occEval, masterProfile, masterDedupSec, masterTopicBox, masterTrBox)
   try {
     const ch = natalChart({ name: "mc", iso: "1992-12-12", time: "10:50", sex: "f" });
@@ -10970,6 +11567,82 @@ function mcCheck() {
     const rk5 = s11Yam9RerkOf(405); // 06:45 -> กาละทัน (นาที 46)
     const rk9 = s11Yam9RerkOf(445); // 07:25 -> นะพจน์ (นาที 86)
     T(rk0 && rk0.rerk.name === "ทาสา" && rk5 && rk5.rerk.name === "กาละทัน" && rk9 && rk9.rerk.name === "นะพจน์" && rk0.slots.length === 9 && yamCard(ch78).includes("๙ ฤกษ์ในยามอัฐกาล"), "รอบ 86: สูตรไล่ ๙ ฤกษ์ในยามอัฐกาล (s11Yam9RerkOf/yamCard) คำนวณครบ ๙ ช่วงและแสดงผลถูกต้อง");
+    // 28. รอบ 87: กฎผสม If-Then เฉพาะทาง ๔ ข้อ (c-seer · c-car5 · c-pyhi · c-cash) และแก้การอ่าน ch.B.b8/ch.B.b9 + นาวัง b9[5]
+    const r87Seer = s11RulesOf(natalChart({ name: "t-seer", iso: "1989-12-11", time: "", sex: "f" }));
+    const r87Car = s11RulesOf(natalChart({ name: "t-car5", iso: "1959-11-28", time: "", sex: "m" }));
+    const r87PyHi = s11RulesOf(natalChart({ name: "t-pyhi", iso: "1972-11-08", time: "", sex: "f" }));
+    const r87Cash = s11RulesOf(natalChart({ name: "t-cash", iso: "1979-02-22", time: "16:35", sex: "f" }));
+    const hasId = (R, id) => R.rules.some(x => x.id === id);
+    const noLeak87 = [r87Seer, r87Car, r87PyHi, r87Cash].every(R => R.rules.every(x => !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|S2-PH|\b(?:S0|S4|S5|S6|S7|S8|S9|S10|S11|SP1|KB00|F\d{2})\b/.test(x.title + " " + x.text)));
+    T(hasId(r87Seer, "c-seer") && hasId(r87Car, "c-car5") && hasId(r87PyHi, "c-pyhi") && hasId(r87Cash, "c-cash") && noLeak87, "รอบ 87: กฎผสม If-Then เฉพาะทาง ๔ ข้อ (c-seer · c-car5 · c-pyhi · c-cash) ทำงานครบและปลอดคำต้องห้าม");
+    // 29. รอบ 88: ดึงกฎผสมเฉพาะทาง ๔ ข้อไปแสดงในหน้าเจาะเรื่อง (masterTopicBox) เฉพาะหมวดที่ตรงกัน
+    const ch88Seer = natalChart({ name: "t88-seer", iso: "1989-12-11", time: "", sex: "f" });
+    const ch88Car = natalChart({ name: "t88-car", iso: "1959-11-28", time: "", sex: "m" });
+    const ch88PyHi = natalChart({ name: "t88-pyhi", iso: "1972-11-08", time: "", sex: "f" });
+    const ch88Cash = natalChart({ name: "t88-cash", iso: "1979-02-22", time: "16:35", sex: "f" });
+    const tpOf = (chX, k) => natTopics(chX).byKey[k];
+    const boxSeer = masterTopicBox(ch88Seer, tpOf(ch88Seer, "ญาณ ศาสตร์ลึกลับ"));
+    const boxCar = masterTopicBox(ch88Car, tpOf(ch88Car, "เดินทาง ยานพาหนะ"));
+    const boxPyHi = masterTopicBox(ch88PyHi, tpOf(ch88PyHi, "สุขภาพ เจ็บป่วย"));
+    const boxCash = masterTopicBox(ch88Cash, tpOf(ch88Cash, "เงิน ทรัพย์"));
+    const boxUnrel = masterTopicBox(ch88Cash, tpOf(ch88Cash, "การศึกษา"));
+    T(boxSeer.includes("เกณฑ์ผสมเฉพาะทางประจำเรื่อง ◇") && boxSeer.includes("ครูโหร")
+      && boxCar.includes("สูตรรถและธุรกิจขนส่ง ๕ จุด")
+      && boxPyHi.includes("พยายะชนหินะ")
+      && boxCash.includes("แปลงเงินสดเป็นทรัพย์สิน")
+      && !boxUnrel.includes("เกณฑ์ผสมเฉพาะทางประจำเรื่อง ◇"),
+      "รอบ 88: ดึงกฎผสมเฉพาะทาง ๔ ข้อแสดงใน masterTopicBox เฉพาะหัวข้อที่ตรงหมวดครบถ้วน");
+    // 30. รอบ 89: แก้ PH147 และศาสตร์คนเล่นดาวใน masterTopicBox + สี .pill.r/.pill.m และระยะ blocking .mc-top/.kb00-it
+    const boxWork89 = masterTopicBox(ch88Seer, tpOf(ch88Seer, "งาน อาชีพ"));
+    const boxMoney89 = masterTopicBox(ch88Seer, tpOf(ch88Seer, "เงิน ทรัพย์"));
+    T(boxWork89.includes("ศาสตร์คนเล่นดาว — คู่ดาวอาชีพที่ตรงผัง ◇") && boxMoney89.includes("มุมมองเสริมดาวในเรือน ◇")
+      && allCss.includes(".pill.r{color:var(--bad)}.pill.m{color:var(--mid)}") && allCss.includes(".mc-top>b{flex:1;min-width:0"),
+      "รอบ 89: PH147 และศาสตร์คนเล่นดาวแสดงจริงใน masterTopicBox พร้อมสีป้าย .pill.r/.pill.m และ blocking .mc-top");
+    // 31. รอบ 90 (ระยะที่ ๑ ของการผสาน ๓ แหล่งใหม่): ๑๑ แหล่ง · ๒๖ จุดเห็นต่าง · ปัตนิ ๑๔ ภพ+๘ ทักษา · ความรัก/กฎหลังคา · เจ้าของกิจการ ๑๓/SWOT · โรคภัย · กาลีมหาคุณ/ตื่นรู้
+    const r90A = s11RulesOf(ch88Seer);
+    const r90B = s11RulesOf(ch88Cash);
+    const boxLove90 = masterTopicBox(ch88Seer, tpOf(ch88Seer, "ความรัก คู่ครอง"));
+    const boxWork90 = masterTopicBox(ch88Seer, tpOf(ch88Seer, "งาน อาชีพ"));
+    const boxHlth90 = masterTopicBox(ch88PyHi, tpOf(ch88PyHi, "สุขภาพ เจ็บป่วย"));
+    const mantra90 = s11MantraCard(ch88Seer);
+    const noLeak90 = [r90A, r90B].every(R => R.rules.every(x => !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|S2-PH|\b(?:S0|S4|S5|S6|S7|S8|S9|S10|S11|SP1|KB00|F\d{2}|N[1-3]-\d{2})\b/.test(x.title + " " + x.text)))
+      && !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|\b(?:F\d{2}|N[1-3]-\d{2})\b/.test(mantra90);
+    T(Array.isArray(MASTER_CANON_META.kbSources) && MASTER_CANON_META.kbSources.length === 11 && MASTER_CANON_META.conflicts.length === 26
+      && hasId(r90A, "c-pat14") && hasId(r90A, "c-biz13") && hasId(r90A, "c-swot")
+      && boxLove90.includes("คัมภีร์ปัตนิเชื่อมภพและทักษา")
+      && boxWork90.includes("ฐาน ๑๓ มหาอุด") && boxWork90.includes("SWOT อาชีพ ๓ ด่าน")
+      && boxHlth90.includes("เกณฑ์ดูแลสุขภาพเฉพาะทางเชิงป้องกัน")
+      && mantra90.includes("กาลีมหาคุณ") && mantra90.includes("กาลีย้อนกลับ") && mantra90.includes("แนวทางปรับสมดุลแบบตื่นรู้")
+      && noLeak90,
+      "รอบ 90: ผสาน ๓ แหล่งใหม่ระยะที่ ๑ ครบถ้วน (๑๑ แหล่ง · ๒๖ จุดเห็นต่าง · ปัตนิ ๑๔ ภพ+๘ ทักษา · กิจการ ๑๓/SWOT · โรคภัย · กาลีมหาคุณ/ตื่นรู้ · ปลอดคำต้องห้าม)");
+    // 32. รอบ 91 (ระยะที่ ๒ ของการผสาน ๓ แหล่งใหม่): คัมภีร์ฐาน ๓ บนฐาน ๔ + เกรดฐาน ๔ · ภพรายล้อม · กฎชนเสีย ๒–๓ ต่อ · เกณฑ์จร ๖ หมวด + ทักษาคู่ตรงข้าม + ย้ำคู่แนวดิ่ง
+    const rc91 = s11RulesCard(ch88Seer);
+    const vj91 = vayajornCard(ch88Seer);
+    const yd91 = s11YearDeepOf(ch88Seer);
+    const noLeak91 = !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|\b(?:F\d{2}|N[1-3]-\d{2})\b/.test(rc91 + " " + vj91);
+    T(Object.keys(S11_B3B4).length >= 75 && s11B4GradeOf(16, false).lv === "g" && s11B4GradeOf(10, true).lv === "r"
+      && rc91.includes("คัมภีร์ดาวฐาน ๓ บนฐาน ๔") && boxWork90.includes("มุมมองภพที่รายล้อมรอบภพเป้าหมาย ◇")
+      && !!yd91 && vj91.includes("ทักษาจรคู่ตรงข้ามประจำปี") && vj91.includes("ปีจรย้ำคู่แนวดิ่ง") && vj91.includes("เกณฑ์จรเฉพาะเรื่อง ๖ หมวด")
+      && noLeak91,
+      "รอบ 91: ผสาน ๓ แหล่งใหม่ระยะที่ ๒ ครบถ้วน (ฐาน ๓ บนฐาน ๔ · เกรดฐาน ๔ · ภพรายล้อม · เกณฑ์จร ๖ หมวด · ทักษาคู่ตรงข้าม · ย้ำคู่แนวดิ่ง · ปลอดคำต้องห้าม)");
+    // 33. รอบ 92 (ระยะที่ ๓ — ปิดจ๊อบ ๓ แหล่งใหม่ครบ ๑๐๐%): ภูเขาน้ำแข็ง · ดาวบริวารกำเนิด · ดาวคู่สัมพันธ์ ๒๘ คู่ · เชื่อมภพข้ามฐาน ๔ · เลือกคู่วันเกิด · เลขมงคลโลกธรรม ๔๕๖
+    const p3_92 = s11Phase3ProfileOf(ch88Seer);
+    const rc92 = s11RulesCard(ch88Seer);
+    const mt92 = s11MantraCard(ch88Seer);
+    const noLeak92 = !/ตำราหลัก|ตำรารอง|ตำราบูรณาการ|สคริปต์ชุด|สคริปต์ใหม่|\b(?:F\d{2}|N[1-3]-\d{2})\b/.test(rc92 + " " + mt92);
+    T(Object.keys(S11_PAIR28).length === 28 && !!p3_92 && !!p3_92.bri && hasId(r90A, "c-b4link") && hasId(r90A, "c-matchday")
+      && boxLove90.includes("เกณฑ์เลือกคู่วันเกิด")
+      && rc92.includes("โมเดลภูเขาน้ำแข็ง") && rc92.includes("ดาวบริวารกำเนิด") && rc92.includes("ดาวคู่สัมพันธ์ ๒๘ คู่")
+      && mt92.includes("เลขมงคลโลกธรรม") && mt92.includes("มัชฌิมาปฏิปทา")
+      && noLeak92,
+      "รอบ 92: ปิดจ๊อบผสาน ๓ แหล่งใหม่ระยะที่ ๓ ครบ ๑๐๐% (ภูเขาน้ำแข็ง · ดาวบริวาร · คู่สัมพันธ์ ๒๘ คู่ · เชื่อมฐาน ๔ · เลือกคู่วันเกิด · เลขมงคลโลกธรรม · ปลอดคำต้องห้าม)");
+    // 34. รอบ 93: ตรวจรับ UI/UX หลังผสานครบ ๑๑ แหล่ง (ไร้ inline style ในการ์ด S11 · ไฮไลต์ .vj-cur · สรุปจำนวนกฎและพับอัตโนมัติเมื่อ > ๖ ข้อ)
+    const noInline93 = ![rc92, vj91, mt92].some(h => /style="/.test(h));
+    const hasFold93 = r90A.rules.length > 6 ? !rc92.includes('<details class="grp" open><summary>กฎภาคสนามและเกณฑ์ผสมจากผังจริง') : true;
+    T(noInline93 && hasFold93 && rc92.includes("· จุดหนุน ") && rc92.includes("· ระวัง ")
+      && allCss.includes(".vj-cur{font-weight:700;color:var(--acc)") && allCss.includes(".mc-sub{margin-top:4px}")
+      && vj91.includes("vj-cur"),
+      "รอบ 93: ตรวจรับ UI/UX หลังผสานครบ ๑๑ แหล่งผ่านครบ (ไร้ inline style · ไฮไลต์วัยจร .vj-cur · สรุปจำนวนกฎและพับอัตโนมัติบนจอมือถือ)");
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
@@ -11168,7 +11841,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, TP_CATS, tpCatOf, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
