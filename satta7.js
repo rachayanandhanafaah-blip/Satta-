@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.3.6";
 const VERSION = "5.3.6";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-11T06:00:00+07:00";
+const BUILD_AT = "2026-12-11T07:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -5993,6 +5993,11 @@ ${ydHtml}
 
 function s11MantraCard(ch) {
   const r = ch.rows;
+  const tkNat = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
+  const kaliKey = Object.keys(tkNat).find(k => tkNat[k] === "กาลกิณี");
+  const kaliNum = kaliKey ? Number(kaliKey) : 0;
+  const sriKey = Object.keys(tkNat).find(k => tkNat[k] === "ศรี");
+  const sriNum = sriKey ? Number(sriKey) : 0;
   const BAD4 = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
   const GOOD_BASE = new Set([9, 11, 13, 14, 15, 16, 17, 19, 21]);
   const good = [], bad = [], mronaOnly = [];
@@ -6005,23 +6010,33 @@ function s11MantraCard(ch) {
     }
     const badH = hs.filter(h => BAD4.has(h));
     const hasGoodB = sums.some(b => GOOD_BASE.has(b));
-    if (badH.length === 0) good.push({ st, hs, hasGoodB });
+    const isKali = st === kaliNum, isSri = st === sriNum;
+    if (isKali) bad.push({ st, badH, isKali: true });
+    else if (badH.length === 0) good.push({ st, hs, hasGoodB, isSri });
     else if (badH.every(h => h === "มรณะ")) mronaOnly.push({ st, hs });
-    else bad.push({ st, badH });
+    else bad.push({ st, badH, isKali: false });
   }
+  good.sort((a, b) => (b.isSri ? 1 : 0) - (a.isSri ? 1 : 0));
   const evalExtraBox = (numThai, bases) => {
     const cols = [];
     for (let c = 0; c < 7; c++) if (bases.includes(r.sum[c])) cols.push(c);
+    if (numThai === "๘" && kaliNum === 8) {
+      const baseTx = cols.length ? `ฐาน ${cols.map(c => TH(r.sum[c])).join(",")} · ` : "";
+      return `<div class="rm-bx bad"><div class="rm-bn">เลข ${numThai}</div><span class="pill r">ควรเลี่ยง</span><div class="rm-bd">${baseTx}กาลกิณีวันเกิด</div></div>`;
+    }
     if (!cols.length) return `<div class="rm-bx mid"><div class="rm-bn">เลข ${numThai}</div><span class="pill m">เป็นกลาง</span><div class="rm-bd">ไม่ปรากฏบนฐานผลบวก</div></div>`;
     const hitBad = cols.some(c => BAD4.has(HOUSES.day[c]) || BAD4.has(HOUSES.month[c]) || BAD4.has(HOUSES.year[c]));
     return `<div class="rm-bx ${hitBad ? "bad" : "good"}"><div class="rm-bn">เลข ${numThai}</div><span class="pill ${hitBad ? "r" : "g"}">${hitBad ? "ควรเลี่ยง" : "ใช้เสริมได้"}</span><div class="rm-bd">ฐาน ${cols.map(c => TH(r.sum[c])).join(",")} · ${hitBad ? "กระทบเรือนเสีย" : "กระทบเรือนดี"}</div></div>`;
   };
   const goodCards = good.length
-    ? good.map(x => `<div class="rm-c good"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b></div><div class="rm-cl"><b>สีเสริม:</b> ${esc(S11_REMEDY[x.st].สีเสริม)}</div><div class="rm-cl"><b>อัญมณี:</b> ${esc(S11_REMEDY[x.st].อัญมณี)}</div></div>`).join("")
-    : `<div class="kv">ไม่มีดาวที่ปลอดเรือนเสียทั้งหมด ให้เลือกใช้ดาวที่ชนเสียน้อยที่สุดเป็นหลัก</div>`;
+    ? good.map(x => `<div class="rm-c good"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b>${x.isSri ? `<span class="pill g">⭐ ศรีวันเกิด</span>` : ""}</div><div class="rm-cl"><b>สีเสริม:</b> ${esc(S11_REMEDY[x.st].สีเสริม)}</div><div class="rm-cl"><b>อัญมณี:</b> ${esc(S11_REMEDY[x.st].อัญมณี)}</div></div>`).join("")
+    : `<div class="kv">ไม่มีดาวที่ปลอดเรือนเสียและไม่เป็นกาลกิณี ให้เลือกใช้ดาวศรีหรือดาวที่ชนเสียน้อยที่สุดเป็นหลัก</div>`;
   const badCards = bad.length
-    ? bad.map(x => `<div class="rm-c bad"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b><span class="pill r">ชน${esc(x.badH.join("/"))}</span></div><div class="rm-cl">เลี่ยงใช้เป็นเลขเด่น และลดโทนสี${esc(S11_REMEDY[x.st].สีเสริม)}</div></div>`).join("")
-    : `<div class="kv">ไม่มีดาวที่ชนเรือนเสียหลักในผังนี้</div>`;
+    ? bad.map(x => {
+        const why = x.isKali && x.badH.length ? `กาลกิณีวันเกิด · ชน${x.badH.join("/")}` : x.isKali ? "กาลกิณีวันเกิด" : `ชน${x.badH.join("/")}`;
+        return `<div class="rm-c bad"><div class="rm-ct"><span class="rm-dot rm-d${x.st}"></span><b>เลข ${TH(x.st)} · ดาว${esc(P[x.st].n)}</b><span class="pill r">${esc(why)}</span></div><div class="rm-cl">เลี่ยงใช้เป็นเลขเด่น และลดโทนสี${esc(S11_REMEDY[x.st].สีเสริม)}</div></div>`;
+      }).join("")
+    : `<div class="kv">ไม่มีดาวที่ชนเรือนเสียหลักหรือกาลกิณีในผังนี้</div>`;
   const mronaNote = mronaOnly.length
     ? `<div class="rm-note"><b>หมายเหตุเรือนมรณะ (ดาว${mronaOnly.map(x => TH(x.st)).join(", ")}):</b> สีของดาวเรือนมรณะใช้กระตุ้นการเปลี่ยนแปลงได้ในคนทั่วไป แต่ควรงดเว้นในผู้สูงอายุหรือผู้ที่มีปัญหาสุขภาพ</div>`
     : "";
@@ -6029,9 +6044,6 @@ function s11MantraCard(ch) {
     const rm = S11_REMEDY[x.st];
     return `<div class="mc"><div class="mc-top"><b>เสริมดวงดาว${esc(P[x.st].n)} (${TH(x.st)})</b><span class="pill b">กำลัง ${TH(rm.เลขกำลัง)}</span></div><div class="mc-m">${esc(rm.สิ่งศักดิ์สิทธิ์)}</div><div class="mc-t">${esc(rm.แก้เคล็ด)}</div></div>`;
   }).join("");
-  const tkNat = ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || 1);
-  const kaliKey = Object.keys(tkNat).find(k => tkNat[k] === "กาลกิณี");
-  const kaliNum = kaliKey ? Number(kaliKey) : 0;
   const KALI_GIFT = {
     1: "เติมภาวะผู้นำ ความชัดเจน และการใช้เหตุผลตัดสินใจ (ช่วยแก้ความโลเลอ่อนไหว)",
     2: "เติมความนุ่มนวล การรับฟัง และศิลปะการประสานใจ (ช่วยลดความแข็งกร้าวหรือความกดดัน)",
@@ -6042,6 +6054,45 @@ function s11MantraCard(ch) {
     7: "เติมความอดทน วินัย และการถอดเหตุแห่งปัญหาทีละประเด็น (ช่วยแก้ความฟุ้งซ่าน)",
     8: "เติมความกล้าพลิกแพลงและมองมุมต่างอย่างมีขอบเขต (ช่วยปลดล็อกกรอบความคิดเดิม)"
   };
+  const KALI_SOLOS = {
+    1: { day: "วันอาทิตย์", kali: 6, help: 8, num: "๑๕๙๘๗๘", why: "ศุกร์ (๖) แพ้ทางราหู (๘)" },
+    2: { day: "วันจันทร์", kali: 1, help: 6, num: "๙๖๕๖", why: "อาทิตย์ (๑) แพ้ทางศุกร์ (๖)" },
+    3: { day: "วันอังคาร", kali: 2, help: 1, num: "๑๕๖๕", why: "จันทร์ (๒) แพ้ทางอาทิตย์ (๑)" },
+    4: { day: "วันพุธกลางวัน", kali: 3, help: 2, num: "๒๔๕๖", why: "อังคาร (๓) แพ้ทางจันทร์ (๒)" },
+    5: { day: "วันพฤหัสบดี", kali: 7, help: 4, num: "๔๕๖๕", why: "เสาร์ (๗) แพ้ทางพุธ (๔)" },
+    6: { day: "วันศุกร์", kali: 8, help: 5, num: "๖๕๖๕", why: "ราหู (๘) แพ้ทางพฤหัสบดี (๕)" },
+    7: { day: "วันเสาร์", kali: 4, help: 3, num: "๖๓๖๕", why: "พุธ (๔) แพ้ทางอังคาร (๓)" },
+    8: { day: "วันพุธกลางคืน", kali: 5, help: 7, num: "๘๗๘๙", why: "พฤหัสบดี (๕) แพ้ทางเสาร์ (๗)" }
+  };
+  const lordNum = ch.taksaLord || ch.dayNum || 1;
+  const ks = KALI_SOLOS[lordNum] || null;
+  let ksFit = "";
+  if (ks) {
+    if (ks.help <= 7) {
+      const inGood = good.find(x => x.st === ks.help);
+      const inMrona = mronaOnly.find(x => x.st === ks.help);
+      const inBad = bad.find(x => x.st === ks.help);
+      ksFit = inGood
+        ? `ในผังสัตตเลขนี้ ดาว${P[ks.help].n} (${TH(ks.help)}) ปลอดเรือนเสีย — ใช้หนุนแก้ทางกาลีได้เต็มกำลัง`
+        : inMrona
+        ? `ในผังสัตตเลขนี้ ดาว${P[ks.help].n} (${TH(ks.help)}) ตกมรณะ — ใช้กระตุ้นการปรับเปลี่ยนได้ แต่ให้ระวังในผู้สูงอายุหรือช่วงสุขภาพอ่อน`
+        : inBad
+        ? `ในผังสัตตเลขนี้ ดาว${P[ks.help].n} (${TH(ks.help)}) ชน${inBad.badH.join("/")} — ใช้ชุดเลขช่วยคู่กับดาวปลอดเสียในข้อ ๑`
+        : "";
+    } else {
+      const rCols = [];
+      for (let c = 0; c < 7; c++) if (r.sum[c] === 8 || r.sum[c] === 12) rCols.push(c);
+      const rBad = rCols.some(c => BAD4.has(HOUSES.day[c]) || BAD4.has(HOUSES.month[c]) || BAD4.has(HOUSES.year[c]));
+      ksFit = rCols.length
+        ? (rBad ? `ในผังนี้ฐานราหู (${rCols.map(c => TH(r.sum[c])).join(",")}) กระทบเรือนเสีย — ใช้ชุดเลขช่วยคู่กับดาวปลอดเสียในข้อ ๑ อย่างมีสติ` : `ในผังนี้ฐานราหู (${rCols.map(c => TH(r.sum[c])).join(",")}) กระทบเรือนดี — ใช้หนุนแก้ทางกาลีได้ดี`)
+        : "ในผังนี้ไม่มีฐานราหู (๘/๑๒) โดยตรง — ใช้ชุดเลขศาสตร์ทักษาโสฬสเสริมตามจังหวะได้";
+    }
+  }
+  const ksHelpName = ks ? (ks.help === 8 ? "ราหู" : (P[ks.help] ? P[ks.help].n : "")) : "";
+  const ksKaliName = ks ? (ks.kali === 8 ? "ราหู" : (P[ks.kali] ? P[ks.kali].n : "")) : "";
+  const ksBox = ks
+    ? `<div class="mc gold"><div class="mc-top"><b>วิชากาลีมหาคุณ ทักษาโสฬส (${esc(ks.day)})</b><span class="pill g">เลขช่วย ${ks.num}</span></div><div class="mc-m">กลับร้ายกลายเป็นดี · นับทวนเข็มทักษาจากกาลีอีก ๑ ตำแหน่ง (ศุภเคราะห์ ๒·๔·๕·๖ · มุมทิ่มแทง ๑·๓·๗·๘)</div><div class="mc-t">• <b>ดาวแก้ทางกาลี:</b> กาลีคือดาว${esc(ksKaliName)} (${TH(ks.kali)}) → ใช้ <b>ดาว${esc(ksHelpName)} (${TH(ks.help)})</b> ช่วย เพราะ${esc(ks.why)}<br>• <b>เลขศาสตร์ช่วยประจำวันเกิด:</b> <b>${ks.num}</b><br>• <b>เทียบผังสัตตเลขของคุณ:</b> ${esc(ksFit)}</div></div>`
+    : "";
   const kaliName = kaliNum === 8 ? "ราหู" : (P[kaliNum] ? P[kaliNum].n : "");
   const kaliGift = KALI_GIFT[kaliNum] || "นำคุณสมบัติเชิงสร้างสรรค์ของดาวกาลกิณีมาฝึกเติมเต็มอย่างมีสติ";
   const revSteps = [
@@ -6051,11 +6102,11 @@ function s11MantraCard(ch) {
 
   return `<div class="card"><h2>เสริมดวงชะตา &amp; แนวทางปรับสมดุลชีวิต ◇ <span>คู่มือเลข สี อัญมณี และหลักฝึกใจเฉพาะผัง</span></h2>
 <div class="rm-sec">
-  <div class="rm-sh"><b>๑. เลข สี และอัญมณีที่หนุนดวง</b><span class="pill g">ปลอดเรือนเสีย ${TH(good.length)} ดาว</span></div>
+  <div class="rm-sh"><b>๑. เลข สี และอัญมณีที่หนุนดวง</b><span class="pill g">ปลอดเรือนเสีย·ไม่เป็นกาลกิณี ${TH(good.length)} ดาว</span></div>
   <div class="rm-grid">${goodCards}</div>
 </div>
 <div class="rm-sec">
-  <div class="rm-sh"><b>๒. เลขและสีที่ควรเลี่ยง</b><span class="pill r">ชนเรือนเสีย ${TH(bad.length)} ดาว</span></div>
+  <div class="rm-sh"><b>๒. เลขและสีที่ควรเลี่ยง</b><span class="pill r">ชนเรือนเสีย/กาลกิณี ${TH(bad.length)} ดาว</span></div>
   <div class="rm-grid">${badCards}</div>
   ${mronaNote}
 </div>
@@ -6065,8 +6116,9 @@ function s11MantraCard(ch) {
 </div>
 ${remList ? `<div class="rm-sec"><div class="rm-sh"><b>๔. แนวทางสร้างกุศลและปรับสมดุลเฉพาะดาวที่ชนเสีย</b><span class="pill b">${TH(Math.min(bad.length, 4))} ดาว</span></div>${remList}</div>` : ""}
 <div class="rm-sec">
-  <div class="rm-sh"><b>๕. ทฤษฎีกาลีมหาคุณ &amp; สูตร ๗ ขั้นทวนเข็มทักษา ◇</b><span class="pill g">${kaliNum ? `กาลีเดิม ดาว${esc(kaliName)} (${TH(kaliNum)})` : "พลิกจุดอ่อนเป็นพลัง"}</span></div>
-  <div class="mc gold"><div class="mc-top"><b>กาลีมหาคุณ — เติมส่วนขาดอย่างมีสติ</b><span class="pill g">จุดพัฒนาหลัก</span></div>
+  <div class="rm-sh"><b>๕. วิชากาลีมหาคุณ ทักษาโสฬส &amp; สูตรทวนเข็มทักษา ◇</b><span class="pill g">${kaliNum ? `กาลีเดิม ดาว${esc(kaliName)} (${TH(kaliNum)})` : "กลับร้ายกลายเป็นดี"}</span></div>
+  ${ksBox}
+  <div class="mc"><div class="mc-top"><b>กาลีมหาคุณ — เติมส่วนขาดอย่างมีสติ</b><span class="pill g">จุดพัฒนาหลัก</span></div>
   <div class="mc-t">ในมุมมองเชิงพัฒนา กาลกิณีคือ «ส่วนขาดหรือจุดแพ้ทาง» ที่นำมาฝึกเติมเต็มเพื่อแก้จุดอ่อนได้ตรงจุดที่สุด — สำหรับผังนี้แนะนำ: ${esc(kaliGift)}</div></div>
   <div class="mc"><div class="mc-top"><b>สูตรกาลีย้อนกลับ (เดินทวนเข็มทักษาเมื่อทุกข์หนักหรือสับสน)</b><span class="pill m">๗ ขั้นคลี่คลาย</span></div>
   <div class="rm-flow">${revSteps}</div></div>
@@ -6076,7 +6128,7 @@ ${remList ? `<div class="rm-sec"><div class="rm-sh"><b>๔. แนวทาง�
   <div class="rm-aw">
     <div class="rm-ac"><b>๑. กฎโฟกัสของจิต (เติมน้ำสะอาดไล่น้ำขุ่น)</b><span>ลดการจดจ่ออยู่กับความกังวลเดิม แล้วเติมกิจกรรมสร้างสรรค์ที่ถูกจริตเข้ามาแทนที่อย่างต่อเนื่อง</span></div>
     <div class="rm-ac"><b>๒. รู้ทันดาวและซ่อมนิสัยตรงจุด</b><span>ใช้ผังดวงเป็นกระจกสะท้อนใจ ฝึกปรับวิธีตอบสนองต่อเหตุการณ์ในจุดที่ดาวชนเสียแทนการรอให้สิ่งแวดล้อมเปลี่ยน</span></div>
-    <div class="rm-ac"><b>๓. สองคำฝึกใจประจำวัน</b><span>• <b>«ทุกสิ่งที่เกิดขึ้นล้วนให้บทเรียน»</b> — เปลี่ยนอุปสรรคเป็นประสบการณ์<br>• <b>«ยังดีที่...»</b> — มองหาจุดที่ยังประคองต่อได้ในทุกสถานการณ์</span></div>
+    <div class="rm-ac"><b>๓. สองคำฝึกใจประจำวัน</b><span>• <strong>«ทุกสิ่งที่เกิดขึ้นล้วนให้บทเรียน»</strong> — เปลี่ยนอุปสรรคเป็นประสบการณ์<br>• <strong>«ยังดีที่...»</strong> — มองหาจุดที่ยังประคองต่อได้ในทุกสถานการณ์</span></div>
   </div>
 </div>
 <div class="rm-sec">
@@ -6796,10 +6848,16 @@ function mtCard(ch, nowIn) {
   const a8 = ahead.slice(0, 8), grps = [];
   a8.forEach(x => { const g = grps[grps.length - 1]; if (g && g.m === x.r.m && g.cy === x.cy) g.L.push(x); else grps.push({ m: x.r.m, cy: x.cy, L: [x] }); });
   const strip = grps.map(g => `<div class="mtg">${esc(P[g.m].n)}เสวย</div><div class="mtl">${g.L.map(x => `<div class="mtw ${mtPol(K(x.r))}"><div class="mtt"><span>แทรก <b>${esc(P[x.r.sub].n)}</b></span>${mtPill(K(x.r))}</div><div class="mt0">เริ่ม ${esc(dAt(x.r, x.cy))}</div><div class="mtv">${esc(x.r.ev)}</div></div>`).join("")}</div>`).join("");
+  const s6Clean = x => x && x.t ? x.t.replace(/\s*·\s*ควรอ่านเป็นข้อควรระวัง ไม่ใช่คำตัดสิน/g, "") : "";
+  const s6Maj = S6B && S6B.ds && S6B.ds.star ? s6Clean(S6B.ds.star[c.m]) : "";
+  const s6Sub = (c.m !== c.sub && S6B && S6B.ds && S6B.ds.tr) ? s6Clean(S6B.ds.tr[`${c.sub}>${c.m}`]) : "";
+  const s6Ext = (s6Maj || s6Sub)
+    ? `<div class="s9-note"><b>◇ ขยายความคู่ดาวเสวย–แทรก</b>${s6Maj ? `<br>• ${esc(s6Maj)}` : ""}${s6Sub ? `<br>• <strong>${esc(P[c.sub].n)}แทรก${esc(P[c.m].n)}:</strong> ${esc(s6Sub)}` : ""}</div>`
+    : "";
   return `<div class="card"><h2>มหาทักษา ดาวเสวยอายุ <span>ตำรา ภาค ๒ หน้า ๓๐๑–๓๐๙</span></h2>
 <div class="mte"${hlA("mtM", hlPl(ch, c.m, c.sub, "มหาทักษา · ดาวเสวย " + P[c.m].n + " แทรก " + P[c.sub].n))}><div class="mth">ช่วงนี้ ✎ <b>${esc(P[c.m].n)}เสวย ${esc(P[c.sub].n)}แทรก</b> ${mtPill(K(c))}</div>
-<div class="kv sub" style="margin:2px 0 6px">${esc(dOf(c.from))} ถึง ${esc(dOf(c.to))} · เหลืออีก ${mtSpan(A.left)}</div>${topRows(K(c))}
-<div class="kv sub" style="font-size:var(--fs6);margin-top:6px">${prTxt}</div><div class="refonly">ป้ายและการแยกเรื่องแอปจัดจากถ้อยคำทำนายของตำรา</div></div>
+<div class="kv sub" style="margin:2px 0 6px">${esc(dOf(c.from))} ถึง ${esc(dOf(c.to))} · เหลืออีก ${mtSpan(A.left)}</div>${topRows(K(c))}${s6Ext}
+<div class="kv sub" style="font-size:var(--fs6);margin-top:6px">${prTxt}</div><div class="refonly">ป้ายและการแยกเรื่องแอปจัดจากถ้อยคำทำนายของตำรา · บล็อก ◇ ขยายความคู่ดาวเสวย–แทรกจากสายสัตตาภิธรรม (คงป้ายและรอบอายุมหาทักษาเดิม)</div></div>
 <div class="kv">• <b>ช่วงดีถัดไป</b> ${nG ? nx(nG) : "ไม่พบใน ๖๔ ช่วงข้างหน้า"}<br>• <b>ช่วงระวังถัดไป</b> ${nB ? nx(nB) : "ไม่พบใน ๖๔ ช่วงข้างหน้า"}</div>
 <div class="kv"${hlA("mtN", hlPl(ch, A.nx.m, A.nx.sub, "มหาทักษา ช่วงถัดไป · เสวย " + P[A.nx.m].n + " แทรก " + P[A.nx.sub].n))}><b>๘ ช่วงถัดไป</b></div>
 <div class="mtn">${strip}</div>
@@ -9692,9 +9750,9 @@ function natalCards0(ch) {
 </div></details></div>`;
   // v1.1.0: จัดการ์ดทั้งหมดเป็น ๔ หมวด เปิดหมวดแรกไว้ ที่เหลือพับเก็บ — หน้าไม่ยาวเป็นพรวดเดียวอีก
   const SECS = [
-    { id: "s1", ic: "🧭", nav: "ภาพรวมดวงชะตา", n: "พื้นดวงและตารางสัตตเลข", h: "ภาพรวมพื้นดวง · ตารางสัตตเลข · ตัวเจ้าชะตา · คะแนนรายเรือน · ระดับพื้นดวง", open: true,
+    { id: "s1", ic: "🧭", nav: "ภาพรวม", n: "พื้นดวงและตารางสัตตเลข", h: "ภาพรวมพื้นดวง · ตารางสัตตเลข · ตัวเจ้าชะตา · คะแนนรายเรือน · ระดับพื้นดวง", open: true,
       cards: [chartCard, knowCard(ch, rd, tt), selfCard(ch, rd), housesCard(ch, rd), bbLevelCard(ch, rd), s9NatCard(ch), tqNatCard(ch), starBaseCard(ch, "s1")] },
-    { id: "s2", ic: "📖", nav: "พื้นชะตารายเรื่อง", n: "คำทำนายรายเรื่อง", h: "๒๘ เรื่องตามพื้นดวง · กฎเฉพาะในดวง · เกณฑ์ดวงหมอดู ๖ ข้อ · ธาตุเสียและโรค", open: false,
+    { id: "s2", ic: "📖", nav: "พื้นชะตา", n: "คำทำนายรายเรื่อง", h: "๒๘ เรื่องตามพื้นดวง · กฎเฉพาะในดวง · เกณฑ์ดวงหมอดู ๖ ข้อ · ธาตุเสียและโรค", open: false,
       cards: [topicsCard(ch, tt), bbHealthCard(ch), specRulesCard(ch), s11RulesCard(ch), seerCard(ch, tt), starBaseCard(ch, "s2"), secTopicsCard(ch)] },   // v5.3.0 เฟส C: การ์ดรวมมุมมองตำรารอง
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), tsCard(ch)] },
@@ -12172,6 +12230,18 @@ function mcCheck() {
     const ok102 = TCAL.g2 === 86 && TCAL.g1 === 75 && TCAL.m === 61 && TCAL.b1 === 51
       && TRV5(76) === 2 && TRV5(64) === 1 && TRV5(42) === 0 && TRV5(20) === -1 && TRV5(19) === -2;
     T(ok102, "รอบ 102: จูนเส้นตัดระดับ TCAL (28/43/29) และ TRV5 ดวงจร ๕ ขั้นตรงเป้า · คงสูตรชั้น M เดิม");
+    // 43. รอบ 103: การ์ดเสริมดวงคัดดาวกาลกิณีวันเกิด (เช่น วันเสาร์ = ดาวพุธ ๔) ออกจากข้อ ๑ ไปไว้ข้อ ๒ และติดป้าย ⭐ ศรีวันเกิด
+    const chSat103 = natalChart({ name: "sat", iso: "1992-12-12", time: "22:50", sex: "m" });
+    const rm103 = s11MantraCard(chSat103);
+    const sec1_103 = rm103.slice(rm103.indexOf("๑. เลข สี"), rm103.indexOf("๒. เลขและสี"));
+    const sec2_103 = rm103.slice(rm103.indexOf("๒. เลขและสี"), rm103.indexOf("๓. ตรวจเลข"));
+    const ok103 = !sec1_103.includes("ดาวพุธ") && sec2_103.includes("ดาวพุธ") && sec2_103.includes("กาลกิณีวันเกิด");
+    T(ok103, "รอบ 103: การ์ดเสริมดวงคัดดาวกาลกิณีวันเกิดออกจากรายการหนุนดวงไปไว้รายการควรเลี่ยง · ติดป้าย ⭐ ศรีวันเกิด");
+    // 44. รอบ 105: มหาทักษาเพิ่มบล็อกขยายความ ◇ จาก S6B.ds ครบ ๖๔ คู่ + การ์ดเสริมดวงเพิ่มวิชากาลีมหาคุณ ทักษาโสฬส (เฉพาะวันเกิด + เทียบผัง)
+    const mt105 = mtCard(chSat103, new Date("2026-12-11T12:00:00+07:00"));
+    const ok105 = mt105.includes("◇ ขยายความคู่ดาวเสวย–แทรก")
+      && rm103.includes("วิชากาลีมหาคุณ ทักษาโสฬส") && rm103.includes("๖๓๖๕") && rm103.includes("ดาวอังคาร (๓)");
+    T(ok105, "รอบ 105: มหาทักษาเพิ่มขยายความ ◇ จากสัตตาภิธรรม + การ์ดเสริมดวงเพิ่มวิชากาลีมหาคุณ ทักษาโสฬส ครบ ๘ วันเกิด");
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
