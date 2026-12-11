@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-12T12:15:00+07:00";
+const BUILD_AT = "2026-12-12T13:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1866,8 +1866,8 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna .kn-subt{margin:0}
 .kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}
 .rl-why{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}.rl-why>summary{font-size:var(--fs6);font-weight:600;color:var(--tx3);cursor:pointer;list-style:none}.rl-why>summary::-webkit-details-marker{display:none}.rl-wt{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin-top:4px}
-.pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}.pr-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--gold)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--gold);color:var(--bg);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}
-.s5-r{position:absolute;opacity:0;pointer-events:none}.s5-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.s5-lb{display:block;text-align:center;padding:9px 8px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;cursor:pointer}#s5v1:checked~.s5-sw label[for=s5v1],#s5v2:checked~.s5-sw label[for=s5v2]{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}.s5-p1,.s5-p2{display:none}#s5v1:checked~.s5-p1,#s5v2:checked~.s5-p2{display:block}.s5-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.s5-tag{padding:4px 9px;border-radius:99px;background:var(--tile2);color:var(--tx);font-size:var(--fs6);font-weight:600}.s5-tri{display:grid;gap:7px;margin-top:6px}.s5-it{padding:8px 10px;border-radius:10px;background:var(--tile2)}.s5-it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.s5-it span{font-size:var(--fs4);color:var(--sub);line-height:1.6}.s5-cta{font-size:var(--fs6);color:var(--tx3);text-align:center;padding:6px 4px 2px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.sb-b34{margin-top:6px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--acc) 7%,var(--tile));border-left:3px solid var(--acc);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.sb-s1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}.sb-mini{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line)}.sb-mini.good{border-left-color:var(--good)}.sb-mini.bad{border-left-color:var(--bad)}.sb-mini.mid{border-left-color:var(--mid)}.sb-mh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:var(--fs5);color:var(--tx)}.sb-ms{font-size:var(--fs6);color:var(--sub);margin:2px 0 4px}.sb-mt{font-size:var(--fs6);line-height:1.5;color:var(--tx)}.tleg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--sub)}.tleg>span{display:inline-flex;align-items:center;gap:4px}.tld{display:inline-block;width:9px;height:9px;border-radius:50%}.tld.g{background:var(--good)}.tld.m{background:var(--mid)}.tld.b{background:var(--bad)}.tp-grid,.stq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 4px}.tp-grid .nrow.tp,.tpc2{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;margin:0;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs5);line-height:1.35;min-width:0}.tp-grid .nrow.tp .s7s{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:0;min-width:0}.tp-grid .nrow.tp .s7s:after{display:none}.tp-grid .nrow.tp.lv-g,.tpc2.lv-g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.tp-grid .nrow.tp.lv-m,.tpc2.lv-m{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}.tp-grid .nrow.tp.lv-b,.tpc2.lv-b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.tpc2.on{outline:2px solid var(--acc);border-color:var(--acc);font-weight:700}.tpc-l{display:flex;align-items:center;gap:5px;min-width:0}.tpc-n{font-size:var(--fs5);font-weight:600;color:var(--tx);overflow-wrap:break-word}.tpc-m{display:inline-flex;align-items:center;gap:3px;flex:none}.tmk{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:var(--fs6);font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:var(--tile);color:var(--sub)}.tmk.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.tmk.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.tmk.sp{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.tmk.tr{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--tx)}.tr-z1{margin:8px 0 6px;padding:10px 10px 8px;border-radius:13px;background:color-mix(in srgb,var(--acc) 6%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}.tr-zh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:var(--fs4);color:var(--tx)}.tr-z2{margin-top:8px}.tr-natx{margin-top:8px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-left:3px solid var(--acc);font-size:var(--fs5);line-height:1.55;color:var(--tx)}.tp-fbar.subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0 12px;border-radius:0;background:transparent;border:0}.tp-fbar.subnav .tp-fb{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:var(--fs5);font-weight:700;padding:10px 6px;border-radius:11px;background:var(--card);color:var(--tx);border:1px solid var(--line)}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac>b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-ac span b{font-weight:700;color:var(--tx)}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub);min-width:0;overflow-wrap:break-word}.rm-bi>b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}.ks-wrap{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px;align-items:center}.ks-wrap>.mc-t{min-width:0;overflow-wrap:break-word}@media(max-width:420px){.ks-wrap{grid-template-columns:1fr}}.ks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:var(--card);border:1px solid var(--line);width:114px;box-sizing:border-box;flex:none}.ks-c{display:flex;align-items:center;justify-content:center;height:28px;padding:0;border-radius:6px;font-size:var(--fs6);font-weight:700;background:var(--tile);color:var(--sub)}.ks-c.br{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--acc)}.ks-c.kl{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.ks-c.hp{background:color-mix(in srgb,var(--good) 20%,var(--card));color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.ks-c.ks-ct{background:transparent;color:var(--tx3)}.tk8-wrap{display:flex;flex-direction:column;gap:12px;margin-top:4px}.tk8-intro{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line)}.tk8-intro b{color:var(--tx);font-weight:700}.tk8-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:420px){.tk8-hero{grid-template-columns:1fr}}.tk8-hb{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--line);text-align:center}.tk8-hb.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.tk8-hb.a{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--tile))}.tk8-hb.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.tk8-hb small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.tk8-hb b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-hb span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:2px}.tk8-sec{display:flex;flex-direction:column;gap:7px}.tk8-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px solid var(--line)}.tk8-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-sh.g b{color:var(--good)}.tk8-sh.b b{color:var(--bad)}.tk8-sh span{font-size:var(--fs6);color:var(--tx3)}.tk8-list{display:flex;flex-direction:column;gap:8px}.tk8-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.tk8-c.g{border-left-color:var(--good)}.tk8-c.m{border-left-color:var(--mid)}.tk8-c.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.tk8-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.tk8-hl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tk8-hl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-pl{font-size:var(--fs5);font-weight:600;color:var(--sub)}.tk8-hr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tk8-dir{font-size:var(--fs6);font-weight:600;color:var(--tx3);padding:2px 7px;border-radius:99px;background:var(--tile);border:1px solid var(--line)}.tk8-st{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px}.tk8-st.g{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}.tk8-st.b{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}.tk8-d8{background:#475569}.tk8-def{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.tk8-tx{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tk8-tip{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--tile);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.tk8-tip b{color:var(--tx);font-weight:600}.pp-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0 8px}.pp-box{padding:11px 12px;border-radius:13px;background:var(--tile);border:1px solid var(--line)}.pp-bri{border-left:4px solid var(--good)}.pp-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.pp-bh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:440px){.pp-ice3{grid-template-columns:1fr}}.pp-ic{padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.pp-ic.top{border-top-color:var(--acc)}.pp-ic.mid{border-top-color:var(--good)}.pp-ic.low{border-top-color:var(--bad)}.pp-ic small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:3px}.pp-ic b{display:flex;align-items:center;gap:5px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ic span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:3px;line-height:1.4}.pp-note{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.pp-note b{color:var(--tx);font-weight:600}.pp-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx)}.pp-tx .rm-dot{display:inline-block;vertical-align:middle;margin:0 4px 1px 2px}.pp-sp27l{display:flex;flex-direction:column;gap:6px}.pp-sp27i{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.pp-sp27k{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--tile));color:var(--tx);font-size:var(--fs6);font-weight:700}.pp-sp27b{min-width:0;flex:1}.pp-sp27b b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.pp-sp27b span{display:block;font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pp-tkw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}.pp-tkl{font-size:var(--fs6);font-weight:700;color:var(--tx);margin-right:2px}.pp-tkc{font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub)}.pp-tkc.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.pp-tkc.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card))}.pp-plist{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pp-pc{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.pp-pch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.pp-pcl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pp-pcl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-num{font-size:var(--fs6);font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--tile));color:var(--acc)}.pp-lb{font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cc-lead{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));margin-bottom:8px}.cc-lh{display:flex;align-items:center;gap:7px;font-size:var(--fs4);color:var(--tx);margin-bottom:3px}.cc-lt{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.cc-list{display:flex;flex-direction:column;gap:8px}.cc-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good)}.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cc-top b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.cc-eq{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));margin-bottom:5px}.cc-tx{font-size:var(--fs5);line-height:1.6;color:var(--sub)}.cat-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border-left:3.5px solid var(--acc)}.cat-sh:first-child{margin-top:4px}.cat-sh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.cat-sh span{font-size:var(--fs6);font-weight:600;color:var(--sub)}.rm-st.kl{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rm-st.kl b{color:var(--bad)}.rm-st.hp{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.rm-st.hp b{color:var(--good)}.rm-aw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}@media(max-width:440px){.rm-aw2{grid-template-columns:1fr}}.mc.soft{border-left-color:var(--line)}
+.pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.pr-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);overflow-wrap:break-word}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--acc)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}
+.s5-wrap{max-width:100%;overflow-x:clip}.s5-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}.s5-lb{display:block;text-align:center;padding:9px 8px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;cursor:pointer;min-width:0}#s5v1:checked~.s5-sw label[for=s5v1],#s5v2:checked~.s5-sw label[for=s5v2]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.s5-p1,.s5-p2{display:none}#s5v1:checked~.s5-p1,#s5v2:checked~.s5-p2{display:block}.s5-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.s5-tag{padding:4px 9px;border-radius:99px;background:var(--tile2);color:var(--tx);font-size:var(--fs6);font-weight:600}.s5-tri{display:grid;gap:7px;margin-top:6px}.s5-it{padding:8px 10px;border-radius:10px;background:var(--tile2)}.s5-it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.s5-it span{font-size:var(--fs4);color:var(--sub);line-height:1.6}.s5-cta{font-size:var(--fs6);color:var(--tx3);text-align:center;padding:6px 4px 2px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.sb-b34{margin-top:6px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--acc) 7%,var(--tile));border-left:3px solid var(--acc);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.sb-s1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}.sb-mini{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line)}.sb-mini.good{border-left-color:var(--good)}.sb-mini.bad{border-left-color:var(--bad)}.sb-mini.mid{border-left-color:var(--mid)}.sb-mh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:var(--fs5);color:var(--tx)}.sb-ms{font-size:var(--fs6);color:var(--sub);margin:2px 0 4px}.sb-mt{font-size:var(--fs6);line-height:1.5;color:var(--tx)}.tleg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--sub)}.tleg>span{display:inline-flex;align-items:center;gap:4px}.tld{display:inline-block;width:9px;height:9px;border-radius:50%}.tld.g{background:var(--good)}.tld.m{background:var(--mid)}.tld.b{background:var(--bad)}.tp-grid,.stq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 4px}.tp-grid .nrow.tp,.tpc2{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;margin:0;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs5);line-height:1.35;min-width:0}.tp-grid .nrow.tp .s7s{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:0;min-width:0}.tp-grid .nrow.tp .s7s:after{display:none}.tp-grid .nrow.tp.lv-g,.tpc2.lv-g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.tp-grid .nrow.tp.lv-m,.tpc2.lv-m{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}.tp-grid .nrow.tp.lv-b,.tpc2.lv-b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.tpc2.on{outline:2px solid var(--acc);border-color:var(--acc);font-weight:700}.tpc-l{display:flex;align-items:center;gap:5px;min-width:0}.tpc-n{font-size:var(--fs5);font-weight:600;color:var(--tx);overflow-wrap:break-word}.tpc-m{display:inline-flex;align-items:center;gap:3px;flex:none}.tmk{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:var(--fs6);font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:var(--tile);color:var(--sub)}.tmk.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.tmk.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.tmk.sp{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.tmk.tr{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--tx)}.tr-z1{margin:8px 0 6px;padding:10px 10px 8px;border-radius:13px;background:color-mix(in srgb,var(--acc) 6%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}.tr-zh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:var(--fs4);color:var(--tx)}.tr-z2{margin-top:8px}.tr-natx{margin-top:8px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-left:3px solid var(--acc);font-size:var(--fs5);line-height:1.55;color:var(--tx)}.tp-fbar.subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0 12px;border-radius:0;background:transparent;border:0}.tp-fbar.subnav .tp-fb{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:var(--fs5);font-weight:700;padding:10px 6px;border-radius:11px;background:var(--card);color:var(--tx);border:1px solid var(--line)}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac>b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-ac span b{font-weight:700;color:var(--tx)}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub);min-width:0;overflow-wrap:break-word}.rm-bi>b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}.ks-wrap{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px;align-items:center}.ks-wrap>.mc-t{min-width:0;overflow-wrap:break-word}@media(max-width:420px){.ks-wrap{grid-template-columns:1fr}}.ks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:var(--card);border:1px solid var(--line);width:114px;box-sizing:border-box;flex:none}.ks-c{display:flex;align-items:center;justify-content:center;height:28px;padding:0;border-radius:6px;font-size:var(--fs6);font-weight:700;background:var(--tile);color:var(--sub)}.ks-c.br{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--acc)}.ks-c.kl{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.ks-c.hp{background:color-mix(in srgb,var(--good) 20%,var(--card));color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.ks-c.ks-ct{background:transparent;color:var(--tx3)}.tk8-wrap{display:flex;flex-direction:column;gap:12px;margin-top:4px}.tk8-intro{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line)}.tk8-intro b{color:var(--tx);font-weight:700}.tk8-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:420px){.tk8-hero{grid-template-columns:1fr}}.tk8-hb{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--line);text-align:center}.tk8-hb.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.tk8-hb.a{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--tile))}.tk8-hb.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.tk8-hb small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.tk8-hb b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-hb span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:2px}.tk8-sec{display:flex;flex-direction:column;gap:7px}.tk8-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px solid var(--line)}.tk8-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-sh.g b{color:var(--good)}.tk8-sh.b b{color:var(--bad)}.tk8-sh span{font-size:var(--fs6);color:var(--tx3)}.tk8-list{display:flex;flex-direction:column;gap:8px}.tk8-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.tk8-c.g{border-left-color:var(--good)}.tk8-c.m{border-left-color:var(--mid)}.tk8-c.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.tk8-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.tk8-hl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tk8-hl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-pl{font-size:var(--fs5);font-weight:600;color:var(--sub)}.tk8-hr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tk8-dir{font-size:var(--fs6);font-weight:600;color:var(--tx3);padding:2px 7px;border-radius:99px;background:var(--tile);border:1px solid var(--line)}.tk8-st{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px}.tk8-st.g{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}.tk8-st.b{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}.tk8-d8{background:#475569}.tk8-def{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.tk8-tx{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tk8-tip{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--tile);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.tk8-tip b{color:var(--tx);font-weight:600}.pp-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0 8px}.pp-box{padding:11px 12px;border-radius:13px;background:var(--tile);border:1px solid var(--line)}.pp-bri{border-left:4px solid var(--good)}.pp-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.pp-bh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:440px){.pp-ice3{grid-template-columns:1fr}}.pp-ic{padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.pp-ic.top{border-top-color:var(--acc)}.pp-ic.mid{border-top-color:var(--good)}.pp-ic.low{border-top-color:var(--bad)}.pp-ic small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:3px}.pp-ic b{display:flex;align-items:center;gap:5px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ic span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:3px;line-height:1.4}.pp-note{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.pp-note b{color:var(--tx);font-weight:600}.pp-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx)}.pp-tx .rm-dot{display:inline-block;vertical-align:middle;margin:0 4px 1px 2px}.pp-sp27l{display:flex;flex-direction:column;gap:6px}.pp-sp27i{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.pp-sp27k{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--tile));color:var(--tx);font-size:var(--fs6);font-weight:700}.pp-sp27b{min-width:0;flex:1}.pp-sp27b b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.pp-sp27b span{display:block;font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pp-tkw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}.pp-tkl{font-size:var(--fs6);font-weight:700;color:var(--tx);margin-right:2px}.pp-tkc{font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub)}.pp-tkc.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.pp-tkc.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card))}.pp-plist{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pp-pc{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.pp-pch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.pp-pcl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pp-pcl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-num{font-size:var(--fs6);font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--tile));color:var(--acc)}.pp-lb{font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cc-lead{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));margin-bottom:8px}.cc-lh{display:flex;align-items:center;gap:7px;font-size:var(--fs4);color:var(--tx);margin-bottom:3px}.cc-lt{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.cc-list{display:flex;flex-direction:column;gap:8px}.cc-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good)}.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cc-top b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.cc-eq{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));margin-bottom:5px}.cc-tx{font-size:var(--fs5);line-height:1.6;color:var(--sub)}.cat-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border-left:3.5px solid var(--acc)}.cat-sh:first-child{margin-top:4px}.cat-sh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.cat-sh span{font-size:var(--fs6);font-weight:600;color:var(--sub)}.rm-st.kl{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rm-st.kl b{color:var(--bad)}.rm-st.hp{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.rm-st.hp b{color:var(--good)}.rm-aw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}@media(max-width:440px){.rm-aw2{grid-template-columns:1fr}}.mc.soft{border-left-color:var(--line)}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .s10-sec{font-size:var(--fs6);font-weight:700;letter-spacing:.04em;color:var(--tx3);display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -10376,7 +10376,7 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${ch}${foldSources(trTq(M.ch, M.trs))}${qSel ? "" : tmPick(t.html, md)}</div>`, BAR_MAIN); }
     let thtml = t.html;
     if (t.id === "s5" && s6G(M.ch)) {
-      thtml = `<div class="s5-wrap"><input class="s5-r" type="radio" name="s5v" id="s5v1" checked><input class="s5-r" type="radio" name="s5v" id="s5v2"><div class="s5-sw"><label class="s5-lb" for="s5v1">✨ ภาพรวมชีวิต (สรุปกระชับ)</label><label class="s5-lb" for="s5v2">☸ ผังและตำราเต็ม (ผู้ศึกษา)</label></div><div class="s5-p1">${s5EasyView(M.ch)}</div><div class="s5-p2">${thtml}</div></div>`;
+      thtml = `<div class="s5-wrap"><input class="kn-r" type="radio" name="s5v" id="s5v1" checked><input class="kn-r" type="radio" name="s5v" id="s5v2"><div class="s5-sw"><label class="s5-lb" for="s5v1">✨ ภาพรวมชีวิต (สรุปกระชับ)</label><label class="s5-lb" for="s5v2">☸ ผังและตำราเต็ม (ผู้ศึกษา)</label></div><div class="s5-p1">${s5EasyView(M.ch)}</div><div class="s5-p2">${thtml}</div></div>`;
     }
     if (e.sub && /^s[24]f-[a-z0-9]+$/.test(e.sub) && thtml.includes(`id="${e.sub}"`)) {
       thtml = thtml.replace(/(<input type="radio" name="s[24]f"[^>]*?) checked>/g, "$1>").replace(`id="${e.sub}" class="kn-r">`, `id="${e.sub}" class="kn-r" checked>`);
@@ -10505,121 +10505,200 @@ function pairAnalyze(chA, chB, mode) {
   const clamp = v => Math.max(25, Math.min(96, Math.round(v)));
   const dayNames = ["", "วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
   const dA = chA.dayNum || 1, dB = chB.dayNum || 1;
-  const a1 = chA.rows.day[0], b1 = chB.rows.day[0];
-  const a2 = chA.rows.month[0], b2 = chB.rows.month[0];
-
-  // 1. เคมีนิสัยและวิธีคิด (อัตตะ × อัตตะ · ตนุ × ตนุ)
-  const rel1 = a1 === b1 ? "ดาวเดียวกัน" : (mtPair(a1, b1) || "คู่กลาง");
-  const rel2 = a2 === b2 ? "ดาวเดียวกัน" : (mtPair(a2, b2) || "คู่กลาง");
-  const p28 = s11Pair28Of(a1, b1);
+  const a1 = chA.rows.day[0], b1 = chB.rows.day[0];       // อัตตะ
+  const a2 = chA.rows.month[0], b2 = chB.rows.month[0];   // ตนุ
+  const patA = chA.rows.month[6], patB = chB.rows.month[6]; // ปัตนิ
+  const kamA = chA.rows.year[2], kamB = chB.rows.year[2];   // กัมมะ
+  const phA = chA.rows.month[3], phB = chB.rows.month[3];   // พันธุ
+  const pairRel = (x, y) => x === y ? "ดาวเดียวกัน" : (mtPair(x, y) || "คู่กลาง");
   const relPts = r => r === "คู่มิตร" ? 26 : r === "คู่ธาตุ" ? 24 : r === "คู่สมพล" ? 20 : r === "ดาวเดียวกัน" ? 16 : r === "คู่กลาง" ? 10 : -14;
-  const chemScore = clamp(52 + relPts(rel1) + Math.round(relPts(rel2) * 0.5));
-  const chemTone = chemScore >= 72 ? "g" : chemScore < 50 ? "b" : "m";
-  const chemSummary = rel1 === "คู่มิตร" || rel1 === "คู่ธาตุ"
-    ? "นิสัยพื้นฐานเข้าขากันง่าย สื่อสารเข้าใจกันไว และช่วยเสริมมุมมองของกันและกันได้ดี"
-    : rel1 === "คู่สมพล"
-    ? "มีพลังเสริมกันแรง เหมาะกับการจับมือลุยเป้าหมายใหญ่ร่วมกัน แต่ควรแบ่งบทบาทให้ชัด"
-    : rel1 === "ดาวเดียวกัน"
-    ? "มีธรรมชาติคล้ายกันจึงเข้าใจกันได้เร็ว แต่เวลาดื้อหรือใจร้อนมักชนกันตรง ๆ ควรสลับกันเป็นผู้ฟัง"
-    : rel1 === "คู่ศัตรู"
-    ? "มุมมองและจังหวะชีวิตต่างกันค่อนข้างชัด ต้องอาศัยการเปิดใจรับฟังและตกลงกติกาให้ชัดตั้งแต่ต้น"
-    : "ปรับจูนเข้าหากันได้ไม่ยาก อยู่ร่วมกันแบบค่อยเป็นค่อยไปและเรียนรู้กันได้เรื่อย ๆ";
-  const chemDetail = p28 ? `${chemSummary} · ${p28.t}` : chemSummary;
 
-  // 2. ทักษาและวันเกิดเกื้อหนุนกัน ๒ ทาง (A→B และ B→A) + ๓ ช่องทรัพย์ vs ๔ ช่องเสีย
+  const rel1 = pairRel(a1, b1), rel2 = pairRel(a2, b2);
+  const relPat = pairRel(patA, patB), relKam = pairRel(kamA, kamB), relPh = pairRel(phA, phB);
+  const p28 = s11Pair28Of(a1, b1);
+
+  // ทักษา ๒ ทาง + ๓ ช่องทรัพย์ vs ๔ ช่องเสีย
   const tkA = taksaOf(chA.taksaLord || dA), tkB = taksaOf(chB.taksaLord || dB);
   const roleAB = tkA[dB] || "บริวาร", roleBA = tkB[dA] || "บริวาร";
-  const tkPts = r => r === "ศรี" ? 18 : (r === "เดช" || r === "มนตรี") ? 13 : (r === "มูละ" || r === "อุตสาหะ" || r === "อายุ" || r === "บริวาร") ? 7 : -15;
   const wealthOf = ch => [ch.rows.day[2], ch.rows.month[1], ch.rows.year[3]];
   const badOf = ch => [ch.rows.day[1], ch.rows.month[5], ch.rows.year[0], ch.rows.year[4]];
   const bInAW = wealthOf(chA).includes(dB), bInAB = badOf(chA).includes(dB);
   const aInBW = wealthOf(chB).includes(dA), aInBB = badOf(chB).includes(dA);
-  const roleExplain = (fromName, toName, role, inW, inB) => {
-    const map = {
-      "ศรี": `ช่วยเสริมความราบรื่น โชคโอกาส และความสบายใจให้${fromName}`,
-      "เดช": `ช่วยเพิ่มความมั่นใจ แรงผลักดัน และความน่าเชื่อถือให้${fromName}`,
-      "มนตรี": `ช่วยเป็นที่ปรึกษา คอยประคอง และเอื้อประโยชน์ให้${fromName}ได้ดี`,
-      "มูละ": `ช่วยเสริมความมั่นคง ฐานะ และการวางแผนระยะยาวให้${fromName}`,
-      "อุตสาหะ": `ช่วยกระตุ้นความขยันและการลงมือทำให้${fromName}`,
-      "อายุ": `อยู่ด้วยแล้วสบายใจ ค่อย ๆ ประคองความเป็นอยู่ร่วมกันได้ดี`,
-      "บริวาร": `เป็นคู่หูที่ใกล้ชิด คุยกันตรงไปตรงมาและดูแลกันได้`,
-      "กาลกิณี": `มักมีเรื่องให้เห็นต่างหรือจุกจิกใจกับ${fromName}ได้ง่าย ต้องใช้ความใจเย็นและสื่อสารตรง ๆ`
-    };
-    const extra = inW && !inB ? " (หนุนด้านการเงินและโอกาส)" : inB && !inW ? " (ควรระวังเรื่องจุกจิกหรือความคาดหวังที่ต่างกัน)" : "";
-    return `${toName} → ${fromName}: ${map[role] || map["บริวาร"]}${extra}`;
+  const tkPtsByMode = (r, m) => {
+    if (m === "work") return r === "มูละ" || r === "เดช" ? 19 : r === "ศรี" || r === "อุตสาหะ" || r === "มนตรี" ? 14 : r === "กาลกิณี" ? -16 : 7;
+    if (m === "fam") return r === "อายุ" || r === "ศรี" || r === "มนตรี" ? 18 : r === "บริวาร" || r === "มูละ" ? 12 : r === "กาลกิณี" ? -14 : 7;
+    return r === "ศรี" ? 20 : r === "มนตรี" || r === "เดช" ? 14 : r === "บริวาร" || r === "อายุ" || r === "มูละ" || r === "อุตสาหะ" ? 8 : -16;
   };
-  let supRaw = 54 + tkPts(roleAB) + tkPts(roleBA) + (bInAW ? 8 : 0) - (bInAB ? 6 : 0) + (aInBW ? 8 : 0) - (aInBB ? 6 : 0);
 
-  // 3. แรงหนุนตามโหมด (love: ปัตนิ / work: กัมมะ·ธนัง / fam: พันธุ)
-  let goalLine = "";
-  if (md === "love") {
-    const patA = chA.rows.month[6], patB = chB.rows.month[6];
-    const hitA = patA === dB || patA === b1, hitB = patB === dA || patB === a1;
-    if (hitA || hitB) { supRaw += 8; goalLine = "มีแรงดึงดูดเรื่องคู่ครองที่สอดคล้องกันโดยตรง ทำให้เปิดใจและผูกพันกันได้ง่าย"; }
-    else if (mtPair(patA, patB) === "คู่มิตร" || mtPair(patA, patB) === "คู่ธาตุ") { supRaw += 5; goalLine = "ความคาดหวังต่อชีวิตคู่ไปในทิศทางเดียวกัน ช่วยกันสร้างความมั่นคงระยะยาวได้ดี"; }
-    else goalLine = "ความสัมพันธ์เติบโตได้ดีจากการให้เวลาและสื่อสารความต้องการของแต่ละฝ่ายให้ชัดเจน";
-  } else if (md === "work") {
-    const kamA = chA.rows.year[2], kamB = chB.rows.year[2];
-    const kPair = kamA === kamB ? "ดาวเดียวกัน" : (mtPair(kamA, kamB) || "คู่กลาง");
-    if (kPair === "คู่มิตร" || kPair === "คู่ธาตุ" || kPair === "คู่สมพล") { supRaw += 8; goalLine = "สไตล์การทำงานช่วยเติมเต็มกันได้ดี คนหนึ่งถนัดวางแผนหรือเจรจา อีกคนช่วยขับเคลื่อนให้จบงาน"; }
-    else if (kPair === "คู่ศัตรู") { supRaw -= 5; goalLine = "สไตล์การทำงานต่างขั้วกันชัด ควรแบ่งขอบเขตหน้าที่และอำนาจตัดสินใจให้ชัดตั้งแต่วันแรก"; }
-    else goalLine = "ร่วมงานกันได้ราบรื่นหากตกลงเป้าหมายและกรอบเวลาให้ตรงกันก่อนลงมือ";
-  } else {
-    const phA = chA.rows.month[3], phB = chB.rows.month[3];
-    const fPair = phA === phB ? "ดาวเดียวกัน" : (mtPair(phA, phB) || "คู่กลาง");
-    if (fPair === "คู่มิตร" || fPair === "คู่ธาตุ" || fPair === "ดาวเดียวกัน") { supRaw += 7; goalLine = "พื้นจิตใจและมุมมองเรื่องครอบครัวใกล้เคียงกัน ดูแลเกื้อกูลกันในบ้านได้อบอุ่น"; }
-    else if (fPair === "คู่ศัตรู") { supRaw -= 4; goalLine = "มุมมองเรื่องบ้านและการดูแลครอบครัวต่างกันบ้าง ควรเว้นพื้นที่ส่วนตัวและคุยกันด้วยน้ำเสียงนุ่มนวล"; }
-    else goalLine = "อยู่ร่วมครอบครัวกันได้ดีเมื่อเคารพจังหวะและบทบาทของกันและกัน";
-  }
-  const supScore = clamp(supRaw);
-  const supTone = supScore >= 72 ? "g" : supScore < 50 ? "b" : "m";
-
-  // 4. จังหวะปีจรร่วมกัน (Timing Sync)
+  // ปีจรปัจจุบัน
   let yA = null, yB = null;
   try { yA = trNow(chA).Y; } catch (e) {}
   try { yB = trNow(chB).Y; } catch (e) {}
   const scA = yA ? yA.score : 55, scB = yB ? yB.score : 55;
   const syncScore = clamp((scA + scB) / 2);
   const syncTone = syncScore >= 65 ? "g" : syncScore < 45 ? "b" : "m";
-  let syncHead = "จังหวะประคองตัวสมดุล", syncText = "ปีนี้ทั้งคู่มีจังหวะค่อยเป็นค่อยไป เหมาะวางแผนทีละขั้นและคุยกันสม่ำเสมอ";
-  if (scA >= 60 && scB >= 60) {
-    syncHead = "จังหวะขาขึ้นพร้อมกัน";
-    syncText = md === "work" ? "ปีนี้ต่างฝ่ายต่างมีแรงส่งดี เหมาะเริ่มโครงการใหม่หรือขยับขยายงานร่วมกัน" : "ปีนี้ต่างฝ่ายต่างมีแรงส่งดี เหมาะคุยแผนอนาคตหรือทำเป้าหมายสำคัญร่วมกัน";
-  } else if ((scA >= 60 && scB < 45) || (scB >= 60 && scA < 45)) {
-    const upN = scA >= 60 ? nameA : nameB, holdN = scA >= 60 ? nameB : nameA;
-    syncHead = "สลับกันประคอง";
-    syncText = `ปีนี้ ${upN} กำลังคล่องตัว ส่วน ${holdN} มีเรื่องให้ต้องรับมือหลายด้าน ฝ่ายที่จังหวะดีกว่าควรช่วยรับฟังและเป็นหลักให้กัน`;
-  } else if (scA < 45 && scB < 45) {
-    syncHead = "ปีแห่งความใจเย็น";
-    syncText = "ปีนี้ต่างฝ่ายต่างมีภาระและเรื่องให้แก้ไข ควรลดการกดดันกัน ไม่เร่งตัดสินใจเรื่องใหญ่ตอนอารมณ์ร้อน";
+
+  const roleExplain = (fromName, toName, role, inW, inB) => {
+    const M = {
+      love: {
+        "ศรี": `อยู่ใกล้แล้วอบอุ่น ช่วยเติมความสุข โชคลาภ และความสบายใจในชีวิตคู่ให้${fromName}`,
+        "เดช": `ช่วยสร้างความภูมิใจและความมั่นใจ ทำให้${fromName}รู้สึกปลอดภัยเมื่อมีอีกฝ่ายอยู่ข้าง ๆ`,
+        "มนตรี": `เป็นที่พึ่งทางใจ คอยรับฟังและช่วยเหลือ${fromName}ในเวลาที่ต้องการกำลังใจได้ดี`,
+        "มูละ": `ช่วยชวนกันเก็บออม วางแผนบ้านและอนาคตระยะยาวให้${fromName}มั่นคงขึ้น`,
+        "อุตสาหะ": `ช่วยกระตุ้นให้${fromName}มีแรงใจขยันสร้างตัวและพัฒนาชีวิตคู่ไปด้วยกัน`,
+        "อายุ": `อยู่ด้วยกันแล้วเรียบง่าย สบายใจ ค่อย ๆ ประคองความสัมพันธ์ได้ยาว`,
+        "บริวาร": `เป็นทั้งคู่รักและเพื่อนสนิท คุยกันได้ทุกเรื่องและดูแลกันใกล้ชิด`,
+        "กาลกิณี": `มักมีเรื่องจุกจิกหรือความคาดหวังไม่ตรงกันกับ${fromName}ได้ง่าย ควรคุยกันด้วยเหตุผลแทนการประชด`
+      },
+      work: {
+        "ศรี": `ช่วยเปิดโอกาสลูกค้า คอนเนกชัน และภาพลักษณ์ที่ดีให้โปรเจกต์ของ${fromName}`,
+        "เดช": `ช่วยเสริมอำนาจการตัดสินใจ ความน่าเชื่อถือ และการปิดดีลให้${fromName}`,
+        "มนตรี": `ช่วยประสานงานผู้ใหญ่และแก้ปัญหาเฉพาะหน้าให้ทีมของ${fromName}ราบรื่นขึ้น`,
+        "มูละ": `ช่วยวางโครงสร้างต้นทุน การเงิน และฐานธุรกิจให้${fromName}แข็งแรง`,
+        "อุตสาหะ": `เป็นแรงขับเคลื่อนหลัก ช่วยลุยงานหนักและผลักดันงานของ${fromName}ให้เดินหน้าไว`,
+        "อายุ": `ทำงานร่วมกันได้ต่อเนื่อง ไม่กดดัน เหมาะกับงานระยะยาวที่ต้องอาศัยความสม่ำเสมอ`,
+        "บริวาร": `ช่วยดูแลงานประสานทีมและรายละเอียดหลังบ้านให้${fromName}ได้ดี`,
+        "กาลกิณี": `อาจเห็นต่างเรื่องวิธีทำงานหรือขั้นตอนอนุมัติกับ${fromName} ควรตกลงขอบเขตหน้าที่และเอกสารให้ชัด`
+      },
+      fam: {
+        "ศรี": `นำความสดใสและเรื่องน่ายินดีมาสู่บรรยากาศในบ้านของ${fromName}`,
+        "เดช": `เป็นหลักพึ่งพิงและช่วยตัดสินใจเรื่องสำคัญในครอบครัวให้${fromName}ได้`,
+        "มนตรี": `คอยเกื้อกูล ดูแลเอาใจใส่ และเป็นกำลังใจสำคัญในบ้านให้${fromName}`,
+        "มูละ": `ช่วยเสริมความมั่นคงเรื่องทรัพย์สิน บ้านเรือน และการดูแลระยะยาวของครอบครัว${fromName}`,
+        "อุตสาหะ": `ช่วยลงแรงดูแลงานบ้านและภาระครอบครัวให้${fromName}เบาใจขึ้น`,
+        "อายุ": `อยู่ร่วมชายคาเดียวกันแล้วสบายใจ ค่อย ๆ ดูแลสุขภาพและความเป็นอยู่กันได้ดี`,
+        "บริวาร": `ใกล้ชิดสนิทสนม คุยกันตรงไปตรงมาและช่วยเหลือกันในชีวิตประจำวันได้ดี`,
+        "กาลกิณี": `อาจมีช่องว่างเรื่องมุมมองหรือการสื่อสารในบ้านกับ${fromName} ควรเว้นพื้นที่ส่วนตัวและเลี่ยงการตำหนิกันตรง ๆ`
+      }
+    };
+    const extra = md === "work"
+      ? (inW && !inB ? " · หนุนกระแสเงินสดและรายได้ร่วมกัน" : inB && !inW ? " · ควรตรวจบัญชีและข้อตกลงการเงินให้โปร่งใส" : "")
+      : md === "fam"
+      ? (inW && !inB ? " · ช่วยเกื้อหนุนฐานะของครอบครัว" : inB && !inW ? " · ควรระวังความเกรงใจหรือเรื่องจุกจิกในบ้าน" : "")
+      : (inW && !inB ? " · เสริมฐานะและโอกาสดีให้คู่" : inB && !inW ? " · ควรลดความคาดหวังจุกจิกต่อกัน" : "");
+    return `${toName} → ${fromName}: ${(M[md][role] || M[md]["บริวาร"])}${extra}`;
+  };
+
+  // คำนวณคะแนนและสำนวนแยกเฉพาะแต่ละโหมด
+  let chemScore, supScore, labels, chemTitle, chemDetail, supTitle, goalLine, syncHead, syncText, tipsTitle, tips, verdict;
+  if (md === "love") {
+    const hitPat = patA === dB || patA === b1 || patB === dA || patB === a1;
+    chemScore = clamp(50 + relPts(rel1) + Math.round(relPts(relPat) * 0.55));
+    supScore = clamp(52 + tkPtsByMode(roleAB, "love") + tkPtsByMode(roleBA, "love") + (hitPat ? 10 : 0) + (bInAW ? 7 : 0) - (bInAB ? 5 : 0) + (aInBW ? 7 : 0) - (aInBB ? 5 : 0));
+    labels = { c1: "💞 เคมีรักและนิสัยยามอยู่ด้วยกัน", c2: "❤️ แรงดึงดูดและเกื้อหนุนชีวิตคู่", c3: "⏳ จังหวะความรักปีนี้" };
+    chemTitle = "💞 เคมีรักและนิสัยยามอยู่ด้วยกัน";
+    supTitle = "❤️ แรงดึงดูดและเกื้อหนุนชีวิตคู่";
+    tipsTitle = "🧭 คู่มือรักยืนยาว ๓ ข้อสำหรับคู่นี้";
+    const baseLove = rel1 === "คู่มิตร" || rel1 === "คู่ธาตุ"
+      ? "อยู่ใกล้กันแล้วสบายใจ เคมีเข้าขากันเป็นธรรมชาติ คุยกันรู้เรื่องและเติมพลังใจให้กันได้ดี"
+      : rel1 === "คู่สมพล"
+      ? "แรงดึงดูดสูงและมักพากันไปสู่เป้าหมายใหญ่ในชีวิต แต่ต้องไม่แข่งกันเป็นฝ่ายนำ"
+      : rel1 === "ดาวเดียวกัน"
+      ? "นิสัยคล้ายกันจึงเข้าใจกันไว แต่เวลาโกรธหรืองอนมักต่างคนต่างนิ่ง ควรมีฝ่ายเริ่มง้อก่อน"
+      : rel1 === "คู่ศัตรู"
+      ? "จังหวะอารมณ์และสไตล์ความรักต่างกันชัด ต้องใช้ความอดทนและคุยเรื่องความต้องการกันตรง ๆ"
+      : "ความรักค่อย ๆ พัฒนาจากความคุ้นเคยและการดูแลกันในเรื่องเล็ก ๆ ประจำวัน";
+    chemDetail = p28 ? `${baseLove} · ${p28.t}` : baseLove;
+    goalLine = hitPat
+      ? "มีแรงดึงดูดเรื่องคู่ครองตรงกันโดยธรรมชาติ ทำให้เปิดใจและผูกพันกันได้ง่าย"
+      : (relPat === "คู่มิตร" || relPat === "คู่ธาตุ")
+      ? "ภาพฝันเรื่องชีวิตคู่ไปในทิศทางเดียวกัน ช่วยกันสร้างความมั่นคงระยะยาวได้ดี"
+      : "ความสัมพันธ์จะแน่นแฟ้นขึ้นเมื่อตกลงจังหวะการให้เวลาและการแสดงความใส่ใจให้ตรงกัน";
+    if (scA >= 60 && scB >= 60) { syncHead = "ปีแห่งความสดใสของความรัก"; syncText = "ปีนี้ต่างฝ่ายต่างมีพลังบวก เหมาะคุยแผนอนาคต ท่องเที่ยวด้วยกัน หรือขยับความสัมพันธ์ไปอีกขั้น"; }
+    else if ((scA >= 60 && scB < 45) || (scB >= 60 && scA < 45)) { const upN = scA >= 60 ? nameA : nameB, holdN = scA >= 60 ? nameB : nameA; syncHead = "ปีแห่งการประคองใจกัน"; syncText = `ปีนี้ ${upN} กำลังสบายใจและคล่องตัว ส่วน ${holdN} มีเรื่องเครียดรอบตัวมาก ควรเป็นผู้ฟังที่อบอุ่นแทนการตั้งคำถามกดดัน`; }
+    else if (scA < 45 && scB < 45) { syncHead = "ปีที่ต้องถนอมน้ำใจกันเป็นพิเศษ"; syncText = "ปีนี้ต่างฝ่ายต่างเหนื่อยจากเรื่องงานและภาระส่วนตัว ควรเลี่ยงการชวนทะเลาะตอนเหนื่อย และให้เวลาพักใจแก่กัน"; }
+    else { syncHead = "จังหวะความรักค่อยเป็นค่อยไป"; syncText = "ปีนี้ความสัมพันธ์เดินหน้าอย่างเรียบง่าย เหมาะเติมความหวานสม่ำเสมอและวางแผนร่วมกันทีละก้าว"; }
+    tips = [
+      rel1 === "คู่ศัตรู" || rel1 === "ดาวเดียวกัน"
+        ? "เวลาเห็นต่างเรื่องความรัก ให้ตกลงกันว่าจะไม่เงียบหายและไม่พูดคำแรงตอนอารมณ์ร้อน"
+        : "จัดเวลาคุณภาพร่วมกันอย่างน้อยสัปดาห์ละครั้งโดยไม่คุยเรื่องงาน เพื่อรักษาเคมีที่ดีนี้ไว้",
+      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+        ? "ลดการจับผิดเรื่องเล็กน้อยและหันมาสื่อสารความต้องการตรง ๆ เช่น «อยากให้ช่วยเรื่องนี้» แทนการคาดเดา"
+        : "เอ่ยคำขอบคุณและชื่นชมกันบ่อย ๆ เพราะคู่นี้ได้รับกำลังใจจากคำพูดของอีกฝ่ายสูงมาก",
+      syncScore < 50
+        ? "ปีนี้เน้นอยู่ข้างกันแบบไม่กดดัน คอยซัพพอร์ตเรื่องสุขภาพและอารมณ์ของอีกฝ่ายเป็นหลัก"
+        : "ใช้จังหวะที่ดีของปีนี้วางเป้าหมายชีวิตร่วมกัน เช่น ทริปสำคัญ เงินออมคู่ หรือแผนอนาคต"
+    ];
+  } else if (md === "work") {
+    chemScore = clamp(48 + Math.round(relPts(relKam) * 0.9) + Math.round(relPts(rel2) * 0.65));
+    supScore = clamp(50 + tkPtsByMode(roleAB, "work") + tkPtsByMode(roleBA, "work") + (bInAW ? 11 : 0) - (bInAB ? 7 : 0) + (aInBW ? 11 : 0) - (aInBB ? 7 : 0));
+    labels = { c1: "💼 เคมีสไตล์การทำงานและตัดสินใจ", c2: "💰 แรงหนุนโอกาส การเงิน และบทบาท", c3: "📈 จังหวะลุยงานร่วมกันปีนี้" };
+    chemTitle = "💼 เคมีสไตล์การทำงานและตัดสินใจ";
+    supTitle = "💰 แรงหนุนโอกาส การเงิน และบทบาท";
+    tipsTitle = "🧭 คู่มือร่วมงานและทำธุรกิจ ๓ ข้อสำหรับคู่นี้";
+    chemDetail = relKam === "คู่มิตร" || relKam === "คู่ธาตุ" || relKam === "คู่สมพล"
+      ? "สไตล์การทำงานเข้าขากันมาก ช่วยเติมเต็มช่องว่างของกันและกันได้ดี เหมาะจับคู่ทำโปรเจกต์หรือขยายธุรกิจร่วมกัน"
+      : relKam === "ดาวเดียวกัน"
+      ? "วิธีทำงานคล้ายกันจึงคุยงานเข้าใจเร็ว แต่ระวังแย่งบทบาทหรือทำซ้ำซ้อนกัน ควรแบ่งความรับผิดชอบให้ขาด"
+      : relKam === "คู่ศัตรู"
+      ? "ความเร็วและสไตล์การตัดสินใจต่างขั้วกันชัด (คนหนึ่งเน้นเร็ว อีกคนเน้นรอบคอบ) ต้องตั้งกติกาการตัดสินใจให้ชัดตั้งแต่วันแรก"
+      : "ร่วมงานกันได้ราบรื่นเมื่อวางกรอบเวลา เป้าหมาย และตัวชี้วัดผลงานตรงกันตั้งแต่เริ่มโปรเจกต์";
+    goalLine = (bInAW || aInBW)
+      ? "มีแรงหนุนด้านการเงินและโอกาสทางธุรกิจโดยตรง ช่วยกันต่อยอดรายได้หรือหาลูกค้าได้ดี"
+      : (bInAB || aInBB)
+      ? "ควรวางระบบบัญชี สัญญา และส่วนแบ่งผลประโยชน์เป็นลายลักษณ์อักษรเพื่อป้องกันความเข้าใจผิดภายหลัง"
+      : "เหมาะแบ่งบทบาทตามความถนัด เช่น ฝ่ายหนึ่งดูแลหน้าบ้าน/ลูกค้า อีกฝ่ายดูแลระบบ/คุณภาพงาน";
+    if (scA >= 60 && scB >= 60) { syncHead = "จังหวะทองสำหรับขยายงานและลงทุน"; syncText = "ปีนี้ดวงงานของทั้งคู่เปิดพร้อมกัน เหมาะเปิดตัวสินค้า/โปรเจกต์ใหม่ เจรจาดีลใหญ่ หรือขยับขยายทีม"; }
+    else if ((scA >= 60 && scB < 45) || (scB >= 60 && scA < 45)) { const upN = scA >= 60 ? nameA : nameB, holdN = scA >= 60 ? nameB : nameA; syncHead = "ให้ฝ่ายที่คล่องตัวนำหน้า"; syncText = `ปีนี้จังหวะงานของ ${upN} เปิดกว้างกว่า เหมาะออกหน้าเจรจาและปิดดีล ส่วน ${holdN} เหมาะคุมคุณภาพและวางแผนหลังบ้าน`; }
+    else if (scA < 45 && scB < 45) { syncHead = "ปีแห่งการคุมต้นทุนและรอบคอบ"; syncText = "ปีนี้ทั้งคู่มีแรงต้านด้านงานสูง ไม่ควรลงทุนเสี่ยงหนักพร้อมกัน เน้นรักษาลูกค้าเดิม คุมกระแสเงินสด และตรวจสัญญาทุกฉบับ"; }
+    else { syncHead = "จังหวะสร้างระบบและสะสมผลงาน"; syncText = "ปีนี้เหมาะค่อย ๆ ทดลองตลาด วางระบบงานให้แข็งแรง แล้วค่อยเร่งขยายเมื่อเห็นตัวเลขชัด"; }
+    tips = [
+      "แบ่งขอบเขตงานและอำนาจตัดสินใจให้ชัด (ใครดูหน้าบ้าน ใครดูการเงิน/หลังบ้าน) เพื่อลดการก้าวก่ายกัน",
+      (bInAB || aInBB || roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+        ? "ทำข้อตกลงส่วนแบ่งผลประโยชน์และงบประมาณเป็นลายลักษณ์อักษรทุกครั้ง และแยกเรื่องงานออกจากความสนิทส่วนตัว"
+        : "ตั้งรอบประชุมอัปเดตตัวเลขและเป้าหมายสั้น ๆ ทุกสัปดาห์ เพื่อดึงพลังเกื้อหนุนของคู่นี้มาใช้เต็มที่",
+      syncScore < 50
+        ? "ปีนี้เน้นโปรเจกต์ที่ใช้ทุนต่ำและคืนทุนไว เลี่ยงการค้ำประกันหรือขยายหนี้สินร่วมกัน"
+        : "ใช้จังหวะงานที่ดีของปีนี้ในการเจรจาพันธมิตรใหม่หรือขยายฐานลูกค้าที่ทั้งคู่ถนัด"
+    ];
+  } else {
+    chemScore = clamp(50 + Math.round(relPts(relPh) * 0.85) + Math.round(relPts(rel1) * 0.65));
+    supScore = clamp(53 + tkPtsByMode(roleAB, "fam") + tkPtsByMode(roleBA, "fam") + (bInAW ? 6 : 0) - (bInAB ? 4 : 0) + (aInBW ? 6 : 0) - (aInBB ? 4 : 0));
+    labels = { c1: "🏠 บรรยากาศในบ้านและการสื่อสาร", c2: "🫶 การดูแลเกื้อกูลกันในครอบครัว", c3: "🗓 จังหวะเรื่องบ้านและครอบครัวปีนี้" };
+    chemTitle = "🏠 บรรยากาศในบ้านและการสื่อสาร";
+    supTitle = "🫶 การดูแลเกื้อกูลกันในครอบครัว";
+    tipsTitle = "🧭 คู่มืออยู่ร่วมบ้านให้อบอุ่น ๓ ข้อ";
+    chemDetail = relPh === "คู่มิตร" || relPh === "คู่ธาตุ" || relPh === "ดาวเดียวกัน"
+      ? "พื้นจิตใจและมุมมองเรื่องบ้านใกล้เคียงกัน อยู่ด้วยกันแล้วอบอุ่นและช่วยกันดูแลครอบครัวได้ดี"
+      : relPh === "คู่ศัตรู"
+      ? "มุมมองเรื่องการใช้ชีวิตในบ้านหรือการเลี้ยงดู/ดูแลกันต่างวัยค่อนข้างชัด ควรรับฟังกันด้วยน้ำเสียงนุ่มนวล"
+      : "อยู่ร่วมครอบครัวกันได้สบาย ๆ เมื่อต่างฝ่ายต่างเคารพเวลาและพื้นที่ส่วนตัวของกันและกัน";
+    goalLine = (relPh === "คู่มิตร" || relPh === "คู่ธาตุ")
+      ? "เป็นกำลังใจและที่พึ่งให้กันได้ดีในยามที่ครอบครัวต้องตัดสินใจเรื่องสำคัญ"
+      : "หากแบ่งหน้าที่ดูแลเรื่องบ้านและค่าใช้จ่ายในครอบครัวอย่างเป็นธรรม จะช่วยลดความตึงเครียดได้มาก";
+    if (scA >= 60 && scB >= 60) { syncHead = "ปีแห่งความอบอุ่นและข่าวดีในบ้าน"; syncText = "ปีนี้บรรยากาศครอบครัวสดใส เหมาะนัดรวมญาติ ปรับปรุงบ้าน หรือวางแผนเรื่องที่อยู่อาศัยร่วมกัน"; }
+    else if ((scA >= 60 && scB < 45) || (scB >= 60 && scA < 45)) { const upN = scA >= 60 ? nameA : nameB, holdN = scA >= 60 ? nameB : nameA; syncHead = "ปีแห่งการช่วยดูแลกันในบ้าน"; syncText = `ปีนี้ ${upN} มีกำลังใจและกำลังกายพร้อมกว่า ควรช่วยแบ่งเบาภาระและใส่ใจสุขภาพของ ${holdN} เป็นพิเศษ`; }
+    else if (scA < 45 && scB < 45) { syncHead = "ปีที่ควรลดความตึงเครียดในบ้าน"; syncText = "ปีนี้ต่างฝ่ายต่างมีเรื่องกังวล ควรเลี่ยงการนำความเครียดจากนอกบ้านมาลงกัน และหมั่นดูแลสุขภาพคนในบ้าน"; }
+    else { syncHead = "จังหวะครอบครัวเรียบง่ายมั่นคง"; syncText = "ปีนี้ชีวิตในบ้านดำเนินไปอย่างสงบ เหมาะสร้างกิจกรรมเล็ก ๆ ร่วมกัน เช่น ทานข้าวพร้อมหน้าสม่ำเสมอ"; }
+    tips = [
+      "คุยกันด้วยน้ำเสียงนุ่มนวลและหลีกเลี่ยงการสั่งสอนหรือเปรียบเทียบกันต่อหน้าคนอื่น",
+      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+        ? "เว้นระยะห่างและพื้นที่ส่วนตัวให้พอดี จะช่วยให้คิดถึงและเข้าใจกันมากกว่าการก้าวก่ายทุกเรื่อง"
+        : "หมั่นถามไถ่สารทุกข์สุกดิบและดูแลสุขภาพกันสม่ำเสมอ เพราะคู่นี้ส่งพลังใจให้กันได้ดีมาก",
+      syncScore < 50
+        ? "ปีนี้ใส่ใจเรื่องสุขภาพ การพักผ่อน และลดการโต้เถียงเรื่องเล็กน้อยในบ้านให้มากที่สุด"
+        : "ใช้จังหวะที่ดีของปีนี้จัดกิจกรรมครอบครัว ปรับปรุงมุมพักผ่อนในบ้าน หรือวางแผนดูแลระยะยาวร่วมกัน"
+    ];
   }
 
-  // สรุปภาพรวม & คู่มือ ๓ ข้อ
+  const chemTone = chemScore >= 72 ? "g" : chemScore < 50 ? "b" : "m";
+  const supTone = supScore >= 72 ? "g" : supScore < 50 ? "b" : "m";
   const overall = Math.round(chemScore * 0.4 + supScore * 0.4 + syncScore * 0.2);
-  const verdict = overall >= 74
-    ? "เข้าขากันดีและช่วยเกื้อหนุนกันได้มาก"
-    : overall >= 58
-    ? "ไปด้วยกันได้ดี มีจุดเติมเต็มกันและจุดให้ปรับจูนเล็กน้อย"
-    : "ต่างมุมมองกันพอสมควร — อยู่ร่วมกันได้หากสื่อสารตรงไปตรงมาและเคารพขอบเขตกัน";
-  const tips = [
-    rel1 === "คู่ศัตรู" || rel1 === "ดาวเดียวกัน"
-      ? "ตกลงกติกาเวลาเห็นต่าง: ฟังอีกฝ่ายให้จบก่อนตอบ และพักคุยเมื่อเริ่มมีอารมณ์"
-      : "ใช้จุดแข็งที่เข้าขากันให้เป็นประโยชน์ เช่น วางแผนเป้าหมายร่วมกันอย่างน้อยไตรมาสละครั้ง",
-    (roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
-      ? "แยกเรื่องงาน/เงินออกจากอารมณ์ส่วนตัวให้ชัด เพื่อลดความจุกจิกหรือความเข้าใจผิดสะสม"
-      : (md === "work" ? "แบ่งบทบาทหน้าที่และผลประโยชน์เป็นลายลักษณ์อักษรตั้งแต่ต้นเพื่อความสบายใจระยะยาว" : "แสดงความขอบคุณและชื่นชมกันในเรื่องเล็ก ๆ สม่ำเสมอ เพราะคู่นี้รับพลังบวกจากกันได้ดี"),
-    syncScore < 50
-      ? "ปีนี้เน้นประคองใจและลดความคาดหวังระยะสั้น โฟกัสช่วยกันผ่านเรื่องจำเป็นทีละข้อ"
-      : "ใช้จังหวะที่ดีของปีนี้ในการวางรากฐานหรือทำกิจกรรมร่วมกันที่ช่วยกระชับความสัมพันธ์"
-  ];
+  const verdictMap = {
+    love: overall >= 74 ? "เคมีรักเข้าขากันดีและเกื้อหนุนชีวิตคู่ได้มาก" : overall >= 58 ? "ความสัมพันธ์ไปต่อได้ดี มีทั้งจุดเติมเต็มและจุดให้ปรับจูนเล็กน้อย" : "สไตล์ความรักต่างกันพอสมควร — อยู่ด้วยกันได้หากสื่อสารตรง ๆ และเคารพขอบเขตกัน",
+    work: overall >= 74 ? "เหมาะเป็นคู่คิดและหุ้นส่วน ช่วยต่อยอดงานและรายได้ได้ดี" : overall >= 58 ? "ร่วมงานกันได้ดีหากแบ่งบทบาทหน้าที่และเป้าหมายให้ชัดตั้งแต่ต้น" : "สไตล์การทำงานต่างขั้วกัน — ร่วมงานได้หากตั้งกติกาและแบ่งอำนาจตัดสินใจชัดเจน",
+    fam:  overall >= 74 ? "บรรยากาศครอบครัวอบอุ่นและเกื้อกูลกันได้ดีมาก" : overall >= 58 ? "อยู่ร่วมครอบครัวกันได้ดี มีความห่วงใยและปรับตัวเข้าหากันได้" : "มุมมองในบ้านต่างกันบ้าง — อยู่ร่วมกันอย่างสบายใจได้เมื่อเคารพพื้นที่ส่วนตัวกัน"
+  };
+  verdict = verdictMap[md];
 
   return {
     mode: md, nameA, nameB, dA, dB, dayA: dayNames[dA], dayB: dayNames[dB],
+    labels, chemTitle, supTitle, tipsTitle,
     chemScore, chemTone, chemDetail,
     supScore, supTone, abLine: roleExplain(nameA, nameB, roleAB, bInAW, bInAB), baLine: roleExplain(nameB, nameA, roleBA, aInBW, aInBB), goalLine,
     syncScore, syncTone, syncHead, syncText, yA, yB,
     overall, verdict, tips,
-    tech: { a1, b1, a2, b2, rel1, rel2, p28Name: p28 ? p28.n : "คู่ทั่วไป", roleAB, roleBA, bInAW, bInAB, aInBW, aInBB }
+    tech: { a1, b1, a2, b2, patA, patB, kamA, kamB, phA, phB, rel1, rel2, relPat, relKam, relPh, p28Name: p28 ? p28.n : "คู่ทั่วไป", roleAB, roleBA, bInAW, bInAB, aInBW, aInBB }
   };
 }
 
@@ -10662,40 +10741,46 @@ function pairHTML(q) {
       + `<a class="pr-m${md === "work" ? " on" : ""}" href="satta7://pair?${qBase}&m=work">🤝 หุ้นส่วน/งาน</a>`
       + `<a class="pr-m${md === "fam" ? " on" : ""}" href="satta7://pair?${qBase}&m=fam">🏠 ครอบครัว</a>`
       + `</div>`;
+    const modeName = md === "work" ? "มุมมองหุ้นส่วน / การทำงาน" : md === "fam" ? "มุมมองครอบครัว" : "มุมมองคู่รัก / คู่ชีวิต";
     const hero = `<div class="card">
       <div class="pr-vs">
         <div class="pr-p"><b>${esc(R.nameA)}</b><span>${esc(R.dayA)}</span></div>
         <div class="pr-heart">${md === "work" ? "🤝" : md === "fam" ? "🏠" : "💞"}</div>
         <div class="pr-p"><b>${esc(R.nameB)}</b><span>${esc(R.dayB)}</span></div>
       </div>
-      <div class="mc-top"><b>ภาพรวมความเข้ากัน</b><span class="pill ${R.overall >= 74 ? "g" : R.overall < 55 ? "r" : "m"}">${TH(R.overall)} / ๑๐๐</span></div>
+      <div class="mc-top"><b>${esc(modeName)}</b><span class="pill ${R.overall >= 74 ? "g" : R.overall < 55 ? "r" : "m"}">${TH(R.overall)} / ๑๐๐</span></div>
       <div class="mc-t">${esc(R.verdict)}</div>
       <div class="pr-bars">
-        <div><div class="pr-bh"><span>✨ เคมีนิสัยและวิธีคิด</span><span>${TH(R.chemScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.chemTone} ${wCls(R.chemScore)}"></i></div></div>
-        <div><div class="pr-bh"><span>🤝 แรงเกื้อหนุนกัน ๒ ทาง</span><span>${TH(R.supScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.supTone} ${wCls(R.supScore)}"></i></div></div>
-        <div><div class="pr-bh"><span>⏳ จังหวะปีนี้ของทั้งคู่</span><span>${TH(R.syncScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.syncTone} ${wCls(R.syncScore)}"></i></div></div>
+        <div><div class="pr-bh"><span>${esc(R.labels.c1)}</span><span>${TH(R.chemScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.chemTone} ${wCls(R.chemScore)}"></i></div></div>
+        <div><div class="pr-bh"><span>${esc(R.labels.c2)}</span><span>${TH(R.supScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.supTone} ${wCls(R.supScore)}"></i></div></div>
+        <div><div class="pr-bh"><span>${esc(R.labels.c3)}</span><span>${TH(R.syncScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.syncTone} ${wCls(R.syncScore)}"></i></div></div>
       </div>
     </div>`;
     const cards = `<div class="card">
-      <div class="mc-top"><b>✨ เคมีนิสัยและวิธีคิด</b><span class="pill ${R.chemTone === "b" ? "r" : R.chemTone}">${R.chemTone === "g" ? "เข้าขากันดี" : R.chemTone === "b" ? "ต้องปรับจูน" : "สมดุล"}</span></div>
+      <div class="mc-top"><b>${esc(R.chemTitle)}</b><span class="pill ${R.chemTone === "b" ? "r" : R.chemTone}">${R.chemTone === "g" ? "เข้าขากันดี" : R.chemTone === "b" ? "ต้องปรับจูน" : "สมดุล"}</span></div>
       <div class="mc-t">${esc(R.chemDetail)}</div>
     </div>
     <div class="card">
-      <div class="mc-top"><b>🤝 แรงเกื้อหนุนกัน ๒ ทาง</b><span class="pill ${R.supTone === "b" ? "r" : R.supTone}">${R.supTone === "g" ? "หนุนกันดี" : R.supTone === "b" ? "ควรใจเย็น" : "พอดีกัน"}</span></div>
+      <div class="mc-top"><b>${esc(R.supTitle)}</b><span class="pill ${R.supTone === "b" ? "r" : R.supTone}">${R.supTone === "g" ? "หนุนกันดี" : R.supTone === "b" ? "ควรใจเย็น" : "พอดีกัน"}</span></div>
       <div class="mc-t">• ${esc(R.abLine)}<br>• ${esc(R.baLine)}<br>• ${esc(R.goalLine)}</div>
     </div>
     <div class="card">
-      <div class="mc-top"><b>⏳ จังหวะปีนี้: ${esc(R.syncHead)}</b><span class="pill ${R.syncTone === "b" ? "r" : R.syncTone}">${R.syncTone === "g" ? "จังหวะเปิด" : R.syncTone === "b" ? "ประคองใจ" : "ค่อยเป็นค่อยไป"}</span></div>
+      <div class="mc-top"><b>${esc(R.labels.c3)}: ${esc(R.syncHead)}</b><span class="pill ${R.syncTone === "b" ? "r" : R.syncTone}">${R.syncTone === "g" ? "จังหวะเปิด" : R.syncTone === "b" ? "ประคองใจ" : "ค่อยเป็นค่อยไป"}</span></div>
       <div class="mc-t">${esc(R.syncText)}${R.yA && R.yB ? `<br><span class="mc-m">ปีจรปีนี้: ${esc(R.nameA)} ${esc(R.yA.word)} (${TH(R.yA.score)}) · ${esc(R.nameB)} ${esc(R.yB.word)} (${TH(R.yB.score)})</span>` : ""}</div>
     </div>
     <div class="card">
-      <div class="mc-top"><b>🧭 คู่มืออยู่ร่วมกันให้ราบรื่น ๓ ข้อ</b></div>
+      <div class="mc-top"><b>${esc(R.tipsTitle)}</b></div>
       ${R.tips.map((t, i) => `<div class="pr-tip"><b>${TH(i + 1)}.</b> ${esc(t)}</div>`).join("")}
     </div>`;
     const T = R.tech;
+    const focusTech = md === "work"
+      ? `คู่ดาวการงาน (กัมมะ): ${esc(P[T.kamA].n)} (${TH(T.kamA)}) × ${esc(P[T.kamB].n)} (${TH(T.kamB)}) → ${esc(T.relKam)}`
+      : md === "fam"
+      ? `คู่ดาวครอบครัว (พันธุ): ${esc(P[T.phA].n)} (${TH(T.phA)}) × ${esc(P[T.phB].n)} (${TH(T.phB)}) → ${esc(T.relPh)}`
+      : `คู่ดาวคู่ครอง (ปัตนิ): ${esc(P[T.patA].n)} (${TH(T.patA)}) × ${esc(P[T.patB].n)} (${TH(T.patB)}) → ${esc(T.relPat)}`;
     const tech = `<details class="grp"><summary>📐 ดูหลักการตามผังและทักษา (สำหรับผู้ศึกษา)</summary><div class="gb">
       <div class="kv">• <b>คู่ดาวตัวตน (อัตตะ):</b> ${esc(P[T.a1].n)} (${TH(T.a1)}) × ${esc(P[T.b1].n)} (${TH(T.b1)}) → ${esc(T.rel1)} (${esc(T.p28Name)})</div>
-      <div class="kv">• <b>คู่ดาวบุคลิก (ตนุ):</b> ${esc(P[T.a2].n)} (${TH(T.a2)}) × ${esc(P[T.b2].n)} (${TH(T.b2)}) → ${esc(T.rel2)}</div>
+      <div class="kv">• <b>แกนหลักของโหมดนี้:</b> ${focusTech}</div>
       <div class="kv">• <b>ทักษา ๒ ทาง:</b> วันเกิด${esc(R.nameB)} ตกภูมิ <b>${esc(T.roleAB)}</b> ของ${esc(R.nameA)} · วันเกิด${esc(R.nameA)} ตกภูมิ <b>${esc(T.roleBA)}</b> ของ${esc(R.nameB)}</div>
       <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ${esc(R.nameB)}→${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ${esc(R.nameA)}→${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
@@ -12847,6 +12932,12 @@ function mcCheck() {
       && s5B114.includes("🪞 ตัวตนลึก ๆ") && s5B114.includes("📐 ดูที่มาตามหลักสัตตาภิธรรม")
       && s5B114.includes("ผังสัตตาภิธรรมกำเนิด") && s5B114.includes("ดาวเสวยอายุและดาวแทรก");
     T(ok114, "รอบ 114: ออกแบบหน้าปกิณกะ (s5) ใหม่ ๒ โหมด (✨ อ่านง่าย ๔ การ์ดภาษาคน · ☸ ผังและตำราเต็มครบ ๑๐๐%)");
+    // 54. รอบ 115: เทียบดวงคู่ ๓ โหมดต่างกันจริงทุกการ์ด (หัวข้อ·เคมี·ทักษา·คู่มือ) + แก้จอโยกหน้าปกิณกะ (kn-r + overflow-x:clip + var(--acc))
+    const ok115 = paL.chemTitle !== paW.chemTitle && paW.chemTitle !== paF.chemTitle
+      && paL.abLine !== paW.abLine && paW.abLine !== paF.abLine
+      && paL.tips[0] !== paW.tips[0] && paW.tips[0] !== paF.tips[0]
+      && s5B114.includes('class="kn-r" type="radio" name="s5v"') && !s5B114.includes('class="s5-r"');
+    T(ok115, "รอบ 115: เทียบดวงคู่ ๓ โหมดแยกคำอ่านต่างกันจริงทุกการ์ด + แก้จอโยกหน้าปกิณกะและสีปุ่มแอคทีฟตรงธีม");
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
