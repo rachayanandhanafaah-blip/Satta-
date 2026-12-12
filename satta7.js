@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-12T23:00:00+07:00";
+const BUILD_AT = "2026-12-12T23:59:30+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1028,7 +1028,7 @@ function extrasOf(d, L) {
 }
 // v3.9.24 ⑥ ข้อ 31: สัญลักษณ์ฤกษ์ตามไฟล์ thai_lunar_calendar.csv ที่ผู้ใช้ส่ง (22 พ.ย. 2569)
 const RERK_SYM = { "อำมฤตโชค": "⭐⭐⭐", "มหาสิทธิโชค": "⭐⭐", "สิทธิโชค": "⭐", "ราชาโชค": "👑", "ชัยโชค": "🏆" };
-const rerkTxt = e => (e.names.length ? e.good.map(n => `${RERK_SYM[n] || ""} ${n}`.trim()).concat(e.bad).join(" · ") : "ไม่มีชื่อฤกษ์ในตาราง");
+const rerkTxt = e => (e.names.length ? e.good.map(n => `${RERK_SYM[n] || ""} ${n}`.trim()).concat(e.bad).join(" · ") : "ปลอด (ไม่ดี·ไม่เสีย)");
 
 // ================= v3.9.24 ⑥ ข้อ 31: คอลัมน์เสริมจากไฟล์ปฏิทิน (คำนวณใหม่ตามดิถีของแอป) =================
 // ดิถี เดือน วันพระ ใช้ของแอป (lunarTbl) เพราะไฟล์ต่างจาก myhora ๑ วันใน ๓๓ ปี (ตรวจ ๖/๖ ปี แอปถูก)
@@ -1875,7 +1875,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .rl-why{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}.rl-why>summary{font-size:var(--fs6);font-weight:600;color:var(--tx3);cursor:pointer;list-style:none}.rl-why>summary::-webkit-details-marker{display:none}.rl-wt{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin-top:4px}
 body:not(.pro) .pro-only,body:not(.pro) [data-pro="1"],body:not(.pro) .mech,body:not(.pro) .src-inline,body:not(.pro) .refidx,body:not(.pro) .refonly,body:not(.pro) .rl-why,body:not(.pro) details.fold-inline,body:not(.pro) .s5-sw,body:not(.pro) .s5-p2,body:not(.pro) .s5-cta{display:none!important}.pm-st{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--tile2);color:var(--tx);border:1px solid var(--line)}.pm-badge.pro{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.pm-form{display:grid;gap:8px;margin-top:10px}.pm-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.12em}.pm-go{width:100%;box-sizing:border-box;border:0;font-family:inherit;cursor:pointer}.pm-lock{margin-top:10px}.pm-msg{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}.pm-err{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}.pm-ch{margin-top:10px}.pm-chf{display:grid;gap:8px;margin-top:6px}
 .b15-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line);margin-bottom:8px}.b15-hero.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.b15-hero.w{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}.b15-hero.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.b15-st{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--card);color:var(--tx);border:1px solid var(--line)}.b15-st.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}.b15-st.w{color:var(--acc);border-color:color-mix(in srgb,var(--mid) 45%,var(--line))}.b15-st.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}.b15-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.b15-tg{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.b15-tg.g{color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--card));border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.b15-tg.w{color:var(--acc);background:color-mix(in srgb,var(--mid) 12%,var(--card));border-color:color-mix(in srgb,var(--mid) 40%,var(--line))}.b15-tg.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.b15-sec{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.b15-sh{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:5px}.b15-ym{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0}@media(max-width:440px){.b15-ym{grid-template-columns:repeat(2,minmax(0,1fr))}}.b15-yc{padding:6px;border-radius:9px;background:var(--tile);border:1px solid var(--line);text-align:center}.b15-yc.on{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}.b15-yc small{display:block;font-size:var(--fs6);color:var(--tx3)}.b15-yc b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-top:2px}.b15-yc.g b{color:var(--good)}.b15-yc.b b{color:var(--bad)}.b15-cf{margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}
-.pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.pr-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);overflow-wrap:break-word}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--acc)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}
+.pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.pr-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);overflow-wrap:break-word}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--acc)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}.pr-tfull{grid-column:1 / -1}.pr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.pr-tag{font-size:var(--fs6);font-weight:600;padding:4px 8px;border-radius:99px;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.pr-tag.g{color:var(--good);border-color:var(--good)}.pr-tag.b{color:var(--bad);border-color:var(--bad)}.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:520px){.pr-grid{grid-template-columns:1fr}}.pr-col{background:var(--tile2);border-radius:10px;padding:10px;border-top:3px solid var(--line)}.pr-col.g{border-top-color:var(--good)}.pr-col.b{border-top-color:var(--bad)}.pr-ct{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:6px}.pr-li{font-size:var(--fs5);line-height:1.55;color:var(--sub);margin-top:5px}.pr-kv{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:7px 0;border-top:1px solid var(--line)}.pr-kv:first-of-type{border-top:0;padding-top:2px}.pr-kv b{color:var(--tx);font-weight:700}.ib-tl{display:grid;gap:5px;margin-top:6px}.ib-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--line);font-size:var(--fs5);line-height:1.45}.ib-row.good{border-left-color:var(--good)}.ib-row.bad{border-left-color:var(--bad)}.ib-row.cur{background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:var(--acc)}.ib-age{font-size:var(--fs6);font-weight:700;color:var(--tx)}.ib-tag{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px;background:var(--tile2);color:var(--sub)}.ib-tag.g{color:var(--good)}.ib-tag.b{color:var(--bad)}
 .s5-wrap{max-width:100%;overflow-x:clip}.s5-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}.s5-lb{display:block;text-align:center;padding:9px 8px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;cursor:pointer;min-width:0}#s5v1:checked~.s5-sw label[for=s5v1],#s5v2:checked~.s5-sw label[for=s5v2]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.s5-p1,.s5-p2{display:none}#s5v1:checked~.s5-p1,#s5v2:checked~.s5-p2{display:block}.s5-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.s5-tag{padding:4px 9px;border-radius:99px;background:var(--tile2);color:var(--tx);font-size:var(--fs6);font-weight:600}.s5-tri{display:grid;gap:7px;margin-top:6px}.s5-it{padding:8px 10px;border-radius:10px;background:var(--tile2)}.s5-it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.s5-it span{font-size:var(--fs4);color:var(--sub);line-height:1.6}.s5-cta{font-size:var(--fs6);color:var(--tx3);text-align:center;padding:6px 4px 2px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:#fff;border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.sb-b34{margin-top:6px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--acc) 7%,var(--tile));border-left:3px solid var(--acc);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.sb-s1g{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}.sb-mini{padding:11px 13px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line)}.sb-mini.good{border-left-color:var(--good)}.sb-mini.bad{border-left-color:var(--bad)}.sb-mini.mid{border-left-color:var(--mid)}.sb-mh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--fs4);color:var(--tx)}.sb-ms{font-size:var(--fs6);color:var(--sub);margin:3px 0 5px}.sb-mt{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tleg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--sub)}.tleg>span{display:inline-flex;align-items:center;gap:4px}.tld{display:inline-block;width:9px;height:9px;border-radius:50%}.tld.g{background:var(--good)}.tld.m{background:var(--mid)}.tld.b{background:var(--bad)}.tp-grid,.stq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 4px}.tp-grid .nrow.tp,.tpc2{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;margin:0;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs5);line-height:1.35;min-width:0}.tp-grid .nrow.tp .s7s{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;padding:0;min-width:0}.tp-grid .nrow.tp .s7s:before,.tp-grid .nrow.tp .s7s:after{display:none!important}.tp-grid .nrow.tp .tpc-l{flex:1;min-width:0;justify-content:flex-start;text-align:left}.tp-grid .nrow.tp .tpc-m{margin-left:auto}.tp-grid .nrow.tp.lv-g,.tpc2.lv-g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.tp-grid .nrow.tp.lv-m,.tpc2.lv-m{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}.tp-grid .nrow.tp.lv-b,.tpc2.lv-b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.tpc2.on{outline:2px solid var(--acc);border-color:var(--acc);font-weight:700}.tpc-l{display:flex;align-items:center;gap:5px;min-width:0}.tpc-n{font-size:var(--fs5);font-weight:600;color:var(--tx);overflow-wrap:break-word}.tpc-m{display:inline-flex;align-items:center;gap:3px;flex:none}.tmk{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:var(--fs6);font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:var(--tile);color:var(--sub)}.tmk.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.tmk.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.tmk.sp{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.tmk.tr{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--tx)}.tr-z1{margin:8px 0 6px;padding:10px 10px 8px;border-radius:13px;background:color-mix(in srgb,var(--acc) 6%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}.tr-zh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:var(--fs4);color:var(--tx)}.tr-z2{margin-top:8px}.tr-natx{margin-top:8px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-left:3px solid var(--acc);font-size:var(--fs5);line-height:1.55;color:var(--tx)}.tp-fbar.subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0 12px;border-radius:0;background:transparent;border:0}.tp-fbar.subnav .tp-fb{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:var(--fs5);font-weight:700;padding:10px 6px;border-radius:11px;background:var(--card);color:var(--tx);border:1px solid var(--line)}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac>b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-ac span b{font-weight:700;color:var(--tx)}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub);min-width:0;overflow-wrap:break-word}.rm-bi>b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}.ks-wrap{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px;align-items:center}.ks-wrap>.mc-t{min-width:0;overflow-wrap:break-word}@media(max-width:420px){.ks-wrap{grid-template-columns:1fr}}.ks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:var(--card);border:1px solid var(--line);width:114px;box-sizing:border-box;flex:none}.ks-c{display:flex;align-items:center;justify-content:center;height:28px;padding:0;border-radius:6px;font-size:var(--fs6);font-weight:700;background:var(--tile);color:var(--sub)}.ks-c.br{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--acc)}.ks-c.kl{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.ks-c.hp{background:color-mix(in srgb,var(--good) 20%,var(--card));color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.ks-c.ks-ct{background:transparent;color:var(--tx3)}.tk8-wrap{display:flex;flex-direction:column;gap:12px;margin-top:4px}.tk8-intro{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line)}.tk8-intro b{color:var(--tx);font-weight:700}.tk8-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:420px){.tk8-hero{grid-template-columns:1fr}}.tk8-hb{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--line);text-align:center}.tk8-hb.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.tk8-hb.a{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--tile))}.tk8-hb.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.tk8-hb small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.tk8-hb b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-hb span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:2px}.tk8-sec{display:flex;flex-direction:column;gap:7px}.tk8-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px solid var(--line)}.tk8-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-sh.g b{color:var(--good)}.tk8-sh.b b{color:var(--bad)}.tk8-sh span{font-size:var(--fs6);color:var(--tx3)}.tk8-list{display:flex;flex-direction:column;gap:8px}.tk8-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.tk8-c.g{border-left-color:var(--good)}.tk8-c.m{border-left-color:var(--mid)}.tk8-c.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.tk8-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.tk8-hl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tk8-hl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-pl{font-size:var(--fs5);font-weight:600;color:var(--sub)}.tk8-hr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tk8-dir{font-size:var(--fs6);font-weight:600;color:var(--tx3);padding:2px 7px;border-radius:99px;background:var(--tile);border:1px solid var(--line)}.tk8-st{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px}.tk8-st.g{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}.tk8-st.b{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}.tk8-d8{background:#475569}.tk8-def{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.tk8-tx{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tk8-tip{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--tile);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.tk8-tip b{color:var(--tx);font-weight:600}.pp-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0 8px}.pp-box{padding:11px 12px;border-radius:13px;background:var(--tile);border:1px solid var(--line)}.pp-bri{border-left:4px solid var(--good)}.pp-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.pp-bh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:440px){.pp-ice3{grid-template-columns:1fr}}.pp-ic{padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.pp-ic.top{border-top-color:var(--acc)}.pp-ic.mid{border-top-color:var(--good)}.pp-ic.low{border-top-color:var(--bad)}.pp-ic small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:3px}.pp-ic b{display:flex;align-items:center;gap:5px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ic span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:3px;line-height:1.4}.pp-ic .pp-desc{margin-top:6px;font-size:var(--fs5);color:var(--tx);line-height:1.65}.pp-note{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.pp-note b{color:var(--tx);font-weight:600}.pp-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx)}.pp-tx .rm-dot{display:inline-block;vertical-align:middle;margin:0 4px 1px 2px}.pp-sp27l{display:flex;flex-direction:column;gap:6px}.pp-sp27i{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.pp-sp27k{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--tile));color:var(--tx);font-size:var(--fs6);font-weight:700}.pp-sp27b{min-width:0;flex:1}.pp-sp27b b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.pp-sp27b span{display:block;font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pp-tkw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}.pp-tkl{font-size:var(--fs6);font-weight:700;color:var(--tx);margin-right:2px}.pp-tkc{font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub)}.pp-tkc.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.pp-tkc.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card))}.pp-plist{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pp-pc{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.pp-pch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.pp-pcl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pp-pcl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-num{font-size:var(--fs6);font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--tile));color:var(--acc)}.pp-lb{font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cc-lead{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));margin-bottom:8px}.cc-lh{display:flex;align-items:center;gap:7px;font-size:var(--fs4);color:var(--tx);margin-bottom:3px}.cc-lt{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.cc-list{display:flex;flex-direction:column;gap:8px}.cc-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good)}.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cc-top b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.cc-eq{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));margin-bottom:5px}.cc-tx{font-size:var(--fs5);line-height:1.6;color:var(--sub)}.cat-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border-left:3.5px solid var(--acc)}.cat-sh:first-child{margin-top:4px}.cat-sh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.cat-sh span{font-size:var(--fs6);font-weight:600;color:var(--sub)}.rm-st.kl{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rm-st.kl b{color:var(--bad)}.rm-st.hp{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.rm-st.hp b{color:var(--good)}.rm-aw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}@media(max-width:440px){.rm-aw2{grid-template-columns:1fr}}.mc.soft{border-left-color:var(--line)}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
@@ -2829,6 +2829,46 @@ function b15EvalDay(ch, dt, lunarOverride) {
   return { astro, dayIdx, lunar: L, off, ky, kyRoles, t1Good, t1Bad, t2Good, t2Bad, t3Good, t3Bad, proNotes, conflicts, status, stObj: B15_ST[status], isForbidMon, forb, isPillow, ub, dir, trade, hm1, hm2, hmStatus, hd, mv, tags };
 }
 
+
+// รอบ 120: สีมงคล & สีต้องห้ามประจำวัน (กรอง ๒ ชั้น: ทักษาวันจรวันนี้ × กาลกิณีกำเนิดของเจ้าชะตา · ใช้ชุดสีเดียวกับ S11_REMEDY)
+function b15DailyColorOf(ch, nowIn) {
+  const now = nowIn || appNow();
+  const astro = astroDateOf(now);
+  const dow = astro.getDay(); // 0=อา..6=ส
+  const hr = now.getHours();
+  // พุธหลัง ๑๘:๐๐ น. ใช้ราหู (๘) ตามทักษา, อื่นๆ ใช้ ๑..๗
+  const dayLord = (dow === 3 && hr >= 18) ? 8 : (dow + 1);
+  const dayTk = taksaOf(dayLord);
+  const natTk = (ch && ch.taksa) || taksaOf((ch && ch.taksaLord) || 1);
+  let natKali = 0, natSri = 0, natDej = 0, dayKali = 0;
+  for (let st = 1; st <= 8; st++) {
+    if (natTk[st] === "กาลกิณี") natKali = st;
+    if (natTk[st] === "ศรี") natSri = st;
+    if (natTk[st] === "เดช") natDej = st;
+    if (dayTk[st] === "กาลกิณี") dayKali = st;
+  }
+  const badSet = new Set(ch && ch.rows ? [ch.rows.day[1], ch.rows.month[5], ch.rows.year[0], ch.rows.year[4]] : []);
+  const natClean = st => st <= 7 && st !== natKali && !badSet.has(st);
+  const colOf = st => (S11_REMEDY[st] && S11_REMEDY[st].สีเสริม) || "";
+  const goodRoles = ["ศรี", "เดช", "มนตรี", "มูละ"];
+  const rec = [];
+  for (const role of goodRoles) {
+    for (let st = 1; st <= 8; st++) {
+      if (dayTk[st] !== role) continue;
+      if (st === natKali || st === dayKali) continue; // ชั้น ๑: ตัดกาลกิณีกำเนิดเด็ดขาด
+      rec.push({ st, role, color: colOf(st), dual: natClean(st), natRole: natTk[st] || "" });
+    }
+  }
+  // เรียงหนุนคู่ (ตรงสีประจำตัวปลอดเสีย) ขึ้นก่อน
+  rec.sort((a, b) => (b.dual ? 1 : 0) - (a.dual ? 1 : 0));
+  const midConflict = (dayKali && dayKali !== natKali && (dayKali === natSri || dayKali === natDej))
+    ? { st: dayKali, color: colOf(dayKali), natRole: natTk[dayKali] } : null;
+  const avoidToday = (dayKali && dayKali !== natKali && !midConflict)
+    ? { st: dayKali, color: colOf(dayKali) } : null;
+  const avoidPerm = natKali ? { st: natKali, color: colOf(natKali), doubleBad: natKali === dayKali } : null;
+  return { dayLord, dayName: dayLord === 8 ? "พุธกลางคืน" : DAYS[dow], rec, avoidPerm, avoidToday, midConflict };
+}
+
 function b15TodayCard(ch) {
   const R = b15EvalDay(ch, appNow());
   if (!R) return "";
@@ -2840,7 +2880,17 @@ function b15TodayCard(ch) {
   const proCf = R.conflicts.length ? `<div class="b15-cf"><b>จุดขัดแย้งที่ตรวจพบ:</b> ${R.conflicts.map(esc).join(" · ")}</div>` : "";
   const proNoteH = R.proNotes.length ? `<div class="kv">• <b>เทียบชุดรอง</b> = ${R.proNotes.map(esc).join(" · ")}</div>` : "";
   const nakNote = (R.lunar.month === 6 && R.lunar.phase === "แรม" && R.lunar.kham === 6) ? `<div class="kv">• <b>หมายเหตุต้นฉบับ</b> = เดือน ๖ ต้นฉบับระบุวันต้องพิษนาคที่แรม ๖ ค่ำ (คงตามต้นฉบับ)</div>` : "";
-  return `<div class="card"><h2>ฤกษ์วันนี้ · ดิถี ยามอุบากอง และทิศ ◇ <span>วัน${esc(DAYS[R.dayIdx])} ${esc(lunarLabel(R.lunar))}</span></h2>
+  const DC = b15DailyColorOf(ch, appNow());
+  const dcRecH = DC.rec.slice(0, 3).map(x => `${x.dual ? "⭐⭐ " : "⭐ "}<b>${esc(x.color)}</b> (${esc(x.role)}วัน${x.dual ? " · ตรงสีหนุนดวงคุณ" : ""})`).join(" · ");
+  const dcAvoidParts = [];
+  if (DC.avoidPerm) dcAvoidParts.push(`<b>${esc(DC.avoidPerm.color)}</b> (${DC.avoidPerm.doubleBad ? "กาลกิณีซ้อนวันเกิด+วันนี้ · ห้ามเด็ดขาด" : "กาลกิณีกำเนิดของคุณ · เลี่ยงถาวร"})`);
+  if (DC.avoidToday) dcAvoidParts.push(`<b>${esc(DC.avoidToday.color)}</b> (กาลกิณีวัน${esc(DC.dayName)} · เลี่ยงเฉพาะวันนี้)`);
+  const dcMidH = DC.midConflict ? `<div class="kv">• <b class="m">สีกลางวันนี้</b> = <b>${esc(DC.midConflict.color)}</b> (เป็น${esc(DC.midConflict.natRole)}ประจำตัวคุณ แต่ตรงกาลกิณีวัน${esc(DC.dayName)} — ใช้ได้ทั่วไปแต่เลี่ยงในงานใหญ่)</div>` : "";
+  const dcSec = `<div class="b15-sec"><div class="b15-sh">🎨 สีมงคล &amp; สีควรเลี่ยงประจำวัน${esc(DC.dayName)} (เฉพาะดวงคุณ)</div>
+<div class="kv">• <b class="g">สีแนะนำวันนี้</b> = ${dcRecH || "ใช้สีประจำตัวปลอดเสียของคุณ"}</div>
+${dcAvoidParts.length ? `<div class="kv">• <b class="b">สีควรเลี่ยง</b> = ${dcAvoidParts.join(" · ")}</div>` : ""}${dcMidH}
+<div class="kv sub">กรอง ๒ ชั้นจากทักษาวันวันนี้ × กาลกิณีกำเนิดของคุณ (สีประจำตัวระยะยาวดูที่การ์ดเสริมดวงชะตา)</div></div>`;
+  return `<div class="card" id="b15-today"><h2>ฤกษ์วันนี้ · ดิถี ยามอุบากอง และทิศ ◇ <span>วัน${esc(DAYS[R.dayIdx])} ${esc(lunarLabel(R.lunar))}</span></h2>
 <div class="b15-hero ${st.cls}"><div><b>สรุปฤกษ์วันนี้</b><div class="kv sub">จัดลำดับ ๓ ชั้น: เฉพาะตัวเจ้าชะตา &gt; ดิถีหลัก &gt; เวลาและทิศ</div></div><span class="b15-st ${st.cls}">${st.sym} ${esc(st.label)}</span></div>
 <div class="b15-tags">${tagH}</div>
 ${goodSum.length ? `<div class="kv">• <b class="g">เกณฑ์หนุน</b> = ${esc(goodSum.join(" · "))}</div>` : ""}
@@ -2853,6 +2903,7 @@ ${R.isPillow ? `<div class="kv">• <b class="g">ดิถีเรียงห�
 <div class="kv">• <b class="g">ทิศควรบ่ายหน้า</b> = ${R.dir.safeGood.length ? R.dir.safeGood.map(x => `${esc(x.name)} (${esc(x.dir)})`).join(" · ") : `<span class="b">ทิศมงคลวันนี้ชนทิศห้าม ควรระวัง</span>`}</div>
 <div class="kv">• <b>ทิศนั่งทำการ/เจรจา</b> = นั่งทิศ<b>${esc(R.dir.sit.sit)}</b> หันหน้าทิศ<b>${esc(R.dir.sit.face)}</b>${R.dir.sitClash ? ` <span class="b">(◐ ชนทิศห้าม)</span>` : ""}</div>
 <div class="kv">• <b class="b">ทิศควรเลี่ยง</b> = พระกาฬจร (${esc(R.dir.kala)}) · ราหูจรช่วง ${esc(TH(R.dir.rahu.r))} (${esc(R.dir.rahu.d)}) · มฤตยู (${esc(R.dir.dd.mru)})</div></div>
+${dcSec}
 <details class="grp pro-only"><summary>📐 รายละเอียด ๓ ชั้น จุดขัดแย้ง และเทียบยาม ๘ (โหมดนักทำนาย)</summary><div class="gb">
 ${proCf}
 <div class="kv">• <b>ชั้น ๑ (เฉพาะตัวเจ้าชะตา)</b> = ${R.t1Bad.length ? `<span class="b">${esc(R.t1Bad.join(" · "))}</span>` : R.t1Good.length ? `<span class="g">${esc(R.t1Good.join(" · "))}</span>` : "ไม่ติดเกณฑ์ห้ามเฉพาะตัว"}</div>
@@ -10520,6 +10571,40 @@ function syThaloengsok(cs) {
   const awRaw = H0 * 11 + 650, aw0 = awRaw % 692, awQ = Math.floor(awRaw / 692);
   return { cs, H0, kamma0, aw0, dithi0: (H0 + awQ) % 30, uch0: (H0 + 2611) % 3232, jdn0: SY_JDN_EPOCH + H0 };
 }
+const SY_RASI_LORDS = [3, 6, 4, 2, 1, 4, 6, 3, 5, 7, 8, 5];
+const SY_STAR_NAMES = { 1: "อาทิตย์", 2: "จันทร์", 3: "อังคาร", 4: "พุธ", 5: "พฤหัสบดี", 6: "ศุกร์", 7: "เสาร์", 8: "ราหู" };
+const SY_ELEM = {
+  E: [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0.0, 0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0.0],
+  3: [1.52371034, 0.09339410, 1.84969142, -4.55343205, -23.94362959, 49.55953891, 0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343],
+  4: [0.38709927, 0.20563593, 7.00497902, 252.25032350, 77.45779628, 48.33076593, 0.00000037, 0.00001906, -0.00594749, 149472.67411175, 0.16047689, -0.12534081],
+  5: [5.20288700, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106],
+  6: [0.72333566, 0.00677672, 3.39467605, 181.97909950, 131.60246718, 76.67984255, 0.00000390, -0.00004107, -0.00078890, 58517.81538729, 0.00268329, -0.27769418],
+  7: [9.53667594, 0.05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448, -0.00125060, -0.00050991, 0.00193609, 1222.49362201, -0.41897216, -0.28867794]
+};
+function syHelioXY(k, T) {
+  const e = SY_ELEM[k], D2R = Math.PI / 180;
+  const a = e[0] + e[6] * T, ec = e[1] + e[7] * T, inc = (e[2] + e[8] * T) * D2R;
+  const L = e[3] + e[9] * T, wb = e[4] + e[10] * T, om = (e[5] + e[11] * T) * D2R;
+  const w = (wb - (e[5] + e[11] * T)) * D2R;
+  let M = (((L - wb) % 360) + 360) % 360; if (M > 180) M -= 360;
+  const Mr = M * D2R;
+  let E = Mr + ec * Math.sin(Mr);
+  for (let i = 0; i < 6; i++) E = E - (E - ec * Math.sin(E) - Mr) / (1 - ec * Math.cos(E));
+  const xp = a * (Math.cos(E) - ec), yp = a * Math.sqrt(1 - ec * ec) * Math.sin(E);
+  const cw = Math.cos(w), sw = Math.sin(w), co = Math.cos(om), so = Math.sin(om), ci = Math.cos(inc);
+  return [(cw * co - sw * so * ci) * xp + (-sw * co - cw * so * ci) * yp, (cw * so + sw * co * ci) * xp + (-sw * so + cw * co * ci) * yp];
+}
+function syPlanets3to8(y, m, d, hh, mm) {
+  const jd0 = syJdn(y, m, d), jdUt = jd0 - 0.5 + (hh - 7 + mm / 60) / 24;
+  const T = (jdUt - 2451545.0) / 36525.0, ayan = 23.853056 + 1.396971 * T, R2D = 180 / Math.PI;
+  const [xe, ye] = syHelioXY("E", T), out = {};
+  for (const p of [3, 4, 5, 6, 7]) {
+    const [xp, yp] = syHelioXY(p, T);
+    out[p] = syDegToRDM(Math.atan2(yp - ye, xp - xe) * R2D - ayan);
+  }
+  out[8] = syDegToRDM(125.04452 - 1934.136261 * T - ayan);
+  return out;
+}
 function suriyaYat(y, m, d, hh, mm, provOffsetMin) {
   const off = typeof provOffsetMin === "number" ? provOffsetMin : 18;
   const afterStd = (y > 1920) || (y === 1920 && (m > 4 || (m === 4 && d >= 1)));
@@ -10549,11 +10634,15 @@ function suriyaYat(y, m, d, hh, mm, provOffsetMin) {
   const uchavises = syDegToRDM(uchavisesDeg);
   const sunTrueDeg = ((sunMeanDeg - (130.5 / 60) * Math.sin((sunMeanDeg - 80) * Math.PI / 180)) % 360 + 360) % 360;
   const moonTrueDeg = ((moonMeanDeg - (302 / 60) * Math.sin(uchavisesDeg * Math.PI / 180)) % 360 + 360) % 360;
+  const sunTrue = syDegToRDM(sunTrueDeg), moonTrue = syDegToRDM(moonTrueDeg);
+  const p38 = syPlanets3to8(y, m, d, hh, mm);
+  const planets = { 1: sunTrue, 2: moonTrue, 3: p38[3], 4: p38[4], 5: p38[5], 6: p38[6], 7: p38[7], 8: p38[8] };
   return {
     cs, sutthin, totalMin, useOff, kamma, awaman, dithi,
-    sunMean: syDegToRDM(sunMeanDeg), sunTrue: syDegToRDM(sunTrueDeg),
-    moonMean: syDegToRDM(moonMeanDeg), moonTrue: syDegToRDM(moonTrueDeg),
-    uchMean: syDegToRDM(uchDeg), uchavises, uchSign: uchavises.r >= 6 ? "+" : "-"
+    sunMean: syDegToRDM(sunMeanDeg), sunTrue,
+    moonMean: syDegToRDM(moonMeanDeg), moonTrue,
+    uchMean: syDegToRDM(uchDeg), uchavises, uchSign: uchavises.r >= 6 ? "+" : "-",
+    planets
   };
 }
 function parseTimeHM(ch) {
@@ -10668,6 +10757,76 @@ function inthaTransitAt(ib, ageYears) {
   };
   return { intha: stepPillar(ib.intha), batjan: stepPillar(ib.batjan) };
 }
+function tanuSesKasetOf(ch) {
+  const L = lakna12Of(ch);
+  if (!L || !L.sy || !L.sy.planets) return null;
+  const pls = L.sy.planets;
+  const lord1 = SY_RASI_LORDS[L.r];
+  const r1 = pls[lord1].r;
+  const bh1 = ((r1 - L.r + 12) % 12) + 1;
+  // ตนุเศษ: นับจากลัคนาไปดาวตนุลัคน์ได้กี่ราศี ให้นับต่อจากดาวตนุลัคน์ไปอีกเท่านั้นราศี
+  const sesRasi = (r1 + bh1 - 1) % 12;
+  const sesStar = SY_RASI_LORDS[sesRasi];
+  const sesDesc = (KB_LAKNA && KB_LAKNA.tanuSes && KB_LAKNA.tanuSes[String(sesStar)]) || "";
+  // ตนุเกษตร: เดิน ๓ ขั้น ตนุลัคน์ → เจ้าเรือนที่ตนุลัคน์สถิต → เจ้าเรือนที่ดาวนั้นสถิต
+  const p2 = SY_RASI_LORDS[r1], r2 = pls[p2].r;
+  const p3 = SY_RASI_LORDS[r2], r3 = pls[p3].r;
+  const kasetBhava = ((r3 - L.r + 12) % 12) + 1;
+  const kasetDesc = (KB_LAKNA && KB_LAKNA.tanuKasetBhava && KB_LAKNA.tanuKasetBhava[String(kasetBhava)]) || "";
+  const list = [1, 2, 3, 4, 5, 6, 7, 8].map(p => ({
+    p, name: SY_STAR_NAMES[p], r: pls[p].r, rasiName: SY_RASI[pls[p].r],
+    d: pls[p].d, m: pls[p].m, bhava: ((pls[p].r - L.r + 12) % 12) + 1
+  }));
+  return {
+    lakRasi: L.r, lakRasiName: L.rasiName,
+    tanuLagna: { p: lord1, name: SY_STAR_NAMES[lord1], r: r1, rasiName: SY_RASI[r1], bhava: bh1 },
+    tanuSes: { star: sesStar, starName: SY_STAR_NAMES[sesStar], rasi: sesRasi, rasiName: SY_RASI[sesRasi], desc: sesDesc },
+    tanuKaset: { star: p3, starName: SY_STAR_NAMES[p3], rasi: r3, rasiName: SY_RASI[r3], bhava: kasetBhava, desc: kasetDesc },
+    planets: list
+  };
+}
+
+function laknaConjunctOf(ch) {
+  const L = lakna12Of(ch);
+  if (!L || !L.sy || !L.sy.planets) return null;
+  const pls = L.sy.planets, descMap = (KB_LAKNA && KB_LAKNA.conjunctLakna) || {};
+  const conjunct = [], opposite = [];
+  const oppR = (L.r + 6) % 12;
+  for (let p = 1; p <= 8; p++) {
+    if (pls[p].r === L.r) conjunct.push({ p, name: SY_STAR_NAMES[p], d: pls[p].d, m: pls[p].m, desc: descMap[String(p)] || "" });
+    else if (pls[p].r === oppR) opposite.push({ p, name: SY_STAR_NAMES[p], d: pls[p].d, m: pls[p].m });
+  }
+  return { lakRasi: L.r, lakRasiName: L.rasiName, conjunct, opposite };
+}
+
+function inthaHitNatalStarsOf(ib, tr) {
+  if (!ib || !ib.lakna || !ib.lakna.sy || !ib.lakna.sy.planets || !tr) return { inthaHits: [], batjanHits: [], allHits: [] };
+  const pls = ib.lakna.sy.planets;
+  const hMap = (KB_INTHA && KB_INTHA.hitNatalStar) || {};
+  const eBig = (KB_INTHA && KB_INTHA.enemyBig) || [];
+  const eSmall = (KB_INTHA && KB_INTHA.enemySmall) || [];
+  const lakLord = SY_RASI_LORDS[ib.lakna.r];
+  const isEnemy = (a, b) => eBig.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) ? "คู่ศัตรูใหญ่"
+    : eSmall.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) ? "คู่ศัตรูเล็ก" : "";
+  const scan = (who, trRasi) => {
+    const out = [], oppR = (trRasi + 6) % 12;
+    for (let p = 1; p <= 8; p++) {
+      const rel = pls[p].r === trRasi ? "ทับ" : pls[p].r === oppR ? "เล็ง" : "";
+      if (!rel) continue;
+      const info = hMap[String(p)] || { tone: "m", name: `ดาว${SY_STAR_NAMES[p]}`, desc: "" };
+      const en = isEnemy(lakLord, p);
+      out.push({
+        who, rel, p, name: SY_STAR_NAMES[p], rasiName: SY_RASI[pls[p].r],
+        tone: en ? "b" : info.tone, enemy: en, desc: info.desc
+      });
+    }
+    return out;
+  };
+  const inthaHits = scan("อินทภาสจร", tr.intha.trRasi);
+  const batjanHits = scan("บาทจันทร์จร", tr.batjan.trRasi);
+  return { inthaHits, batjanHits, allHits: [...inthaHits, ...batjanHits] };
+}
+
 function laknaSummaryCard(ch) {
   const L = lakna12Of(ch), L7 = lakna7Of(ch);
   if (!L) return `<div class="card"><h2>◇ ลัคนากำเนิดและอินทภาสบาทจันทร์ <span>มุมมองเสริม</span></h2><div class="kv sub">กรอกเวลาเกิดในหน้าแก้ไขดวงเพื่อคำนวณลัคนาอันโตนาที ๑๒ ราศี และหลักอินทภาสบาทจันทร์</div></div>`;
@@ -10682,13 +10841,114 @@ function laknaSummaryCard(ch) {
 </div>
 <div class="kv"><b>บุคลิกลัคนาราศี${esc(L.rasiName)}</b> (ธาตุ${esc(L.rInfo.elem)} · ${esc(L.rInfo.type)} · จังหวัด${esc(L.prov)}): ${esc(L.rInfo.desc)}</div>
 <div class="kv"><b>ลัคนาในผังเลข ๗ ตัว:</b> ${l7Txt}${L7 && L7.starTxt ? ` — ${esc(L7.starTxt)}` : ""}</div>
-<div class="kv"><b>สรุปเกณฑ์อินทภาสบาทจันทร์:</b> <b>${esc(combo.label)}</b> — ${esc(combo.desc)} <span class="sub">(ดูรายละเอียดครบ ๕ ข้อในแท็บ ทักษา·ฤกษ์)</span></div>
+${(() => {
+    const tk = tanuSesKasetOf(ch), cj = laknaConjunctOf(ch);
+    const cjTxt = cj && cj.conjunct.length ? cj.conjunct.map(x => `ดาว${esc(x.name)} (${TH(x.p)})`).join(" · ") : "ไม่มีดาวกุมลัคนาโดยตรง (เด่นที่เจ้าเรือนตนุลัคน์)";
+    return tk ? `<div class="kv"><b>ตนุเศษ–ตนุเกษตร:</b> ตนุเศษดาว${esc(tk.tanuSes.starName)} (${TH(tk.tanuSes.star)}) · ตนุเกษตรดาว${esc(tk.tanuKaset.starName)} (ภพที่ ${TH(tk.tanuKaset.bhava)}) — ${esc(tk.tanuSes.desc)}</div>
+<div class="kv"><b>ดาวกุมลัคนา:</b> ${cjTxt}</div>` : "";
+  })()}
+<div class="kv"><b>สรุปเกณฑ์อินทภาสบาทจันทร์:</b> <b>${esc(combo.label)}</b> — ${esc(combo.desc)} <span class="sub">(ดูรายละเอียดครบในแท็บ ทักษา·ฤกษ์)</span></div>
 </div>`;
 }
+function inthaTimelineOf(ib, ageYears, maxAge) {
+  if (!ib || !ib.lakna) return null;
+  const lim = maxAge || 90, age = Math.max(0, Number(ageYears) || 0);
+  const badTbl = (KB_INTHA && KB_INTHA.bad42) || {};
+  const bhTbl = (KB_INTHA && KB_INTHA.trBhava) || {};
+  const rTbl = (KB_INTHA && KB_INTHA.trRasi) || [];
+  const build = pil => {
+    const out = [];
+    const firstEnd = pil.future[0] + pil.future[1] / 12 + pil.future[2] / 360;
+    let start = 0, end = firstEnd > 0.05 ? firstEnd : 9, k = 0;
+    while (start < lim && k < 14) {
+      const rasi = (pil.footRasi + k) % 12;
+      const bhava = ((rasi - ib.lakna.r) % 12 + 12) % 12 + 1;
+      const bh = bhTbl[String(bhava)] || { lv: 0, txt: "" };
+      let badCount = 0;
+      for (let nw = 1; nw <= 9; nw++) if (badTbl[`${rasi}:${nw}`]) badCount++;
+      out.push({
+        k, rasi, rasiName: SY_RASI[rasi], bhava, lv: bh.lv || 0,
+        startAge: Math.round(start * 10) / 10, endAge: Math.round(end * 10) / 10,
+        isCurrent: age >= start && age < end,
+        badCount, bhavaTxt: bh.txt || "", rasiTxt: rTbl[rasi] || ""
+      });
+      start = end; end = start + 9; k++;
+    }
+    return out;
+  };
+  return { intha: build(ib.intha), batjan: build(ib.batjan) };
+}
+
+function inthaLaknaNawangAt(ib, ageYears) {
+  if (!ib || !ib.lakna) return null;
+  const yr = Math.max(0, Math.floor(Number(ageYears) || 0));
+  const lakG0 = ib.lakna.r * 9 + (ib.lakna.nawang - 1); // 0..107
+  const g = (lakG0 + yr) % 108;
+  const trRasi = Math.floor(g / 9);
+  const nawang = (g % 9) + 1;
+  const roekIdx = Math.floor(g / 4); // 0..26
+  const roekNo = roekIdx + 1;
+  const pada = (g % 4) + 1;
+  const roekName = (KB_LAKNA && KB_LAKNA.roek27 && KB_LAKNA.roek27[roekIdx]) || "";
+  const roekGrp = (KB_LAKNA && KB_LAKNA.roekGrp && KB_LAKNA.roekGrp[roekIdx % 9]) || "";
+  const grpInfo = (KB_INTHA && KB_INTHA.nawangGrp && KB_INTHA.nawangGrp[roekGrp]) || { tone: "m", short: roekGrp, desc: "" };
+  const badType = (KB_INTHA && KB_INTHA.bad42 && KB_INTHA.bad42[`${trRasi}:${nawang}`]) || null;
+  const isKhatIntha = !!(ib.khatIntha && ib.khatIntha.includes(roekNo));
+  const isKhatBatjan = !!(ib.khatBatjan && ib.khatBatjan.includes(roekNo));
+  return {
+    ageYear: yr, g, trRasi, trRasiName: SY_RASI[trRasi], nawang,
+    roekIdx, roekNo, pada, roekName, roekGrp, grpInfo,
+    badType, isKhatIntha, isKhatBatjan
+  };
+}
+
+function inthaSpecial6Of(ib, tr, lakTr) {
+  const defs = (KB_INTHA && KB_INTHA.special6) || [];
+  const goodBh = [1, 5, 9, 10, 11], badBh = [6, 8, 12];
+  const flags = {
+    sp1: ib.comboKey === "both_w",
+    sp2: goodBh.includes(ib.intha.bhava) || goodBh.includes(ib.batjan.bhava),
+    sp3: tr.intha.bhavaInfo.lv > 0 && tr.batjan.bhavaInfo.lv > 0 && !tr.intha.badType && !tr.batjan.badType,
+    sp4: (badBh.includes(tr.intha.bhava) && badBh.includes(tr.batjan.bhava)) || (!!tr.intha.badType && !!tr.batjan.badType),
+    sp5: !tr.intha.badType && !tr.batjan.badType && !(lakTr && lakTr.badType),
+    sp6: !!(lakTr && (lakTr.isKhatIntha || lakTr.isKhatBatjan))
+  };
+  const all = defs.map(d => Object.assign({}, d, { active: !!flags[d.id] }));
+  return { all, active: all.filter(x => x.active) };
+}
+
+function inthaChokKhat7Of(ib, tr, lakTr) {
+  const defs = (KB_INTHA && KB_INTHA.chokKhat7) || [];
+  const ptrs = [
+    { who: "อินทภาสจร", bad: tr.intha.badType, rasi: tr.intha.trRasiName, nw: tr.intha.nawang },
+    { who: "บาทจันทร์จร", bad: tr.batjan.badType, rasi: tr.batjan.trRasiName, nw: tr.batjan.nawang },
+    ...(lakTr ? [{ who: "ลัคนาจรนวางค์", bad: lakTr.badType, rasi: lakTr.trRasiName, nw: lakTr.nawang }] : [])
+  ];
+  const goodGrps = ["ราชา", "มหัทธโน", "ภูมิปาโล", "เทวี"];
+  const hitsBy = {
+    ck1: ptrs.filter(p => !p.bad).map(p => `${p.who} (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+    ck2: lakTr && goodGrps.includes(lakTr.roekGrp) ? [`ลัคนาจรเกาะ${lakTr.roekGrp}ฤกษ์ (${lakTr.roekName} บาท ${TH(lakTr.pada)})`] : [],
+    ck3: ptrs.filter(p => p.bad === "เอกตรินิ").map(p => `${p.who} (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+    ck4: ptrs.filter(p => p.bad === "ตรินิเอก").map(p => `${p.who} (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+    ck5: ptrs.filter(p => p.bad === "ตินฤกษ์").map(p => `${p.who} (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+    ck6: ptrs.filter(p => p.bad === "พยะกะริขัง").map(p => `${p.who} (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+    ck7: [
+      ...ptrs.filter(p => p.bad === "จัตุรฤกษ์").map(p => `${p.who} จัตุรฤกษ์ (ราศี${p.rasi} นวางค์ ${TH(p.nw)})`),
+      ...(lakTr && (lakTr.isKhatIntha || lakTr.isKhatBatjan) ? [`ลัคนาจรทับฤกษ์ฆาตที่ ${TH(lakTr.roekNo)} (${lakTr.roekName})`] : [])
+    ]
+  };
+  const all = defs.map(d => Object.assign({}, d, { hits: hitsBy[d.id] || [] }));
+  return { all, active: all.filter(x => x.hits.length > 0) };
+}
+
 function inthaTransitCard(ch, nowIn) {
   const ib = inthaBatjanOf(ch);
   if (!ib) return "";
   const now = nowIn || appNow(), age = ageExactY(ch.born, now), tr = inthaTransitAt(ib, age);
+  const lakTr = inthaLaknaNawangAt(ib, age);
+  const sp6 = inthaSpecial6Of(ib, tr, lakTr);
+  const ck7 = inthaChokKhat7Of(ib, tr, lakTr);
+  const tl = inthaTimelineOf(ib, age, 90);
   const bdesc = (KB_INTHA && KB_INTHA.batroekDesc) || {};
   const box = (title, x) => {
     const cls = x.badType ? "bad" : (x.bhavaInfo.lv > 0 ? "good" : x.bhavaInfo.lv < 0 ? "bad" : "");
@@ -10700,21 +10960,67 @@ function inthaTransitCard(ch, nowIn) {
       <div class="kv ${x.badType ? "b" : "g"}">${batTxt}</div>
     </div>`;
   };
+  const yrNow = Math.max(0, Math.floor(age));
+  const next5 = [0, 1, 2, 3, 4].map(d => inthaLaknaNawangAt(ib, yrNow + d));
+  const lakCls = (lakTr.badType || lakTr.isKhatIntha || lakTr.isKhatBatjan) ? "bad" : lakTr.grpInfo.tone === "g" ? "good" : "";
+  const lakHtml = `<div class="bp-sec"><div class="bp-sh"><b>ลัคนาจรเข้าเกาะนวางค์ ๒๗ ฤกษ์ (๑๐๘ นวางค์) รายปี</b></div>
+    <div class="bp-subc ${lakCls}">
+      <div><b>อายุ ${TH(lakTr.ageYear)} ปี · ราศี${esc(lakTr.trRasiName)} นวางค์ ${TH(lakTr.nawang)}</b> · ฤกษ์ที่ ${TH(lakTr.roekNo)} ${esc(lakTr.roekName)} บาท ${TH(lakTr.pada)} (${esc(lakTr.roekGrp)}ฤกษ์)</div>
+      <div class="mc-tx">${esc(lakTr.grpInfo.desc)}</div>
+      ${lakTr.badType ? `<div class="kv b">⚠️ นวางค์นี้ติดบาทฤกษ์${esc(lakTr.badType)} — ${esc(bdesc[lakTr.badType] || "")}</div>` : ""}
+      ${(lakTr.isKhatIntha || lakTr.isKhatBatjan) ? `<div class="kv b">⚠️ ลัคนาจรทับฤกษ์ฆาตประจำดวง (${lakTr.isKhatIntha ? "ฆาตอินทภาส" : ""}${lakTr.isKhatIntha && lakTr.isKhatBatjan ? " · " : ""}${lakTr.isKhatBatjan ? "ฆาตบาทจันทร์" : ""}) — เพิ่มความรอบคอบเรื่องเดินทางและสุขภาพ</div>` : ""}
+    </div>
+    <div class="ib-tl">${next5.map((x, idx) => `<div class="ib-row${idx === 0 ? " cur" : ""}${(x.badType || x.isKhatIntha || x.isKhatBatjan) ? " bad" : x.grpInfo.tone === "g" ? " good" : ""}">
+      <span class="ib-age">อายุ ${TH(x.ageYear)} ปี</span>
+      <span>ราศี${esc(x.trRasiName)} นว.${TH(x.nawang)} · ${esc(x.roekName)} (${esc(x.roekGrp)})</span>
+      <span class="ib-tag${(x.badType || x.isKhatIntha || x.isKhatBatjan) ? " b" : x.grpInfo.tone === "g" ? " g" : ""}">${esc(x.badType || (x.isKhatIntha || x.isKhatBatjan ? "ชนฆาต" : x.grpInfo.short))}</span>
+    </div>`).join("")}</div>
+  </div>`;
+  const hits = inthaHitNatalStarsOf(ib, tr);
+  const hitHtml = `<div class="bp-sec"><div class="bp-sh"><b>อินทภาส–บาทจันทร์จรทับ/เล็งดาวกำเนิด (๑–๘)</b></div>
+    ${hits.allHits.length ? hits.allHits.map(h => `<div class="kv"><span class="ib-tag ${h.tone === "g" ? "g" : "b"}">${esc(h.who)}${esc(h.rel)}</span> <b>ดาว${esc(h.name)} (${TH(h.p)}) ราศี${esc(h.rasiName)}${h.enemy ? ` · ${esc(h.enemy)}กับตนุลัคน์` : ""}:</b> ${esc(h.desc)}</div>`).join("") : `<div class="kv sub">ปีนี้หลักอินทภาสจรและบาทจันทร์จรเดินผ่านราศีปลอดดาวกำเนิด ๑–๘ (ไม่มีจุดทับหรือเล็งโดยตรง)</div>`}
+  </div>`;
+  const spHtml = hitHtml + `<div class="bp-sec"><div class="bp-sh"><b>เกณฑ์พิเศษ ๖ ข้อ &amp; เกาะฤกษ์โชค–ฆาต ๗ ประเภท (ปีนี้)</b></div>
+    ${sp6.active.length ? sp6.active.map(x => `<div class="kv"><span class="ib-tag ${x.tone === "g" ? "g" : "b"}">${x.tone === "g" ? "★ เกณฑ์เด่น" : "⚠️ เกณฑ์ระวัง"}</span> <b>${esc(x.name)}:</b> ${esc(x.desc)}</div>`).join("") : `<div class="kv sub">ปีนี้เข้าสู่จังหวะกลาง ไม่มีเกณฑ์พิเศษสุดขั้วทั้งด้านเด่นและด้านระวัง</div>`}
+    ${ck7.active.map(x => `<div class="kv"><span class="ib-tag ${x.tone === "g" ? "g" : "b"}">${esc(x.kind)}</span> <b>${esc(x.name)}:</b> ${esc(x.hits.join(" · "))} — ${esc(x.desc)}</div>`).join("")}
+  </div>`;
+  const fmtA = v => TH(Math.round(v));
+  const tlRows = list => list.map(r => `<div class="ib-row${r.isCurrent ? " cur" : ""}${r.lv > 0 ? " good" : r.lv < 0 ? " bad" : ""}">
+    <span class="ib-age">${fmtA(r.startAge)}–${fmtA(r.endAge)} ปี</span>
+    <span>ราศี${esc(r.rasiName)} (ภพที่ ${TH(r.bhava)}) · ${esc(r.rasiTxt)}</span>
+    <span class="ib-tag${r.lv > 0 ? " g" : r.lv < 0 ? " b" : ""}">${r.isCurrent ? "ปัจจุบัน" : r.lv > 0 ? "เด่น" : "ระวัง"}</span>
+  </div>`).join("");
+  const tlHtml = tl ? `<details><summary>ไทม์ไลน์เดินหลัก ๙ ปี/ราศีตลอดช่วงชีวิต (๐–๙๐ ปี)</summary>
+    <div class="kv"><b>หลักอินทภาสเดิน ๙ ปี/ราศี:</b></div><div class="ib-tl">${tlRows(tl.intha)}</div>
+    <div class="kv"><b>หลักบาทจันทร์เดิน ๙ ปี/ราศี:</b></div><div class="ib-tl">${tlRows(tl.batjan)}</div>
+  </details>` : "";
   return `<div class="card"><h2>◇ จรอินทภาส–บาทจันทร์ (อายุ ${TH(Math.floor(age))} ย่าง ${TH(Math.floor(age) + 1)} ปี) <span>มุมมองเสริม · เดินราศีละ ๙ ปี</span></h2>
 <div class="bp-pair2">${box("หลักอินทภาสจร", tr.intha)}${box("หลักบาทจันทร์จร", tr.batjan)}</div>
+${lakHtml}${spHtml}${tlHtml}
 <div class="kv sub">${esc((KB_INTHA && KB_INTHA.ethicsNote) || "")}</div>
 </div>`;
 }
+
 function laknaInthaFullCard(ch, nowIn) {
   const L = lakna12Of(ch), L7 = lakna7Of(ch);
   if (!L) return `<div class="card"><h2>◇ ลัคนากำเนิดและคัมภีร์อินทภาสบาทจันทร์ <span>มุมมองเสริม</span></h2><div class="kv sub">ต้องระบุเวลาเกิด (และจังหวัดเกิด) เพื่อคำนวณลัคนาอันโตนาที ๑๒ ราศี และหลักอินทภาสบาทจันทร์ครบ ๕ ข้อ</div></div>`;
   const ib = inthaBatjanOf(ch), now = nowIn || appNow(), age = ageExactY(ch.born, now), tr = inthaTransitAt(ib, age);
+  const lakTr = inthaLaknaNawangAt(ib, age);
+  const sp6 = inthaSpecial6Of(ib, tr, lakTr);
+  const ck7 = inthaChokKhat7Of(ib, tr, lakTr);
+  const tl = inthaTimelineOf(ib, age, 90);
   const combo = (KB_INTHA && KB_INTHA.uchCombo && KB_INTHA.uchCombo[ib.comboKey]) || { label: "", cls: "m", desc: "" };
   const nb = (KB_INTHA && KB_INTHA.natalBhava) || {};
   const r27 = (KB_LAKNA && KB_LAKNA.roek27) || [];
   const khatNames = ib.khatIntha.map(k => `${TH(k)} (${r27[k - 1] || ""})`).join(" · ");
   const fmtYMD = a => `${TH(a[0])} ปี ${TH(a[1])} เดือน ${TH(a[2])} วัน`;
+  const fmtA = v => TH(Math.round(v));
   const l7Houses = L7 ? L7.houseTxts.map(x => `<div class="kv"><b>ลัคนากุมภพ${esc(x.h)}:</b> ${esc(x.txt)}</div>`).join("") : "";
+  const tlRows = list => list.map(r => `<div class="ib-row${r.isCurrent ? " cur" : ""}${r.lv > 0 ? " good" : r.lv < 0 ? " bad" : ""}">
+    <span class="ib-age">${fmtA(r.startAge)}–${fmtA(r.endAge)} ปี</span>
+    <span>ราศี${esc(r.rasiName)} (ภพที่ ${TH(r.bhava)} · นวางค์ระวัง ${TH(r.badCount)}/๙)</span>
+    <span class="ib-tag${r.lv > 0 ? " g" : r.lv < 0 ? " b" : ""}">${r.isCurrent ? "ช่วงนี้" : r.lv > 0 ? "เด่น" : "ระวัง"}</span>
+  </div>`).join("");
   return `<div class="card"><h2>◇ ลัคนากำเนิดและคัมภีร์อินทภาสบาทจันทร์ <span>มุมมองเสริม · สุริยยาตร์ออฟไลน์</span></h2>
 <div class="bp-lead">
   <div><b>ลัคนาอันโตนาที: ราศี${esc(L.rasiName)}</b> ${TH(L.d)}°${TH(String(L.m).padStart(2, "0"))}' · ตรียางค์ ${TH(L.triyang)} · นวางค์ ${TH(L.nawang)} · ฤกษ์ที่ ${TH(L.roekEntering)} ${esc(L.roekName)} (${esc(L.roekGrp)}ฤกษ์)</div>
@@ -10741,8 +11047,33 @@ ${L7 ? `<div class="bp-sec"><div class="bp-sh"><b>ลัคนาในผัง
   </div>
   <div class="bp-all"><b>อุจวิเศษ ราศี${esc(SY_RASI[ib.uchavises.r])} (${ib.uchSign}) · ${esc(combo.label)}:</b> ${esc(combo.desc)}</div>
 </div>
-<details><summary>ฆาตมฤตยู ๖ แห่ง และสถานะจรปัจจุบัน (อายุ ${TH(Math.floor(age))} ปี)</summary>
+${(() => {
+    const tk = tanuSesKasetOf(ch), cj = laknaConjunctOf(ch), hits = inthaHitNatalStarsOf(ib, tr);
+    if (!tk) return "";
+    const pLine = tk.planets.map(x => `${esc(x.name)} (${TH(x.p)}): ${esc(x.rasiName)} ${TH(x.d)}°`).join(" · ");
+    const cjLines = cj && cj.conjunct.length
+      ? cj.conjunct.map(x => `<div class="kv"><b>ดาว${esc(x.name)} (${TH(x.p)}) กุมลัคนา:</b> ${esc(x.desc)}</div>`).join("")
+      : `<div class="kv sub">ไม่มีดาว ๑–๘ กุมลัคนาโดยตรง (อ่านบุคลิกจากตนุลัคน์ ดาว${esc(tk.tanuLagna.name)} สถิตราศี${esc(tk.tanuLagna.rasiName)} ภพที่ ${TH(tk.tanuLagna.bhava)})</div>`;
+    const oppLine = cj && cj.opposite.length ? `<div class="kv"><b>ดาวเล็งลัคนา (ปัตนิราศี):</b> ${cj.opposite.map(x => `ดาว${esc(x.name)} (${TH(x.p)})`).join(" · ")}</div>` : "";
+    const hitLine = hits.allHits.length ? `<div class="kv"><b>อินทภาส–บาทจันทร์จรทับ/เล็งดาวกำเนิดปีนี้:</b> ${hits.allHits.map(h => `${esc(h.who)}${esc(h.rel)}ดาว${esc(h.name)} (${TH(h.p)})`).join(" · ")}</div>` : "";
+    return `<div class="bp-sec"><div class="bp-sh"><b>โหราศาสตร์ไทยเต็มใบ: ดาวกำเนิด ๑–๘ · ตนุเศษ–ตนุเกษตร · ดาวกุมลัคนา</b></div>
+  <div class="kv"><b>ตำแหน่งดาวกำเนิด ๑–๘:</b> ${pLine}</div>
+  <div class="kv"><b>ตนุเศษ — ดาว${esc(tk.tanuSes.starName)} (${TH(tk.tanuSes.star)} · ราศี${esc(tk.tanuSes.rasiName)}):</b> ${esc(tk.tanuSes.desc)}</div>
+  <div class="kv"><b>ตนุเกษตร — ดาว${esc(tk.tanuKaset.starName)} (${TH(tk.tanuKaset.star)} · ราศี${esc(tk.tanuKaset.rasiName)} ภพที่ ${TH(tk.tanuKaset.bhava)}):</b> ${esc(tk.tanuKaset.desc)}</div>
+  ${cjLines}${oppLine}${hitLine}
+</div>`;
+  })()}
+<div class="bp-sec"><div class="bp-sh"><b>เกณฑ์พิเศษ ๖ ข้อ &amp; เกาะฤกษ์โชค–ฆาต ๗ ประเภท</b></div>
+  ${sp6.all.map(x => `<div class="kv"><span class="ib-tag${x.active ? (x.tone === "g" ? " g" : " b") : ""}">${x.active ? "✓ เข้าเกณฑ์" : "— ไม่เข้า"}</span> <b>${esc(x.name)}:</b> ${esc(x.desc)}</div>`).join("")}
+  <div class="kv"><b>สถานะเกาะฤกษ์โชค–ฆาต ๗ ประเภท (ปีนี้):</b> ${ck7.active.map(x => `${esc(x.name)} (${esc(x.hits.join(", "))})`).join(" · ") || "—"}</div>
+</div>
+<details><summary>ไทม์ไลน์เดินหลัก ๙ ปี/ราศีตลอดช่วงชีวิต (๐–๙๐ ปี)</summary>
+  <div class="kv"><b>หลักอินทภาสเดิน ๙ ปี/ราศี:</b></div><div class="ib-tl">${tl ? tlRows(tl.intha) : ""}</div>
+  <div class="kv"><b>หลักบาทจันทร์เดิน ๙ ปี/ราศี:</b></div><div class="ib-tl">${tl ? tlRows(tl.batjan) : ""}</div>
+</details>
+<details><summary>ฆาตมฤตยู ๖ แห่ง · ลัคนาจร ๑๐๘ นวางค์ และสถานะจรปัจจุบัน (อายุ ${TH(Math.floor(age))} ปี)</summary>
   <div class="kv"><b>ฆาตมฤตยูอินทภาส ๖ แห่ง:</b> ${esc(khatNames)}</div>
+  <div class="kv"><b>ลัคนาจรนวางค์ปีนี้:</b> ราศี${esc(lakTr.trRasiName)} นวางค์ ${TH(lakTr.nawang)} · ฤกษ์ที่ ${TH(lakTr.roekNo)} ${esc(lakTr.roekName)} บาท ${TH(lakTr.pada)} (${esc(lakTr.roekGrp)}ฤกษ์ — ${esc(lakTr.grpInfo.desc)})</div>
   <div class="kv"><b>จรปัจจุบัน:</b> อินทภาสจร ราศี${esc(tr.intha.trRasiName)} นวางค์ ${TH(tr.intha.nawang)} (${tr.intha.badType ? "ระวัง " + esc(tr.intha.badType) : "ปุณฤกษ์"}) · บาทจันทร์จร ราศี${esc(tr.batjan.trRasiName)} นวางค์ ${TH(tr.batjan.nawang)} (${tr.batjan.badType ? "ระวัง " + esc(tr.batjan.badType) : "ปุณฤกษ์"})</div>
   <div class="kv sub">${esc((KB_INTHA && KB_INTHA.ethicsNote) || "")}</div>
 </details>
@@ -10880,7 +11211,7 @@ function natalCards0(ch) {
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), inthaTransitCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และยามกำเนิด", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · ยามเกิด · ดิถีกำเนิด · พื้นดวงตำรับโบราณ", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), extrasCard(ch), b15TodayCard(ch), b15PersonalCard(ch), carCard(ch), s11MantraCard(ch), yamCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), laknaInthaFullCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
+      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), b15TodayCard(ch), b15PersonalCard(ch), carCard(ch), s11MantraCard(ch), yamCard(ch), extrasCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), laknaInthaFullCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
     { id: "s5", ic: "☸", nav: "ปกิณกะ", n: "ปกิณกะ · สัตตาภิธรรมพยากรณ์ ☸", h: "ผังกำเนิด สัมพันธ์ภพ ภพ ๒๑ ปัจจัย ๑๙ · จุติ วิบาก ปฏิสนธิ พระพุทธรักษา ดาวเรียง คู่ดาว · ทักษาหลวง ตำหนิร่างกาย · ดาวเสวยอายุ ดาวแทรก · กรรมจักร เสาสิเนรุกำเนิด · ไม่คิดคะแนน", open: false,
       cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาเพิ่มเติม</div></div>`]; })() }
@@ -11095,15 +11426,15 @@ function mpBuild0(ch) {
         `<div class="s2-z s2-z2"><div class="sec-div">เกณฑ์ชะตาและกฎเจาะลึกประจำผัง</div>${z2a}<div class="sec-div">ธาตุโรคและเกณฑ์สายเฉพาะทาง</div>${z2b}</div>` +
         `<div class="s2-z s2-z3"><div class="sec-div">คู่ดาว &amp; บทประยุกต์ ◇</div>${z3}</div>`;
     } else if (x.id === "s4" && parts.length >= 10) {
-      const g1 = parts.slice(0, 4), g2 = parts.slice(4, 9), g3 = parts.slice(9);
+      const g1 = parts.slice(0, 4), g2 = parts.slice(4, 8), g3 = parts.slice(8);
       tagSub([0, 1, 2, 3], "s4f-tk");
-      tagSub([4, 5, 6, 7, 8], "s4f-rk");
-      tagSub(parts.map((_, i) => i).slice(9), "s4f-pd");
+      tagSub([4, 5, 6, 7], "s4f-rk");
+      tagSub(parts.map((_, i) => i).slice(8), "s4f-pd");
       html = `<input type="radio" name="s4f" id="s4f-tk" class="kn-r" checked><input type="radio" name="s4f" id="s4f-rk" class="kn-r"><input type="radio" name="s4f" id="s4f-pd" class="kn-r">` +
         `<div class="tp-fbar subnav"><label for="s4f-tk" class="tp-fb">🧭 ทักษา &amp; เสวยอายุ (${TH(g1.length)})</label><label for="s4f-rk" class="tp-fb">🗓️ ฤกษ์ &amp; เคล็ดลาง (${TH(g2.length)})</label><label for="s4f-pd" class="tp-fb">📜 ยามกำเนิด (${TH(g3.length)})</label></div>` +
         `<div class="s4-z s4-tk"><div class="sec-div">ทักษาและดาวเสวยอายุ</div>${g1.join("")}</div>` +
         `<div class="s4-z s4-rk"><div class="sec-div">ฤกษ์และเคล็ดลาง</div>${g2.join("")}</div>` +
-        `<div class="s4-z s4-pd"><div class="sec-div">ยามและดิถีกำเนิด</div>${g3.slice(0, 2).join("")}<div class="sec-div">พื้นดวงตำรับโบราณ &amp; มหาภูติพม่า</div>${g3.slice(2).join("")}</div>`;
+        `<div class="s4-z s4-pd"><div class="sec-div">ยามและดิถีกำเนิด</div>${g3.slice(0, 3).join("")}<div class="sec-div">พื้นดวงตำรับโบราณ &amp; มหาภูติพม่า</div>${g3.slice(3).join("")}</div>`;
     }
     tabs[x.id] = { id: x.id, ic: x.ic, nav: x.nav, n: x.n, h: x.h, html };
   });
@@ -11322,9 +11653,86 @@ function listHTML() {
     null, `<div class="bar"><a class="bb pri" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb" href="satta7://pair">💞<span>เทียบดวงคู่</span></a><a class="bb" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
 
+function pairNaksatOf(nA, nB) {
+  const a = Number(nA) || 0, b = Number(nB) || 0;
+  const PDATA = (KB_DELTA7 && KB_DELTA7.pair) || {};
+  const tbl = PDATA.naksat31 || {};
+  const mid = PDATA.naksatMid || { cat: "คู่กลางสมดุล", name: "ปีนักษัตรสมดุล", tone: "m", pts: 2, desc: "ปีนักษัตรไม่ชงและไม่เบียดเบียนกัน อยู่ร่วมกันได้อย่างเป็นธรรมชาติ" };
+  if (!a || !b) return Object.assign({ key: "", nakA: "", nakB: "" }, mid);
+  const nakA = NAKSAT[(a - 1 + 12) % 12] || "", nakB = NAKSAT[(b - 1 + 12) % 12] || "";
+  if (a === b) {
+    const e = tbl.same || { cat: "คู่ปีนักษัตรเดียวกัน", name: "ปีนักษัตรเดียวกัน", tone: "m", pts: 3, desc: "พื้นนิสัยและจังหวะชีวิตคล้ายกันจึงเข้าใจกันไว แต่เวลาเครียดหรือดื้อมักชนกันตรง ๆ" };
+    return Object.assign({ key: "same", nakA, nakB }, e, { name: `ปี${nakA}–ปี${nakB} (${e.name})` });
+  }
+  const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+  const e = tbl[key] || mid;
+  return Object.assign({ key, nakA, nakB }, e);
+}
+
+function pairLaknaOf(chA, chB, mode) {
+  let lA = null, lB = null;
+  try { lA = lakna12Of(chA); } catch (e) {}
+  try { lB = lakna12Of(chB); } catch (e) {}
+  if (!lA || !lB) {
+    return {
+      avail: false, hasA: !!lA, hasB: !!lB,
+      rasiA: lA ? lA.rasiName : "", rasiB: lB ? lB.rasiName : "",
+      tone: "m", pts: 0, aspect: "", deg: "", desc: "หากระบุเวลาเกิดครบทั้ง ๒ ฝ่าย จะวิเคราะห์ความเข้ากันของลัคนา ๑๒ ราศี (ตรีโกณ/เล็ง/จตุโกณ/โยค) เพิ่มเติมได้"
+    };
+  }
+  const diff = (lB.r - lA.r + 12) % 12;
+  const dSym = Math.min(diff, 12 - diff);
+  const tbl = (KB_DELTA7 && KB_DELTA7.pair && KB_DELTA7.pair.laknaRel) || {};
+  const rel = tbl[String(dSym)] || { name: "มุมสัมพันธ์ลัคนา", deg: "", tone: "m", ptsLove: 0, ptsOther: 0, desc: "จังหวะลัคนาทั้งสองฝ่ายประสานกันได้ตามการสื่อสาร" };
+  const pts = mode === "love" ? (rel.ptsLove || 0) : (rel.ptsOther || 0);
+  const elemA = (lA.rInfo && lA.rInfo.elem) || "", elemB = (lB.rInfo && lB.rInfo.elem) || "";
+  return {
+    avail: true, hasA: true, hasB: true,
+    rasiA: lA.rasiName, rasiB: lB.rasiName, elemA, elemB, dSym,
+    aspect: rel.name, deg: rel.deg, tone: rel.tone || "m", pts,
+    desc: `ลัคนา${lA.rasiName} (ธาตุ${elemA}) × ลัคนา${lB.rasiName} (ธาตุ${elemB}) · ${rel.desc}`
+  };
+}
+
+function pairRoofOf(chA, chB) {
+  const bA = (chA && chA.rows && chA.rows.sum) || [];
+  const bB = (chB && chB.rows && chB.rows.sum) || [];
+  if (bA.length < 7 || bB.length < 7) {
+    return { roofA: 0, roofB: 0, bodyA: 0, bodyB: 0, combRoof: 0, combBody: 0, filledRoof: 0, filledBody: 0, tone: "m", pts: 0, title: "โครงสร้างบ้าน ๔ ฐาน", desc: "ข้อมูลฐาน ๔ ไม่ครบ" };
+  }
+  const gA = bA.map(v => v >= 10), gB = bB.map(v => v >= 10);
+  const roofA = (gA[0] ? 1 : 0) + (gA[1] ? 1 : 0);
+  const roofB = (gB[0] ? 1 : 0) + (gB[1] ? 1 : 0);
+  const bodyA = gA.slice(2).filter(Boolean).length;
+  const bodyB = gB.slice(2).filter(Boolean).length;
+  const combRoof = ((gA[0] || gB[0]) ? 1 : 0) + ((gA[1] || gB[1]) ? 1 : 0);
+  const combBody = [2, 3, 4, 5, 6].filter(i => gA[i] || gB[i]).length;
+  const filledRoof = [0, 1].filter(i => gA[i] !== gB[i]).length;
+  const filledBody = [2, 3, 4, 5, 6].filter(i => gA[i] !== gB[i]).length;
+  let tone = "m", pts = 0, title = "", desc = "";
+  if ((roofA < 2 || roofB < 2) && combRoof === 2) {
+    tone = "g"; pts = 6;
+    title = "หลังคาบ้านเสริมเติมเต็มกันครบ ๒/๒ ช่อง";
+    desc = `ฝ่ายหนึ่งมีช่องหลังคาแข็งแรงช่วยคุ้มกันแรงกดดันให้ฝ่ายที่หลังคาเปิด (ก ${TH(roofA)}/๒ · ข ${TH(roofB)}/๒ → รวมเต็ม ๒/๒) และเสาผนังรวม ${TH(combBody)}/๕ ช่อง ช่วยอุดช่องว่างให้กัน ${TH(filledRoof + filledBody)} จุด`;
+  } else if (roofA === 2 && roofB === 2) {
+    tone = "g"; pts = 5;
+    title = "หลังคาบ้านแข็งแรงทั้งคู่ (๒/๒ × ๒/๒)";
+    desc = `ต่างฝ่ายต่างมีฐานอดทนและยืนหยัดต่อแรงกดดันได้ดีทั้งคู่ เสาและผนังรวม ${TH(combBody)}/๕ ช่อง สร้างความมั่นคงระยะยาวได้แข็งแรง`;
+  } else if (combRoof === 1) {
+    tone = "m"; pts = 0;
+    title = "หลังคาบ้านมี ๑/๒ ช่อง (เปิดบางส่วน)";
+    desc = `ช่วยกันประคองได้ระดับหนึ่ง (ก ${TH(roofA)}/๒ · ข ${TH(roofB)}/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดจังหวะพักผ่อนและแผนสำรองเพื่อลดความล้าสะสม`;
+  } else {
+    tone = "b"; pts = -5;
+    title = "หลังคาบ้านเปิดทั้งคู่ (๐/๒)";
+    desc = `ทั้งคู่ไม่ชอบสภาพแวดล้อมที่กดดันหรือซ้ำซาก (ก ๐/๒ · ข ๐/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดบรรยากาศบ้านและงานให้ยืดหยุ่น มีเวลาพักใจ และตั้งเป้าระยะสั้นที่เห็นผลไว`;
+  }
+  return { roofA, roofB, bodyA, bodyB, combRoof, combBody, filledRoof, filledBody, tone, pts, title, desc };
+}
+
 function pairAnalyze(chA, chB, mode) {
   const md = (mode === "work" || mode === "fam") ? mode : "love";
-  const nameA = (chA.prof && chA.prof.name) || "ฝ่าย ก", nameB = (chB.prof && chB.prof.name) || "ฝ่าย ข";
+  const nameA = (chA.p && chA.p.name) || (chA.prof && chA.prof.name) || "ฝ่าย ก", nameB = (chB.p && chB.p.name) || (chB.prof && chB.prof.name) || "ฝ่าย ข";
   const clamp = v => Math.max(25, Math.min(96, Math.round(v)));
   const dayNames = ["", "วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
   const dA = chA.dayNum || 1, dB = chB.dayNum || 1;
@@ -11334,11 +11742,31 @@ function pairAnalyze(chA, chB, mode) {
   const kamA = chA.rows.year[2], kamB = chB.rows.year[2];   // กัมมะ
   const phA = chA.rows.month[3], phB = chB.rows.month[3];   // พันธุ
   const pairRel = (x, y) => x === y ? "ดาวเดียวกัน" : (mtPair(x, y) || "คู่กลาง");
-  const relPts = r => r === "คู่มิตร" ? 26 : r === "คู่ธาตุ" ? 24 : r === "คู่สมพล" ? 20 : r === "ดาวเดียวกัน" ? 16 : r === "คู่กลาง" ? 10 : -14;
+  const relPts = r => r === "คู่มิตร" ? 24 : r === "คู่ธาตุ" ? 22 : r === "คู่สมพล" ? 18 : r === "ดาวเดียวกัน" ? 14 : r === "คู่กลาง" ? 9 : -14;
 
   const rel1 = pairRel(a1, b1), rel2 = pairRel(a2, b2);
   const relPat = pairRel(patA, patB), relKam = pairRel(kamA, kamB), relPh = pairRel(phA, phB);
+  const relPatA_B1 = pairRel(patA, b1), relPatB_A1 = pairRel(patB, a1);
   const p28 = s11Pair28Of(a1, b1);
+  const p28PatAB = s11Pair28Of(patA, b1), p28PatBA = s11Pair28Of(patB, a1);
+  const p28Focus = md === "work" ? s11Pair28Of(kamA, kamB) : md === "fam" ? s11Pair28Of(phA, phB) : s11Pair28Of(patA, patB);
+
+  const starPairs = {
+    att: { a: a1, b: b1, rel: rel1, p28, label: `ดาว${P[a1].n} (${TH(a1)}) × ดาว${P[b1].n} (${TH(b1)})` },
+    patA_attB: { a: patA, b: b1, rel: relPatA_B1, exact: patA === b1, p28: p28PatAB, label: `ปัตนิ ${nameA} ดาว${P[patA].n} (${TH(patA)}) × อัตตะ ${nameB} ดาว${P[b1].n} (${TH(b1)})` },
+    patB_attA: { a: patB, b: a1, rel: relPatB_A1, exact: patB === a1, p28: p28PatBA, label: `ปัตนิ ${nameB} ดาว${P[patB].n} (${TH(patB)}) × อัตตะ ${nameA} ดาว${P[a1].n} (${TH(a1)})` },
+    focus: md === "work"
+      ? { title: "กัมมะ ก × กัมมะ ข", a: kamA, b: kamB, rel: relKam, p28: p28Focus }
+      : md === "fam"
+      ? { title: "พันธุ ก × พันธุ ข", a: phA, b: phB, rel: relPh, p28: p28Focus }
+      : { title: "ปัตนิ ก × ปัตนิ ข", a: patA, b: patB, rel: relPat, p28: p28Focus }
+  };
+
+  // มิติใหม่รอบ 121: นักษัตร ๓๑ คู่ · ลัคนา ๑๒ ราศี · หลังคาบ้าน ๔ ฐานเสริมกัน
+  const naksat = pairNaksatOf(chA.naksat, chB.naksat);
+  const lakna = pairLaknaOf(chA, chB, md);
+  const roof = pairRoofOf(chA, chB);
+  const nakA = naksat.nakA ? `ปี${naksat.nakA}` : "", nakB = naksat.nakB ? `ปี${naksat.nakB}` : "";
 
   // ทักษา ๒ ทาง + ๓ ช่องทรัพย์ vs ๔ ช่องเสีย
   const tkA = taksaOf(chA.taksaLord || dA), tkB = taksaOf(chB.taksaLord || dB);
@@ -11348,9 +11776,9 @@ function pairAnalyze(chA, chB, mode) {
   const bInAW = wealthOf(chA).includes(dB), bInAB = badOf(chA).includes(dB);
   const aInBW = wealthOf(chB).includes(dA), aInBB = badOf(chB).includes(dA);
   const tkPtsByMode = (r, m) => {
-    if (m === "work") return r === "มูละ" || r === "เดช" ? 19 : r === "ศรี" || r === "อุตสาหะ" || r === "มนตรี" ? 14 : r === "กาลกิณี" ? -16 : 7;
-    if (m === "fam") return r === "อายุ" || r === "ศรี" || r === "มนตรี" ? 18 : r === "บริวาร" || r === "มูละ" ? 12 : r === "กาลกิณี" ? -14 : 7;
-    return r === "ศรี" ? 20 : r === "มนตรี" || r === "เดช" ? 14 : r === "บริวาร" || r === "อายุ" || r === "มูละ" || r === "อุตสาหะ" ? 8 : -16;
+    if (m === "work") return r === "มูละ" || r === "เดช" ? 18 : r === "ศรี" || r === "อุตสาหะ" || r === "มนตรี" ? 13 : r === "กาลกิณี" ? -15 : 6;
+    if (m === "fam") return r === "อายุ" || r === "ศรี" || r === "มนตรี" ? 17 : r === "บริวาร" || r === "มูละ" ? 11 : r === "กาลกิณี" ? -14 : 6;
+    return r === "ศรี" ? 19 : r === "มนตรี" || r === "เดช" ? 13 : r === "บริวาร" || r === "อายุ" || r === "มูละ" || r === "อุตสาหะ" ? 7 : -15;
   };
 
   // ปีจรปัจจุบัน
@@ -11402,12 +11830,16 @@ function pairAnalyze(chA, chB, mode) {
     return `${toName} → ${fromName}: ${(M[md][role] || M[md]["บริวาร"])}${extra}`;
   };
 
-  // คำนวณคะแนนและสำนวนแยกเฉพาะแต่ละโหมด
+  // แรงดึงดูดข้ามคู่ ปัตนิ ก × อัตตะ ข และ ปัตนิ ข × อัตตะ ก
+  const crossPatBonus = (patA === b1 ? 6 : (relPatA_B1 === "คู่มิตร" || relPatA_B1 === "คู่ธาตุ") ? 4 : relPatA_B1 === "คู่ศัตรู" ? -4 : 0)
+    + (patB === a1 ? 6 : (relPatB_A1 === "คู่มิตร" || relPatB_A1 === "คู่ธาตุ") ? 4 : relPatB_A1 === "คู่ศัตรู" ? -4 : 0);
+
+  // คำนวณคะแนนและสำนวนแยกเฉพาะแต่ละโหมด (รวมน้ำหนัก นักษัตร ๓๑ คู่ + คู่ดาวข้ามคู่ + ลัคนา + หลังคาบ้าน)
   let chemScore, supScore, labels, chemTitle, chemDetail, supTitle, goalLine, syncHead, syncText, tipsTitle, tips, verdict;
   if (md === "love") {
     const hitPat = patA === dB || patA === b1 || patB === dA || patB === a1;
-    chemScore = clamp(50 + relPts(rel1) + Math.round(relPts(relPat) * 0.55));
-    supScore = clamp(52 + tkPtsByMode(roleAB, "love") + tkPtsByMode(roleBA, "love") + (hitPat ? 10 : 0) + (bInAW ? 7 : 0) - (bInAB ? 5 : 0) + (aInBW ? 7 : 0) - (aInBB ? 5 : 0));
+    chemScore = clamp(46 + relPts(rel1) + Math.round(relPts(relPat) * 0.45) + Math.round(naksat.pts * 0.7) + Math.round(lakna.pts * 0.6));
+    supScore = clamp(48 + tkPtsByMode(roleAB, "love") + tkPtsByMode(roleBA, "love") + (hitPat ? 7 : 0) + Math.round(crossPatBonus * 0.7) + roof.pts + (bInAW ? 6 : 0) - (bInAB ? 5 : 0) + (aInBW ? 6 : 0) - (aInBB ? 5 : 0));
     labels = { c1: "💞 เคมีรักและนิสัยยามอยู่ด้วยกัน", c2: "❤️ แรงดึงดูดและเกื้อหนุนชีวิตคู่", c3: "⏳ จังหวะความรักปีนี้" };
     chemTitle = "💞 เคมีรักและนิสัยยามอยู่ด้วยกัน";
     supTitle = "❤️ แรงดึงดูดและเกื้อหนุนชีวิตคู่";
@@ -11421,9 +11853,9 @@ function pairAnalyze(chA, chB, mode) {
       : rel1 === "คู่ศัตรู"
       ? "จังหวะอารมณ์และสไตล์ความรักต่างกันชัด ต้องใช้ความอดทนและคุยเรื่องความต้องการกันตรง ๆ"
       : "ความรักค่อย ๆ พัฒนาจากความคุ้นเคยและการดูแลกันในเรื่องเล็ก ๆ ประจำวัน";
-    chemDetail = p28 ? `${baseLove} · ${p28.t}` : baseLove;
-    goalLine = hitPat
-      ? "มีแรงดึงดูดเรื่องคู่ครองตรงกันโดยธรรมชาติ ทำให้เปิดใจและผูกพันกันได้ง่าย"
+    chemDetail = p28 ? `${baseLove} · คู่ดาวตัวตน «${p28.n}» — ${p28.t}` : baseLove;
+    goalLine = (patA === b1 || patB === a1)
+      ? `มีแรงดึงดูดตรงสเปกคู่ครองโดยตรง (${patA === b1 ? `${nameB} ตรงดาวปัตนิของ${nameA}` : `${nameA} ตรงดาวปัตนิของ${nameB}`}) ทำให้เปิดใจและผูกพันกันได้ง่าย`
       : (relPat === "คู่มิตร" || relPat === "คู่ธาตุ")
       ? "ภาพฝันเรื่องชีวิตคู่ไปในทิศทางเดียวกัน ช่วยกันสร้างความมั่นคงระยะยาวได้ดี"
       : "ความสัมพันธ์จะแน่นแฟ้นขึ้นเมื่อตกลงจังหวะการให้เวลาและการแสดงความใส่ใจให้ตรงกัน";
@@ -11432,30 +11864,31 @@ function pairAnalyze(chA, chB, mode) {
     else if (scA < 45 && scB < 45) { syncHead = "ปีที่ต้องถนอมน้ำใจกันเป็นพิเศษ"; syncText = "ปีนี้ต่างฝ่ายต่างเหนื่อยจากเรื่องงานและภาระส่วนตัว ควรเลี่ยงการชวนทะเลาะตอนเหนื่อย และให้เวลาพักใจแก่กัน"; }
     else { syncHead = "จังหวะความรักค่อยเป็นค่อยไป"; syncText = "ปีนี้ความสัมพันธ์เดินหน้าอย่างเรียบง่าย เหมาะเติมความหวานสม่ำเสมอและวางแผนร่วมกันทีละก้าว"; }
     tips = [
-      rel1 === "คู่ศัตรู" || rel1 === "ดาวเดียวกัน"
-        ? "เวลาเห็นต่างเรื่องความรัก ให้ตกลงกันว่าจะไม่เงียบหายและไม่พูดคำแรงตอนอารมณ์ร้อน"
+      (naksat.tone === "b" || rel1 === "คู่ศัตรู" || rel1 === "ดาวเดียวกัน")
+        ? `เวลาเห็นต่างให้ตกลงกติกาหยุดพักอารมณ์ก่อนคุยต่อ เพราะคู่นี้มีจุดปะทะด้านจังหวะ (${naksat.tone === "b" ? naksat.cat : rel1})`
         : "จัดเวลาคุณภาพร่วมกันอย่างน้อยสัปดาห์ละครั้งโดยไม่คุยเรื่องงาน เพื่อรักษาเคมีที่ดีนี้ไว้",
-      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี" || lakna.tone === "b")
         ? "ลดการจับผิดเรื่องเล็กน้อยและหันมาสื่อสารความต้องการตรง ๆ เช่น «อยากให้ช่วยเรื่องนี้» แทนการคาดเดา"
         : "เอ่ยคำขอบคุณและชื่นชมกันบ่อย ๆ เพราะคู่นี้ได้รับกำลังใจจากคำพูดของอีกฝ่ายสูงมาก",
-      syncScore < 50
-        ? "ปีนี้เน้นอยู่ข้างกันแบบไม่กดดัน คอยซัพพอร์ตเรื่องสุขภาพและอารมณ์ของอีกฝ่ายเป็นหลัก"
+      (roof.tone === "b" || syncScore < 50)
+        ? "ปีนี้เน้นอยู่ข้างกันแบบไม่กดดัน จัดบรรยากาศให้ผ่อนคลาย และคอยดูแลสุขภาพกายใจของกันและกัน"
         : "ใช้จังหวะที่ดีของปีนี้วางเป้าหมายชีวิตร่วมกัน เช่น ทริปสำคัญ เงินออมคู่ หรือแผนอนาคต"
     ];
   } else if (md === "work") {
-    chemScore = clamp(48 + Math.round(relPts(relKam) * 0.9) + Math.round(relPts(rel2) * 0.65));
-    supScore = clamp(50 + tkPtsByMode(roleAB, "work") + tkPtsByMode(roleBA, "work") + (bInAW ? 11 : 0) - (bInAB ? 7 : 0) + (aInBW ? 11 : 0) - (aInBB ? 7 : 0));
+    chemScore = clamp(45 + Math.round(relPts(relKam) * 0.85) + Math.round(relPts(rel2) * 0.55) + Math.round(naksat.pts * 0.6) + Math.round(lakna.pts * 0.5));
+    supScore = clamp(47 + tkPtsByMode(roleAB, "work") + tkPtsByMode(roleBA, "work") + roof.pts + (bInAW ? 10 : 0) - (bInAB ? 6 : 0) + (aInBW ? 10 : 0) - (aInBB ? 6 : 0));
     labels = { c1: "💼 เคมีสไตล์การทำงานและตัดสินใจ", c2: "💰 แรงหนุนโอกาส การเงิน และบทบาท", c3: "📈 จังหวะลุยงานร่วมกันปีนี้" };
     chemTitle = "💼 เคมีสไตล์การทำงานและตัดสินใจ";
     supTitle = "💰 แรงหนุนโอกาส การเงิน และบทบาท";
     tipsTitle = "🧭 คู่มือร่วมงานและทำธุรกิจ ๓ ข้อสำหรับคู่นี้";
-    chemDetail = relKam === "คู่มิตร" || relKam === "คู่ธาตุ" || relKam === "คู่สมพล"
+    const baseWork = relKam === "คู่มิตร" || relKam === "คู่ธาตุ" || relKam === "คู่สมพล"
       ? "สไตล์การทำงานเข้าขากันมาก ช่วยเติมเต็มช่องว่างของกันและกันได้ดี เหมาะจับคู่ทำโปรเจกต์หรือขยายธุรกิจร่วมกัน"
       : relKam === "ดาวเดียวกัน"
       ? "วิธีทำงานคล้ายกันจึงคุยงานเข้าใจเร็ว แต่ระวังแย่งบทบาทหรือทำซ้ำซ้อนกัน ควรแบ่งความรับผิดชอบให้ขาด"
       : relKam === "คู่ศัตรู"
       ? "ความเร็วและสไตล์การตัดสินใจต่างขั้วกันชัด (คนหนึ่งเน้นเร็ว อีกคนเน้นรอบคอบ) ต้องตั้งกติกาการตัดสินใจให้ชัดตั้งแต่วันแรก"
       : "ร่วมงานกันได้ราบรื่นเมื่อวางกรอบเวลา เป้าหมาย และตัวชี้วัดผลงานตรงกันตั้งแต่เริ่มโปรเจกต์";
+    chemDetail = p28Focus ? `${baseWork} · คู่ดาวการงาน «${p28Focus.n}» — ${p28Focus.t}` : baseWork;
     goalLine = (bInAW || aInBW)
       ? "มีแรงหนุนด้านการเงินและโอกาสทางธุรกิจโดยตรง ช่วยกันต่อยอดรายได้หรือหาลูกค้าได้ดี"
       : (bInAB || aInBB)
@@ -11467,27 +11900,28 @@ function pairAnalyze(chA, chB, mode) {
     else { syncHead = "จังหวะสร้างระบบและสะสมผลงาน"; syncText = "ปีนี้เหมาะค่อย ๆ ทดลองตลาด วางระบบงานให้แข็งแรง แล้วค่อยเร่งขยายเมื่อเห็นตัวเลขชัด"; }
     tips = [
       "แบ่งขอบเขตงานและอำนาจตัดสินใจให้ชัด (ใครดูหน้าบ้าน ใครดูการเงิน/หลังบ้าน) เพื่อลดการก้าวก่ายกัน",
-      (bInAB || aInBB || roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+      (bInAB || aInBB || roleAB === "กาลกิณี" || roleBA === "กาลกิณี" || naksat.tone === "b")
         ? "ทำข้อตกลงส่วนแบ่งผลประโยชน์และงบประมาณเป็นลายลักษณ์อักษรทุกครั้ง และแยกเรื่องงานออกจากความสนิทส่วนตัว"
         : "ตั้งรอบประชุมอัปเดตตัวเลขและเป้าหมายสั้น ๆ ทุกสัปดาห์ เพื่อดึงพลังเกื้อหนุนของคู่นี้มาใช้เต็มที่",
-      syncScore < 50
-        ? "ปีนี้เน้นโปรเจกต์ที่ใช้ทุนต่ำและคืนทุนไว เลี่ยงการค้ำประกันหรือขยายหนี้สินร่วมกัน"
+      (roof.tone === "b" || syncScore < 50)
+        ? "ปีนี้เน้นโปรเจกต์ที่ใช้ทุนต่ำ คืนทุนไว และไม่บีบเวลาหนักจนเกินไป เลี่ยงการค้ำประกันหรือขยายหนี้ร่วมกัน"
         : "ใช้จังหวะงานที่ดีของปีนี้ในการเจรจาพันธมิตรใหม่หรือขยายฐานลูกค้าที่ทั้งคู่ถนัด"
     ];
   } else {
-    chemScore = clamp(50 + Math.round(relPts(relPh) * 0.85) + Math.round(relPts(rel1) * 0.65));
-    supScore = clamp(53 + tkPtsByMode(roleAB, "fam") + tkPtsByMode(roleBA, "fam") + (bInAW ? 6 : 0) - (bInAB ? 4 : 0) + (aInBW ? 6 : 0) - (aInBB ? 4 : 0));
+    chemScore = clamp(46 + Math.round(relPts(relPh) * 0.8) + Math.round(relPts(rel1) * 0.55) + Math.round(naksat.pts * 0.65) + Math.round(lakna.pts * 0.45));
+    supScore = clamp(49 + tkPtsByMode(roleAB, "fam") + tkPtsByMode(roleBA, "fam") + roof.pts + (bInAW ? 6 : 0) - (bInAB ? 4 : 0) + (aInBW ? 6 : 0) - (aInBB ? 4 : 0));
     labels = { c1: "🏠 บรรยากาศในบ้านและการสื่อสาร", c2: "🫶 การดูแลเกื้อกูลกันในครอบครัว", c3: "🗓 จังหวะเรื่องบ้านและครอบครัวปีนี้" };
     chemTitle = "🏠 บรรยากาศในบ้านและการสื่อสาร";
     supTitle = "🫶 การดูแลเกื้อกูลกันในครอบครัว";
     tipsTitle = "🧭 คู่มืออยู่ร่วมบ้านให้อบอุ่น ๓ ข้อ";
-    chemDetail = relPh === "คู่มิตร" || relPh === "คู่ธาตุ" || relPh === "ดาวเดียวกัน"
+    const baseFam = relPh === "คู่มิตร" || relPh === "คู่ธาตุ" || relPh === "ดาวเดียวกัน"
       ? "พื้นจิตใจและมุมมองเรื่องบ้านใกล้เคียงกัน อยู่ด้วยกันแล้วอบอุ่นและช่วยกันดูแลครอบครัวได้ดี"
       : relPh === "คู่ศัตรู"
       ? "มุมมองเรื่องการใช้ชีวิตในบ้านหรือการเลี้ยงดู/ดูแลกันต่างวัยค่อนข้างชัด ควรรับฟังกันด้วยน้ำเสียงนุ่มนวล"
       : "อยู่ร่วมครอบครัวกันได้สบาย ๆ เมื่อต่างฝ่ายต่างเคารพเวลาและพื้นที่ส่วนตัวของกันและกัน";
-    goalLine = (relPh === "คู่มิตร" || relPh === "คู่ธาตุ")
-      ? "เป็นกำลังใจและที่พึ่งให้กันได้ดีในยามที่ครอบครัวต้องตัดสินใจเรื่องสำคัญ"
+    chemDetail = p28Focus ? `${baseFam} · คู่ดาวครอบครัว «${p28Focus.n}» — ${p28Focus.t}` : baseFam;
+    goalLine = (roof.tone === "g")
+      ? `${roof.title} — เป็นหลักพึ่งพิงและช่วยกันประคองบ้านได้ดีในยามที่ครอบครัวต้องตัดสินใจเรื่องสำคัญ`
       : "หากแบ่งหน้าที่ดูแลเรื่องบ้านและค่าใช้จ่ายในครอบครัวอย่างเป็นธรรม จะช่วยลดความตึงเครียดได้มาก";
     if (scA >= 60 && scB >= 60) { syncHead = "ปีแห่งความอบอุ่นและข่าวดีในบ้าน"; syncText = "ปีนี้บรรยากาศครอบครัวสดใส เหมาะนัดรวมญาติ ปรับปรุงบ้าน หรือวางแผนเรื่องที่อยู่อาศัยร่วมกัน"; }
     else if ((scA >= 60 && scB < 45) || (scB >= 60 && scA < 45)) { const upN = scA >= 60 ? nameA : nameB, holdN = scA >= 60 ? nameB : nameA; syncHead = "ปีแห่งการช่วยดูแลกันในบ้าน"; syncText = `ปีนี้ ${upN} มีกำลังใจและกำลังกายพร้อมกว่า ควรช่วยแบ่งเบาภาระและใส่ใจสุขภาพของ ${holdN} เป็นพิเศษ`; }
@@ -11495,13 +11929,50 @@ function pairAnalyze(chA, chB, mode) {
     else { syncHead = "จังหวะครอบครัวเรียบง่ายมั่นคง"; syncText = "ปีนี้ชีวิตในบ้านดำเนินไปอย่างสงบ เหมาะสร้างกิจกรรมเล็ก ๆ ร่วมกัน เช่น ทานข้าวพร้อมหน้าสม่ำเสมอ"; }
     tips = [
       "คุยกันด้วยน้ำเสียงนุ่มนวลและหลีกเลี่ยงการสั่งสอนหรือเปรียบเทียบกันต่อหน้าคนอื่น",
-      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี")
+      (roleAB === "กาลกิณี" || roleBA === "กาลกิณี" || naksat.tone === "b")
         ? "เว้นระยะห่างและพื้นที่ส่วนตัวให้พอดี จะช่วยให้คิดถึงและเข้าใจกันมากกว่าการก้าวก่ายทุกเรื่อง"
         : "หมั่นถามไถ่สารทุกข์สุกดิบและดูแลสุขภาพกันสม่ำเสมอ เพราะคู่นี้ส่งพลังใจให้กันได้ดีมาก",
       syncScore < 50
         ? "ปีนี้ใส่ใจเรื่องสุขภาพ การพักผ่อน และลดการโต้เถียงเรื่องเล็กน้อยในบ้านให้มากที่สุด"
         : "ใช้จังหวะที่ดีของปีนี้จัดกิจกรรมครอบครัว ปรับปรุงมุมพักผ่อนในบ้าน หรือวางแผนดูแลระยะยาวร่วมกัน"
     ];
+  }
+
+  // ตารางจุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่ (ดึงจากเอกลักษณ์จริงของคู่นี้)
+  const attractions = [], watchouts = [];
+  if (naksat.tone === "g") attractions.push(`สมพงษ์ปีนักษัตร ${nakA}–${nakB}: ${naksat.cat} (${naksat.desc.split(" ")[0]} · เสริมชะตากันโดยตรง)`);
+  if (rel1 === "คู่มิตร" || rel1 === "คู่ธาตุ" || rel1 === "คู่สมพล") attractions.push(`คู่ดาวตัวตน ${P[a1].n}×${P[b1].n} เป็น${rel1}${p28 ? ` («${p28.n}»)` : ""} — เคมีและแรงดึงดูดเข้าขากัน`);
+  if (patA === b1) attractions.push(`${nameB} (อัตตะดาว${P[b1].n}) ตรงกับดาวปัตนิของ${nameA} — ตรงสเปกคู่ครองโดยตรง`);
+  else if (relPatA_B1 === "คู่มิตร" || relPatA_B1 === "คู่ธาตุ") attractions.push(`ปัตนิ${nameA} (${P[patA].n}) × อัตตะ${nameB} (${P[b1].n}) เป็น${relPatA_B1} — ดึงดูดใจกันง่าย`);
+  if (patB === a1) attractions.push(`${nameA} (อัตตะดาว${P[a1].n}) ตรงกับดาวปัตนิของ${nameB} — เปิดใจผูกพันกันไว`);
+  else if (relPatB_A1 === "คู่มิตร" || relPatB_A1 === "คู่ธาตุ") attractions.push(`ปัตนิ${nameB} (${P[patB].n}) × อัตตะ${nameA} (${P[a1].n}) เป็น${relPatB_A1} — เกื้อหนุนความรู้สึกกันดี`);
+  if (lakna.avail && lakna.tone === "g") attractions.push(`ลัคนา${lakna.rasiA} × ลัคนา${lakna.rasiB} (${lakna.aspect}) — พลังชีวิตและมุมมองส่งเสริมกัน`);
+  if (roof.tone === "g") attractions.push(`${roof.title} — ${roof.filledRoof + roof.filledBody > 0 ? `ช่วยอุดช่องว่างฐาน ๔ ให้กัน ${TH(roof.filledRoof + roof.filledBody)} จุด` : "ฐานรากอดทนมั่นคงทั้งคู่"}`);
+  if (roleAB === "ศรี" || roleAB === "มนตรี" || roleAB === "เดช" || roleAB === "มูละ") attractions.push(`ทักษา ${nameB}→${nameA} ตกภูมิ${roleAB}${bInAW ? " และตรงช่องทรัพย์" : ""}`);
+  if (roleBA === "ศรี" || roleBA === "มนตรี" || roleBA === "เดช" || roleBA === "มูละ") attractions.push(`ทักษา ${nameA}→${nameB} ตกภูมิ${roleBA}${aInBW ? " และตรงช่องทรัพย์" : ""}`);
+  if (attractions.length < 2) {
+    attractions.push(`คู่ดาวตัวตน ${P[a1].n} (${TH(a1)}) × ${P[b1].n} (${TH(b1)})${p28 ? ` («${p28.n}»)` : ""} — ${p28 ? p28.t : "ค่อย ๆ เรียนรู้และปรับจังหวะเข้าหากันได้"}`);
+  }
+  if (attractions.length < 2) {
+    attractions.push(`ปีนักษัตร ${nakA} × ${nakB} (${naksat.cat}) และทักษา ${roleAB}/${roleBA} — สร้างความคุ้นเคยได้จากการลงมือทำร่วมกันสม่ำเสมอ`);
+  }
+
+  if (naksat.tone === "b") watchouts.push(`ปีนักษัตร ${nakA}–${nakB} เป็น${naksat.cat} — ต้องถนอมคำพูดและเคารพจังหวะของอีกฝ่าย`);
+  else if (naksat.key === "same") watchouts.push(`ปีนักษัตรเดียวกัน (${nakA}–${nakB}) — เข้าใจกันไวแต่เวลาดื้อหรือเครียดมักชนกันตรง ๆ`);
+  if (rel1 === "คู่ศัตรู") watchouts.push(`คู่ดาวตัวตน ${P[a1].n}×${P[b1].n} เป็นคู่ศัตรู${p28 ? ` («${p28.n}»)` : ""} — อารมณ์และสไตล์ตัดสินใจต่างขั้ว`);
+  else if (rel1 === "ดาวเดียวกัน") watchouts.push(`อัตตะดาว${P[a1].n} เหมือนกันทั้งคู่ — เวลาโกรธหรือเงียบมักต่างฝ่ายต่างไม่ยอมเริ่มง้อก่อน`);
+  if (relPatA_B1 === "คู่ศัตรู") watchouts.push(`ปัตนิ${nameA} (${P[patA].n}) × อัตตะ${nameB} (${P[b1].n}) เป็นคู่ศัตรู — ความคาดหวังเรื่องคู่ครองต่างมุมกัน`);
+  if (relPatB_A1 === "คู่ศัตรู") watchouts.push(`ปัตนิ${nameB} (${P[patB].n}) × อัตตะ${nameA} (${P[a1].n}) เป็นคู่ศัตรู — ต้องคุยเรื่องขอบเขตและการดูแลใจให้ชัด`);
+  if (roleAB === "กาลกิณี" || bInAB) watchouts.push(`${nameB}→${nameA}: ${roleAB === "กาลกิณี" ? "ตกภพกาลกิณี" : "ตรงช่องเสีย"} — ระวังความคาดหวังจุกจิกหรือสื่อสารคลาดเคลื่อน`);
+  if (roleBA === "กาลกิณี" || aInBB) watchouts.push(`${nameA}→${nameB}: ${roleBA === "กาลกิณี" ? "ตกภพกาลกิณี" : "ตรงช่องเสีย"} — ควรสื่อสารตรง ๆ แทนการเก็บไปคิดเอง`);
+  if (lakna.avail && lakna.tone === "b") watchouts.push(`ลัคนา${lakna.rasiA} × ลัคนา${lakna.rasiB} (${lakna.aspect}) — ต้องตั้งกติการ่วมกันลดแรงเสียดทาน`);
+  if (roof.tone === "b") watchouts.push(`หลังคาบ้าน ๔ ฐานเปิดทั้งคู่ (๐/๒) — ไม่ชอบแรงกดดันซ้ำซาก ควรมีเวลาพักใจและแผนยืดหยุ่น`);
+  if (scA < 45 || scB < 45) watchouts.push(`ปีจรปีนี้มีฝ่ายที่ภาระหนัก (${scA < 45 ? nameA : nameB}) — เลี่ยงการเร่งรัดหรือถกเถียงตอนเหนื่อยล้า`);
+  if (watchouts.length < 2) {
+    watchouts.push(`คู่ดาวหลักโหมดนี้ (${starPairs.focus.title}: ${P[starPairs.focus.a].n}×${P[starPairs.focus.b].n} · ${starPairs.focus.rel}) — ควรตกลงบทบาทและจังหวะเวลาให้ตรงกันสม่ำเสมอ`);
+  }
+  if (watchouts.length < 2) {
+    watchouts.push(`เสาผนังบ้าน ๔ ฐานรวม ${TH(roof.combBody)}/๕ ช่อง — ควรสำรองแผนการเงินและดูแลสุขภาพควบคู่กันไป`);
   }
 
   const chemTone = chemScore >= 72 ? "g" : chemScore < 50 ? "b" : "m";
@@ -11515,13 +11986,15 @@ function pairAnalyze(chA, chB, mode) {
   verdict = verdictMap[md];
 
   return {
-    mode: md, nameA, nameB, dA, dB, dayA: dayNames[dA], dayB: dayNames[dB],
+    mode: md, nameA, nameB, dA, dB, dayA: dayNames[dA], dayB: dayNames[dB], nakA, nakB,
     labels, chemTitle, supTitle, tipsTitle,
     chemScore, chemTone, chemDetail,
     supScore, supTone, abLine: roleExplain(nameA, nameB, roleAB, bInAW, bInAB), baLine: roleExplain(nameB, nameA, roleBA, aInBW, aInBB), goalLine,
     syncScore, syncTone, syncHead, syncText, yA, yB,
+    naksat, starPairs, lakna, roof,
+    attractions: attractions.slice(0, 4), watchouts: watchouts.slice(0, 4),
     overall, verdict, tips,
-    tech: { a1, b1, a2, b2, patA, patB, kamA, kamB, phA, phB, rel1, rel2, relPat, relKam, relPh, p28Name: p28 ? p28.n : "คู่ทั่วไป", roleAB, roleBA, bInAW, bInAB, aInBW, aInBB }
+    tech: { a1, b1, a2, b2, patA, patB, kamA, kamB, phA, phB, rel1, rel2, relPat, relKam, relPh, relPatA_B1, relPatB_A1, p28Name: p28 ? p28.n : "คู่ทั่วไป", roleAB, roleBA, bInAW, bInAB, aInBW, aInBB }
   };
 }
 
@@ -11530,10 +12003,12 @@ function pairHTML(q) {
   const L = profiles(), st = stateGet();
   const cur = L.find(x => x.id === st.curId) || L[0] || null;
   const md = (q.m === "work" || q.m === "fam") ? q.m : "love";
-  const pA = L.find(x => x.id === q.a) || cur || (q.da && /^\d{4}-\d{2}-\d{2}$/.test(q.da) ? { id: "__tmpA__", name: (q.na || "ฝ่าย ก").slice(0, 32), iso: q.da, time: "12:00", sex: "" } : null);
+  const tA = (q.ta && /^\d{1,2}:\d{2}$/.test(q.ta)) ? q.ta : "";
+  const tB = (q.t && /^\d{1,2}:\d{2}$/.test(q.t)) ? q.t : "";
+  const pA = L.find(x => x.id === q.a) || cur || (q.da && /^\d{4}-\d{2}-\d{2}$/.test(q.da) ? { id: "__tmpA__", name: (q.na || "ฝ่าย ก").slice(0, 32), iso: q.da, time: tA, sex: "" } : null);
   const isTmp = !!(q.d && /^\d{4}-\d{2}-\d{2}$/.test(q.d));
   const pB = isTmp
-    ? { id: "__tmp__", name: (q.n || "ดวงชั่วคราว").slice(0, 32), iso: q.d, time: "12:00", sex: "" }
+    ? { id: "__tmp__", name: (q.n || "ดวงชั่วคราว").slice(0, 32), iso: q.d, time: tB, sex: "" }
     : (L.find(x => x.id === q.b) || L.find(x => !pA || x.id !== pA.id) || null);
   const wCls = sc => sc >= 92 ? "pr-w10" : sc >= 84 ? "pr-w9" : sc >= 74 ? "pr-w8" : sc >= 64 ? "pr-w7" : sc >= 54 ? "pr-w6" : sc >= 44 ? "pr-w5" : sc >= 34 ? "pr-w4" : "pr-w3";
   const optA = L.map(x => `<option value="${esc(x.id)}"${pA && x.id === pA.id ? " selected" : ""}>${esc(x.name || "ไม่มีชื่อ")}</option>`).join("");
@@ -11548,6 +12023,7 @@ function pairHTML(q) {
     <div class="pr-tmp${isTmp ? " on" : ""}" id="ptmp">
       <div><label class="pr-lbl" for="pn">ชื่อเล่น (ชั่วคราว)</label><input class="pr-inp" id="pn" placeholder="เช่น คนคุย / หุ้นส่วน" value="${esc(isTmp ? (q.n || "") : "")}"></div>
       <div><label class="pr-lbl" for="pd">วันเกิด (ค.ศ.)</label><input class="pr-inp" id="pd" type="date" value="${esc(isTmp ? q.d : "1992-05-15")}"></div>
+      <div class="pr-tfull"><label class="pr-lbl" for="pt">เวลาเกิด (ไม่บังคับ · ใช้ดูลัคนา ๑๒ ราศี)</label><input class="pr-inp" id="pt" type="time" value="${esc(isTmp ? tB : "")}"></div>
     </div>
     <button class="pr-btn" type="button" id="pgo">💞 เทียบดวงคู่นี้</button>
   </div></div>`;
@@ -11558,26 +12034,52 @@ function pairHTML(q) {
   } else {
     const chA = natalChart(pA), chB = natalChart(pB);
     const R = pairAnalyze(chA, chB, md);
-    const qBase = `a=${encodeURIComponent(pA.id)}&` + (isTmp ? `d=${encodeURIComponent(pB.iso)}&n=${encodeURIComponent(pB.name)}` : `b=${encodeURIComponent(pB.id)}`);
+    const qBase = `a=${encodeURIComponent(pA.id)}&` + (isTmp ? `d=${encodeURIComponent(pB.iso)}&n=${encodeURIComponent(pB.name)}${tB ? `&t=${encodeURIComponent(tB)}` : ""}` : `b=${encodeURIComponent(pB.id)}`);
     const modes = `<div class="pr-modes">`
       + `<a class="pr-m${md === "love" ? " on" : ""}" href="satta7://pair?${qBase}&m=love">💞 คู่รัก/คู่ชีวิต</a>`
       + `<a class="pr-m${md === "work" ? " on" : ""}" href="satta7://pair?${qBase}&m=work">🤝 หุ้นส่วน/งาน</a>`
       + `<a class="pr-m${md === "fam" ? " on" : ""}" href="satta7://pair?${qBase}&m=fam">🏠 ครอบครัว</a>`
       + `</div>`;
     const modeName = md === "work" ? "มุมมองหุ้นส่วน / การทำงาน" : md === "fam" ? "มุมมองครอบครัว" : "มุมมองคู่รัก / คู่ชีวิต";
+    const subA = [R.dayA, R.nakA, R.lakna.rasiA ? `ลัคนา${R.lakna.rasiA}` : ""].filter(Boolean).join(" · ");
+    const subB = [R.dayB, R.nakB, R.lakna.rasiB ? `ลัคนา${R.lakna.rasiB}` : ""].filter(Boolean).join(" · ");
+    const tagCls = t => t === "g" ? " g" : t === "b" ? " b" : "";
+    const starAttTone = (R.starPairs.att.rel === "คู่มิตร" || R.starPairs.att.rel === "คู่ธาตุ" || R.starPairs.att.rel === "คู่สมพล") ? "g" : R.starPairs.att.rel === "คู่ศัตรู" ? "b" : "m";
+    const tags = `<div class="pr-tags">`
+      + `<span class="pr-tag${tagCls(R.naksat.tone)}">🐾 ${esc(R.naksat.cat)}</span>`
+      + `<span class="pr-tag${tagCls(starAttTone)}">★ ${esc(R.starPairs.att.p28 ? R.starPairs.att.p28.n : R.starPairs.att.rel)}</span>`
+      + (R.lakna.avail ? `<span class="pr-tag${tagCls(R.lakna.tone)}">♈ ${esc(R.lakna.aspect)}</span>` : "")
+      + `<span class="pr-tag${tagCls(R.roof.tone)}">🏠 หลังคารวม ${TH(R.roof.combRoof)}/๒</span>`
+      + `</div>`;
     const hero = `<div class="card">
       <div class="pr-vs">
-        <div class="pr-p"><b>${esc(R.nameA)}</b><span>${esc(R.dayA)}</span></div>
+        <div class="pr-p"><b>${esc(R.nameA)}</b><span>${esc(subA)}</span></div>
         <div class="pr-heart">${md === "work" ? "🤝" : md === "fam" ? "🏠" : "💞"}</div>
-        <div class="pr-p"><b>${esc(R.nameB)}</b><span>${esc(R.dayB)}</span></div>
+        <div class="pr-p"><b>${esc(R.nameB)}</b><span>${esc(subB)}</span></div>
       </div>
       <div class="mc-top"><b>${esc(modeName)}</b><span class="pill ${R.overall >= 74 ? "g" : R.overall < 55 ? "r" : "m"}">${TH(R.overall)} / ๑๐๐</span></div>
       <div class="mc-t">${esc(R.verdict)}</div>
+      ${tags}
       <div class="pr-bars">
         <div><div class="pr-bh"><span>${esc(R.labels.c1)}</span><span>${TH(R.chemScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.chemTone} ${wCls(R.chemScore)}"></i></div></div>
         <div><div class="pr-bh"><span>${esc(R.labels.c2)}</span><span>${TH(R.supScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.supTone} ${wCls(R.supScore)}"></i></div></div>
         <div><div class="pr-bh"><span>${esc(R.labels.c3)}</span><span>${TH(R.syncScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.syncTone} ${wCls(R.syncScore)}"></i></div></div>
       </div>
+    </div>`;
+    const diffCard = `<div class="card">
+      <div class="mc-top"><b>⚖️ จุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่</b><span class="pill m">เอกลักษณ์คู่นี้</span></div>
+      <div class="pr-grid">
+        <div class="pr-col g"><div class="pr-ct">✨ จุดดึงดูดและพลังเสริม</div>${R.attractions.map(x => `<div class="pr-li">• ${esc(x)}</div>`).join("")}</div>
+        <div class="pr-col b"><div class="pr-ct">🔧 จุดต้องปรับตัวและระวัง</div>${R.watchouts.map(x => `<div class="pr-li">• ${esc(x)}</div>`).join("")}</div>
+      </div>
+    </div>`;
+    const sp = R.starPairs;
+    const deepCard = `<div class="card">
+      <div class="mc-top"><b>🧩 มิติเสริมเฉพาะคู่ (นักษัตร · คู่ดาว · ลัคนา · บ้าน ๔ ฐาน)</b></div>
+      <div class="pr-kv"><b>🐾 สมพงษ์ปีนักษัตร (${esc(R.nakA)} × ${esc(R.nakB)}):</b> ${esc(R.naksat.name)} — ${esc(R.naksat.desc)}</div>
+      <div class="pr-kv"><b>★ คู่ดาวเฉพาะคู่:</b><br>• อัตตะ ก×ข: ${esc(sp.att.label)} → ${esc(sp.att.rel)}${sp.att.p28 ? ` («${esc(sp.att.p28.n)}»)` : ""}<br>• ปัตนิ ก×อัตตะ ข: ${esc(sp.patA_attB.label)} → ${sp.patA_attB.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patA_attB.rel)}${sp.patA_attB.p28 ? ` («${esc(sp.patA_attB.p28.n)}»)` : ""}<br>• ปัตนิ ข×อัตตะ ก: ${esc(sp.patB_attA.label)} → ${sp.patB_attA.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patB_attA.rel)}${sp.patB_attA.p28 ? ` («${esc(sp.patB_attA.p28.n)}»)` : ""}</div>
+      <div class="pr-kv"><b>♈ ความเข้ากันของลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `${esc(R.lakna.aspect)} (${esc(R.lakna.deg)}) — ${esc(R.lakna.desc)}` : esc(R.lakna.desc)}</div>
+      <div class="pr-kv"><b>🏠 หลังคาบ้าน ๔ ฐานเสริมกัน:</b> ${esc(R.roof.title)} — ${esc(R.roof.desc)}</div>
     </div>`;
     const cards = `<div class="card">
       <div class="mc-top"><b>${esc(R.chemTitle)}</b><span class="pill ${R.chemTone === "b" ? "r" : R.chemTone}">${R.chemTone === "g" ? "เข้าขากันดี" : R.chemTone === "b" ? "ต้องปรับจูน" : "สมดุล"}</span></div>
@@ -11603,15 +12105,19 @@ function pairHTML(q) {
       : `คู่ดาวคู่ครอง (ปัตนิ): ${esc(P[T.patA].n)} (${TH(T.patA)}) × ${esc(P[T.patB].n)} (${TH(T.patB)}) → ${esc(T.relPat)}`;
     const tech = `<details class="grp pro-only"><summary>📐 ดูหลักการตามผังและทักษา (สำหรับผู้ศึกษา)</summary><div class="gb">
       <div class="kv">• <b>คู่ดาวตัวตน (อัตตะ):</b> ${esc(P[T.a1].n)} (${TH(T.a1)}) × ${esc(P[T.b1].n)} (${TH(T.b1)}) → ${esc(T.rel1)} (${esc(T.p28Name)})</div>
+      <div class="kv">• <b>คู่ดาวไขว้ปัตนิ×อัตตะ:</b> ปัตนิ ก (${TH(T.patA)}) × อัตตะ ข (${TH(T.b1)}) → ${esc(T.relPatA_B1)} · ปัตนิ ข (${TH(T.patB)}) × อัตตะ ก (${TH(T.a1)}) → ${esc(T.relPatB_A1)}</div>
       <div class="kv">• <b>แกนหลักของโหมดนี้:</b> ${focusTech}</div>
+      <div class="kv">• <b>สมพงษ์ปีนักษัตร:</b> ${esc(R.nakA)} × ${esc(R.nakB)} → ${esc(R.naksat.cat)} (${R.naksat.pts >= 0 ? "+" : ""}${TH(R.naksat.pts)})</div>
+      <div class="kv">• <b>ลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `ลัคนา${esc(R.lakna.rasiA)} × ลัคนา${esc(R.lakna.rasiB)} → ${esc(R.lakna.aspect)} (${esc(R.lakna.deg)})` : "ยังไม่มีเวลาเกิดครบทั้ง ๒ ฝ่าย"}</div>
+      <div class="kv">• <b>โครงสร้างบ้าน ๔ ฐาน:</b> หลังคา ก ${TH(R.roof.roofA)}/๒ · ข ${TH(R.roof.roofB)}/๒ (รวม ${TH(R.roof.combRoof)}/๒) · เสาผนังรวม ${TH(R.roof.combBody)}/๕ ช่อง</div>
       <div class="kv">• <b>ทักษา ๒ ทาง:</b> วันเกิด${esc(R.nameB)} ตกภูมิ <b>${esc(T.roleAB)}</b> ของ${esc(R.nameA)} · วันเกิด${esc(R.nameA)} ตกภูมิ <b>${esc(T.roleBA)}</b> ของ${esc(R.nameB)}</div>
       <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ${esc(R.nameB)}→${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ${esc(R.nameA)}→${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
     </div></details>`;
-    body = modes + hero + cards + tech;
+    body = modes + hero + diffCard + deepCard + cards + tech;
   }
 
-  const js = `(function(){var pb=document.getElementById("pb"),pt=document.getElementById("ptmp"),go=document.getElementById("pgo");if(!pb||!go)return;pb.onchange=function(){pt.className="pr-tmp"+(pb.value==="__tmp__"?" on":"");};go.onclick=function(){var a=document.getElementById("pa").value,b=pb.value,m="${md}";if(b==="__tmp__"){var d=document.getElementById("pd").value||"1992-05-15",n=document.getElementById("pn").value||"ดวงชั่วคราว";location.href="satta7://pair?a="+encodeURIComponent(a)+"&d="+encodeURIComponent(d)+"&n="+encodeURIComponent(n)+"&m="+m;}else{location.href="satta7://pair?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)+"&m="+m;}};})();`;
+  const js = `(function(){var pb=document.getElementById("pb"),pt=document.getElementById("ptmp"),go=document.getElementById("pgo");if(!pb||!go)return;pb.onchange=function(){pt.className="pr-tmp"+(pb.value==="__tmp__"?" on":"");};go.onclick=function(){var a=document.getElementById("pa").value,b=pb.value,m="${md}";if(b==="__tmp__"){var d=document.getElementById("pd").value||"1992-05-15",n=document.getElementById("pn").value||"ดวงชั่วคราว",t=(document.getElementById("pt")&&document.getElementById("pt").value)||"";location.href="satta7://pair?a="+encodeURIComponent(a)+"&d="+encodeURIComponent(d)+"&n="+encodeURIComponent(n)+(t?"&t="+encodeURIComponent(t):"")+"&m="+m;}else{location.href="satta7://pair?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)+"&m="+m;}};})();`;
   return page("เทียบดวงคู่", `${updBanner()}<div class="top"><h1>💞 เทียบดวงคู่</h1><div class="ts">ดูความเข้ากันของชะตา · เลือกจากรายชื่อหรือกรอกวันเกิดชั่วคราว</div></div>${picker}${body}`, js,
     `<div class="bar"><a class="bb" href="satta7://list">📜<span>รายชื่อ</span></a><a class="bb pri" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
@@ -13788,6 +14294,56 @@ function mcCheck() {
       && c117a.includes("ยามอุบากอง") && c117a.includes('class="grp pro-only"')
       && c117b.includes("เดือนห้ามประจำปี") && c117b.includes("ไม้มงคล") && c117b.includes('class="grp pro-only"');
     T(ok117, `รอบ 117: ฤกษ์ยามครบสูตรตรวจชน ${TH(b15Ok210)}/๒๑๐ กรณี · ดีชนร้าย ${TH(b15Mix4)}/๘ · ชั้น ๑ ทับดิถีสากล · การ์ด s4 แยกโหมดผู้ใช้/นักทำนายครบ`);
+    // 57. รอบ 121: ยกระดับหน้าเทียบดวงคู่ (นักษัตร ๓๑ คู่ · คู่ดาวเฉพาะคู่ · ลัคนา ๑๒ ราศี · หลังคาบ้าน ๔ ฐาน · จุดดึงดูด vs จุดปรับตัว) + ปลอด (ไม่ดี·ไม่เสีย)
+    const nkCnt121 = KB_DELTA7 && KB_DELTA7.pair && KB_DELTA7.pair.naksat31 ? Object.keys(KB_DELTA7.pair.naksat31).length : 0;
+    const p121Base = natalChart({ name: "ก", iso: "1989-12-11", time: "08:30", sex: "f" });
+    const p121List = [
+      natalChart({ name: "ข๑", iso: "1988-07-03", time: "19:25", sex: "m" }),
+      natalChart({ name: "ข๒", iso: "1991-03-09", time: "14:20", sex: "m" }),
+      natalChart({ name: "ข๓", iso: "1984-09-21", time: "09:45", sex: "m" }),
+      natalChart({ name: "ข๔", iso: "1995-01-14", time: "21:10", sex: "m" })
+    ].map(c => pairAnalyze(p121Base, c, "love"));
+    const uniqSig121 = new Set(p121List.map(r => `${r.naksat.name}|${r.starPairs.att.label}|${r.lakna.aspect}|${r.roof.title}|${r.attractions[0]}|${r.watchouts[0]}`)).size;
+    const ph121T = pairHTML({ da: "1989-12-11", na: "ก", ta: "08:30", d: "1991-03-09", n: "ข๒", t: "14:20", m: "love" });
+    const ph121NoT = pairHTML({ da: "1989-12-11", na: "ก", d: "1991-03-09", n: "ข๒", m: "love" });
+    const ok121 = rerkTxt({ names: [], good: [], bad: [] }) === "ปลอด (ไม่ดี·ไม่เสีย)"
+      && nkCnt121 === 31 && uniqSig121 === 4
+      && p121List.every(r => r.lakna.avail && r.attractions.length >= 2 && r.watchouts.length >= 2)
+      && ph121T.includes("จุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่") && ph121T.includes("สมพงษ์ปีนักษัตร") && ph121T.includes("หลังคาบ้าน ๔ ฐานเสริมกัน")
+      && ph121T.includes("ลัคนาธนู") && !ph121NoT.includes("ลัคนาธนู") && ph121NoT.includes("หากระบุเวลาเกิดครบทั้ง ๒ ฝ่าย")
+      && pairNaksatOf(6, 9).cat === "คู่สมพงษ์ใหญ่" && pairNaksatOf(6, 10).cat === "คู่ไตรภาคีธาตุทอง"
+      && pairNaksatOf(6, 12).cat === "คู่ชงตรงข้าม" && pairNaksatOf(3, 6).cat === "คู่ตัดอารมณ์"
+      && !/style="/.test(ph121T) && !/style="/.test(ph121NoT);
+    T(ok121, `รอบ 121: ยกระดับเทียบดวงคู่ครบ ๕ มิติ (นักษัตร ${TH(nkCnt121)} คู่ · เทียบ ๔ คู่เอกลักษณ์ต่างกัน ${TH(uniqSig121)}/๔ · ลัคนาตามเวลาเกิด · บ้าน ๔ ฐาน · ปลอด (ไม่ดี·ไม่เสีย))`);
+    // 58. รอบ 122: ยกระดับอินทภาสบาทจันทร์เต็มพลัง (ไทม์ไลน์ ๙ ปี/ราศีตลอดช่วงชีวิต · ลัคนาจร ๑๐๘ นวางค์ ๒๗ ฤกษ์ · เกณฑ์พิเศษ ๖ ข้อ · เกาะฤกษ์โชค–ฆาต ๗ ประเภท)
+    const ib122 = inthaBatjanOf(chSat103);
+    const tl122 = inthaTimelineOf(ib122, 37, 90);
+    const tr122 = inthaTransitAt(ib122, 37);
+    const lk122 = inthaLaknaNawangAt(ib122, 37);
+    const sp122 = inthaSpecial6Of(ib122, tr122, lk122);
+    const ck122 = inthaChokKhat7Of(ib122, tr122, lk122);
+    const c122s3 = inthaTransitCard(chSat103), c122s4 = laknaInthaFullCard(chSat103);
+    const ok122 = !!(ib122 && tl122 && tl122.intha.length >= 10 && tl122.batjan.length >= 10
+      && tl122.intha.filter(x => x.isCurrent).length === 1 && tl122.batjan.filter(x => x.isCurrent).length === 1
+      && lk122 && lk122.roekNo >= 1 && lk122.roekNo <= 27 && lk122.pada >= 1 && lk122.pada <= 4
+      && sp122.all.length === 6 && ck122.all.length === 7 && ck122.active.length >= 1
+      && c122s3.includes("ลัคนาจรเข้าเกาะนวางค์ ๒๗ ฤกษ์") && c122s3.includes("ไทม์ไลน์เดินหลัก ๙ ปี/ราศี")
+      && c122s4.includes("เกณฑ์พิเศษ ๖ ข้อ") && c122s4.includes("เกาะฤกษ์โชค–ฆาต ๗ ประเภท")
+      && !/style="/.test(c122s3) && !/style="/.test(c122s4));
+    T(ok122, `รอบ 122: อินทภาสบาทจันทร์เต็มพลัง (ไทม์ไลน์ ๙ ปี/ราศี ${TH(tl122 ? tl122.intha.length : 0)} ช่วง · ลัคนาจร ๑๐๘ นวางค์ · เกณฑ์พิเศษ ${TH(sp122.all.length)} ข้อ · โชค–ฆาต ${TH(ck122.all.length)} ประเภท)`);
+    // 59. รอบ 123: โหราศาสตร์ไทยเต็มใบ (สุริยยาตร์ดาว ๑–๘ · อินทภาส–บาทจันทร์จรทับดาวกำเนิด · ตนุเศษ–ตนุเกษตร · ดาวกุมลัคนา)
+    const sy123 = suriyaYat(1989, 12, 11, 8, 30, 18);
+    const tk123 = tanuSesKasetOf(chSat103), cj123 = laknaConjunctOf(chSat103);
+    const ht123 = inthaHitNatalStarsOf(ib122, tr122);
+    const c123s1 = laknaSummaryCard(chSat103), c123s3 = inthaTransitCard(chSat103), c123s4 = laknaInthaFullCard(chSat103);
+    const ok123 = !!(sy123 && sy123.planets && [1,2,3,4,5,6,7,8].every(p => sy123.planets[p] && sy123.planets[p].r >= 0 && sy123.planets[p].r <= 11)
+      && tk123 && tk123.tanuSes.star >= 1 && tk123.tanuSes.star <= 8 && tk123.tanuKaset.bhava >= 1 && tk123.tanuKaset.bhava <= 12
+      && cj123 && Array.isArray(cj123.conjunct) && Array.isArray(ht123.allHits)
+      && c123s1.includes("ตนุเศษ–ตนุเกษตร") && c123s1.includes("ดาวกุมลัคนา")
+      && c123s3.includes("อินทภาส–บาทจันทร์จรทับ/เล็งดาวกำเนิด")
+      && c123s4.includes("โหราศาสตร์ไทยเต็มใบ: ดาวกำเนิด ๑–๘")
+      && !/style="/.test(c123s1) && !/style="/.test(c123s3) && !/style="/.test(c123s4));
+    T(ok123, `รอบ 123: โหราศาสตร์ไทยเต็มใบ (สุริยยาตร์ดาว ๑–๘ · ตนุเศษดาว${tk123 ? tk123.tanuSes.starName : ""} · ตนุเกษตรภพ ${tk123 ? TH(tk123.tanuKaset.bhava) : ""} · กุมลัคนา ${cj123 ? TH(cj123.conjunct.length) : "๐"} ดาว · จรทับดาว ${TH(ht123.allHits.length)} จุด)`);
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
@@ -13954,7 +14510,7 @@ async function openApp() {
         else if (path === "up") { if (NAV.length > 1) NAV.pop(); await showChart(); }
         else if (path === "p") { const p0 = curProfile(), c0 = p0 && natalChart(p0); if (c0 && !c0.err && NAV && NAV[0] && NAV[0].r === "tab") { const nd0 = mpGet(p0, c0, NAV[0].k === "s3").nodes[q.k || ""]; if (nd0 && nd0.sub) NAV[0].sub = nd0.sub; } await go("p", q.k || ""); try { await wv.evaluateJavaScript('(function(){var c=document.getElementById("sec-chart"),e=document.getElementById("sec-read");if(c&&e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+(window.pageYOffset||0)-12));})()', false); } catch (e) {} }
         else if (path === "cell" || path === "hl") await go(path, q.k || "");
-        else if (path === "day") await go("day", "");
+        else if (path === "day") { writeJSON(F_STATE, { ...stateGet(), tab: "s4" }); NAV = [{ r: "tab", k: "s4", sub: "s4f-rk", y: 0 }]; await showChart(false); try { await wv.evaluateJavaScript('(function(){var r=document.getElementById("s4f-rk");if(r)r.checked=true;var e=document.getElementById("b15-today");if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+(window.pageYOffset||0)-12));})()', false); } catch (e) {} }
         else if (path === "cmode" && navTop().r === "tab" && navTop().k === "s3" && MP_TMODE.includes(q.m)) { NAV[NAV.length - 1] = { r: "tab", k: "s3", mode: q.m, y: navTop().y }; await showChart(); }
         else if (path === "cmode") { if ((q.m || "natal") === "natal") { if (/(?:^alt-|^(?:nam[1-7]|twin[12])(?:$|:))/.test(navTop().k)) { NAV = [NAV[0]]; } else if (["cell", "cmode"].includes(navTop().r)) NAV.pop(); await showChart(); } else await go("cmode", q.m); }
         else if (path === "th") { const eff = themeOn() || (q.sys === "light" ? "light" : "dark"); writeJSON(F_STATE, { ...stateGet(), theme: eff === "dark" ? "light" : "dark" }); await showChart(); }   // รอบ 82 สลับมืด/สว่าง
@@ -14022,7 +14578,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15TodayCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
