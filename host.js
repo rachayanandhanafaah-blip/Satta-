@@ -183,10 +183,7 @@
     if (k < 0) { box.appendChild(el("div", { className: "dm" }, [m])); return; }
     const top = m.slice(0, k).trim(), name = m.slice(k + DEV_MK.length).trim();
     if (top) box.appendChild(el("div", { className: "dm" }, [top]));
-    const lab = el("div", {}, ["✦ สร้างและพัฒนาโดย ✦"]), nm = el("div", {}, [name]), cr = el("div", { className: "dcr" }, [lab, nm]);
-    cr.setAttribute("style", "margin:10px 0 12px;padding:14px 12px 13px;border-radius:14px;text-align:center;background:linear-gradient(135deg,#f3dc9f 0%,#d9b062 55%,#b8893a 100%);color:#2a1c05;box-shadow:0 3px 12px rgba(120,84,20,.28),inset 0 0 0 1px rgba(255,255,255,.45)");
-    lab.setAttribute("style", "font-size:var(--fs6,12.5px);letter-spacing:.12em;font-weight:700;opacity:.78;margin-bottom:3px");
-    nm.setAttribute("style", "font-size:var(--fs1,22px);font-weight:700;line-height:1.35;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.5)");
+    const lab = el("div", { className: "dcr-l" }, ["✦ สร้างและพัฒนาโดย ✦"]), nm = el("div", { className: "dcr-n" }, [name]), cr = el("div", { className: "dcr" }, [lab, nm]);
     box.appendChild(cr);
   }
   function dialog(o) {
@@ -195,7 +192,25 @@
       const done = i => { wrap.remove(); closeDlg = null; res(i); };
       if (o.title) box.appendChild(el("div", { className: "dt" }, [o.title]));
       if (o.message) dlgMsg(box, String(o.message));
-      o.actions.forEach((t, i) => box.appendChild(el("button", { className: "db", onclick: () => done(i) }, [t])));
+      const isAppMenu = Array.isArray(o.actions) && o.actions.length === 9 && String(o.title || "").indexOf("Satta7") >= 0;
+      if (isAppMenu) {
+        const mkGrp = (label, gridCls, items) => {
+          const g = el("div", { className: "dgrp" }, [el("div", { className: "dgl" }, [label])]);
+          const row = el("div", { className: gridCls });
+          items.forEach(([idx, ic, txt]) => {
+            const btn = el("button", { className: "db", onclick: () => done(idx) },
+              gridCls === "dg3" ? [el("span", { className: "di" }, [ic]), el("span", {}, [txt])] : [ic + " " + txt]);
+            row.appendChild(btn);
+          });
+          g.appendChild(row);
+          box.appendChild(g);
+        };
+        mkGrp("ดวงชะตา", "dg3", [[0, "📜", "ดวงที่บันทึก"], [1, "➕", "เพิ่มดวงใหม่"], [2, "✎", "แก้ดวงนี้"]]);
+        mkGrp("การตั้งค่าและข้อมูล", "dg2", [[3, "🔤", "ขนาดตัวอักษร"], [4, "ℹ️", "เกี่ยวกับและโหมด"]]);
+        mkGrp("เอกสารและสำรองข้อมูล", "dg2", [[5, "📄", "บันทึกเป็น PDF"], [6, "⇧", "ส่งออกดวง"], [7, "⇩", "นำเข้าดวง"], [8, "🔄", "อัปเดตแอป"]]);
+      } else {
+        o.actions.forEach((t, i) => box.appendChild(el("button", { className: "db", onclick: () => done(i) }, [t])));
+      }
       if (o.cancel) box.appendChild(el("button", { className: "db dc", onclick: () => done(-1) }, [o.cancel]));
       wrap.addEventListener("click", e => { if (e.target === wrap && o.cancel) done(-1); });
       closeDlg = () => done(-1);
