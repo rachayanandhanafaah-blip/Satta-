@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-12T20:00:00+07:00";
+const BUILD_AT = "2026-12-12T22:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -10475,6 +10475,279 @@ function s6bCheck() {
     "แท็บ ☸ สัตตาภิธรรม รวมสัมพันธ์ภพ ระดับ ๑ ตำหนิร่างกาย และระดับ ๒ · แท็บรายเรื่องไม่มีการ์ด S6 แล้ว (ข้อตัดสิน 45)");
   return { ok, fail, text: `ตรวจสัตตาภิธรรม ระดับ ๒ ${TH(ok)}/${TH(ok + fail)} ข้อ\n` + L.join("\n") };
 }
+
+// ================= รอบ 118: แกนสุริยยาตร์ · ลัคนากำเนิด (อันโตนาที ๑๒ ราศี + ๔ ฐาน) · อินทภาสบาทจันทร์ =================
+function loadExtKB(globalKey, fileName) {
+  try { if (typeof globalThis !== "undefined" && globalThis[globalKey]) return globalThis[globalKey]; } catch (e) {}
+  try {
+    if (typeof require === "function" && typeof __dirname === "string") {
+      const fs = require("fs"), path = require("path"), fp = path.join(__dirname, fileName);
+      if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf8"));
+    }
+  } catch (e) {}
+  return null;
+}
+const KB_LAKNA = loadExtKB("S7_KB_LAKNA", "kb_lakna.json");
+const KB_INTHA = loadExtKB("S7_KB_INTHA", "kb_intha.json");
+const SY_ANTO = [120, 96, 72, 120, 144, 168, 168, 144, 120, 72, 96, 120];
+const SY_RASI = ["เมษ", "พฤษภ", "เมถุน", "กรกฎ", "สิงห์", "กันย์", "ตุลย์", "พิจิก", "ธนู", "มังกร", "กุมภ์", "มีน"];
+const SY_JDN_EPOCH = 1954168;
+
+function provOffsetOf(provName) {
+  const nm = String(provName || "กรุงเทพมหานคร").trim();
+  const list = (KB_LAKNA && KB_LAKNA.provinces) || [["กรุงเทพมหานคร", 18]];
+  const hit = list.find(x => x[0] === nm);
+  return hit ? hit[1] : 18;
+}
+function provOptionsHTML(cur) {
+  const list = (KB_LAKNA && KB_LAKNA.provinces) || [["กรุงเทพมหานคร", 18]];
+  const sel = String(cur || "กรุงเทพมหานคร");
+  return list.map(([nm, off]) => `<option value="${esc(nm)}"${nm === sel ? " selected" : ""}>${esc(nm)} (−${TH(off)} นาที)</option>`).join("");
+}
+function syJdn(y, m, d) {
+  const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function syDegToRDM(deg) {
+  const d = ((deg % 360) + 360) % 360, totalMin = Math.round(d * 60) % 21600;
+  const r = Math.floor(totalMin / 1800), rem = totalMin % 1800;
+  return { r, d: Math.floor(rem / 60), m: rem % 60, deg: d, totalMin };
+}
+function syThaloengsok(cs) {
+  const prod = cs * 292207 + 373, H0 = Math.floor(prod / 800) + 1, rem = prod % 800;
+  const kamma0 = rem === 0 ? 0 : (800 - rem);
+  const awRaw = H0 * 11 + 650, aw0 = awRaw % 692, awQ = Math.floor(awRaw / 692);
+  return { cs, H0, kamma0, aw0, dithi0: (H0 + awQ) % 30, uch0: (H0 + 2611) % 3232, jdn0: SY_JDN_EPOCH + H0 };
+}
+function suriyaYat(y, m, d, hh, mm, provOffsetMin) {
+  const off = typeof provOffsetMin === "number" ? provOffsetMin : 18;
+  const afterStd = (y > 1920) || (y === 1920 && (m > 4 || (m === 4 && d >= 1)));
+  const useOff = afterStd ? off : 0;
+  let jd = syJdn(y, m, d), totalMin = hh * 60 + mm - useOff;
+  if (totalMin < 0) { totalMin += 1440; jd -= 1; }
+  else if (totalMin >= 1440) { totalMin -= 1440; jd += 1; }
+  let cs = y - 638, th = syThaloengsok(cs);
+  if (jd < th.jdn0) { cs -= 1; th = syThaloengsok(cs); }
+  const sutthin = jd - th.jdn0;
+  const kamma = sutthin * 800 + th.kamma0 + Math.floor((totalMin * 5 + 4.5) / 9);
+  const sunMeanR = Math.floor(kamma / 24350) % 12, rem1 = kamma % 24350;
+  const sunMeanD = Math.floor(rem1 / 811), rem2 = rem1 % 811;
+  const sunMeanM = Math.floor((rem2 + 7) / 14) - 3;
+  const sunMeanTotalMin = ((sunMeanR * 1800 + sunMeanD * 60 + sunMeanM) % 21600 + 21600) % 21600;
+  const sunMeanDeg = sunMeanTotalMin / 60;
+  const awAdd = Math.floor((totalMin * 11 + 720) / 1440);
+  const awSum = sutthin * 11 + th.aw0 + awAdd, awaman = awSum % 692, awQ = Math.floor(awSum / 692);
+  const dithiBase = (awQ + sutthin + th.dithi0) % 30;
+  const dithi = totalMin >= 360 ? ((dithiBase + 1) % 30) : dithiBase;
+  const gMin = Math.floor(awaman / 25) + awaman, kMin = dithiBase * 720, cMin = Math.ceil(totalMin / 2);
+  const moonMeanTotalMin = ((gMin + kMin + cMin + sunMeanTotalMin - 40) % 21600 + 21600) % 21600;
+  const moonMeanDeg = moonMeanTotalMin / 60;
+  const uchDays = (th.uch0 + sutthin) % 3232;
+  const uchDeg = (((uchDays * 3 + (totalMin * 3) / 1440) / 808) * 30) % 360;
+  const uchavisesDeg = ((moonMeanDeg - uchDeg) % 360 + 360) % 360;
+  const uchavises = syDegToRDM(uchavisesDeg);
+  const sunTrueDeg = ((sunMeanDeg - (130.5 / 60) * Math.sin((sunMeanDeg - 80) * Math.PI / 180)) % 360 + 360) % 360;
+  const moonTrueDeg = ((moonMeanDeg - (302 / 60) * Math.sin(uchavisesDeg * Math.PI / 180)) % 360 + 360) % 360;
+  return {
+    cs, sutthin, totalMin, useOff, kamma, awaman, dithi,
+    sunMean: syDegToRDM(sunMeanDeg), sunTrue: syDegToRDM(sunTrueDeg),
+    moonMean: syDegToRDM(moonMeanDeg), moonTrue: syDegToRDM(moonTrueDeg),
+    uchMean: syDegToRDM(uchDeg), uchavises, uchSign: uchavises.r >= 6 ? "+" : "-"
+  };
+}
+function parseTimeHM(ch) {
+  const pr = ch && (ch.p || ch.prof); const t = pr && pr.time;
+  if (!t || !/^\d{1,2}:\d{2}$/.test(String(t))) return null;
+  const [hh, mm] = String(t).split(":").map(Number);
+  return { hh, mm };
+}
+function lakna12Of(ch) {
+  if (!ch || !ch.born) return null;
+  const hm = parseTimeHM(ch);
+  if (!hm) return null;
+  const pr = ch && (ch.p || ch.prof); const prov = (pr && pr.prov) || "กรุงเทพมหานคร";
+  const off = provOffsetOf(prov);
+  const sy = suriyaYat(ch.born.getFullYear(), ch.born.getMonth() + 1, ch.born.getDate(), hm.hh, hm.mm, off);
+  let minsSince6 = (hm.hh * 60 + hm.mm) - 360;
+  if (minsSince6 < 0) minsSince6 += 1440;
+  let netMin = minsSince6 - sy.useOff;
+  if (netMin < 0) netMin += 1440;
+  const sunDegInRasi = sy.sunTrue.d + sy.sunTrue.m / 60;
+  const antoSun = SY_ANTO[sy.sunTrue.r], futureSun = antoSun - (antoSun * sunDegInRasi) / 30;
+  let r = sy.sunTrue.r, rem = netMin, degInRasi = 0;
+  if (rem < futureSun) { degInRasi = sunDegInRasi + (rem * 30) / antoSun; }
+  else {
+    rem -= futureSun; r = (r + 1) % 12;
+    while (rem >= SY_ANTO[r]) { rem -= SY_ANTO[r]; r = (r + 1) % 12; }
+    degInRasi = (rem * 30) / SY_ANTO[r];
+  }
+  const d = Math.floor(degInRasi), m = Math.round((degInRasi - d) * 60);
+  const triyang = Math.min(3, Math.floor(degInRasi / 10) + 1);
+  const nawang = Math.min(9, Math.floor((degInRasi * 3) / 10) + 1);
+  const totalMin = r * 1800 + degInRasi * 60;
+  const roekIdx = Math.floor(totalMin / 800) % 27;
+  const roekMin = Math.floor(((totalMin % 800) * 60) / 800);
+  const rInfo = (KB_LAKNA && KB_LAKNA.rasi && KB_LAKNA.rasi[r]) || { n: SY_RASI[r], lord: 1, elem: "", type: "", desc: "" };
+  const roekName = (KB_LAKNA && KB_LAKNA.roek27 && KB_LAKNA.roek27[roekIdx]) || "";
+  const roekGrp = (KB_LAKNA && KB_LAKNA.roekGrp && KB_LAKNA.roekGrp[roekIdx % 9]) || "";
+  return { r, rasiName: SY_RASI[r], d, m, triyang, nawang, roekIdx, roekEntering: roekIdx + 1, roekMin, roekName, roekGrp, rInfo, prov, off: sy.useOff, sy };
+}
+function lakna7Of(ch) {
+  if (!ch || !ch.rows) return null;
+  const hm = parseTimeHM(ch);
+  if (!hm) return null;
+  const yr = yamRead(ch);
+  const star = yr && yr.star ? yr.star : ch.dayNum;
+  // Find houses where this yam star appears in 3 base rows (day/month/year)
+  const houses = [];
+  for (let c = 0; c < 7; c++) {
+    if (ch.rows.day[c] === star) houses.push(HOUSES.day[c]);
+    if (ch.rows.month[c] === star) houses.push(HOUSES.month[c]);
+    if (ch.rows.year[c] === star) houses.push(HOUSES.year[c]);
+  }
+  const starTxt = (KB_LAKNA && KB_LAKNA.lakStar && KB_LAKNA.lakStar[String(star)]) || "";
+  const houseTxts = houses.map(h => ({ h, txt: (KB_LAKNA && KB_LAKNA.lakHouse && KB_LAKNA.lakHouse[h]) || "" }));
+  return { star, starName: P[star] ? P[star].n : "", yamNo: yr ? yr.no : null, half: yr ? yr.half : "", houses, starTxt, houseTxts };
+}
+function inthaBatjanFromSY(cs, sunRDM, moonRDM, lakRasi, uchavises) {
+  const moonTotalMin = (moonRDM.r * 30 + moonRDM.d) * 60 + moonRDM.m;
+  const roekMoon = Math.floor(moonTotalMin / 800), roekMoonMin = Math.floor(((moonTotalMin % 800) * 60) / 800);
+  const csMod = cs % 108, sunDegRounded = sunRDM.d + (sunRDM.m > 30 ? 1 : 0);
+  const sak = [Math.floor(csMod / 4), csMod % 4, sunRDM.r, sunDegRounded];
+  const b2 = Math.floor(roekMoonMin / 15), rem15 = roekMoonMin % 15;
+  const jan = [roekMoon, b2, Math.floor((rem15 * 24) / 30), (rem15 * 24) % 30];
+  let p4 = sak[3] + jan[3], c3 = Math.floor(p4 / 30); p4 %= 30;
+  let p3 = sak[2] + jan[2] + c3, c2 = Math.floor(p3 / 12); p3 %= 12;
+  let p2 = sak[1] + jan[1] + c2, c1 = Math.floor(p2 / 4); p2 %= 4;
+  const pati = [(sak[0] + jan[0] + c1) % 27, p2, p3, p4];
+  const toPillar = arr => {
+    const val = arr[0] * 4 + arr[1], footRasi = Math.floor(val / 9) % 12;
+    const pastY = val % 9, pastM = arr[2], pastD = arr[3];
+    let futD = 30 - pastD, futM = 11 - pastM, futY = 8 - pastY;
+    if (futD >= 30) { futD -= 30; futM += 1; }
+    if (futM >= 12) { futM -= 12; futY += 1; }
+    const bhava = ((footRasi - lakRasi) % 12 + 12) % 12 + 1; // 1..12 from Lakna
+    const isOdd = bhava % 2 === 1;
+    const isWathana = uchavises.r >= 6 ? isOdd : !isOdd;
+    return { footRasi, footName: SY_RASI[footRasi], past: [pastY, pastM, pastD], future: [futY, futM, futD], bhava, isWathana };
+  };
+  const calcKhat6 = arr => {
+    const k1 = arr[0] + ((arr[1] || arr[2] || arr[3]) ? 1 : 0);
+    const norm = v => ((v - 1) % 27 + 27) % 27 + 1;
+    const m1 = norm(k1), m2 = norm(m1 + 9), m3 = norm(m2 + 9);
+    return [m1, m2, m3, norm(m1 + 4), norm(m2 + 4), norm(m3 + 4)];
+  };
+  const intha = toPillar(pati), batjan = toPillar(jan);
+  const comboKey = intha.isWathana && batjan.isWathana ? "both_w" : intha.isWathana ? "intha_w" : batjan.isWathana ? "batjan_w" : "both_h";
+  return {
+    roekMoon, roekMoonMin, sak, jan, pati, intha, batjan,
+    khatIntha: calcKhat6(pati), khatBatjan: calcKhat6(jan),
+    uchavises, uchSign: uchavises.r >= 6 ? "+" : "-", comboKey
+  };
+}
+function inthaBatjanOf(ch) {
+  const L = lakna12Of(ch);
+  if (!L) return null;
+  const ib = inthaBatjanFromSY(L.sy.cs, L.sy.sunTrue, L.sy.moonTrue, L.r, L.sy.uchavises);
+  return { ...ib, lakna: L };
+}
+function inthaTransitAt(ib, ageYears) {
+  if (!ib) return null;
+  const stepPillar = pil => {
+    // Each rasi = 9 years (1 nawang per year). Total elapsed years from start of footRasi = past[0] + past[1]/12 + past[2]/360 + ageYears
+    const elapsed = pil.past[0] + pil.past[1] / 12 + pil.past[2] / 360 + Math.max(0, ageYears);
+    const rasiShift = Math.floor(elapsed / 9);
+    const trRasi = (pil.footRasi + rasiShift) % 12;
+    const nawang = Math.min(9, Math.floor(elapsed % 9) + 1);
+    const bhava = ((trRasi - ib.lakna.r) % 12 + 12) % 12 + 1;
+    const badType = (KB_INTHA && KB_INTHA.bad42 && KB_INTHA.bad42[`${trRasi}:${nawang}`]) || null;
+    const bhavaInfo = (KB_INTHA && KB_INTHA.trBhava && KB_INTHA.trBhava[String(bhava)]) || { lv: 0, txt: "" };
+    const rasiTxt = (KB_INTHA && KB_INTHA.trRasi && KB_INTHA.trRasi[trRasi]) || "";
+    return { trRasi, trRasiName: SY_RASI[trRasi], nawang, bhava, badType, bhavaInfo, rasiTxt };
+  };
+  return { intha: stepPillar(ib.intha), batjan: stepPillar(ib.batjan) };
+}
+function laknaSummaryCard(ch) {
+  const L = lakna12Of(ch), L7 = lakna7Of(ch);
+  if (!L) return `<div class="card"><h2>◇ ลัคนากำเนิดและอินทภาสบาทจันทร์ <span>มุมมองเสริม</span></h2><div class="kv sub">กรอกเวลาเกิดในหน้าแก้ไขดวงเพื่อคำนวณลัคนาอันโตนาที ๑๒ ราศี และหลักอินทภาสบาทจันทร์</div></div>`;
+  const ib = inthaBatjanOf(ch);
+  const combo = (KB_INTHA && KB_INTHA.uchCombo && KB_INTHA.uchCombo[ib.comboKey]) || { label: "", cls: "m", desc: "" };
+  const l7Txt = L7 ? `ดาว${esc(L7.starName)} (${TH(L7.star)})${L7.houses.length ? ` · ภพ${esc(L7.houses.join("/"))}` : ""}` : "—";
+  return `<div class="card"><h2>◇ ลัคนากำเนิดและเกณฑ์อินทภาส <span>มุมมองเสริม · ไม่คิดคะแนนหลัก</span></h2>
+<div class="bp-strip">
+  <div class="bp-pil sp"><div class="bp-pr">ลัคนาอันโตนาที</div><div class="bp-pv">ราศี${esc(L.rasiName)}</div><div class="bp-pk">${TH(L.d)}°${TH(String(L.m).padStart(2, "0"))}' · นวางค์ ${TH(L.nawang)}</div></div>
+  <div class="bp-pil"><div class="bp-pr">ฤกษ์ลัคนา</div><div class="bp-pv">${esc(L.roekName || "—")}</div><div class="bp-pk">${esc(L.roekGrp)}ฤกษ์ (${TH(L.roekEntering)})</div></div>
+  <div class="bp-pil ${combo.cls === "g" ? "good" : combo.cls === "b" ? "bad" : ""}"><div class="bp-pr">เกณฑ์อุจวิเศษ</div><div class="bp-pv">ราศี${esc(SY_RASI[ib.uchavises.r])} (${ib.uchSign})</div><div class="bp-pk">${esc(ib.intha.isWathana ? "อินทภาสวัฒนะ" : "อินทภาสระวัง")} · ${esc(ib.batjan.isWathana ? "บาทจันทร์วัฒนะ" : "บาทจันทร์ระวัง")}</div></div>
+</div>
+<div class="kv"><b>บุคลิกลัคนาราศี${esc(L.rasiName)}</b> (ธาตุ${esc(L.rInfo.elem)} · ${esc(L.rInfo.type)} · จังหวัด${esc(L.prov)}): ${esc(L.rInfo.desc)}</div>
+<div class="kv"><b>ลัคนาในผังเลข ๗ ตัว:</b> ${l7Txt}${L7 && L7.starTxt ? ` — ${esc(L7.starTxt)}` : ""}</div>
+<div class="kv"><b>สรุปเกณฑ์อินทภาสบาทจันทร์:</b> <b>${esc(combo.label)}</b> — ${esc(combo.desc)} <span class="sub">(ดูรายละเอียดครบ ๕ ข้อในแท็บ ทักษา·ฤกษ์)</span></div>
+</div>`;
+}
+function inthaTransitCard(ch, nowIn) {
+  const ib = inthaBatjanOf(ch);
+  if (!ib) return "";
+  const now = nowIn || appNow(), age = ageExactY(ch.born, now), tr = inthaTransitAt(ib, age);
+  const bdesc = (KB_INTHA && KB_INTHA.batroekDesc) || {};
+  const box = (title, x) => {
+    const cls = x.badType ? "bad" : (x.bhavaInfo.lv > 0 ? "good" : x.bhavaInfo.lv < 0 ? "bad" : "");
+    const batTxt = x.badType ? `⚠️ เกาะบาทฤกษ์${esc(x.badType)} — ${esc(bdesc[x.badType] || "")}` : `✓ ปุณฤกษ์ (บาทฤกษ์ดี) — ${esc(bdesc["ปุณฤกษ์"] || "")}`;
+    return `<div class="bp-subc ${cls}">
+      <div><b>${esc(title)}</b> · ราศี${esc(x.trRasiName)} นวางค์ ${TH(x.nawang)} (ภพที่ ${TH(x.bhava)} แก่ลัคน์)</div>
+      <div class="mc-tx">${esc(x.bhavaInfo.txt)}</div>
+      <div class="kv sub">${esc(x.rasiTxt)}</div>
+      <div class="kv ${x.badType ? "b" : "g"}">${batTxt}</div>
+    </div>`;
+  };
+  return `<div class="card"><h2>◇ จรอินทภาส–บาทจันทร์ (อายุ ${TH(Math.floor(age))} ย่าง ${TH(Math.floor(age) + 1)} ปี) <span>มุมมองเสริม · เดินราศีละ ๙ ปี</span></h2>
+<div class="bp-pair2">${box("หลักอินทภาสจร", tr.intha)}${box("หลักบาทจันทร์จร", tr.batjan)}</div>
+<div class="kv sub">${esc((KB_INTHA && KB_INTHA.ethicsNote) || "")}</div>
+</div>`;
+}
+function laknaInthaFullCard(ch, nowIn) {
+  const L = lakna12Of(ch), L7 = lakna7Of(ch);
+  if (!L) return `<div class="card"><h2>◇ ลัคนากำเนิดและคัมภีร์อินทภาสบาทจันทร์ <span>มุมมองเสริม</span></h2><div class="kv sub">ต้องระบุเวลาเกิด (และจังหวัดเกิด) เพื่อคำนวณลัคนาอันโตนาที ๑๒ ราศี และหลักอินทภาสบาทจันทร์ครบ ๕ ข้อ</div></div>`;
+  const ib = inthaBatjanOf(ch), now = nowIn || appNow(), age = ageExactY(ch.born, now), tr = inthaTransitAt(ib, age);
+  const combo = (KB_INTHA && KB_INTHA.uchCombo && KB_INTHA.uchCombo[ib.comboKey]) || { label: "", cls: "m", desc: "" };
+  const nb = (KB_INTHA && KB_INTHA.natalBhava) || {};
+  const r27 = (KB_LAKNA && KB_LAKNA.roek27) || [];
+  const khatNames = ib.khatIntha.map(k => `${TH(k)} (${r27[k - 1] || ""})`).join(" · ");
+  const fmtYMD = a => `${TH(a[0])} ปี ${TH(a[1])} เดือน ${TH(a[2])} วัน`;
+  const l7Houses = L7 ? L7.houseTxts.map(x => `<div class="kv"><b>ลัคนากุมภพ${esc(x.h)}:</b> ${esc(x.txt)}</div>`).join("") : "";
+  return `<div class="card"><h2>◇ ลัคนากำเนิดและคัมภีร์อินทภาสบาทจันทร์ <span>มุมมองเสริม · สุริยยาตร์ออฟไลน์</span></h2>
+<div class="bp-lead">
+  <div><b>ลัคนาอันโตนาที: ราศี${esc(L.rasiName)}</b> ${TH(L.d)}°${TH(String(L.m).padStart(2, "0"))}' · ตรียางค์ ${TH(L.triyang)} · นวางค์ ${TH(L.nawang)} · ฤกษ์ที่ ${TH(L.roekEntering)} ${esc(L.roekName)} (${esc(L.roekGrp)}ฤกษ์)</div>
+  <div class="kv sub">จังหวัด${esc(L.prov)} (−${TH(L.off)} นาที) · อาทิตย์สุริยยาตร์ ราศี${esc(SY_RASI[L.sy.sunTrue.r])} ${TH(L.sy.sunTrue.d)}°${TH(String(L.sy.sunTrue.m).padStart(2, "0"))}' · จันทร์สุริยยาตร์ ราศี${esc(SY_RASI[L.sy.moonTrue.r])} ${TH(L.sy.moonTrue.d)}°${TH(String(L.sy.moonTrue.m).padStart(2, "0"))}'</div>
+  <div class="mc-tx">${esc(L.rInfo.desc)}</div>
+  <div class="kv sub">ธาตุ${esc(L.rInfo.elem)} · ${esc(L.rInfo.type)} · ทิศ${esc(L.rInfo.dir)} · สีเสริม: ${esc(L.rInfo.colGood)} · อวัยวะควรดูแล: ${esc(L.rInfo.body)}</div>
+</div>
+${L7 ? `<div class="bp-sec"><div class="bp-sh"><b>ลัคนาในผังเลข ๗ ตัว (ยามเวลาเกิด)</b></div>
+  <div class="kv"><b>ยามที่ ${TH(L7.yamNo || "")} (${esc(L7.half)}) · ดาว${esc(L7.starName)} (${TH(L7.star)}):</b> ${esc(L7.starTxt)}</div>${l7Houses}</div>` : ""}
+<div class="bp-sec"><div class="bp-sh"><b>หลักอินทภาสและหลักบาทจันทร์ (พื้นกำเนิด)</b></div>
+  <div class="bp-pair2">
+    <div class="bp-subc ${ib.intha.isWathana ? "good" : "bad"}">
+      <div><b>หลักอินทภาส (ยอด ๑)</b> · ตีนหลักราศี${esc(ib.intha.footName)}</div>
+      <div class="kv">อดีต: ${fmtYMD(ib.intha.past)} · อนาคต: ${fmtYMD(ib.intha.future)}</div>
+      <div class="kv"><b>เกณฑ์:</b> ${ib.intha.isWathana ? "วัฒนะ" : "หายนะ"} (ภพที่ ${TH(ib.intha.bhava)} แก่ลัคน์)</div>
+      <div class="mc-tx">${esc(nb[String(ib.intha.bhava)] || "")}</div>
+    </div>
+    <div class="bp-subc ${ib.batjan.isWathana ? "good" : "bad"}">
+      <div><b>หลักบาทจันทร์ (ยอด ๒)</b> · ตีนหลักราศี${esc(ib.batjan.footName)}</div>
+      <div class="kv">อดีต: ${fmtYMD(ib.batjan.past)} · อนาคต: ${fmtYMD(ib.batjan.future)}</div>
+      <div class="kv"><b>เกณฑ์:</b> ${ib.batjan.isWathana ? "วัฒนะ" : "หายนะ"} (ภพที่ ${TH(ib.batjan.bhava)} แก่ลัคน์)</div>
+      <div class="mc-tx">${esc(nb[String(ib.batjan.bhava)] || "")}</div>
+    </div>
+  </div>
+  <div class="bp-all"><b>อุจวิเศษ ราศี${esc(SY_RASI[ib.uchavises.r])} (${ib.uchSign}) · ${esc(combo.label)}:</b> ${esc(combo.desc)}</div>
+</div>
+<details><summary>ฆาตมฤตยู ๖ แห่ง และสถานะจรปัจจุบัน (อายุ ${TH(Math.floor(age))} ปี)</summary>
+  <div class="kv"><b>ฆาตมฤตยูอินทภาส ๖ แห่ง:</b> ${esc(khatNames)}</div>
+  <div class="kv"><b>จรปัจจุบัน:</b> อินทภาสจร ราศี${esc(tr.intha.trRasiName)} นวางค์ ${TH(tr.intha.nawang)} (${tr.intha.badType ? "ระวัง " + esc(tr.intha.badType) : "ปุณฤกษ์"}) · บาทจันทร์จร ราศี${esc(tr.batjan.trRasiName)} นวางค์ ${TH(tr.batjan.nawang)} (${tr.batjan.badType ? "ระวัง " + esc(tr.batjan.badType) : "ปุณฤกษ์"})</div>
+  <div class="kv sub">${esc((KB_INTHA && KB_INTHA.ethicsNote) || "")}</div>
+</details>
+</div>`;
+}
+
 function natalCards0(ch) {
   const rd = natalRead(ch), tt = natTopics(ch);
   const T = trNow(ch);   // v2.0 ดวงจร ณ ตอนนี้ ใช้ทั้งโหมดผังและการ์ดดวงจร
@@ -10489,13 +10762,13 @@ function natalCards0(ch) {
   // v1.1.0: จัดการ์ดทั้งหมดเป็น ๔ หมวด เปิดหมวดแรกไว้ ที่เหลือพับเก็บ — หน้าไม่ยาวเป็นพรวดเดียวอีก
   const SECS = [
     { id: "s1", ic: "🧭", nav: "ภาพรวม", n: "พื้นดวงและตารางสัตตเลข", h: "ภาพรวมพื้นดวง · ตารางสัตตเลข · ตัวเจ้าชะตา · คะแนนรายเรือน", open: true,
-      cards: [chartCard, knowCard(ch, rd, tt), selfCard(ch, rd), housesCard(ch, rd), starBaseCard(ch, "s1")] },
+      cards: [chartCard, knowCard(ch, rd, tt), laknaSummaryCard(ch), selfCard(ch, rd), housesCard(ch, rd), starBaseCard(ch, "s1")] },
     { id: "s2", ic: "📖", nav: "พื้นชะตา", n: "คำทำนายรายเรื่อง", h: "๒๘ เรื่องหลัก · เกณฑ์ชะตา · คู่ดาว & บทประยุกต์", open: false,
       cards: [topicsCard(ch, tt), tqNatCard(ch), specRulesCard(ch), s11RulesCard(ch), bbHealthCard(ch), seerCard(ch, tt), starBaseCard(ch, "s2"), s11PairProfileCard(ch), secTopicsCard(ch)] },   // รอบ 109: เรียงเกณฑ์ชะตาจากหลัก→เจาะลึก→ธาตุโรค/หมอดู
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
-      cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), tsCard(ch)] },
+      cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), inthaTransitCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และยามกำเนิด", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · ยามเกิด · ดิถีกำเนิด · พื้นดวงตำรับโบราณ", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), extrasCard(ch), b15TodayCard(ch), b15PersonalCard(ch), carCard(ch), s11MantraCard(ch), yamCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
+      cards: [taksaGridCard(ch), tkCard(ch), mtCard(ch), laknaInthaFullCard(ch), extrasCard(ch), b15TodayCard(ch), b15PersonalCard(ch), carCard(ch), s11MantraCard(ch), yamCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
     { id: "s5", ic: "☸", nav: "ปกิณกะ", n: "ปกิณกะ · สัตตาภิธรรมพยากรณ์ ☸", h: "ผังกำเนิด สัมพันธ์ภพ ภพ ๒๑ ปัจจัย ๑๙ · จุติ วิบาก ปฏิสนธิ พระพุทธรักษา ดาวเรียง คู่ดาว · ทักษาหลวง ตำหนิร่างกาย · ดาวเสวยอายุ ดาวแทรก · กรรมจักร เสาสิเนรุกำเนิด · ไม่คิดคะแนน", open: false,
       cards: (() => { const c = s6Tab(ch); return c.length ? c : [`<div class="card"><h2>สัตตาภิธรรม</h2><div class="kv sub">ยังไม่เปิดแสดงเนื้อหาเพิ่มเติม</div></div>`]; })() }
@@ -10888,6 +11161,9 @@ function formHTML(p, err) {
 <div class="f"><label>เวลาเกิด</label>
 <div class="hint">ถ้าทราบ · เกิดก่อน ๐๖:๐๐ นับเป็นวันก่อนหน้าตามหลักวันโหร · ถ้าเว้นว่าง แอปจะใช้เวลาตอนกดบันทึกเป็นเวลาเกิด${v.tAuto ? " (เวลานี้คือเวลาบันทึกดวง)" : ""}</div>
 <input id="time" type="time" value="${esc(v.time || "")}"></div>
+<div class="f"><label for="prov">จังหวัดเกิด (ไม่บังคับ · ใช้แก้เวลาท้องถิ่นสำหรับลัคนา)</label>
+<div class="hint">ค่าเริ่มต้น กรุงเทพมหานคร (−๑๘ นาที) · ปรับตามเวลามาตรฐานท้องถิ่น ๗๗ จังหวัด</div>
+<select id="prov">${provOptionsHTML(v.prov || "กรุงเทพมหานคร")}</select></div>
 <div class="f"><label>เพศ</label>
 <div class="hint">ใช้กับกฎคู่ครอง บุตร หม้าย</div>
 <div class="seg" id="sex">${seg}</div></div>
@@ -10910,7 +11186,7 @@ twin.addEventListener("change",twinSync);twinSync();
 function save(e){if(e)e.preventDefault();
 var on=SX.getElementsByClassName("sg on")[0];
 var o={id:${JSON.stringify(v.id || null)},name:document.getElementById("name").value.trim(),iso:document.getElementById("iso").value,
-time:document.getElementById("time").value,sex:on?on.getAttribute("data-v"):"",order:document.getElementById("order").value,twin:twin.checked,twinOrder:twin.checked?twinOrder.value:""};
+time:document.getElementById("time").value,prov:document.getElementById("prov").value||"กรุงเทพมหานคร",sex:on?on.getAttribute("data-v"):"",order:document.getElementById("order").value,twin:twin.checked,twinOrder:twin.checked?twinOrder.value:""};
 if(o.twin&&!o.twinOrder){document.getElementById("err").textContent="กรุณาเลือกลำดับคลอดในคู่แฝด";twinOrder.focus();return;}
 o.tAuto=(${JSON.stringify(!!v.tAuto)}&&o.time===${JSON.stringify(v.time || "")})?1:0;
 if(!o.iso){document.getElementById("err").textContent="ยังไม่ได้เลือกวันเกิด";return;}
@@ -13634,7 +13910,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15TodayCard, b15PersonalCard };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15TodayCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
