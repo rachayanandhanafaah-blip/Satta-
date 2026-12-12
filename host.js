@@ -248,7 +248,7 @@
     try { const sw = G.navigator.serviceWorker, here = new URL("./", G.location.href).href;
       if (sw && sw.getRegistrations) { const rs = await sw.getRegistrations(); await Promise.all(rs.filter(r => !r.scope || r.scope.indexOf(here) === 0).map(r => r.unregister())); } } catch (e) {}
     try { if (G.caches) { const ks = await G.caches.keys(); await Promise.all(ks.filter(k => /^satta7-web/.test(k)).map(k => G.caches.delete(k))); } } catch (e) {}
-    try { await Promise.all(["./", "index.html", "host.js", "satta7.js", "kb_lakna.json", "kb_intha.json", "sw.js"].map(f => G.fetch(f, { cache: "reload" }).catch(() => null))); } catch (e) {}
+    try { await Promise.all(["./", "index.html", "host.js", "satta7.js", "kb_lakna.json", "kb_intha.json", "kb_delta7.json", "sw.js"].map(f => G.fetch(f, { cache: "reload" }).catch(() => null))); } catch (e) {}
     try { const u = new URL(G.location.href); u.searchParams.set("u", Date.now().toString(36)); G.location.replace(u.toString()); } catch (e) { G.location.reload(); }
   }
   async function exportFile(name, text) {

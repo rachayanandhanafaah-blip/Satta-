@@ -95,10 +95,12 @@ window.addEventListener("error", function (e) { var m = document.getElementById(
   if(typeof fetch!=="function"){bootApp();return;}
   Promise.all([
     fetch("kb_lakna.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch("kb_intha.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    fetch("kb_intha.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch("kb_delta7.json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
   ]).then(function(arr){
     if(arr[0]) window.S7_KB_LAKNA=arr[0];
     if(arr[1]) window.S7_KB_INTHA=arr[1];
+    if(arr[2]) window.S7_KB_DELTA7=arr[2];
     bootApp();
   }).catch(bootApp);
 })();
