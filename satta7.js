@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-13T10:30:00+07:00";
+const BUILD_AT = "2026-12-13T12:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -71,7 +71,7 @@ const CFG = {
   subRows: ["day", "month", "year"],   // คงไว้เพื่อให้ฟังก์ชันที่ยกมาจาก v7.6.6 ใช้ได้
   historyMax: 20,
   profileMax: 30,
-  extra3: false,                // ๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง: ซ่อนวิชาเสริม ๓ ตัว (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) ไว้ก่อน · โค้ดคำนวณและข้อตรวจ R122–R124 ยังอยู่ · เปิดคืนได้โดยตั้ง true
+  extra3: true,                 // รอบ 132: เปิดวิชาเสริม ๓ ตัว (ยามวิเศษ · ไส้เทียน · ยามตัดสินดวง) เฉพาะโหมดนักพยากรณ์ (pro-only)
   // คุณภาพฐานรวม ๓ ระดับ (ตำรา ภาค ๑ หน้า ๔๕–๔๗) — ไม่ดี = ฐานบาปเคราะห์ 3 7 8 10 12 20 + พุธเล็ก 4
   sumGroup: { good: [9, 11, 14, 16, 18, 19], mid: [5, 6, 13, 15, 17, 21], bad: [3, 4, 7, 8, 10, 12, 20] }
 };
@@ -1879,9 +1879,9 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 body:not(.pro) .pro-only,body:not(.pro) [data-pro="1"],body:not(.pro) .mech,body:not(.pro) .src-inline,body:not(.pro) .refidx,body:not(.pro) .refonly,body:not(.pro) .rl-why,body:not(.pro) details.fold-inline,body:not(.pro) .s5-sw,body:not(.pro) .s5-p2,body:not(.pro) .s5-cta{display:none!important}.pm-st{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--tile2);color:var(--tx);border:1px solid var(--line)}.pm-badge.pro{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.pm-form{display:grid;gap:8px;margin-top:10px}.pm-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.12em}.pm-go{width:100%;box-sizing:border-box;border:0;font-family:inherit;cursor:pointer}.pm-lock{margin-top:10px}.pm-msg{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}.pm-err{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}.pm-ch{margin-top:10px}.pm-chf{display:grid;gap:8px;margin-top:6px}
 .b15-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line);margin-bottom:8px}.b15-hero.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.b15-hero.w{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}.b15-hero.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.b15-st{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--card);color:var(--tx);border:1px solid var(--line)}.b15-st.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}.b15-st.w{color:var(--acc);border-color:color-mix(in srgb,var(--mid) 45%,var(--line))}.b15-st.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}.b15-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.b15-tg{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.b15-tg.g{color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--card));border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.b15-tg.w{color:var(--acc);background:color-mix(in srgb,var(--mid) 12%,var(--card));border-color:color-mix(in srgb,var(--mid) 40%,var(--line))}.b15-tg.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.b15-sec{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.b15-sh{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:5px}.b15-ym{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0}@media(max-width:440px){.b15-ym{grid-template-columns:repeat(2,minmax(0,1fr))}}.b15-yc{padding:6px;border-radius:9px;background:var(--tile);border:1px solid var(--line);text-align:center}.b15-yc.on{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}.b15-yc small{display:block;font-size:var(--fs6);color:var(--tx3)}.b15-yc b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-top:2px}.b15-yc.g b{color:var(--good)}.b15-yc.b b{color:var(--bad)}.b15-cf{margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}
 .pr-pick{display:grid;gap:8px}.pr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-lbl{font-size:var(--fs6);font-weight:600;color:var(--tx3);margin-bottom:3px;display:block}.pr-sel,.pr-inp{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs4);font-family:inherit}.pr-tmp{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.pr-tmp.on{display:grid}.pr-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pr-m{display:block;text-align:center;padding:8px 6px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;text-decoration:none}.pr-m.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.pr-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}.pr-p{background:var(--tile2);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}.pr-p b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);overflow-wrap:break-word}.pr-p span{font-size:var(--fs6);color:var(--tx3)}.pr-heart{font-size:var(--fs2);font-weight:700;color:var(--acc)}.pr-bars{display:grid;gap:8px;margin:10px 0}.pr-bh{display:flex;justify-content:space-between;font-size:var(--fs5);font-weight:600;margin-bottom:3px}.pr-tr{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}.pr-f{display:block;height:100%;border-radius:99px;background:var(--mid)}.pr-f.g{background:var(--good)}.pr-f.b{background:var(--bad)}.pr-w3{width:30%}.pr-w4{width:40%}.pr-w5{width:50%}.pr-w6{width:60%}.pr-w7{width:70%}.pr-w8{width:80%}.pr-w9{width:90%}.pr-w10{width:96%}.pr-tip{padding:8px 10px;border-radius:10px;background:var(--tile2);margin-top:6px;font-size:var(--fs4);line-height:1.6}.pr-btn{width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer}.pr-tfull{grid-column:1 / -1}.pr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.pr-tag{font-size:var(--fs6);font-weight:600;padding:4px 8px;border-radius:99px;background:var(--tile2);color:var(--sub);border:1px solid var(--line)}.pr-tag.g{color:var(--good);border-color:var(--good)}.pr-tag.b{color:var(--bad);border-color:var(--bad)}.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}@media (max-width:520px){.pr-grid{grid-template-columns:1fr}}.pr-col{background:var(--tile2);border-radius:10px;padding:10px;border-top:3px solid var(--line)}.pr-col.g{border-top-color:var(--good)}.pr-col.b{border-top-color:var(--bad)}.pr-ct{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:6px}.pr-li{font-size:var(--fs5);line-height:1.55;color:var(--sub);margin-top:5px}.pr-kv{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:7px 0;border-top:1px solid var(--line)}.pr-kv:first-of-type{border-top:0;padding-top:2px}.pr-kv b{color:var(--tx);font-weight:700}.pr-syn{break-inside:avoid;page-break-inside:avoid}.pr-srow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px}@media(max-width:460px){.pr-srow{grid-template-columns:1fr}}.pr-sb{padding:7px 9px;border-radius:9px;background:var(--tile2);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pr-sb b{display:block;color:var(--tx);font-weight:700;margin-bottom:2px}.ib-tl{display:grid;gap:5px;margin-top:6px}.ib-row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--line);font-size:var(--fs5);line-height:1.45}.ib-row.good{border-left-color:var(--good)}.ib-row.bad{border-left-color:var(--bad)}.ib-row.cur{background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:var(--acc)}.ib-age{font-size:var(--fs6);font-weight:700;color:var(--tx)}.ib-tag{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px;background:var(--tile2);color:var(--sub)}.ib-tag.g{color:var(--good)}.ib-tag.b{color:var(--bad)}
-.zk-wrap{margin:10px 0 6px;break-inside:avoid;page-break-inside:avoid}.zk-ck{display:none}.zk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.zk-ttl{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-lb{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none}.zk-ck:checked~.zk-bar .zk-lb{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.zk-wheel{display:flex;justify-content:center;align-items:center;padding:6px 2px;border-radius:14px;background:var(--tile);border:1px solid var(--line);overflow:hidden;max-width:100%}.zk-svg{width:100%;max-width:420px;height:auto;display:block;font-family:inherit}.zk-c .zk-seg{fill:var(--card);stroke:var(--line);stroke-width:1}.zk-c.lak .zk-seg{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:1.6}.zk-ring{fill:none;stroke:var(--line);stroke-width:.9}.zk-ring-tr{display:none;fill:none;stroke:var(--mid);stroke-width:1;stroke-dasharray:3 3}.zk-ck:checked~.zk-wheel .zk-ring-tr{display:inline}.zk-rn{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-bh{font-size:var(--fs6);font-weight:400;fill:var(--tx3);text-anchor:middle;dominant-baseline:central;opacity:.9}.zk-p rect{fill:var(--tile2);stroke:var(--line);stroke-width:.8}.zk-p text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-p.g rect{fill:color-mix(in srgb,var(--good) 16%,var(--card));stroke:color-mix(in srgb,var(--good) 48%,var(--line))}.zk-p.g text{fill:var(--good)}.zk-p.b rect{fill:color-mix(in srgb,var(--bad) 14%,var(--card));stroke:color-mix(in srgb,var(--bad) 48%,var(--line))}.zk-p.b text{fill:var(--bad)}.zk-p.out rect{fill:var(--tile);stroke:var(--line)}.zk-p.out text{fill:var(--sub);font-weight:600}.zk-lak rect{fill:var(--acc)}.zk-lak text{font-size:var(--fs6);font-weight:700;fill:var(--onacc);text-anchor:middle;dominant-baseline:central}.zk-tr{display:none}.zk-tr rect{fill:color-mix(in srgb,var(--mid) 18%,var(--card));stroke:var(--mid);stroke-width:1;stroke-dasharray:2.5 1.5}.zk-tr text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ck:checked~.zk-wheel .zk-tr{display:inline}.zk-mid-bg{fill:var(--tile2);stroke:var(--line);stroke-width:1.2}.zk-mid-in{fill:none;stroke:color-mix(in srgb,var(--acc) 38%,var(--line));stroke-width:.9}.zk-mt{font-size:var(--fs5);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ms{font-size:var(--fs6);font-weight:700;fill:var(--acc);text-anchor:middle;dominant-baseline:central}.zk-md{font-size:var(--fs6);font-weight:400;fill:var(--sub);text-anchor:middle;dominant-baseline:central}.zk-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;font-size:var(--fs6);color:var(--sub)}.zk-trbar{display:none;margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.zk-ck:checked~.zk-trbar{display:block}
+.zk-wrap{margin:10px 0 6px;break-inside:avoid;page-break-inside:avoid}.zk-ck{display:none}.zk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.zk-ttl{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-lb{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none}.zk-ck:checked~.zk-bar .zk-lb,.zk-nwck:checked~.zk-bar .zk-nwlb{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.zk-nwck{display:none}.zk-btns{display:flex;gap:5px;flex-wrap:wrap}.zk-svg-nav{display:none}.zk-nwck:checked~.zk-wheel .zk-svg-rasi{display:none}.zk-nwck:checked~.zk-wheel .zk-svg-nav{display:block}.zk-wheel{display:flex;justify-content:center;align-items:center;padding:6px 2px;border-radius:14px;background:var(--tile);border:1px solid var(--line);overflow:hidden;max-width:100%}.zk-svg{width:100%;max-width:420px;height:auto;display:block;font-family:inherit}.zk-c .zk-seg,.zk-nc .zk-seg{fill:var(--card);stroke:var(--line);stroke-width:1}.zk-c.lak .zk-seg,.zk-nc.lak .zk-seg{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:1.6}.zk-ring{fill:none;stroke:var(--line);stroke-width:.9}.zk-ring-tr{display:none;fill:none;stroke:var(--mid);stroke-width:1;stroke-dasharray:3 3}.zk-ck:checked~.zk-wheel .zk-ring-tr{display:inline}.zk-rn{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-bh{font-size:var(--fs6);font-weight:400;fill:var(--tx3);text-anchor:middle;dominant-baseline:central;opacity:.9}.zk-p rect,.zk-np rect{fill:var(--tile2);stroke:var(--line);stroke-width:.8}.zk-p text,.zk-np text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-p.g rect,.zk-np.g rect{fill:color-mix(in srgb,var(--good) 16%,var(--card));stroke:color-mix(in srgb,var(--good) 48%,var(--line))}.zk-p.g text,.zk-np.g text{fill:var(--good)}.zk-p.b rect,.zk-np.b rect{fill:color-mix(in srgb,var(--bad) 14%,var(--card));stroke:color-mix(in srgb,var(--bad) 48%,var(--line))}.zk-p.b text,.zk-np.b text{fill:var(--bad)}.zk-p.out rect,.zk-np.out rect{fill:var(--tile);stroke:var(--line)}.zk-p.out text,.zk-np.out text{fill:var(--sub);font-weight:600}.zk-lak rect,.zk-nlak rect{fill:var(--acc)}.zk-lak text,.zk-nlak text{font-size:var(--fs6);font-weight:700;fill:var(--onacc);text-anchor:middle;dominant-baseline:central}.zk-tr{display:none}.zk-tr rect{fill:color-mix(in srgb,var(--mid) 18%,var(--card));stroke:var(--mid);stroke-width:1;stroke-dasharray:2.5 1.5}.zk-tr text{font-size:var(--fs6);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ck:checked~.zk-wheel .zk-tr{display:inline}.zk-mid-bg{fill:var(--tile2);stroke:var(--line);stroke-width:1.2}.zk-mid-in{fill:none;stroke:color-mix(in srgb,var(--acc) 38%,var(--line));stroke-width:.9}.zk-mt{font-size:var(--fs5);font-weight:700;fill:var(--tx);text-anchor:middle;dominant-baseline:central}.zk-ms{font-size:var(--fs6);font-weight:700;fill:var(--acc);text-anchor:middle;dominant-baseline:central}.zk-md{font-size:var(--fs6);font-weight:400;fill:var(--sub);text-anchor:middle;dominant-baseline:central}.zk-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;font-size:var(--fs6);color:var(--sub)}.zk-trbar{display:none;margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.zk-ck:checked~.zk-trbar{display:block}
 .b15c-wrap{margin-top:4px;break-inside:avoid;page-break-inside:avoid}.b15c-r{display:none}.b15c-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}.b15c-tb{display:block;text-align:center;padding:7px 4px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs6);font-weight:600;cursor:pointer}#b15cm-0:checked~.b15c-tabs label[for="b15cm-0"],#b15cm-1:checked~.b15c-tabs label[for="b15cm-1"],#b15cm-2:checked~.b15c-tabs label[for="b15cm-2"]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.b15c-mp{display:none}#b15cm-0:checked~.b15c-mp0,#b15cm-1:checked~.b15c-mp1,#b15cm-2:checked~.b15c-mp2{display:block}.b15c-sum{padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--good) 8%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx);margin-bottom:7px}.b15c-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:3px;text-align:center;font-size:var(--fs6);font-weight:700;color:var(--tx3)}.b15c-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.b15c-e{min-height:46px}.b15c-d{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;width:100%;box-sizing:border-box;overflow:hidden;min-height:46px;padding:4px 1px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);cursor:pointer;text-align:center;font-family:inherit;color:var(--tx)}.b15c-d.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.b15c-d.w{border-top-color:var(--mid);background:color-mix(in srgb,var(--mid) 8%,var(--card))}.b15c-d.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.b15c-d.today{box-shadow:inset 0 0 0 1px var(--acc)}.b15c-d.sel{outline:2px solid var(--acc);border-color:var(--acc)}.b15c-dn{font-size:var(--fs5);font-weight:700;line-height:1.15;color:var(--tx)}.b15c-mk{font-size:var(--fs6);font-weight:600;line-height:1.1;color:var(--sub);max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}.b15c-d.g .b15c-mk{color:var(--good)}.b15c-d.b .b15c-mk{color:var(--bad)}.b15c-det{display:none;margin-top:8px;padding:10px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--acc)}.b15c-det.on{display:block}.b15c-dh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;font-size:var(--fs5);font-weight:700;color:var(--tx)}.b15c-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:var(--fs6);color:var(--tx3)}
-.zk-dual{margin:8px 0;padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid}.zk-dh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}.zk-dh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-al{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--tx)}.zk-al.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.zk-al.w{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--acc)}.zk-al.c{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}.zk-al.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.zk-d2{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:440px){.zk-d2{grid-template-columns:1fr}}.zk-ds{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.zk-ds.g{border-top-color:var(--good)}.zk-ds.m{border-top-color:var(--mid)}.zk-ds.b{border-top-color:var(--bad)}.zk-ds.a{border-top-color:var(--acc)}.zk-ds small{display:block;font-size:var(--fs6);font-weight:600;color:var(--tx3)}.zk-ds b{display:block;font-size:var(--fs3);font-weight:700;color:var(--tx);margin:2px 0}.zk-ds span{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.45}.zk-box2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0;break-inside:avoid;page-break-inside:avoid}@media(max-width:460px){.zk-box2{grid-template-columns:1fr}}.zk-bi{min-width:0;overflow-wrap:anywhere;padding:9px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--acc)}.zk-bi.out{border-left-color:var(--mid)}.zk-bt{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:3px}.zk-bs{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.zk-bd{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.zk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}.zk-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.zk-chip.g{background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.zk-chip.b{background:color-mix(in srgb,var(--bad) 11%,var(--card));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.zk-kycur{outline:2px solid var(--acc)}
+.zk-dual{margin:8px 0;padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid}.zk-dh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}.zk-dh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.zk-al{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:var(--fs6);font-weight:700;background:var(--tile2);color:var(--tx)}.zk-al.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.zk-al.w{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--acc)}.zk-al.c{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}.zk-al.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.zk-d2{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:440px){.zk-d2{grid-template-columns:1fr}}.zk-ds{min-width:0;overflow-wrap:anywhere;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.zk-ds.g{border-top-color:var(--good)}.zk-ds.m{border-top-color:var(--mid)}.zk-ds.b{border-top-color:var(--bad)}.zk-ds.a{border-top-color:var(--acc)}.zk-ds small{display:block;font-size:var(--fs6);font-weight:600;color:var(--tx3)}.zk-ds b{display:block;font-size:var(--fs3);font-weight:700;color:var(--tx);margin:2px 0}.zk-ds span{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.45}.zk-box2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0;break-inside:avoid;page-break-inside:avoid}@media(max-width:460px){.zk-box2{grid-template-columns:1fr}}.zk-bi{min-width:0;overflow-wrap:anywhere;padding:9px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--acc)}.zk-bi.out{border-left-color:var(--mid)}.zk-bt{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:3px}.zk-bs{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.zk-bd{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.zk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}.zk-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.zk-chip.g{background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.zk-chip.b{background:color-mix(in srgb,var(--bad) 11%,var(--card));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.zk-kycur{outline:2px solid var(--acc)}.ph-form{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.ph-in{flex:1;min-width:170px;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.06em}.ph-go{flex:none;padding:10px 14px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs5);font-weight:700;font-family:inherit;cursor:pointer}.ph-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}@media(max-width:460px){.ph-pairs{grid-template-columns:1fr}}.ph-pr{min-width:0;padding:8px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);border-left:3px solid var(--line)}.ph-pr.g{border-left-color:var(--good)}.ph-pr.b{border-left-color:var(--bad)}.ph-pr.m{border-left-color:var(--mid)}
 .s5-wrap{max-width:100%;overflow-x:clip}.s5-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}.s5-lb{display:block;text-align:center;padding:9px 8px;border-radius:10px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs5);font-weight:600;cursor:pointer;min-width:0}#s5v1:checked~.s5-sw label[for=s5v1],#s5v2:checked~.s5-sw label[for=s5v2]{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.s5-p1,.s5-p2{display:none}#s5v1:checked~.s5-p1,#s5v2:checked~.s5-p2{display:block}.s5-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.s5-tag{padding:4px 9px;border-radius:99px;background:var(--tile2);color:var(--tx);font-size:var(--fs6);font-weight:600}.s5-tri{display:grid;gap:7px;margin-top:6px}.s5-it{padding:8px 10px;border-radius:10px;background:var(--tile2)}.s5-it b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.s5-it span{font-size:var(--fs4);color:var(--sub);line-height:1.6}.s5-cta{font-size:var(--fs6);color:var(--tx3);text-align:center;padding:6px 4px 2px}.vj-cur{font-weight:700;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px;margin-left:-2px}.sb-w{margin-top:4px}.sb-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.sb-fb{display:inline-block;font-size:var(--fs6);font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--sub);cursor:pointer}#sbf-all:checked~.sb-fbar label[for=sbf-all],#sbf-fin:checked~.sb-fbar label[for=sbf-fin],#sbf-wrk:checked~.sb-fbar label[for=sbf-wrk],#sbf-lov:checked~.sb-fbar label[for=sbf-lov],#sbf-lnd:checked~.sb-fbar label[for=sbf-lnd],#sbf-hlth:checked~.sb-fbar label[for=sbf-hlth],#sbf-law:checked~.sb-fbar label[for=sbf-law]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}#sbf-fin:checked~.spc:not(.sb-fin),#sbf-wrk:checked~.spc:not(.sb-wrk),#sbf-lov:checked~.spc:not(.sb-lov),#sbf-lnd:checked~.spc:not(.sb-lnd),#sbf-hlth:checked~.spc:not(.sb-hlth),#sbf-law:checked~.spc:not(.sb-law){display:none}.s9-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}.s9-ph b{font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.s9-pm{font-size:var(--fs6);color:var(--sub);line-height:1.5;margin-bottom:6px}.s9-pt{font-size:var(--fs4);line-height:1.7;color:var(--tx)}.s9-ol{display:flex;flex-direction:column;gap:5px;margin-top:6px}.s9-oi{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 9px;border-radius:9px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.sptr{margin:8px 0 6px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 8%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 24%,var(--line));font-size:var(--fs5);line-height:1.65;color:var(--tx)}.sptr-ev{margin-bottom:4px}.sptr-im{color:var(--tx)}.rm-sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.rm-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}.rm-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rm-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.rm-c{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--good)}.rm-c.bad{border-left-color:var(--bad)}.rm-ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--fs4);color:var(--tx)}.rm-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}.rm-d1{background:#dc2626}.rm-d2{background:#eab308}.rm-d3{background:#ec4899}.rm-d4{background:#16a34a}.rm-d5{background:#f97316}.rm-d6{background:#2563eb}.rm-d7{background:#7c3aed}.sb-b34{margin-top:6px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--acc) 7%,var(--tile));border-left:3px solid var(--acc);font-size:var(--fs6);line-height:1.55;color:var(--tx)}.sb-s1g{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}.sb-mini{padding:11px 13px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line)}.sb-mini.good{border-left-color:var(--good)}.sb-mini.bad{border-left-color:var(--bad)}.sb-mini.mid{border-left-color:var(--mid)}.sb-mh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--fs4);color:var(--tx)}.sb-ms{font-size:var(--fs6);color:var(--sub);margin:3px 0 5px}.sb-mt{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tleg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);color:var(--sub)}.tleg>span{display:inline-flex;align-items:center;gap:4px}.tld{display:inline-block;width:9px;height:9px;border-radius:50%}.tld.g{background:var(--good)}.tld.m{background:var(--mid)}.tld.b{background:var(--bad)}.tp-grid,.stq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 4px}.tp-grid .nrow.tp,.tpc2{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;margin:0;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs5);line-height:1.35;min-width:0}.tp-grid .nrow.tp .s7s{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;padding:0;min-width:0}.tp-grid .nrow.tp .s7s:before,.tp-grid .nrow.tp .s7s:after{display:none!important}.tp-grid .nrow.tp .tpc-l{flex:1;min-width:0;justify-content:flex-start;text-align:left}.tp-grid .nrow.tp .tpc-m{margin-left:auto}.tp-grid .nrow.tp.lv-g,.tpc2.lv-g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}.tp-grid .nrow.tp.lv-m,.tpc2.lv-m{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 6%,var(--card))}.tp-grid .nrow.tp.lv-b,.tpc2.lv-b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}.tpc2.on{outline:2px solid var(--acc);border-color:var(--acc);font-weight:700}.tpc-l{display:flex;align-items:center;gap:5px;min-width:0}.tpc-n{font-size:var(--fs5);font-weight:600;color:var(--tx);overflow-wrap:break-word}.tpc-m{display:inline-flex;align-items:center;gap:3px;flex:none}.tmk{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:var(--fs6);font-weight:700;line-height:1;padding:2px 4px;border-radius:6px;background:var(--tile);color:var(--sub)}.tmk.g{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}.tmk.b{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.tmk.sp{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}.tmk.tr{background:color-mix(in srgb,var(--mid) 18%,var(--card));color:var(--tx)}.tr-z1{margin:8px 0 6px;padding:10px 10px 8px;border-radius:13px;background:color-mix(in srgb,var(--acc) 6%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}.tr-zh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:var(--fs4);color:var(--tx)}.tr-z2{margin-top:8px}.tr-natx{margin-top:8px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-left:3px solid var(--acc);font-size:var(--fs5);line-height:1.55;color:var(--tx)}.tp-fbar.subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;margin:10px 0 12px;border-radius:0;background:transparent;border:0}.tp-fbar.subnav .tp-fb{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.3;font-size:var(--fs5);font-weight:700;padding:10px 6px;border-radius:11px;background:var(--card);color:var(--tx);border:1px solid var(--line)}.rm-cl{font-size:var(--fs6);line-height:1.55;color:var(--sub)}.rm-cl b{color:var(--tx);font-weight:600}.rm-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.6;color:var(--tx)}.rm-b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rm-bx{padding:9px 8px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center}.rm-bx.good{border-top:3px solid var(--good)}.rm-bx.bad{border-top:3px solid var(--bad)}.rm-bx.mid{border-top:3px solid var(--mid)}.rm-bn{font-size:var(--fs4);font-weight:700;color:var(--tx);margin-bottom:4px}.rm-bd{font-size:var(--fs6);color:var(--sub);margin-top:4px;line-height:1.45}.rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.rm-st{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);color:var(--tx)}.rm-st b{color:var(--acc);font-weight:700}.rm-ar{font-size:var(--fs6);color:var(--sub)}.rm-aw{display:grid;gap:7px}.rm-ac{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs5);line-height:1.6;color:var(--tx)}.rm-ac>b{display:block;font-weight:700;color:var(--tx);margin-bottom:2px}.rm-ac span b{font-weight:700;color:var(--tx)}.rm-bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.rm-bi{padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub);min-width:0;overflow-wrap:break-word}.rm-bi>b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.rm-bi.core{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,var(--tile));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--tx)}.ks-wrap{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px;align-items:center}.ks-wrap>.mc-t{min-width:0;overflow-wrap:break-word}@media(max-width:420px){.ks-wrap{grid-template-columns:1fr}}.ks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:var(--card);border:1px solid var(--line);width:114px;box-sizing:border-box;flex:none}.ks-c{display:flex;align-items:center;justify-content:center;height:28px;padding:0;border-radius:6px;font-size:var(--fs6);font-weight:700;background:var(--tile);color:var(--sub)}.ks-c.br{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--acc)}.ks-c.kl{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.ks-c.hp{background:color-mix(in srgb,var(--good) 20%,var(--card));color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}.ks-c.ks-ct{background:transparent;color:var(--tx3)}.tk8-wrap{display:flex;flex-direction:column;gap:12px;margin-top:4px}.tk8-intro{font-size:var(--fs5);line-height:1.6;color:var(--sub);padding:9px 11px;border-radius:11px;background:var(--tile);border:1px solid var(--line)}.tk8-intro b{color:var(--tx);font-weight:700}.tk8-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:420px){.tk8-hero{grid-template-columns:1fr}}.tk8-hb{padding:9px 10px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--line);text-align:center}.tk8-hb.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.tk8-hb.a{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--tile))}.tk8-hb.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.tk8-hb small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:2px}.tk8-hb b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-hb span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:2px}.tk8-sec{display:flex;flex-direction:column;gap:7px}.tk8-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px solid var(--line)}.tk8-sh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-sh.g b{color:var(--good)}.tk8-sh.b b{color:var(--bad)}.tk8-sh span{font-size:var(--fs6);color:var(--tx3)}.tk8-list{display:flex;flex-direction:column;gap:8px}.tk8-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}.tk8-c.g{border-left-color:var(--good)}.tk8-c.m{border-left-color:var(--mid)}.tk8-c.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.tk8-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.tk8-hl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tk8-hl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.tk8-pl{font-size:var(--fs5);font-weight:600;color:var(--sub)}.tk8-hr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tk8-dir{font-size:var(--fs6);font-weight:600;color:var(--tx3);padding:2px 7px;border-radius:99px;background:var(--tile);border:1px solid var(--line)}.tk8-st{font-size:var(--fs6);font-weight:600;padding:2px 7px;border-radius:99px}.tk8-st.g{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}.tk8-st.b{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}.tk8-d8{background:#475569}.tk8-def{font-size:var(--fs6);font-weight:600;color:var(--acc);margin-bottom:4px}.tk8-tx{font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tk8-tip{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--tile);font-size:var(--fs6);line-height:1.5;color:var(--sub)}.tk8-tip b{color:var(--tx);font-weight:600}.pp-wrap{display:flex;flex-direction:column;gap:10px;margin:6px 0 8px}.pp-box{padding:11px 12px;border-radius:13px;background:var(--tile);border:1px solid var(--line)}.pp-bri{border-left:4px solid var(--good)}.pp-bh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.pp-bh b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ice3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}@media(max-width:440px){.pp-ice3{grid-template-columns:1fr}}.pp-ic{padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line)}.pp-ic.top{border-top-color:var(--acc)}.pp-ic.mid{border-top-color:var(--good)}.pp-ic.low{border-top-color:var(--bad)}.pp-ic small{display:block;font-size:var(--fs6);font-weight:600;color:var(--sub);margin-bottom:3px}.pp-ic b{display:flex;align-items:center;gap:5px;font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-ic span{display:block;font-size:var(--fs6);color:var(--tx3);margin-top:3px;line-height:1.4}.pp-ic .pp-desc{margin-top:6px;font-size:var(--fs5);color:var(--tx);line-height:1.65}.pp-note{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--sub)}.pp-note b{color:var(--tx);font-weight:600}.pp-tx{font-size:var(--fs5);line-height:1.6;color:var(--tx)}.pp-tx .rm-dot{display:inline-block;vertical-align:middle;margin:0 4px 1px 2px}.pp-sp27l{display:flex;flex-direction:column;gap:6px}.pp-sp27i{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.pp-sp27k{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--good) 14%,var(--tile));color:var(--tx);font-size:var(--fs6);font-weight:700}.pp-sp27b{min-width:0;flex:1}.pp-sp27b b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:2px}.pp-sp27b span{display:block;font-size:var(--fs6);line-height:1.5;color:var(--sub)}.pp-tkw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}.pp-tkl{font-size:var(--fs6);font-weight:700;color:var(--tx);margin-right:2px}.pp-tkc{font-size:var(--fs6);font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub)}.pp-tkc.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.pp-tkc.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card))}.pp-plist{display:flex;flex-direction:column;gap:8px;margin-top:4px}.pp-pc{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc)}.pp-pch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px}.pp-pcl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pp-pcl b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.pp-num{font-size:var(--fs6);font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--tile));color:var(--acc)}.pp-lb{font-size:var(--fs6);font-weight:600;color:var(--tx3)}.cc-lead{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));margin-bottom:8px}.cc-lh{display:flex;align-items:center;gap:7px;font-size:var(--fs4);color:var(--tx);margin-bottom:3px}.cc-lt{font-size:var(--fs5);line-height:1.55;color:var(--sub)}.cc-list{display:flex;flex-direction:column;gap:8px}.cc-c{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good)}.cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cc-top b{font-size:var(--fs4);font-weight:700;color:var(--tx)}.cc-eq{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--acc);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));margin-bottom:5px}.cc-tx{font-size:var(--fs5);line-height:1.6;color:var(--sub)}.cat-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--acc) 9%,var(--tile));border-left:3.5px solid var(--acc)}.cat-sh:first-child{margin-top:4px}.cat-sh b{font-size:var(--fs5);font-weight:700;color:var(--tx)}.cat-sh span{font-size:var(--fs6);font-weight:600;color:var(--sub)}.rm-st.kl{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rm-st.kl b{color:var(--bad)}.rm-st.hp{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.rm-st.hp b{color:var(--good)}.rm-aw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}@media(max-width:440px){.rm-aw2{grid-template-columns:1fr}}.mc.soft{border-left-color:var(--line)}
 /* ---- รอบ 78: Redesign การ์ดฐาน ๘–๙ · กาลโยค · โชคใหญ่ & กลุ่มฐาน ๔ (s10ProfileHTML) ---- */
 .s10-wrap{display:flex;flex-direction:column;gap:10px;margin-top:8px}
@@ -11084,6 +11084,86 @@ function zodiacInthaScoreOf(ch, nowIn) {
   return { score, level, tone, num7Score, num7Level, num7Tone, align, factors: { digPts, yogaPts, ibPts } };
 }
 
+function natalAspectsOf(ch) {
+  const L = lakna12Of(ch);
+  if (!L || !L.sy || !L.sy.planets) return null;
+  const pls = L.sy.planets;
+  const tbl = (KB_LAKNA && KB_LAKNA.aspectPairs) || {};
+  const relOf = d => d === 0 ? "กุม" : d === 6 ? "เล็ง" : (d === 4 || d === 8) ? "ตรีโกณ" : (d === 3 || d === 9) ? "เกณฑ์" : (d === 2 || d === 10) ? "โยค" : "";
+  const all = [];
+  for (let a = 1; a <= 8; a++) {
+    for (let b = a + 1; b <= 8; b++) {
+      if (!pls[a] || !pls[b]) continue;
+      const d = (pls[b].r - pls[a].r + 12) % 12;
+      const rel = relOf(d);
+      if (!rel) continue;
+      const info = tbl[`${a}-${b}`];
+      if (!info) continue;
+      all.push({
+        a, b, rel,
+        rasiA: SY_RASI[pls[a].r], rasiB: SY_RASI[pls[b].r],
+        name: info.name, tone: info.tone, desc: info.desc
+      });
+    }
+  }
+  return {
+    all,
+    good: all.filter(x => x.tone === "g"),
+    mid: all.filter(x => x.tone === "m"),
+    warn: all.filter(x => x.tone === "b")
+  };
+}
+
+function majorTransitsOf(ch, nowIn) {
+  const L = lakna12Of(ch);
+  if (!L || !L.sy) return null;
+  const now = nowIn || appNow();
+  const trSy = suriyaYat(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), L.off);
+  const tbl = (KB_LAKNA && KB_LAKNA.majorTransit) || {};
+  const bpMap = (KB_LAKNA && KB_LAKNA.bhavaPlain) || {};
+  const items = [5, 7, 8].map(p => {
+    const pos = trSy.planets[p];
+    const bh = ((pos.r - L.r + 12) % 12) + 1;
+    const meta = tbl[String(p)] || { name: SY_STAR_NAMES[p], role: "", bhava: [] };
+    const bInfo = (meta.bhava && meta.bhava[bh - 1]) || { tone: "m", title: `ภพที่ ${TH(bh)}`, desc: "" };
+    const pinthubat = (p === 7 || p === 8) && [1, 2, 7, 8, 12].includes(bh);
+    return {
+      p, name: meta.name, role: meta.role,
+      r: pos.r, rasiName: SY_RASI[pos.r], d: pos.d, m: pos.m,
+      bhava: bh, bhavaPlain: bpMap[String(bh)] || `ภพที่ ${TH(bh)}`,
+      tone: bInfo.tone, title: bInfo.title, desc: bInfo.desc, pinthubat
+    };
+  });
+  return { date: now, items };
+}
+
+function navamsaOf(ch) {
+  const L = lakna12Of(ch);
+  if (!L || !L.sy || !L.sy.planets) return null;
+  const startOf = r => [0, 9, 6, 3][r % 4];
+  const calc = (r, d, m) => {
+    const nwIdx = Math.min(8, Math.floor((d * 60 + m) / 200));
+    const navR = (startOf(r) + nwIdx) % 12;
+    const nw108 = r * 9 + nwIdx + 1;
+    const bad42 = (KB_INTHA && KB_INTHA.bad42) || {};
+    const badType = bad42[String(nw108)] || "";
+    return { navR, navRasiName: SY_RASI[navR], nwNo: nwIdx + 1, nw108, vargottama: navR === r, badType };
+  };
+  const lak = calc(L.r, L.d, L.m);
+  const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(p => {
+    const pos = L.sy.planets[p];
+    const nv = calc(pos.r, pos.d, pos.m);
+    const bhava = ((nv.navR - lak.navR + 12) % 12) + 1;
+    return { p, name: SY_STAR_NAMES[p], r: pos.r, rasiName: SY_RASI[pos.r], ...nv, bhava };
+  });
+  return {
+    lak,
+    all,
+    vargottama: all.filter(x => x.vargottama),
+    badNawang: all.filter(x => !!x.badType)
+  };
+}
+
 const SY_BHAVA_NAMES = ["ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ", "มรณะ", "สุภะ", "กัมมะ", "ลาภะ", "วินาศ"];
 function zodiacWheelHTML(ch, nowIn, tag) {
   const L = lakna12Of(ch);
@@ -11152,11 +11232,46 @@ function zodiacWheelHTML(ch, nowIn, tag) {
     const bh = ((pos.r - L.r + 12) % 12) + 1;
     return `${esc(SY_STAR_NAMES[p])}(${TH(p)}): ${esc(SY_RASI[pos.r])}·${esc(SY_BHAVA_NAMES[bh - 1])}`;
   }).join(" · ");
+  const nv = navamsaOf(ch);
+  const byNav = Array.from({ length: 12 }, () => []);
+  if (nv) for (const item of nv.all) byNav[item.navR].push(item);
+  const navSectors = nv ? Array.from({ length: 12 }, (_, r) => {
+    const bhIdx = (r - nv.lak.navR + 12) % 12;
+    const isLak = r === nv.lak.navR;
+    const angC = -90 - r * 30;
+    const ang1 = angC - 15, ang2 = angC + 15;
+    const [ox1, oy1] = pt(R_OUT, ang1), [ox2, oy2] = pt(R_OUT, ang2);
+    const [ix2, iy2] = pt(R_IN, ang2), [ix1, iy1] = pt(R_IN, ang1);
+    const segPath = `M${ox1},${oy1} A${R_OUT},${R_OUT} 0 0,1 ${ox2},${oy2} L${ix2},${iy2} A${R_IN},${R_IN} 0 0,0 ${ix1},${iy1} Z`;
+    const [lx, ly] = pt(176, angC), [mx, my] = pt(119, angC);
+    const list = [];
+    if (isLak) list.push({ cls: "zk-nlak", txt: "ล", tip: `ลัคนานวางค์ ราศี${nv.lak.navRasiName}` });
+    for (const x of byNav[r]) {
+      const isOut = x.p === 0 || x.p === 9;
+      const cls = "zk-np" + (isOut ? " out" : x.vargottama ? " g" : x.badType ? " b" : "");
+      const sh = x.vargottama ? "ว" : x.badType ? "!" : "";
+      list.push({ cls, txt: TH(x.p) + sh, tip: `นวางค์ ดาว${x.name} นว.${TH(x.nwNo)}${x.vargottama ? " (วรโคตม)" : ""}${x.badType ? ` (${x.badType})` : ""}` });
+    }
+    const nCnt = list.length;
+    const pSvg = list.map((item, idx) => {
+      let dx = 0, dy = 0;
+      if (nCnt === 2) { dy = idx === 0 ? -10.5 : 10.5; }
+      else if (nCnt === 3) { dy = (idx - 1) * 19; }
+      else if (nCnt >= 4) {
+        const row = Math.floor(idx / 2), col = idx % 2, rows = Math.ceil(nCnt / 2);
+        dx = col === 0 ? -17 : 17;
+        dy = (row - (rows - 1) / 2) * 19.5;
+      }
+      return pill(item.cls, +(mx + dx).toFixed(1), +(my + dy).toFixed(1), item.txt, item.tip);
+    }).join("");
+    return `<g class="zk-nc${isLak ? " lak" : ""}"><path class="zk-seg" d="${segPath}"/><text class="zk-rn" x="${lx}" y="${(ly - 6.5).toFixed(1)}">${esc(SY_RASI[r])}</text><text class="zk-bh" x="${lx}" y="${(ly + 7).toFixed(1)}">${esc(SY_BHAVA_NAMES[bhIdx])}</text>${pSvg}</g>`;
+  }).join("") : "";
   const provShort = L.prov.length > 16 ? L.prov.slice(0, 15) + "…" : L.prov;
   return `<div class="zk-wrap">
   <input type="checkbox" class="zk-ck" id="${uid}">
-  <div class="zk-bar"><span class="zk-ttl">ผังจักรราศี ๑๒ ราศี (ดวงวงกลมไทย · ๑๐ ดาว)</span><label class="zk-lb" for="${uid}">ซ้อนดาวจรปัจจุบัน</label></div>
-  <div class="zk-wheel"><svg class="zk-svg" viewBox="0 0 440 440" role="img" aria-label="ผังจักรราศีไทย ๑๒ ราศี">
+  <input type="checkbox" class="zk-nwck" id="${uid}-nw">
+  <div class="zk-bar"><span class="zk-ttl">ผังจักรราศี ๑๒ ราศี (ดวงวงกลมไทย · ๑๐ ดาว)</span><div class="zk-btns"><label class="zk-lb zk-nwlb" for="${uid}-nw">สลับนวางค์จักร</label><label class="zk-lb" for="${uid}">ซ้อนดาวจรปัจจุบัน</label></div></div>
+  <div class="zk-wheel"><svg class="zk-svg zk-svg-rasi" viewBox="0 0 440 440" role="img" aria-label="ผังจักรราศีไทย ๑๒ ราศี">
     <circle class="zk-ring-tr" cx="220" cy="220" r="207"/>
     ${sectors}
     <circle class="zk-ring" cx="220" cy="220" r="158"/>
@@ -11166,8 +11281,17 @@ function zodiacWheelHTML(ch, nowIn, tag) {
     <text class="zk-ms" x="220" y="213">ลัคนา${esc(L.rasiName)} ${TH(L.d)}°${TH(String(L.m).padStart(2, "0"))}'</text>
     <text class="zk-md" x="220" y="232">${esc(L.roekName || "")} (${esc(L.roekGrp)}ฤกษ์)</text>
     <text class="zk-md" x="220" y="249">จ. ${esc(provShort)}</text>
-  </svg></div>
-  <div class="zk-leg"><span><b>ล</b> = ลัคนา</span><span><b>๑–๘</b> = ดาวกำเนิด</span><span><b>๙/๐</b> = เกตุ/มฤตยู</span><span><b>กษ./อุจ./รช./มจ.</b> = เด่น</span><span><b>ป./น.</b> = ควรเสริม</span><span><b>จ๑–จ๐</b> = ดาวจร</span></div>
+  </svg>${nv ? `<svg class="zk-svg zk-svg-nav" viewBox="0 0 440 440" role="img" aria-label="ผังนวางค์จักร ๑๒ ราศี">
+    ${navSectors}
+    <circle class="zk-ring" cx="220" cy="220" r="158"/>
+    <circle class="zk-mid-bg" cx="220" cy="220" r="80"/>
+    <circle class="zk-mid-in" cx="220" cy="220" r="74"/>
+    <text class="zk-mt" x="220" y="196">นวางค์จักร (D9)</text>
+    <text class="zk-ms" x="220" y="216">ลัคนานวางค์${esc(nv.lak.navRasiName)}</text>
+    <text class="zk-md" x="220" y="235">นวางค์ที่ ${TH(nv.lak.nwNo)} · ว = วรโคตม</text>
+    <text class="zk-md" x="220" y="251">! = ลูกพิษ/นวางค์ขาด</text>
+  </svg>` : ""}</div>
+  <div class="zk-leg"><span><b>ล</b> = ลัคนา</span><span><b>๑–๘</b> = ดาวกำเนิด</span><span><b>๙/๐</b> = เกตุ/มฤตยู</span><span><b>กษ./อุจ./รช./มจ.</b> = เด่น</span><span><b>ป./น.</b> = ควรเสริม</span><span><b>จ๑–จ๐</b> = ดาวจร</span><span><b>ว</b> = วรโคตมนวางค์</span></div>
   <div class="zk-trbar"><b>ดาวจรปัจจุบัน (${esc(dateTH(now))}):</b> ${trSummary}</div>
 </div>`;
 }
@@ -11395,6 +11519,7 @@ function laknaInthaFullCard(ch, nowIn) {
   <div><b>ลัคนาอันโตนาที: ราศี${esc(L.rasiName)}</b> ${TH(L.d)}°${TH(String(L.m).padStart(2, "0"))}' · ตรียางค์ ${TH(L.triyang)} · นวางค์ ${TH(L.nawang)} · ฤกษ์ที่ ${TH(L.roekEntering)} ${esc(L.roekName)} (${esc(L.roekGrp)}ฤกษ์)</div>
   <div class="kv sub">จังหวัด${esc(L.prov)} (−${TH(L.off)} นาที) · อาทิตย์สุริยยาตร์ ราศี${esc(SY_RASI[L.sy.sunTrue.r])} ${TH(L.sy.sunTrue.d)}°${TH(String(L.sy.sunTrue.m).padStart(2, "0"))}' · จันทร์สุริยยาตร์ ราศี${esc(SY_RASI[L.sy.moonTrue.r])} ${TH(L.sy.moonTrue.d)}°${TH(String(L.sy.moonTrue.m).padStart(2, "0"))}'</div>
   <div class="mc-tx">${esc(L.rInfo.desc)}</div>
+  ${(() => { const rgd = KB_LAKNA && KB_LAKNA.roekGrpDesc && KB_LAKNA.roekGrpDesc[L.roekGrp]; return rgd ? `<div class="kv"><b>ความหมาย${esc(L.roekGrp)}ฤกษ์:</b> ${esc(rgd)}</div>` : ""; })()}
   <div class="kv sub">ธาตุ${esc(L.rInfo.elem)} · ${esc(L.rInfo.type)} · ทิศ${esc(L.rInfo.dir)} · สีเสริม: ${esc(L.rInfo.colGood)} · อวัยวะควรดูแล: ${esc(L.rInfo.body)}</div>
 </div>
 ${(() => {
@@ -11487,6 +11612,47 @@ ${(() => {
   ${klBlock}
 </div>`;
     })()}`;
+  })()}
+${(() => {
+    const asp = natalAspectsOf(ch), mt = majorTransitsOf(ch, now);
+    const aspHtml = asp ? (() => {
+      const gChips = asp.good.length ? asp.good.map(x => `<span class="zk-chip g">★ ${esc(x.name)} (${esc(x.rel)})</span>`).join("") : `<span class="kv sub">ไม่มีคู่ดาวมุมเสริมเด่นโดยตรง</span>`;
+      const mChips = asp.mid.map(x => `<span class="zk-chip">◆ ${esc(x.name)} (${esc(x.rel)})</span>`).join("");
+      const bChips = asp.warn.length ? asp.warn.map(x => `<span class="zk-chip b">◐ ${esc(x.name)} (${esc(x.rel)})</span>`).join("") : `<span class="kv sub">ไม่มีคู่ดาวมุมปะทะแรงโดยตรง</span>`;
+      const detList = asp.all.length
+        ? `<details><summary>อ่านความหมายมุมสัมพันธ์ทั้งหมด (${TH(asp.all.length)} คู่)</summary>${asp.all.map(x => `<div class="kv"><span class="ib-tag ${x.tone === "g" ? "g" : x.tone === "b" ? "b" : ""}">${esc(x.rel)}</span> <b>${esc(x.name)}</b> (${esc(x.rasiA)}–${esc(x.rasiB)}): ${esc(x.desc)}</div>`).join("")}</details>`
+        : "";
+      return `<div class="bp-sec"><div class="bp-sh"><b>มุมสัมพันธ์ดาวกำเนิด (กุม · เล็ง · ตรีโกณ · เกณฑ์ · โยค)</b></div>
+  <div class="kv"><b>มุมเสริมพลังและคู่ผสม:</b></div>
+  <div class="zk-chips">${gChips}${mChips}</div>
+  <div class="kv"><b>มุมแรงปะทะ (ควรบริหารให้สมดุล):</b></div>
+  <div class="zk-chips">${bChips}</div>
+  ${detList}
+</div>`;
+    })() : "";
+    const mtHtml = mt ? `<div class="bp-sec"><div class="bp-sh"><b>พยากรณ์ดาวใหญ่จรปัจจุบัน (พฤหัสบดี ๕ · เสาร์ ๗ · ราหู ๘)</b></div>
+  <div class="bp-strip">${mt.items.map(x => `<div class="bp-pil ${x.tone === "g" ? "good" : x.tone === "b" ? "bad" : "sp"}"><div class="bp-pr">${esc(x.name)}</div><div class="bp-pv">ราศี${esc(x.rasiName)}</div><div class="bp-pk">ภพ ${TH(x.bhava)}${x.pinthubat ? " · จุดทดสอบ" : ""}</div></div>`).join("")}</div>
+  ${mt.items.map(x => `<div class="bp-subc ${x.tone === "g" ? "good" : x.tone === "b" ? "bad" : "sp"}"><div class="zk-bt">${esc(x.name)} — ${esc(x.title)}</div><div class="zk-bs">จรอยู่ราศี${esc(x.rasiName)} ${TH(x.d)}°${TH(String(x.m).padStart(2, "0"))}' · ${esc(x.bhavaPlain)}${x.pinthubat ? " · เกณฑ์พินทุบาทว์จร (รอบคอบเป็นพิเศษ)" : ""}</div><div class="zk-bd">${esc(x.desc)}</div></div>`).join("")}
+</div>` : "";
+    const nv = navamsaOf(ch);
+    const nvHtml = nv ? (() => {
+      const vgChips = nv.vargottama.length
+        ? nv.vargottama.map(x => `<span class="zk-chip g">★ ดาว${esc(x.name)} (${esc(x.navRasiName)}) · วรโคตมนวางค์</span>`).join("")
+        : `<span class="kv sub">ไม่มีดาวได้วรโคตมนวางค์โดยตรง</span>`;
+      const badChips = nv.badNawang.length
+        ? nv.badNawang.map(x => `<span class="zk-chip b">◐ ดาว${esc(x.name)} (นว.${TH(x.nwNo)} · ${esc(x.badType)})</span>`).join("")
+        : `<span class="kv sub">ไม่พบดาวติดนวางค์ลูกพิษหรือนวางค์ขาด</span>`;
+      const nvLine = nv.all.map(x => `${esc(x.name)}(${TH(x.p)}): ${esc(x.navRasiName)} นว.${TH(x.nwNo)}${x.vargottama ? "★" : ""}${x.badType ? "!" : ""}`).join(" · ");
+      return `<div class="bp-sec"><div class="bp-sh"><b>นวางค์จักร (ไส้ในของดาว ๑๐ ดาว · วรโคตมนวางค์ &amp; นวางค์ลูกพิษ)</b></div>
+  <div class="kv"><b>ลัคนานวางค์:</b> ราศี${esc(nv.lak.navRasiName)} (นวางค์ที่ ${TH(nv.lak.nwNo)})${nv.lak.vargottama ? " · <b>วรโคตมลัคนา (พื้นฐานชีวิตมั่นคงสูง)</b>" : ""}${nv.lak.badType ? ` · ระวัง${esc(nv.lak.badType)}` : ""}</div>
+  <div class="kv"><b>ดาววรโคตมนวางค์</b> <span class="sub">(อยู่ราศีเดิมทั้งราศีจักรและนวางค์ = พลังเสถียรไม่แผ่ว)</span></div>
+  <div class="zk-chips">${vgChips}</div>
+  <div class="kv"><b>ดาวติดนวางค์ลูกพิษ/ขาด</b> <span class="sub">(ควรระวังจุดเปราะบางในเรื่องของดาวนั้น)</span></div>
+  <div class="zk-chips">${badChips}</div>
+  <details><summary>ดูตำแหน่งดาวในนวางค์จักรครบ ๑๐ ดาว</summary><div class="kv sub">${nvLine}</div></details>
+</div>`;
+    })() : "";
+    return aspHtml + mtHtml + nvHtml;
   })()}
 ${(() => {
     const spHit = sp6.all.filter(x => x.active), spMiss = sp6.all.filter(x => !x.active);
@@ -11645,7 +11811,7 @@ function natalCards0(ch) {
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), inthaTransitShortCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และยามกำเนิด", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · ยามเกิด · ดิถีกำเนิด · พื้นดวงตำรับโบราณ", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), b15TodayCard(ch), b15MonthCalCard(ch), b15PersonalCard(ch), carCard(ch), s11MantraCard(ch), yamCard(ch), extrasCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [extra3Card(ch), stS4Card(ch)] : [])] },
+      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), b15TodayCard(ch), b15MonthCalCard(ch), b15PersonalCard(ch), carCard(ch), luckyPhoneCard(ch), s11MantraCard(ch), yamCard(ch), extrasCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [`<div class="pro-only">${extra3Card(ch)}</div>`, `<div class="pro-only">${stS4Card(ch)}</div>`] : [])] },
     { id: "s6", ic: "🌙", nav: "อินทภาส·จักรราศี", n: "อินทภาสบาทจันทร์และโหราศาสตร์ไทย", h: "ผังจักรราศีวงกลม ๑๒ ราศี · Dual Score · ตนุเศษ–ตนุเกษตร · มาตรฐานดาว · กาลโยค · อินทภาสจร & ไทม์ไลน์ (โหมดนักพยากรณ์)", open: false,
       cards: [laknaInthaFullCard(ch), inthaTransitCard(ch)] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
@@ -11862,12 +12028,12 @@ function mpBuild0(ch) {
         `<div class="s2-z s2-z2"><div class="sec-div">เกณฑ์ชะตาและกฎเจาะลึกประจำผัง</div>${z2a}<div class="sec-div">ธาตุโรคและเกณฑ์สายเฉพาะทาง</div>${z2b}</div>` +
         `<div class="s2-z s2-z3"><div class="sec-div">คู่ดาว &amp; บทประยุกต์ ◇</div>${z3}</div>`;
     } else if (x.id === "s4" && parts.length >= 10) {
-      const g1 = parts.slice(0, 4), g2 = parts.slice(4, 9), g3 = parts.slice(9);
+      const g1 = parts.slice(0, 4), g2 = parts.slice(4, 10), g3 = parts.slice(10);
       tagSub([0, 1, 2, 3], "s4f-tk");
-      tagSub([4, 5, 6, 7, 8], "s4f-rk");
-      tagSub(parts.map((_, i) => i).slice(9), "s4f-pd");
+      tagSub([4, 5, 6, 7, 8, 9], "s4f-rk");
+      tagSub(parts.map((_, i) => i).slice(10), "s4f-pd");
       html = `<input type="radio" name="s4f" id="s4f-tk" class="kn-r" checked><input type="radio" name="s4f" id="s4f-rk" class="kn-r"><input type="radio" name="s4f" id="s4f-pd" class="kn-r">` +
-        `<div class="tp-fbar subnav"><label for="s4f-tk" class="tp-fb">🧭 ทักษา &amp; เสวยอายุ (${TH(g1.length)})</label><label for="s4f-rk" class="tp-fb">🗓️ ฤกษ์ &amp; เคล็ดลาง (${TH(g2.length)})</label><label for="s4f-pd" class="tp-fb">📜 ยามกำเนิด (${TH(g3.length)})</label></div>` +
+        `<div class="tp-fbar subnav"><label for="s4f-tk" class="tp-fb">🧭 ทักษา &amp; เสวยอายุ (${TH(g1.length)})</label><label for="s4f-rk" class="tp-fb">🗓️ ฤกษ์ &amp; เคล็ดลาง (${TH(g2.length)})</label><label for="s4f-pd" class="tp-fb">📜 ยามกำเนิด (${TH(proOn() ? g3.length : Math.max(0, g3.length - (CFG.extra3 ? 2 : 0)))})</label></div>` +
         `<div class="s4-z s4-tk"><div class="sec-div">ทักษาและดาวเสวยอายุ</div>${g1.join("")}</div>` +
         `<div class="s4-z s4-rk"><div class="sec-div">ฤกษ์และเคล็ดลาง</div>${g2.join("")}</div>` +
         `<div class="s4-z s4-pd"><div class="sec-div">ยามและดิถีกำเนิด</div>${g3.slice(0, 3).join("")}<div class="sec-div">พื้นดวงตำรับโบราณ &amp; มหาภูติพม่า</div>${g3.slice(3).join("")}</div>`;
@@ -12086,6 +12252,126 @@ function listHTML() {
   return page("เลือกดวง", `${updBanner()}<div class="top"><h1>ดวงที่บันทึกไว้</h1>
 <div class="ts">${L.length ? `${TH(L.length)} ดวง · แตะชื่อเพื่อเปิดผัง · ✎ แก้ไข · 🗑 ลบ` : "ยังว่างอยู่"}</div></div>${items}`,
     null, `<div class="bar"><a class="bb pri" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb pro-only" href="satta7://pair">💞<span>เทียบดวงคู่</span></a><a class="bb" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
+}
+
+// ================= รอบ 134: เลขมงคลประจำตัว & วิเคราะห์เบอร์โทร (เปิดใช้ในโหมดผู้ใช้ทั่วไป) =================
+function luckyNumsOf(ch) {
+  const tk = taksaOf(ch.dayNum);
+  const roleOf = n => (tk && (tk.role ? tk.role[n] : tk[n])) || "";
+  const kali = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "กาลกิณี") || 0;
+  const sri = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "ศรี") || 0;
+  const dech = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "เดช") || 0;
+  const mula = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "มูละ") || 0;
+  const montri = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "มนตรี") || 0;
+  const goodNums = [sri, dech, mula, montri, 9].filter((n, i, a) => n > 0 && n !== kali && a.indexOf(n) === i);
+  const pairsTbl = (KB_DELTA7 && KB_DELTA7.phonePairs) || {};
+  const pickPairs = (pref, lim) => {
+    const out = [];
+    for (const pr of pref) {
+      if (kali && pr.includes(String(kali))) continue;
+      const info = pairsTbl[pr];
+      if (info && info[0] === "g") out.push({ pair: pr, title: info[1], desc: info[2] });
+      if (out.length >= lim) break;
+    }
+    return out;
+  };
+  const workPairs = pickPairs(["14", "41", "15", "51", "45", "54", "35", "53", "19", "91", "59", "95"], 3);
+  const moneyPairs = pickPairs(["56", "65", "46", "64", "24", "42", "36", "63", "16", "61", "26", "62", "69", "96"], 3);
+  const lovePairs = pickPairs(["24", "42", "36", "63", "26", "62", "22", "66", "56", "65", "29", "92"], 3);
+  return { kali, sri, dech, mula, montri, goodNums, workPairs, moneyPairs, lovePairs, dayName: DAYS[ch.dayIdx] };
+}
+
+function phoneAnalyze(ch, rawPhone) {
+  const thMap = { "๐": "0", "๑": "1", "๒": "2", "๓": "3", "๔": "4", "๕": "5", "๖": "6", "๗": "7", "๘": "8", "๙": "9" };
+  const norm = String(rawPhone || "").replace(/[๐-๙]/g, c => thMap[c] || c);
+  const digits = norm.replace(/[^0-9]/g, "");
+  if (digits.length < 4) return { err: "กรุณากรอกตัวเลขอย่างน้อย ๔ หลัก (เช่น เบอร์โทร ๑๐ หลัก หรือเลขท้าย ๗ ตัว)" };
+  const lk = luckyNumsOf(ch);
+  const core = digits.length >= 10 ? digits.slice(-7) : digits.slice(-Math.min(7, digits.length));
+  const pairsTbl = (KB_DELTA7 && KB_DELTA7.phonePairs) || {};
+  const pairs = [];
+  for (let i = 0; i < core.length - 1; i++) {
+    const pr = core.slice(i, i + 2);
+    const info = pairsTbl[pr] || ["m", "คู่กลาง", "พลังสมดุลกลาง ขึ้นกับคู่เลขข้างเคียง"];
+    const hasKali = lk.kali > 0 && pr.includes(String(lk.kali));
+    pairs.push({ idx: i + 1, pair: pr, tone: info[0], title: info[1], desc: info[2], hasKali });
+  }
+  const kaliPos = [];
+  for (let i = 0; i < core.length; i++) if (lk.kali && Number(core[i]) === lk.kali) kaliPos.push(i + 1);
+  const totalSum = digits.split("").reduce((a, b) => a + Number(b), 0);
+  const goodSums = (KB_DELTA7 && KB_DELTA7.phoneSumGood) || [];
+  const warnSums = (KB_DELTA7 && KB_DELTA7.phoneSumWarn) || [];
+  const sumTone = goodSums.includes(totalSum) ? "g" : warnSums.includes(totalSum) ? "b" : "m";
+  let score = 68;
+  for (const p of pairs) score += p.tone === "g" ? 6 : p.tone === "b" ? -10 : 0;
+  score -= kaliPos.length * 9;
+  if (sumTone === "g") score += 6; else if (sumTone === "b") score -= 6;
+  const goodHit = core.split("").filter(c => lk.goodNums.includes(Number(c))).length;
+  score += Math.min(8, goodHit * 2);
+  score = Math.max(20, Math.min(99, Math.round(score)));
+  const level = score >= 82 ? "ดีเยี่ยม (หนุนดวงเด่น)" : score >= 68 ? "ดี (ใช้งานได้ราบรื่น)" : score >= 52 ? "ปานกลาง (ดีปนระวัง)" : "ควรพิจารณาปรับเปลี่ยน";
+  const tone = score >= 68 ? "g" : score >= 52 ? "m" : "b";
+  const gCnt = pairs.filter(p => p.tone === "g").length;
+  const bCnt = pairs.filter(p => p.tone === "b").length;
+  const tips = [];
+  if (kaliPos.length) tips.push(`พบเลขกาลกิณีประจำวันเกิด (${TH(lk.kali)}) จำนวน ${TH(kaliPos.length)} ตำแหน่งในเลขชุดท้าย — หากเลือกเบอร์ใหม่ควรเลี่ยงเลขนี้`);
+  else tips.push(`ปลอดเลขกาลกิณีวัน${lk.dayName} (${TH(lk.kali)}) ในชุดเลขท้าย ถือว่าผ่านด่านแรกของทักษาแล้ว`);
+  if (bCnt > 0) tips.push(`มีคู่เลขควรระวัง ${TH(bCnt)} คู่ (${pairs.filter(p => p.tone === "b").map(p => TH(p.pair)).join(", ")}) ควรเน้นความรอบคอบในเรื่องที่คู่เลขนั้นเตือน`);
+  if (gCnt >= 3) tips.push(`เด่นด้วยคู่เลขพลังดี ${TH(gCnt)}/${TH(pairs.length)} คู่ ช่วยหนุนบุคลิก โอกาส และการสื่อสาร`);
+  return { digits, core, totalSum, sumTone, score, level, tone, pairs, kaliPos, lk, tips };
+}
+
+function luckyPhoneCard(ch) {
+  const lk = luckyNumsOf(ch);
+  const fmtP = arr => arr.map(x => `<span class="zk-chip g">${TH(x.pair)} · ${esc(x.title)}</span>`).join("") || `<span class="kv sub">—</span>`;
+  return `<div class="card"><h2>📱 เลขมงคลประจำตัว &amp; ตรวจเบอร์โทร <span>เฉพาะดวงคุณ · ทักษา × ผัง ๗ ตัว</span></h2>
+<div class="bp-strip">
+  <div class="bp-pil good"><div class="bp-pr">เลขเด่นหนุนดวง</div><div class="bp-pv">${lk.goodNums.map(TH).join(" · ")}</div><div class="bp-pk">ศรี·เดช·มูละ·มนตรี</div></div>
+  <div class="bp-pil bad"><div class="bp-pr">เลขควรเลี่ยง</div><div class="bp-pv">${lk.kali ? TH(lk.kali) : "—"}</div><div class="bp-pk">กาลกิณีวัน${esc(lk.dayName)}</div></div>
+  <div class="bp-pil sp"><div class="bp-pr">เลขศรีประจำตัว</div><div class="bp-pv">${lk.sri ? TH(lk.sri) : "—"}</div><div class="bp-pk">หนุนโชค·เมตตา</div></div>
+</div>
+<div class="kv"><b>คู่เลขแนะนำด้านการงาน/ผู้ใหญ่:</b></div>
+<div class="zk-chips">${fmtP(lk.workPairs)}</div>
+<div class="kv"><b>คู่เลขแนะนำด้านการเงิน/ค้าขาย:</b></div>
+<div class="zk-chips">${fmtP(lk.moneyPairs)}</div>
+<div class="kv"><b>คู่เลขแนะนำด้านเสน่ห์/ความรัก:</b></div>
+<div class="zk-chips">${fmtP(lk.lovePairs)}</div>
+<div class="sbb"><a class="sbt" href="satta7://phone">🔍 ตรวจเบอร์โทร / เลขทะเบียนกับดวงคุณ ›</a></div>
+<details class="grp pro-only"><summary>📐 หลักการคัดเลขมงคลตามทักษาวันเกิด</summary><div class="gb">
+<div class="kv">• วัน${esc(lk.dayName)}: ศรี = ${TH(lk.sri)} · เดช = ${TH(lk.dech)} · มูละ = ${TH(lk.mula)} · มนตรี = ${TH(lk.montri)} · กาลกิณี = ${TH(lk.kali)} (คัดออกทุกคู่แนะนำ)</div>
+</div></details></div>`;
+}
+
+function phoneHTML(ch, q) {
+  q = q || {};
+  const raw = String(q.n || "").trim();
+  const lk = luckyNumsOf(ch);
+  const res = raw ? phoneAnalyze(ch, raw) : null;
+  let body = "";
+  if (!raw) {
+    body = `<div class="card"><div class="kv">• กรอกเบอร์โทรศัพท์ ๑๐ หลัก (เช่น <b>081-234-5678</b>) หรือเลขท้าย ๔–๗ หลัก / เลขทะเบียนรถ แล้วกดปุ่ม <b>วิเคราะห์</b> เพื่อตรวจความเข้ากันกับดวงวัน${esc(lk.dayName)}ของคุณ</div></div>`;
+  } else if (res.err) {
+    body = `<div class="card"><div class="kv b">⚠️ ${esc(res.err)}</div></div>`;
+  } else {
+    const pairCards = res.pairs.map(p => `<div class="ph-pr ${p.tone}"><div class="zk-bt">คู่ที่ ${TH(p.idx)}: ${TH(p.pair)} — ${esc(p.title)}${p.hasKali ? ` <span class="ib-tag b">ติดกาลกิณี</span>` : ""}</div><div class="zk-bd">${esc(p.desc)}</div></div>`).join("");
+    body = `<div class="card"><h2>ผลวิเคราะห์เลข ${esc(TH(res.digits))} <span>เทียบดวงวัน${esc(lk.dayName)}</span></h2>
+<div class="bp-strip">
+  <div class="bp-pil ${res.tone === "g" ? "good" : res.tone === "b" ? "bad" : "sp"}"><div class="bp-pr">คะแนนเข้ากับดวง</div><div class="bp-pv">${TH(res.score)} / ๑๐๐</div><div class="bp-pk">${esc(res.level)}</div></div>
+  <div class="bp-pil ${res.kaliPos.length ? "bad" : "good"}"><div class="bp-pr">กาลกิณี (${TH(lk.kali)})</div><div class="bp-pv">${res.kaliPos.length ? `พบ ${TH(res.kaliPos.length)} จุด` : "ปลอดกาลกิณี"}</div><div class="bp-pk">ในชุดเลขท้าย ${TH(res.core.length)} ตัว</div></div>
+  <div class="bp-pil ${res.sumTone === "g" ? "good" : res.sumTone === "b" ? "bad" : ""}"><div class="bp-pr">ผลรวมเลข</div><div class="bp-pv">${TH(res.totalSum)}</div><div class="bp-pk">${res.sumTone === "g" ? "ผลรวมเด่น" : res.sumTone === "b" ? "ผลรวมควรระวัง" : "ผลรวมปานกลาง"}</div></div>
+</div>
+<div class="bp-sec"><div class="bp-sh"><b>คำแนะนำเฉพาะดวงคุณ</b></div>${res.tips.map(t => `<div class="kv">• ${esc(t)}</div>`).join("")}</div>
+<div class="bp-sec"><div class="bp-sh"><b>วิเคราะห์คู่เลขชุดท้าย (${esc(TH(res.core))} · ${TH(res.pairs.length)} คู่)</b></div><div class="ph-pairs">${pairCards}</div></div>
+<details class="grp pro-only"><summary>📐 รายละเอียดเทคนิค (ทักษา × คู่เลข)</summary><div class="gb">
+<div class="kv">• เลขชุดที่ใช้ตรวจคู่: <b>${esc(TH(res.core))}</b> · กาลกิณีวัน${esc(lk.dayName)}: <b>${TH(lk.kali)}</b> · เลขเด่นหนุนดวง: <b>${lk.goodNums.map(TH).join(", ")}</b></div>
+</div></details></div>`;
+  }
+  const form = `<div class="card"><div class="kv"><b>กรอกเบอร์โทรหรือเลขที่ต้องการตรวจ</b> (ระบบไม่บันทึกเบอร์ลงเซิร์ฟเวอร์ · ทำงานออฟไลน์ในเครื่อง)</div>
+<div class="ph-form"><input class="ph-in" id="ph-in" type="tel" inputmode="numeric" value="${esc(raw)}" placeholder="เช่น 0812345678"><button class="ph-go" type="button" id="ph-go">🔍 วิเคราะห์</button></div>
+<div class="kv sub">เลขเด่นวัน${esc(lk.dayName)}: <b>${lk.goodNums.map(TH).join(" · ")}</b> · เลขกาลกิณีควรเลี่ยง: <b>${TH(lk.kali)}</b></div></div>`;
+  const js = `(function(){var inp=document.getElementById("ph-in"),btn=document.getElementById("ph-go");if(!inp||!btn)return;var go=function(){try{inp.blur();}catch(e){}location.href="satta7://phone?n="+encodeURIComponent(inp.value||"");};btn.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go();}};})();`;
+  return page("ตรวจเบอร์โทร & เลขมงคล", `${updBanner()}<div class="top"><h1>📱 ตรวจเบอร์โทร &amp; เลขมงคล</h1><div class="ts">วิเคราะห์เฉพาะดวงของ ${esc(ch.p && ch.p.name ? ch.p.name : "เจ้าชะตา")} · ทักษาวัน${esc(lk.dayName)} × คู่เลข ๐๐–๙๙</div></div>${form}${body}`, js,
+    `<div class="bar"><a class="bb pri" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://phone">🔄<span>ล้างค่า</span></a><a class="bb" href="satta7://list">☰<span>เลือกดวง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
 
 function pairNaksatOf(nA, nB) {
@@ -14924,6 +15210,30 @@ function mcCheck() {
       && c123s1.startsWith('<div class="card pro-only">') && lh113.includes('class="bb pro-only" href="satta7://pair"')
       && allCss.includes("body.pro .tabs{grid-template-columns:repeat(3,minmax(0,1fr))");
     T(ok131, "รอบ 131: จำจังหวัดเกิดจริง · ลบนาทีในตัวเลือกจังหวัด · ผังจักรราศีวงกลม SVG · แท็บ s6 (2×3) + ซ่อนอินทภาส & เทียบดวงคู่เฉพาะโหมดนักพยากรณ์");
+    // 68. รอบ 132: เปิดวิชาเสริม ๓ ตัวเฉพาะโหมดนักพยากรณ์ · แสดง roekGrpDesc · มุมสัมพันธ์ดาวกำเนิด · พยากรณ์ดาวใหญ่จร ๕/๗/๘
+    const asp132 = natalAspectsOf(chSat103), mt132 = majorTransitsOf(chSat103, new Date("2026-12-13T11:15:00+07:00"));
+    const ok132 = !!(CFG.extra3 && asp132 && Array.isArray(asp132.all) && mt132 && mt132.items.length === 3
+      && mt132.items.every(x => x.bhava >= 1 && x.bhava <= 12 && x.title && x.desc)
+      && c123s4.includes("ความหมาย") && c123s4.includes("มุมสัมพันธ์ดาวกำเนิด") && c123s4.includes("พยากรณ์ดาวใหญ่จรปัจจุบัน")
+      && !/style="/.test(c123s4));
+    T(ok132, `รอบ 132: วิชาเสริม ๓ ตัวเฉพาะโหมดนักพยากรณ์ · roekGrpDesc · มุมสัมพันธ์ดาวกำเนิด (${TH(asp132 ? asp132.all.length : 0)} คู่) · ดาวใหญ่จร ๕/๗/๘`);
+    // 69. รอบ 133: นวางค์จักร D9 สลับดูบนวงกลม SVG + วรโคตมนวางค์ + นวางค์ลูกพิษ
+    const nv133 = navamsaOf(chSat103);
+    const ok133 = !!(nv133 && nv133.all.length === 10 && nv133.lak.navR >= 0 && nv133.lak.navR <= 11
+      && zw125.includes("สลับนวางค์จักร") && zw125.includes("zk-svg-nav") && c123s4.includes("นวางค์จักร (ไส้ในของดาว ๑๐ ดาว")
+      && !/style="/.test(zw125));
+    T(ok133, `รอบ 133: นวางค์จักร D9 บนวงกลม SVG (ลัคนานวางค์${nv133 ? nv133.lak.navRasiName : ""} · วรโคตม ${TH(nv133 ? nv133.vargottama.length : 0)} ดาว · ลูกพิษ ${TH(nv133 ? nv133.badNawang.length : 0)} ดาว)`);
+    // 70. รอบ 134: เลขมงคลประจำตัว & วิเคราะห์เบอร์โทร (โหมดผู้ใช้ทั่วไป · ทักษา × คู่เลข 00–99)
+    const lk134 = luckyNumsOf(chSat103);
+    const pa134 = phoneAnalyze(chSat103, "081-456-5924");
+    const ph134 = phoneHTML(chSat103, { n: "0814565924" });
+    const lpc134 = luckyPhoneCard(chSat103);
+    const ok134 = !!(KB_DELTA7 && KB_DELTA7.phonePairs && Object.keys(KB_DELTA7.phonePairs).length === 100
+      && lk134.goodNums.length >= 3 && !lk134.goodNums.includes(lk134.kali)
+      && pa134 && !pa134.err && pa134.pairs.length === 6 && pa134.score >= 20 && pa134.score <= 99
+      && lpc134.includes("satta7://phone") && !lpc134.startsWith('<div class="card pro-only">')
+      && ph134.includes("ผลวิเคราะห์เลข") && !/style="/.test(ph134) && !/style="/.test(lpc134));
+    T(ok134, `รอบ 134: เลขมงคลประจำตัว & ตรวจเบอร์โทรผู้ใช้ทั่วไป (คลังคู่เลข ๑๐๐ คู่ · คะแนนทดสอบ ${pa134 ? TH(pa134.score) : "๐"}/๑๐๐ · ไร้ inline style)`);
   } catch (e) { T(false, "ทดสอบรอบ 78 พลาด: " + ((e && e.message) || e)); }
   } catch (e) { T(false, "ทดสอบรอบ 77 พลาด: " + ((e && e.message) || e)); }
   return { ok, fail, text: `ตรวจ Master Canon · S0/SP1/S10 · ตัวอักษร ${TH(ok)}/${TH(ok + fail)} ข้อ\n${L.join("\n")}` };
@@ -15082,6 +15392,7 @@ async function openApp() {
           await load(listHTML()); }
         else if (path === "list") await load(listHTML());
         else if (path === "pair") await load(proOn() ? pairHTML(q) : listHTML());
+        else if (path === "phone") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(phoneHTML(c2, q), false); else await showChart(); }
         else if (path === "back" || path === "cancel") await showChart();
         else if (path === "pick") { writeJSON(F_STATE, { ...stateGet(), curId: q.id }); navReset(); await showChart(); }
         else if (path === "asknow") { MPC = null; await showChart(); }   // v3.9.32 ข้อตัดสิน 59 ตั้งดวงตามเวลาถามใหม่
@@ -15127,7 +15438,7 @@ async function openApp() {
         else if (path === "update") { await updApply(); await showChart(); }
         else if (path === "updlater") { const u = stateGet().upd || {}; writeJSON(F_STATE, { ...stateGet(), upd: { ...u, later: u.r ? u.r.build : "" } }); await showChart(); }
         else if (path === "updcheck") { const r = await updCheck(true), u = stateGet().upd || {}; await updSay(updNewer(r) ? "🔔 มีรุ่นใหม่" : "ใช้รุ่นล่าสุดอยู่แล้ว", !(UPDATE.meta || UPDATE.js) ? "ยังไม่ได้ตั้งลิงก์ตรวจรุ่น (UPDATE.meta / UPDATE.js)" : u.err && !r ? "ตรวจไม่สำเร็จ: " + u.err : `ที่ใช้อยู่ ${updTH(BUILD_AT)}${r ? "\nบนเว็บ " + updTH(r.build) : ""}`); if (updNewer(r)) writeJSON(F_STATE, { ...stateGet(), upd: { ...(stateGet().upd || {}), later: "" } }); await showChart(); }
-        else if (path === "extra3" && !CFG.extra3) { await showChart(); }
+        else if (path === "extra3" && (!CFG.extra3 || !proOn())) { await showChart(); }
         else if (path === "extra3") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(extra3HTML(c2, q), false); else await showChart(); }
         else if (path === "about") await loadX(aboutHTML(aboutChart(), CHK_RES, { a: q.a }));
         else if (path === "mode") {
@@ -15158,7 +15469,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
