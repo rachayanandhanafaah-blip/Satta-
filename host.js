@@ -297,10 +297,11 @@
       if (printingH) return;
       const sc = G.screen || {}, iw = G.innerWidth || 0, ih = G.innerHeight || 0;
       const portrait = ih >= iw, full = portrait ? Math.max(sc.width || 0, sc.height || 0) : Math.min(sc.width || 0, sc.height || 0);
-      const standalone = G.navigator.standalone === true || (G.matchMedia && G.matchMedia("(display-mode: standalone)").matches);
-      // ใช้ความสูงจอเฉพาะตอนเปิดจากไอคอน และเมื่อขาดไปไม่เกินราวแถบนาฬิกา (กันคีย์บอร์ดเปิดอยู่)
+      // รอบ 135: จำกัดการยืดความสูง iframe เฉพาะ iOS standalone (black-translucent) เท่านั้น
+      // บน Android (เช่น Samsung A17) display-mode:standalone มีแถบนำทางด้านล่างของระบบ ถ้าจับยืดเป็น screen.height จะดันเมนูล่างหลุดขอบจอ
+      const iosStandalone = G.navigator.standalone === true;
       const gap = full - ih;
-      frame.style.height = standalone && gap > 0 && gap <= 80 ? full + "px" : "";
+      frame.style.height = iosStandalone && gap > 0 && gap <= 80 ? full + "px" : "";
     } catch (e) {}
   }
   fitFrame();

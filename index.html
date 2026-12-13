@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)">
 <script>
 /* รอบ 34: เปิดจากไอคอนหน้าโฮม (เต็มจอ) หรือเปิดใน Safari */
-(function () { try { if (navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) document.documentElement.className += " s7pwa"; } catch (e) {} })();
+(function () { try { if (navigator.standalone === true) document.documentElement.className += " s7pwa"; } catch (e) {} })();
 </script>
 <script>
 /* รอบ 27: iPhone อ่านสีแถบนาฬิกา (theme-color) ตอนเปิดแอป · ตั้งตามโหมด ☀/🌙 ที่บันทึกไว้ในแอปก่อนหน้าเว็บโหลด
@@ -32,7 +32,7 @@
 :root{--fs0:26px;--fs1:22px;--fs2:18px;--fs3:16.5px;--fs4:15.5px;--fs5:14px;--fs6:12.5px}
 html,body{margin:0;padding:0;height:100%;overscroll-behavior:none;background:#0b1222;color:#e7ecf7;font-size:var(--fs4);line-height:1.5;font-family:-apple-system,"Thonburi","Sarabun",system-ui,sans-serif;overflow:hidden}
 @media (prefers-color-scheme: light){html,body{background:#fbf8f1;color:#211f1a}}
-#app{position:fixed;top:0;left:0;right:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:transparent}
+#app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:transparent}
 #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:24px}
 #boot b{font-size:var(--fs1)}#boot small{opacity:.7}
 .dlgw{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
