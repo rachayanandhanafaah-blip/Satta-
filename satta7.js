@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-13T19:45:00+07:00";
+const BUILD_AT = "2026-12-13T20:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -10792,16 +10792,24 @@ function lakna7Of(ch) {
   if (!ch || !ch.rows) return null;
   const hm = parseTimeHM(ch);
   if (!hm) return null;
-  // รอบ 140: หาดาวยามเกิดจาก yamAtTime (YAM_SEQ_DAY) แล้วดูช่วงยามต้น (แถว ๑) / ยามกลาง (แถว ๒) / ยามปลาย (แถว ๓) → ได้ ๑ ช่องภพเป๊ะ
-  const Y = yamAtTime(ch.born.getDay(), hm.h, hm.m);
-  const star = Y.n;
-  const row = ["day", "month", "year"][Y.layer] || "day";
+  // รอบ 142: ใช้เกณฑ์ยามอัฐกาลตรงตำราทั้งกลางวัน (๐๖.๐๑–๑๘.๐๐ เดินทีละ +๕) และกลางคืน (๑๘.๐๑–๐๖.๐๐ เดินทีละ +๔) โดยยึดวันโหร ch.dayNum
+  // แล้วแบ่ง ๙๐ นาทีเป็น ยามต้น (แถว ๑) · ยามกลาง (แถว ๒) · ยามปลาย (แถว ๓) → ปัก ล ลง ๑ ช่องภพเป๊ะ
+  const mm = hm.hh * 60 + hm.mm;
+  const isDay = mm > 360 && mm <= 1080;
+  const off = isDay ? mm - 361 : (mm >= 1081 ? mm - 1081 : mm + 359);
+  const yamIdx = clamp(Math.floor(off / 90), 0, 7);
+  const inYamMin = off - yamIdx * 90;
+  const step = isDay ? 5 : 4;
+  const star = mod7(ch.dayNum + step * yamIdx);
+  const layer = inYamMin < 30 ? 0 : (inYamMin < 60 ? 1 : 2);
+  const layerName = ["ยามต้น (แถวบน)", "ยามกลาง (แถวกลาง)", "ยามปลาย (แถวล่าง)"][layer];
+  const row = ["day", "month", "year"][layer];
   const col = Math.max(0, ch.rows[row].indexOf(star));
   const house = HOUSES[row][col];
   const houses = [house];
   const starTxt = (KB_LAKNA && KB_LAKNA.lakStar && KB_LAKNA.lakStar[String(star)]) || "";
   const houseTxts = houses.map(h => ({ h, txt: (KB_LAKNA && KB_LAKNA.lakHouse && KB_LAKNA.lakHouse[h]) || "" }));
-  return { star, starName: P[star] ? P[star].n : "", yamNo: Y.yamIdx + 1, half: Y.isNight ? "กลางคืน" : "กลางวัน", layer: Y.layer, layerName: Y.layerName, row, col, house, houses, starTxt, houseTxts };
+  return { star, starName: P[star] ? P[star].n : "", yamNo: yamIdx + 1, half: isDay ? "กลางวัน" : "กลางคืน", layer, layerName, row, col, house, houses, starTxt, houseTxts };
 }
 function inthaBatjanFromSY(cs, sunRDM, moonRDM, lakRasi, uchavises) {
   const moonTotalMin = (moonRDM.r * 30 + moonRDM.d) * 60 + moonRDM.m;
@@ -15324,7 +15332,9 @@ function mcCheck() {
     const l7_140 = lakna7Of(chSat103);
     const fm140 = formHTML({ name: "ท", iso: "1992-12-12", time: "10:50", prov: "สมุทรสงคราม", sex: "f" });
     const po140 = provOptionsHTML("กรุงเทพมหานคร");
-    const ok140 = !!(l7_140 && l7_140.layerName && l7_140.house && !CFG.extra3
+    const l7_sat = lakna7Of(natalChart(profOf({ name: "ส", iso: "1992-12-12", time: "10:50", sex: "f" })));
+    const ok140 = !!(l7_140 && l7_140.star >= 1 && l7_140.star <= 7 && !Number.isNaN(l7_140.yamNo) && l7_140.layerName && l7_140.house
+      && l7_sat && l7_sat.star === 1 && l7_sat.yamNo === 4 && l7_sat.layer === 0 && l7_sat.house === "หินะ" && !CFG.extra3
       && m131.tabs.s6.nav === "อินทภาส"
       && fm140.includes('id="bday"') && fm140.includes('id="bmon"') && fm140.includes('id="byr"') && fm140.includes('value="2535"') && !fm140.includes('type="date"')
       && po140.indexOf(">กระบี่</option>") < po140.indexOf(">กรุงเทพมหานคร</option>")
