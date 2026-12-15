@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-15T23:17:32+07:00";
+const BUILD_AT = "2026-12-16T06:21:53+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1630,25 +1630,25 @@ body .kn-sig-col li .kn-sig-text{color:var(--sub);font-size:var(--fs4);margin-to
 .tr-tl3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 11px}
 a.tr-tlc,.tr-tlc{display:block;text-decoration:none;color:var(--tx);background:var(--tile);border:1px solid var(--line);border-top:3px solid var(--mid);border-radius:12px;padding:8px 8px 7px;min-width:0}
 .tr-tlc.g{border-top-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}
-.tr-tlc.b{border-top-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}
+.tr-tlc.b{border-top-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}
 a.tr-tlc:active{background:var(--tile2)}
 .tr-tlk{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:var(--fs6);font-weight:600;color:var(--tx3)}
 .tr-tlk em{font-style:normal;font-size:var(--fs6);font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-tlsc{font-size:var(--fs3);font-weight:700;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--mid)}
-.tr-tlc.g .tr-tlsc{color:var(--good)}.tr-tlc.b .tr-tlsc{color:var(--bad)}
-.tr-tlw{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-left:3px}
+.tr-tlsc{font-size:var(--fs6);font-weight:600;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums;color:var(--mid)}.tr-tlg{font-size:var(--fs4);font-weight:700;line-height:1.45;margin-top:5px;color:var(--tx)}.tr-tlx{margin:-4px 0 11px;padding:9px 12px;border-radius:12px;background:var(--tile);font-size:var(--fs5);line-height:1.65;color:var(--tx)}.tr-tlx b{font-weight:700}.tr-tlx small{display:block;margin-top:3px;font-size:var(--fs6);color:var(--tx3)}
+.tr-tlc.g .tr-tlsc{color:var(--good)}.tr-tlc.b .tr-tlsc{color:var(--sub)}
+.tr-tlw{font-size:var(--fs6);font-weight:600;color:var(--sub);margin-right:6px}
 .tr-tlh{font-size:var(--fs6);color:var(--sub);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-s9b{display:inline-block;font-size:var(--fs6);font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--card));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line));border-radius:99px;padding:1px 6px;margin-top:4px;line-height:1.35;white-space:nowrap}
 .tr-hmw{margin:10px 0 8px}
 .tr-hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}
 .tr-hmc{display:block;border-radius:10px;background:var(--tile);color:var(--tx);border:1px solid var(--line);text-align:center;padding:6px 2px 5px;cursor:pointer;user-select:none;min-width:0}
 .tr-hmc.tg{display:block;border-radius:10px;padding:6px 2px 5px;margin:0;font-style:normal;line-height:1.25;background:color-mix(in srgb,var(--good) 20%,var(--card));border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}
-.tr-hmc.tb{display:block;border-radius:10px;padding:6px 2px 5px;margin:0;font-style:normal;line-height:1.25;background:color-mix(in srgb,var(--bad) 20%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
+.tr-hmc.tb{display:block;border-radius:10px;padding:6px 2px 5px;margin:0;font-style:normal;line-height:1.25;background:color-mix(in srgb,var(--mid) 16%,var(--card));border:1px solid color-mix(in srgb,var(--mid) 32%,var(--line))}
 .tr-hmc.cur{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .tr-hmc .th{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.2}
 .tr-hmc b{display:block;font-size:var(--fs3);line-height:1.25;font-variant-numeric:tabular-nums}
 .tr-hmc .tv{display:block;font-size:var(--fs6);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-hmc.tg .tv{color:var(--good)}.tr-hmc.tb .tv{color:var(--bad)}
+.tr-hmc.tg .tv{color:var(--good)}.tr-hmc.tb .tv{color:var(--sub)}
 #trhm-1:checked~.tr-hmgrid label[for="trhm-1"],#trhm-2:checked~.tr-hmgrid label[for="trhm-2"],#trhm-3:checked~.tr-hmgrid label[for="trhm-3"],#trhm-4:checked~.tr-hmgrid label[for="trhm-4"],#trhm-5:checked~.tr-hmgrid label[for="trhm-5"],#trhm-6:checked~.tr-hmgrid label[for="trhm-6"],#trhm-7:checked~.tr-hmgrid label[for="trhm-7"],#trhm-8:checked~.tr-hmgrid label[for="trhm-8"],#trhm-9:checked~.tr-hmgrid label[for="trhm-9"],#trhm-10:checked~.tr-hmgrid label[for="trhm-10"],#trhm-11:checked~.tr-hmgrid label[for="trhm-11"],#trhm-12:checked~.tr-hmgrid label[for="trhm-12"]{box-shadow:0 0 0 2px var(--acc);border-color:var(--acc);transform:translateY(-1px)}
 .tr-hmd{display:none;padding:10px 0 0;border-radius:0;background:none;border:0;font-size:var(--fs5);line-height:1.55}
 #trhm-1:checked~.tr-hmdets .tr-m1,#trhm-2:checked~.tr-hmdets .tr-m2,#trhm-3:checked~.tr-hmdets .tr-m3,#trhm-4:checked~.tr-hmdets .tr-m4,#trhm-5:checked~.tr-hmdets .tr-m5,#trhm-6:checked~.tr-hmdets .tr-m6,#trhm-7:checked~.tr-hmdets .tr-m7,#trhm-8:checked~.tr-hmdets .tr-m8,#trhm-9:checked~.tr-hmdets .tr-m9,#trhm-10:checked~.tr-hmdets .tr-m10,#trhm-11:checked~.tr-hmdets .tr-m11,#trhm-12:checked~.tr-hmdets .tr-m12{display:block}
@@ -2782,7 +2782,7 @@ function b15EvalDay(ch, dt, lunarOverride) {
   const forb = birthNak ? B15_FORBID_MON[birthNak] : null;
   const isForbidMon = !!(forb && forb.m === m);
   if (isForbidMon) t1Bad.push(`เดือน ${TH(m)} เป็นเดือนห้ามประจำปี${NAKSAT[birthNak - 1]} (${forb.t})`);
-  const natTk = ch ? taksaOf(ch.dayIdx) : null;
+  const natTk = ch ? (ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || ((ch.dayIdx || 0) + 1))) : null;
   const tkDayRole = natTk ? natTk[dayStar] : "";
   if (tkDayRole === "กาลกิณี") t1Bad.push(`วัน${DAYS[dayIdx]} เป็นวันกาลกิณีประจำเจ้าชะตา`);
   else if (tkDayRole === "ศรี" || tkDayRole === "เดช") t1Good.push(`วัน${DAYS[dayIdx]} เป็นวัน${tkDayRole}ประจำเจ้าชะตา`);
@@ -2955,7 +2955,7 @@ function b15MonthCalOf(ch, year, month0) {
     if (!R) continue;
     const ky = kalayokOf(dt);
     const kyRoles = kalayokRoles(ky, dt.getDay() + 1);
-    const natTk = ch ? taksaOf(ch.dayIdx) : null;
+    const natTk = ch ? (ch.taksa || taksaOf(ch.taksaLord || ch.dayNum || ((ch.dayIdx || 0) + 1))) : null;
     const isKal = !!(natTk && natTk[dt.getDay() + 1] === "กาลกิณี");
     const dualCol = DC && DC.rec ? DC.rec.find(x => x.dual) : null;
     const badges = [];
@@ -2965,10 +2965,10 @@ function b15MonthCalOf(ch, year, month0) {
     if (kyRoles.includes("โลกาวินาศ")) badges.push("โล");
     if (isKal) badges.push("ก");
     if (dualCol) badges.push("★");
-    const item = { d, dt, R, DC, kyRoles, isKal, dualCol, badges, st: R.st, cls: R.stObj.cls, sym: R.stObj.sym };
+    const item = { d, dt, R, DC, kyRoles, isKal, dualCol, badges, st: R.status, cls: R.stObj.cls, sym: R.stObj.sym };
     days.push(item);
-    if (R.st === "good") goodDates.push(d);
-    if (R.st === "bad") avoidDates.push(d);
+    if (R.status === "good") goodDates.push(d);
+    if (R.status === "bad") avoidDates.push(d);
   }
   return { year, be: year + 543, month0, monthName: TH_MON[month0], leadBlank, daysInMon, days, goodDates, avoidDates };
 }
@@ -3012,9 +3012,12 @@ function b15MonthCalCard(ch, nowIn) {
   <div class="kv">• <b class="g">สีแนะนำ:</b> ${colRec || "ใช้สีประจำตัวปลอดเสีย"}${colAv.length ? ` · <b class="b">เลี่ยง:</b> ${colAv.join(" / ")}` : ""}</div>
 </div>`;
     }).join("");
-    const gdTxt = M.goodDates.length ? M.goodDates.map(d => TH(d)).join(", ") : "ไม่มีวันฤกษ์เด่นล้วนในเดือนนี้";
+    const gdTxt = M.goodDates.length ? M.goodDates.map(d => TH(d)).join(", ") : "";
+    const sumParts = [];
+    if (M.goodDates.length) sumParts.push(`วันที่ ${gdTxt}`);
+    if (M.avoidDates.length) sumParts.push(`ควรเลี่ยง ${TH(M.avoidDates.length)} วัน`);
     return `<div class="b15c-mp b15c-mp${idx}">
-  <div class="b15c-sum"><b>${M.goodDates.length ? `ฤกษ์เด่น ${TH(M.goodDates.length)} วัน` : "เดือนนี้ไม่มีวันฤกษ์เด่นล้วน"}</b>${M.goodDates.length ? `วันที่ ${gdTxt}` : ""}${M.avoidDates.length ? ` · ควรเลี่ยง ${TH(M.avoidDates.length)} วัน` : ""}</div>
+  <div class="b15c-sum"><b>${M.goodDates.length ? `ฤกษ์เด่น ${TH(M.goodDates.length)} วัน` : "เดือนนี้ไม่มีวันฤกษ์เด่นล้วน"}</b>${sumParts.join(" · ")}</div>
   <div class="b15c-wd">${wdH}</div>
   <div class="b15c-g">${blanks}${cells}</div>
   ${dets}
@@ -4826,6 +4829,15 @@ const notYetCard = (ch, now, h2, sub) => (ageYang(ch.born, now) < 1
   ? `<div class="card"><h2>${h2} <span>${sub}</span></h2><div class="kv">วันเกิดนี้อยู่ในอนาคต (${esc(dateTHs(ch.born))}) ส่วนนี้เริ่มนับเมื่ออายุย่าง ๑ ปี จึงยังอ่านไม่ได้ — พื้นดวงด้านบนอ่านได้ตามปกติ</div></div>`
   : null);
 
+// รอบ ๑๔๖: ภาพรวมปีจรตอบก่อนด้วย "ควรทำอะไร" ไม่ใช้ป้ายตัดสินตัวโต · ระดับคำไม่เปลี่ยน (ใช้เฉพาะการแสดงผล)
+const TR_SOFT = { "ดี": "จังหวะดี", "ค่อนดี": "ค่อนข้างดี", "กลาง": "จังหวะปกติ", "ควรระวัง": "ควรวางแผนรับมือ", "ต้องระวัง": "ปีตั้งรับ" };
+const trSoft = (w, lab) => (w === "ต้องระวัง" && lab !== "ปีจร") ? "เดือนตั้งรับ" : (TR_SOFT[w] || w);
+function trPlan(t, lab) {
+  const u = lab === "ปีจร" ? "ปีนี้" : "เดือนนี้";
+  if (t.lv > 0) return `${u}เดินหน้าได้ เลือกเรื่องสำคัญมาลงมือ`;
+  if (t.lv === 0) return `${u}รักษาจังหวะ เดินทีละก้าวไม่ต้องเร่ง`;
+  return t.word === "ต้องระวัง" ? `${u}เหมาะตั้งหลัก เก็บแรง เลี่ยงเรื่องเสี่ยงก้อนใหญ่` : `${u}ตัดสินใจใหญ่ให้รอบคอบ เตรียมแผนสำรองไว้`;
+}
 function trCard(ch, nowIn, Tin) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
   const now = (Tin && Tin.now) || nowIn || appNow();
@@ -4839,9 +4851,11 @@ function trCard(ch, nowIn, Tin) {
   const tlCard = (mode, lab, sub, t, s9Ids) => {
     const s9b = s9Ids && s9Ids.length ? `<div><span class="tr-s9b">◇ มุมมองเสริม ${TH(s9Ids.length)}</span></div>` : "";
     if (!t) return `<div class="tr-tlc"><div class="tr-tlk"><span>${lab}</span><em>${esc(sub)}</em></div><div class="tr-tlsc">—</div><div class="tr-tlh">นอกปฏิทิน</div></div>`;
-    return `<div class="tr-tlc ${tlCls(t)}"><div class="tr-tlk"><span>${lab}</span><em>${esc(sub)}</em></div><div class="tr-tlsc">${TH(t.score)}<span class="tr-tlw">${mkW(t.word)}</span></div><div class="tr-tlh">${esc(shortMean(t.house, t.row))} <span class="sub">(ภพ${esc(t.house)})</span></div>${s9b}</div>`;
+    return `<div class="tr-tlc ${tlCls(t)}"><div class="tr-tlk"><span>${lab}</span><em>${esc(sub)}</em></div><div class="tr-tlg">${esc(trPlan(t, lab))}</div><div class="tr-tlsc"><span class="tr-tlw">${esc(trSoft(t.word, lab))}</span>คะแนน ${TH(t.score)}</div><div class="tr-tlh">${esc(shortMean(t.house, t.row))} <span class="sub">(ภพ${esc(t.house)})</span></div>${s9b}</div>`;
   };
-  const tl3H = `<div class="tr-tl3">${tlCard("year", "ปีจร", `อายุ ${TH(age)}`, Y, s9t.bySlot.year)}${tlCard("month", "เดือนจร", M ? `เดือน ${TH(M.lmon)}` : "นอกช่วง", M, s9t.bySlot.month)}</div>`;   // รอบ ๑๕ ตัดวันจร ยามจร
+  const goodTxt = goodM.length ? goodM.map(m => TH(m.lmon)).join(" · ") : "ไม่มีเดือนเด่นเป็นพิเศษ", warnTxt = warnM.length ? warnM.map(m => TH(m.lmon)).join(" · ") : "ไม่มี";
+  const tlxH = `<div class="tr-tlx"><b>เดือนไปได้ดี:</b> ${goodTxt} · <b>เดือนควรวางแผนรับมือ:</b> ${warnTxt}<small>เป็นแนวโน้มจากตำรา ใช้ประกอบการวางแผน ตัดสินใจเองได้เสมอ</small></div>`;
+  const tl3H = `<div class="tr-tl3">${tlCard("year", "ปีจร", `อายุ ${TH(age)}`, Y, s9t.bySlot.year)}${tlCard("month", "เดือนจร", M ? `เดือน ${TH(M.lmon)}` : "นอกช่วง", M, s9t.bySlot.month)}</div>${tlxH}`;   // รอบ ๑๕ ตัดวันจร ยามจร
   const curMon = Ln && Ln.month >= 1 && Ln.month <= 12 ? Ln.month : 1;
   const sec = (mode,t) => t ? secInline(secTrPlace(ch,t,mode).misc.join(""), "อ่านตามช่วงจรนี้ · ไม่ผูกกับเรื่องใดโดยเฉพาะ") : "";
   const hmH = `<div class="tr-hmw"><div class="kn-sec" style="margin-top:8px"><span>ปฏิทินจร ๑๒ เดือน</span><span class="sub" style="margin:0;font-size:var(--fs6)">แตะช่องเดือนเพื่อดูรายละเอียด</span></div>
@@ -12348,7 +12362,7 @@ function listHTML() {
 
 // ================= รอบ 134: เลขมงคลประจำตัว & วิเคราะห์เบอร์โทร (เปิดใช้ในโหมดผู้ใช้ทั่วไป) =================
 function luckyNumsOf(ch) {
-  const tk = taksaOf(ch.dayNum);
+  const tk = (ch && ch.taksa) || taksaOf((ch && (ch.taksaLord || ch.dayNum)) || 1);
   const roleOf = n => (tk && (tk.role ? tk.role[n] : tk[n])) || "";
   const kali = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "กาลกิณี") || 0;
   const sri = [1, 2, 3, 4, 5, 6, 7, 8].find(n => roleOf(n) === "ศรี") || 0;
