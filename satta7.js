@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-16T07:45:52+07:00";
+const BUILD_AT = "2026-12-17T01:19:11+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1308,27 +1308,33 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .chb{margin:0 -8px}
 .chb .mode{margin:0 8px 10px}
 .t7{display:flex;gap:2px}
-.rn{position:relative;width:16px;flex:none}
+.rn{position:relative;width:14px;flex:none}
 .rn span{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs6);font-weight:600;color:var(--sub)}
 .grid{position:relative;flex:1;min-width:0}
-.crow{position:absolute;z-index:1;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:6px}
+.crow{position:absolute;z-index:1;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0}
 .cl{position:absolute;background:var(--ln);border-radius:1px;pointer-events:none;z-index:0;opacity:.85}
 .cl.v{width:2px;margin-left:-1px}.cl.h{height:2px;margin-top:-1px}
-.cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:13px;background:var(--tile);color:var(--tx);cursor:pointer;padding:0;transition:opacity .15s,background .15s}
-.cell b{font:700 var(--fs0)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0 0 3px 1px;border-radius:50%;text-align:center}
-.cell.sm b{width:auto;min-width:36px;border-radius:99px;font-size:var(--fs1)}
-.cell .chn{display:block;max-width:100%;padding:0;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
+.cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:10px 0 2px;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:opacity .15s,background .15s}
+.cell:last-child{border-right:0}
+.cell.lo{padding:6px 0 2px}
+.cell.is-sri:not(.sm){background:color-mix(in srgb,var(--mid) 11%,var(--card));border-radius:10px}
+.cell.is-kal:not(.sm){background:color-mix(in srgb,var(--bad) 10%,var(--card));border-radius:10px}
+.cell b{font:700 calc(var(--fs0) * 1.24)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;min-width:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:-.5px}
+.cell.sm b{width:auto;min-width:34px;border-radius:99px;font-size:calc(var(--fs1) * 1.12);letter-spacing:-.4px}
+.cell .chn{display:block;max-width:100%;padding:0 1px;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
 .cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
 .cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
-.cell.sm{background:var(--tile)}
+.cell.sm{background:var(--tile);border-radius:10px;border-right:2px solid var(--card);padding:6px 0 2px}
+.cell.sm:last-child{border-right:0}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
-.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf){background:color-mix(in srgb,var(--tile) 55%,var(--bg1))}
+.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf){background:transparent}
 .grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf)>b,.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf)>.chn{opacity:.34}
 /* v2.1.3 สีตอนแตะแบบ yam7 v7.6.5: สีประจำดาวตามตำรา ภาค ๒ หน้า ๓๔๐ (๑ แดง ๒ เหลืองอ่อน ๓ ชมพู ๔ เขียว ๕ แสด ๖ ฟ้า ๗ ม่วง)
    เลขที่แตะ/เลขเดียวกัน = พื้นอ่อน + กรอบสีดาว · ช่องที่แตะ = พื้นสีดาวเต็ม · เลขคู่ (ชิ่ง) = วงกลมสีของดาวคู่ ทุกฐานรวม ๕–๗ */
 .cell{--pc:var(--acc)}a.cell{color:inherit;text-decoration:none}
 .cell.p1{--pc:var(--p1)}.cell.p2{--pc:var(--p2)}.cell.p3{--pc:var(--p3)}.cell.p4{--pc:var(--p4)}.cell.p5{--pc:var(--p5)}.cell.p6{--pc:var(--p6)}.cell.p7{--pc:var(--p7)}.cell.p8{--pc:var(--p8)}
+.cell.rp,.cell.rb,.cell.rpc,.cell.rpf,.cell.rs{border-radius:10px;border-right-color:transparent}
 .cell.rp{background:color-mix(in srgb,var(--pc) 20%,var(--card));box-shadow:inset 0 0 0 2.5px var(--pc)}
 .cell.rp:not(.sm) b{color:var(--pc)}
 .cell.rp .chn{color:color-mix(in srgb,var(--pc) 55%,var(--mixw))}
@@ -1336,7 +1342,7 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .cell.rpf b,.cell.rpf:not(.sm) b{color:var(--onpc)}
 .cell.rb{background:color-mix(in srgb,var(--pc) 13%,var(--card));box-shadow:none}
 .cell.rpc{background:color-mix(in srgb,var(--pc) 24%,var(--card));box-shadow:none}
-.cell.rb b,.cell.rpc b{color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2.5px var(--pc)}
+.cell.rb b,.cell.rpc b{width:38px;height:38px;color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2.5px var(--pc)}
 .cell.rb .chn,.cell.rpc .chn{color:color-mix(in srgb,var(--pc) 45%,var(--mixw))}
 .cell.rp.rb:not(.rpf){background:color-mix(in srgb,var(--pc) 30%,var(--card));box-shadow:none}
 .cell.rpf.rb b,.cell.rpf.rpc b{background:transparent;color:var(--onpc);box-shadow:inset 0 0 0 2.5px var(--onpc)}
@@ -1815,8 +1821,8 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .tkc>.transit-mark{inset:6px auto auto 6px}
 .tkc>.transit-mark.tr-Y{inset:auto 6px 6px auto}
 /* สัญลักษณ์จร/ศรี/กาลกิณีในผังสัตตเลข: อยู่ในช่อง ไม่ล้นไปทับเส้นแบ่ง */
-.cell .tki{top:4px;right:4px;display:inline-flex;align-items:center;gap:1px}.cell .tkis{display:block;width:calc(var(--k)*9px);height:calc(var(--k)*9px)}
-.cell .transit-stack{inset:4px auto auto 4px;max-width:calc(100% - 20px);flex-wrap:wrap}
+.cell .tki{top:3px;right:3px;display:inline-flex;align-items:center;gap:1px}.cell .tkis{display:block;width:calc(var(--k)*9.5px);height:calc(var(--k)*9.5px)}
+.cell .transit-stack{inset:3px auto auto 3px;max-width:calc(100% - 18px);flex-wrap:wrap}
 /* ---- รอบ 36 แบบ A “อ่านเป็นเรื่อง” (การ์ดรู้จักเจ้าชะตา) · ไม่มีกล่อง ใช้ตัวอักษรนำ · บทที่ ๑–๖ คั่นด้วยเส้นบาง ---- */
 .card.kna{padding-top:18px}
 .kna-kick{font-size:var(--fs6);font-weight:700;letter-spacing:.12em;color:var(--acc)}
@@ -2487,7 +2493,7 @@ function chartTable(ch, T) {
   const tkiH = s => [...String(s || "")].map(c => TKI_SVG[c] || esc(c)).join("");
   const icoN = n => GRID_ICON[roleOf(n)] || "";
   const icoS = v => Object.keys(SUM_OWN).filter(n => SUM_OWN[n].includes(v)).map(n => icoN(+n)).join("");
-  const G = big ? { g: 64, s: 58, n: 46, cg: 5 } : { g: 58, s: 54, n: 42, cg: 6 }, GAP = 6, SEP = 16;
+  const G = big ? { g: 70, s: 64, n: 50, cg: 0 } : { g: 64, s: 58, n: 46, cg: 0 }, GAP = 4, SEP = 16;
   const ORD = [["day", "g"], ["month", "g"], ["year", "g"], ["sum", "s"], ["b5", "n"], ["b6", "n"], ["b7", "n"], ["b8", "g"], ["b9", "g"]];
   const top = {}; let y = 0;
   ORD.forEach(([k, t], i) => { if (i) y += ["sum", "b5", "b8"].includes(k) ? SEP : GAP; top[k] = y; y += G[t]; });
@@ -2506,7 +2512,8 @@ function chartTable(ch, T) {
       ...here.map(([key, short, name]) => `<span class="transit-mark tr-${key}" title="${name}" aria-label="${name}">${short}</span>`)
     ];
     const sum = k === "sum", hz = CH_HZ.includes(k) ? houseAt(k, i, ch) : sum ? sumShort(v) : "", lo = /^b[5-7]$/.test(k), ic = sum ? icoS(v) : icoN(v);
-    return `<div class="cell${sum ? ` sm sg-${SUMGRP(v)}` : ` p${v}`}${lo ? " lo" : ""}" id="${cid(k, i)}"><b>${TH(v)}</b>${hz ? `<span class="chn${chnCls(hz)}">${esc(hz)}</span>` : ""}${ic ? `<i class="tki">${tkiH(ic)}</i>` : ""}${badges.length ? `<span class="transit-stack">${badges.join("")}</span>` : ""}</div>`;
+    const tkCls = ic.includes("⭐") ? " is-sri" : ic.includes("🔥") ? " is-kal" : "";
+    return `<div class="cell${sum ? ` sm sg-${SUMGRP(v)}` : ` p${v}`}${lo ? " lo" : ""}${tkCls}" id="${cid(k, i)}"><b>${TH(v)}</b>${hz ? `<span class="chn${chnCls(hz)}">${esc(hz)}</span>` : ""}${ic ? `<i class="tki">${tkiH(ic)}</i>` : ""}${badges.length ? `<span class="transit-stack">${badges.join("")}</span>` : ""}</div>`;
   };
   const rows = ORD.map(([k, t]) => `<div class="crow" style="top:${top[k]}px;height:${G[t]}px">${chRowVals(ch, k).map((v, i) => cellOf(v, i, k)).join("")}</div>`).join("");
   const rn = `<div class="rn" style="height:${y}px">${ORD.map(([k, t], i) => `<span style="top:${top[k]}px;height:${G[t]}px">${TH(i + 1)}</span>`).join("")}</div>`;
