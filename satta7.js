@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-16T06:21:53+07:00";
+const BUILD_AT = "2026-12-16T07:45:52+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -328,7 +328,7 @@ function selfSexH(ch) {
   const tag = r.t > 0 ? `<span class="pill g">ตรงเพศ</span>` : r.t < 0 ? `<span class="pill b">เอนกลับเพศ</span>` : "";
   return `<div class="hr sxr"><div class="hn2"><span class="nm">เพศดาว</span>${tag}</div>
 <div class="hl">${esc(r.txt)}${base ? `<br><span class="sub">ดูฐานรองรับประกอบ: ${esc(base)}</span>` : ""}</div>
-<div class="foot">ภาค ๑ หน้า ๓๙–๔๐ · ศุภเคราะห์ ๒ ๔ ๕ ๖ = เพศหญิง · บาปเคราะห์ ๑ ๓ ๗ = เพศชาย · ป้ายบอกว่าตรงเพศหรือเอนกลับเพศ ไม่ใช่ดีหรือร้าย · ไม่คิดคะแนน${r.txt.indexOf("✎") >= 0 ? " · ✎ = ตำราไม่ได้กล่าวถึงกรณีอัตตะ ตนุ ต่างเพศ แอปอ่านเป็นลักษณะผสม" : ""}</div></div>`;
+<div class="foot pro-only">ภาค ๑ หน้า ๓๙–๔๐ · ศุภเคราะห์ ๒ ๔ ๕ ๖ = เพศหญิง · บาปเคราะห์ ๑ ๓ ๗ = เพศชาย · ป้ายบอกว่าตรงเพศหรือเอนกลับเพศ ไม่ใช่ดีหรือร้าย · ไม่คิดคะแนน${r.txt.indexOf("✎") >= 0 ? " · ✎ = ตำราไม่ได้กล่าวถึงกรณีอัตตะ ตนุ ต่างเพศ แอปอ่านเป็นลักษณะผสม" : ""}</div></div>`;
 }// v2.4.2 ข้อ ๓ เพศดาวปัตนิ (ภาค ๑ หน้า ๔๐): ดวงชายเลขปัตนิควรเป็นศุภเคราะห์ (เพศหญิง) ดวงหญิงควรเป็นบาปเคราะห์ (เพศชาย) จึงสอดคล้องธรรมชาติ
 //   แสดงในกล่องคำตอบเรื่องความรัก คู่ครอง เท่านั้น · น้ำหนัก ๐ (ไม่คิดคะแนน) · ไม่ระบุเพศ → แสดงทั้งสองแบบ
 const PATNI_SEX = {
@@ -1878,7 +1878,7 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .kna .kn-subt{margin:0}
 .kna-note{font-size:var(--fs6);color:var(--tx3);padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}.mc-sub{margin-top:4px}
 .rl-why{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}.rl-why>summary{font-size:var(--fs6);font-weight:600;color:var(--tx3);cursor:pointer;list-style:none}.rl-why>summary::-webkit-details-marker{display:none}.rl-wt{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin-top:4px}
-body:not(.pro) .pro-only,body:not(.pro) [data-pro="1"],body:not(.pro) .mech,body:not(.pro) .src-inline,body:not(.pro) .refidx,body:not(.pro) .refonly,body:not(.pro) .rl-why,body:not(.pro) details.fold-inline,body:not(.pro) .s5-sw,body:not(.pro) .s5-p2,body:not(.pro) .s5-cta{display:none!important}.pm-st{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--tile2);color:var(--tx);border:1px solid var(--line)}.pm-badge.pro{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.pm-form{display:grid;gap:8px;margin-top:10px}.pm-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.12em}.pm-go{width:100%;box-sizing:border-box;border:0;font-family:inherit;cursor:pointer}.pm-lock{margin-top:10px}.pm-msg{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}.pm-err{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}.pm-ch{margin-top:10px}.pm-chf{display:grid;gap:8px;margin-top:6px}
+body:not(.pro) .pro-only,body:not(.pro) [data-pro="1"],body:not(.pro) .mech,body:not(.pro) .src-inline,body:not(.pro) .refidx,body:not(.pro) .refonly,body:not(.pro) .rl-why,body:not(.pro) details.fold-inline,body:not(.pro) .s5-sw,body:not(.pro) .s5-p2,body:not(.pro) .s5-cta,body:not(.pro) .trnote{display:none!important}.pm-st{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.pm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--tile2);color:var(--tx);border:1px solid var(--line)}.pm-badge.pro{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.pm-form{display:grid;gap:8px;margin-top:10px}.pm-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tile2);color:var(--tx);font-size:var(--fs3);font-weight:600;font-family:inherit;letter-spacing:.12em}.pm-go{width:100%;box-sizing:border-box;border:0;font-family:inherit;cursor:pointer}.pm-lock{margin-top:10px}.pm-msg{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--good) 14%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}.pm-err{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:var(--fs5);font-weight:600;background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}.pm-ch{margin-top:10px}.pm-chf{display:grid;gap:8px;margin-top:6px}
 .b15-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;padding:14px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:4px solid var(--line);margin-bottom:8px}.b15-hero.g{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--tile))}.b15-hero.w{border-left-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--tile))}.b15-hero.b{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--tile))}.b15-st{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:var(--fs5);font-weight:700;background:var(--card);color:var(--tx);border:1px solid var(--line)}.b15-st.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}.b15-st.w{color:var(--acc);border-color:color-mix(in srgb,var(--mid) 45%,var(--line))}.b15-st.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}.b15-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.b15-tg{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:var(--fs6);font-weight:600;background:var(--tile);color:var(--tx);border:1px solid var(--line)}.b15-tg.g{color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--card));border-color:color-mix(in srgb,var(--good) 35%,var(--line))}.b15-tg.w{color:var(--acc);background:color-mix(in srgb,var(--mid) 12%,var(--card));border-color:color-mix(in srgb,var(--mid) 40%,var(--line))}.b15-tg.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}.b15-sec{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.b15-sh{font-size:var(--fs5);font-weight:700;color:var(--tx);margin-bottom:5px}.b15-ym{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}.b15-yc{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:9px;background:var(--tile);border:1px solid var(--line);text-align:center;line-height:1.15}.b15-yc.on{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}.b15-yt{font-size:var(--fs6);color:var(--tx3);line-height:1.15}.b15-yt small{display:block;font-size:var(--fs6);opacity:.85}@media(min-width:520px){.b15-yt small{display:inline}}.b15-yc b{font-size:var(--fs6);font-weight:700;color:var(--tx);letter-spacing:-1px;line-height:1.2}.b15-yc.g b{color:var(--good)}.b15-yc.b b{color:var(--bad)}.b15-yc em{font-style:normal;font-size:var(--fs6);color:var(--sub);overflow-wrap:anywhere}.b15-yc.on .b15-yt,.b15-yc.on em{color:var(--tx);font-weight:600}.b15-cf{margin-top:6px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--mid) 10%,var(--tile));border:1px solid var(--line);font-size:var(--fs6);line-height:1.55;color:var(--tx)}
 .b15-bs{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:var(--fs0);font-weight:700;background:var(--acc);color:var(--onacc)}.b15-bs.g{background:var(--good)}.b15-bs.b{background:var(--bad)}.b15-hd{min-width:0;display:flex;flex-direction:column;gap:1px}.b15-hd small{font-size:var(--fs6);color:var(--tx3);font-weight:600}.b15-hd>b{font-size:var(--fs1);font-weight:700;line-height:1.2}.b15-act{font-size:var(--fs5);color:var(--sub);font-weight:600}.b15-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}.b15-nc{min-width:0;display:flex;flex-direction:column;gap:2px;padding:9px 8px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.b15-nc small{font-size:var(--fs6);color:var(--tx3);font-weight:600}.b15-nc b{font-size:var(--fs4);font-weight:700;overflow-wrap:anywhere;line-height:1.25}.b15-nc span{font-size:var(--fs6);color:var(--sub)}.b15-nc .g{color:var(--good)}.b15-nc .b{color:var(--bad)}.b15-nc .w{color:var(--acc)}
 .rk-q{display:flex;flex-direction:column;gap:2px;margin:6px 2px 8px}.rk-q b{font-size:var(--fs2);font-weight:700;color:var(--tx);line-height:1.3}.rk-q span{font-size:var(--fs6);color:var(--tx3)}.rk-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 12px}.rk-t{grid-column:span 2;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 4px;border-radius:12px;background:var(--card);color:var(--tx);border:1px solid var(--line);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.rk-t:nth-child(4),.rk-t:nth-child(5){grid-column:span 3}.rk-t i{font-style:normal;font-size:var(--fs1);line-height:1.1}.rk-t b{font-size:var(--fs5);font-weight:700;line-height:1.25;overflow-wrap:anywhere}.rk-t small{font-size:var(--fs6);color:var(--tx3);line-height:1.25;overflow-wrap:anywhere}#s4r-0:checked~.rk-nav label[for="s4r-0"],#s4r-1:checked~.rk-nav label[for="s4r-1"],#s4r-2:checked~.rk-nav label[for="s4r-2"],#s4r-3:checked~.rk-nav label[for="s4r-3"],#s4r-4:checked~.rk-nav label[for="s4r-4"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}#s4r-0:checked~.rk-nav label[for="s4r-0"] small,#s4r-1:checked~.rk-nav label[for="s4r-1"] small,#s4r-2:checked~.rk-nav label[for="s4r-2"] small,#s4r-3:checked~.rk-nav label[for="s4r-3"] small,#s4r-4:checked~.rk-nav label[for="s4r-4"] small{color:var(--onacc)}#s4r-0:checked~.s4r-c:not(.s4r-0),#s4r-1:checked~.s4r-c:not(.s4r-1),#s4r-2:checked~.s4r-c:not(.s4r-2),#s4r-3:checked~.s4r-c:not(.s4r-3),#s4r-4:checked~.s4r-c:not(.s4r-4){display:none}@media (min-width:700px){.rk-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.rk-t,.rk-t:nth-child(4),.rk-t:nth-child(5){grid-column:auto;padding:14px 6px}}
@@ -2912,7 +2912,7 @@ function b15TodayCard(ch) {
   const dcSec = `<div class="b15-sec"><div class="b15-sh">🎨 สีมงคล &amp; สีควรเลี่ยงประจำวัน${esc(DC.dayName)} (เฉพาะดวงคุณ)</div>
 <div class="kv">• <b class="g">สีแนะนำวันนี้</b> = ${dcRecH || "ใช้สีประจำตัวปลอดเสียของคุณ"}</div>
 ${dcAvoidParts.length ? `<div class="kv">• <b class="b">สีควรเลี่ยง</b> = ${dcAvoidParts.join(" · ")}</div>` : ""}${dcMidH}
-<div class="kv sub">กรอง ๒ ชั้นจากทักษาวันวันนี้ × กาลกิณีกำเนิดของคุณ (สีประจำตัวระยะยาวดูที่การ์ดเสริมดวงชะตา)</div></div>`;
+<div class="kv sub pro-only">กรอง ๒ ชั้นจากทักษาวันวันนี้ × กาลกิณีกำเนิดของคุณ (สีประจำตัวระยะยาวดูที่การ์ดเสริมดวงชะตา)</div></div>`;
   return `<div class="card" id="b15-today"><h2>ฤกษ์วันนี้ · ดิถี ยามอุบากอง และทิศ ◇ <span>วัน${esc(DAYS[R.dayIdx])} ${esc(lunarLabel(R.lunar))}</span></h2>
 <div class="b15-hero ${st.cls}"><span class="b15-bs ${st.cls}" aria-hidden="true">${st.sym}</span><div class="b15-hd"><small>วันนี้เป็น</small><b>${esc(st.label)}</b><span class="b15-act">${esc(heroAct)}</span></div></div>
 <div class="b15-now"><div class="b15-nc"><small>⏱️ ตอนนี้</small><b class="${B15_ST[R.ub.cur.st].cls}">${B15_ST[R.ub.cur.st].sym} ${esc(R.ub.cur.name)}</b><span>${esc(TH(R.ub.cur.time))} น.</span></div><div class="b15-nc"><small>${nextGood ? "✨ ช่วงดีถัดไป" : "✨ ช่วงดีวันนี้"}</small><b class="${nextGood ? "g" : ""}">${nextGood ? esc(nextGood.name) : "ไม่มีช่วงเด่น"}</b><span>${nextGood ? esc(TH(nextGood.time)) + " น." : "ใช้ช่วงกลาง ๆ"}</span></div><div class="b15-nc"><small>🧭 หันหน้าไป</small><b class="${R.dir.safeGood.length ? "g" : "b"}">${R.dir.safeGood.length ? esc(R.dir.safeGood[0].dir) : "ระวังทิศ"}</b><span>${R.dir.safeGood.length ? esc(R.dir.safeGood[0].name) : "ทิศมงคลชนทิศห้าม"}</span></div></div>
@@ -4532,7 +4532,7 @@ ${R.yp ? `ปี${esc(NAKSAT[R.y - 1])} ลงเลขที่<b>เรือ�
         : `ปี${esc(NAKSAT[R.y - 1])} ไม่มีปีคู่ — ตำราจับคู่ไว้ ๕ คู่ (ชวด–มะแม ฉลู–วอก ขาล–ระกา เถาะ–จอ มะโรง–กุน) ปีมะเส็งและมะเมียจึงลงเลขเรือนมรณะไม่ซ้ำปีใด`}<br>
 ตรวจกับผังที่แอปสร้างแล้ว ครบทั้ง ๕ คู่เดือนและ ๕ คู่ปี
 </div></details>
-<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ตำรับโบราณแบ่งคนเป็นแบบกว้าง ๆ (วัน ๗ · เดือน ๑๒ · ปี ๑๒) ตำราให้ใช้ประกอบกับฐานกำลังพระเคราะห์และเรือนชะตา ไม่ใช้ตัดสินแทนผัง ส่วนนี้จึงไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
+<div class="kv pro-only" style="color:var(--tx3);font-size:var(--fs6)">ตำรับโบราณแบ่งคนเป็นแบบกว้าง ๆ (วัน ๗ · เดือน ๑๒ · ปี ๑๒) ตำราให้ใช้ประกอบกับฐานกำลังพระเคราะห์และเรือนชะตา ไม่ใช้ตัดสินแทนผัง ส่วนนี้จึงไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
 }
 function yamCard(ch) {
   const Y = yamRead(ch);
@@ -4540,16 +4540,16 @@ function yamCard(ch) {
   const list = PD_YAM[ch.dayIdx][Y.half].map((t, i) => `${i === Y.i ? "<b>" : ""}ยาม ${TH(i + 1)} (${esc(YAM_TIME[Y.half][i])} น.) — ${esc(t)}${i === Y.i ? "</b>" : ""}`).join("<br><br>");
   const rk9 = ch.hasTime && ch.born ? s11Yam9RerkOf(ch.born) : null;
   const rk9Html = rk9 ? `<div class="kv">• <b>๙ ฤกษ์ในยามอัฐกาล ◇</b> = <b>ฤกษ์${esc(rk9.rerk.name)}</b> (นาทีที่ ${TH(rk9.minInYam)} ของยาม · ช่วง ${esc(rk9.rerk.start)}–${esc(rk9.rerk.end)} น.) — ${esc(rk9.rerk.role)} · ${esc(rk9.rerk.note)}</div>` +
-    `<details><summary>ตารางไล่ ๙ ฤกษ์ในยามที่ ${TH(rk9.yamNo)} (${esc(rk9.yamRange)} น. · ฤกษ์ละ ๑๐ นาที)</summary><div class="foot">` +
+    `<details class="pro-only"><summary>ตารางไล่ ๙ ฤกษ์ในยามที่ ${TH(rk9.yamNo)} (${esc(rk9.yamRange)} น. · ฤกษ์ละ ๑๐ นาที)</summary><div class="foot">` +
     rk9.slots.map(s => `${s.active ? "<b>" : ""}${TH(s.idx)}. ${esc(s.name)} (${esc(s.start)}–${esc(s.end)} น.) — ${esc(s.role)} · ${esc(s.note)}${s.active ? "</b>" : ""}`).join("<br>") +
     `</div></details>` : "";
   return `<div class="card"><h2>วิถีชีวิตตามยามเกิด <span>ตำรา ภาค ๑ หน้า ๘๘–๑๐๐</span></h2>
 <div class="kv">• <b>ยามเกิด</b> = วัน${esc(DAYS[ch.dayIdx])} ยาม${esc(Y.halfTxt)} ยามที่ ${TH(Y.no)} (${esc(Y.time)} น.)</div>
 <div class="kv">• <b>คำทำนาย</b> ${esc(Y.text)}</div>
 ${rk9Html}
-<details><summary>ทั้ง ๘ ยามของวัน${esc(DAYS[ch.dayIdx])} ยาม${esc(Y.halfTxt)}</summary><div class="foot">${list}</div></details>
+<details class="pro-only"><summary>ทั้ง ๘ ยามของวัน${esc(DAYS[ch.dayIdx])} ยาม${esc(Y.halfTxt)}</summary><div class="foot">${list}</div></details>
 
-<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ยามใช้วันโหรเช่นเดียวกับผัง เกิด ๐๐:๐๐–๐๖:๐๐ จึงนับเป็นยามกลางคืนของวันก่อนหน้า · ตำรานับยามกลางวัน ๐๖.๐๑–๑๘.๐๐ และยามกลางคืน ๑๘.๐๑–๐๖.๐๐</div></div>`;
+<div class="kv pro-only" style="color:var(--tx3);font-size:var(--fs6)">ยามใช้วันโหรเช่นเดียวกับผัง เกิด ๐๐:๐๐–๐๖:๐๐ จึงนับเป็นยามกลางคืนของวันก่อนหน้า · ตำรานับยามกลางวัน ๐๖.๐๑–๑๘.๐๐ และยามกลางคืน ๑๘.๐๑–๐๖.๐๐</div></div>`;
 }
 function dithiCard(ch) {
   if (ch.synth || !ch.lunar || !ch.inTbl) return "";
@@ -4601,8 +4601,8 @@ const TR_SUM = {   // ลักษณะฐานรองรับเมื่�
 const TR_SUM_BAD = {   // ข้อยกเว้นเมื่อชนเสีย (หน้า ๒๐๒–๒๐๗ ๒๒๔)
   9: "ฐาน ๙ ชนเสีย ลดเป็นปานกลาง ได้ครึ่งเสียครึ่ง — ได้แบบไม่คาดคิด แต่เสียไปแบบไม่คาดคิดเหมือนกัน",
   11: "ฐาน ๑๑ ชนเสีย ลดเป็นปานกลาง ได้ครึ่งเสียครึ่ง — เสียง่าย ๆ เสียแล้วเสียอีก หรือเสียเป็นคู่ ๆ",
-  16: "ฐาน ๑๖ ชนเสีย ตำราให้พยากรณ์ดี ๗๐–๗๕% เสีย ๒๕–๓๐%",
-  19: "ฐาน ๑๙ ชนเสีย ตำราให้พยากรณ์ดี ๗๐% เสีย ๓๐%",
+  16: "ฐาน ๑๖ ชนเสีย ให้พยากรณ์ดี ๗๐–๗๕% เสีย ๒๕–๓๐%",
+  19: "ฐาน ๑๙ ชนเสีย ให้พยากรณ์ดี ๗๐% เสีย ๓๐%",
   14: "ฐาน ๑๔ ชนเสีย เหน็ดเหนื่อยเป็นพิเศษ พบอุปสรรค ศัตรูคู่แข่ง กรณีพิพาท คดีความ แต่สุดท้ายเอาตัวรอดได้ (แบบแทบตาย)",
   18: "ฐาน ๑๘ ชนเสีย เหน็ดเหนื่อยเป็นพิเศษ พบอุปสรรค ศัตรูคู่แข่ง คดีความ แต่สุดท้ายเอาตัวรอดได้",
   13: "ฐาน ๑๓ ชนเสีย มักเกิดอุบัติเหตุ ผ่าตัด มีอุปสรรค มีคดีความ",
@@ -4863,7 +4863,7 @@ ${months.map(m => `<input type="radio" name="trhm" id="trhm-${m.lmon}" class="kn
 <div class="tr-hmgrid">${months.map(m => `<label for="trhm-${m.lmon}" class="tr-hmc ${TR_TL[m.lv]}${Ln && Ln.month === m.lmon ? " cur" : ""}"><span class="th">เดือน ${TH(m.lmon)}${Ln && Ln.month === m.lmon ? " ●" : ""}</span><b>${TH(m.sum)}</b><span class="tv">${mkW(m.word)} ${TH(m.score)}</span></label>`).join("")}</div>
 <div class="tr-hmdets">${months.map(m => `<div class="tr-hmd tr-m${m.lmon}"><div class="tr-hmdh"><b>เดือนจันทรคติที่ ${TH(m.lmon)}${Ln && Ln.month === m.lmon ? " · เดือนนี้" : ""}</b><span class="pill ${SC_CLS[TRV5(m.score)]}">${mkW(m.word)} ${TH(m.score)}</span></div>${trSay(m)}<div class="sub" style="margin-top:4px">ภพ${esc(m.house)} เลข ${TH(m.n)} ${esc(P[m.n].n)} · ${m.same ? "คู่กับตัวเอง" : `คู่ ${TH(m.pair)} ${esc(P[m.pair].n)}`} · ฐานรองรับ ${TH(m.sum)}</div></div>`).join("")}</div></div>`;
   return `<div class="card"><h2>ดวงจร <span>ตำรา ภาค ๒ หน้า ๑๙๘–๒๒๖</span></h2>
-<div class="sub">เกณฑ์สัตตเลขจร (ภาพรวมรอบปีและปฏิทิน ๑๒ เดือน · ยังไม่บวกทักษาจรเฉพาะเรื่อง)</div>
+<div class="sub pro-only">เกณฑ์สัตตเลขจร (ภาพรวมรอบปีและปฏิทิน ๑๒ เดือน · ยังไม่บวกทักษาจรเฉพาะเรื่อง)</div>
 <div class="kv" style="color:var(--tx3);font-size:var(--fs6)">${esc(dateTH(now))}${Ln ? ` · ${esc(lunarLabel(Ln))}` : ""}</div>
 ${tl3H}
 ${TM("year", hlWrap("trY", hlTr(Y), trLine(Y) + trSay(Y) + scoringHTML(Y.secondary)) + masterTrOverviewHTML(ch, Y, "ปีจร") + s10TrFoldHTML(ch, Y, now, Ln) + sec("year",Y))}
@@ -6582,11 +6582,11 @@ function s11PairProfileCard(ch) {
   });
   const sp27Rows = sp27Hits.length
     ? `<div class="pp-sp27l">${sp27Hits.map(x => `<div class="pp-sp27i"><span class="pp-sp27k">${dot(x[0])}${dot(x[1])}${esc(x[2])}</span><div class="pp-sp27b"><b>${esc(x[3])}</b><span>${esc(x[4])}</span></div></div>`).join("")}</div>`
-    : `<div class="pp-tx">ผังนี้ไม่พบคู่สมพล ๒๗ ในหลักเดียวกัน (อ้างอิงสเกลน้ำหนักทักษาด้านล่าง)</div>`;
+    : `<div class="pp-tx">ผังนี้ไม่พบคู่สมพล ๒๗ ในหลักเดียวกัน<span class="pro-only"> (อ้างอิงสเกลน้ำหนักทักษาด้านล่าง)</span></div>`;
   const sp27H = `<div class="pp-box">
-    <div class="pp-bh"><b>⚡ คู่สมพล ๒๗ (กำลังดาวฤกษ์) &amp; น้ำหนักทักษา ๘ ภูมิ</b><span class="pill g">${sp27Hits.length ? `พบ ${TH(sp27Hits.length)} คู่ในผัง` : "หลักทักษา"}</span></div>
+    <div class="pp-bh"><b>⚡ คู่สมพล ๒๗ (กำลังดาวฤกษ์)<span class="pro-only"> &amp; น้ำหนักทักษา ๘ ภูมิ</span></b><span class="pill g">${sp27Hits.length ? `พบ ${TH(sp27Hits.length)} คู่ในผัง` : "หลักทักษา"}</span></div>
     ${sp27Rows}
-    <div class="pp-tkw"><span class="pp-tkl">น้ำหนักคุณ–โทษทักษา:</span><span class="pp-tkc g">⭐ ศรี +๑๐๐%</span><span class="pp-tkc g">เดช/มนตรี +๘๐%</span><span class="pp-tkc m">มูละ +๕๐%</span><span class="pp-tkc m">อุตสาหะ +๔๐%</span><span class="pp-tkc m">บริวาร/อายุ +๓๐%</span><span class="pp-tkc b">🔥 กาลกิณี −๑๐๐%</span></div>
+    <div class="pp-tkw pro-only"><span class="pp-tkl">น้ำหนักคุณ–โทษทักษา:</span><span class="pp-tkc g">⭐ ศรี +๑๐๐%</span><span class="pp-tkc g">เดช/มนตรี +๘๐%</span><span class="pp-tkc m">มูละ +๕๐%</span><span class="pp-tkc m">อุตสาหะ +๔๐%</span><span class="pp-tkc m">บริวาร/อายุ +๓๐%</span><span class="pp-tkc b">🔥 กาลกิณี −๑๐๐%</span></div>
   </div>`;
   const prH = `<div class="pp-plist">${p3.keyPairs.map(x => `<div class="pp-pc">
     <div class="pp-pch">
@@ -6598,7 +6598,7 @@ function s11PairProfileCard(ch) {
   return `<div class="card"><h2>ภูเขาน้ำแข็ง · ดาวบริวาร · ดาวคู่สัมพันธ์ ๒๘ คู่ ◇ <span>เจาะลึกตัวตน คู่สมพล ๒๗ และคู่ดาวหลัก</span></h2>
 <div class="pp-wrap">${ice}${briH}${sp27H}</div>
 <details class="grp" open><summary>ดาวคู่สัมพันธ์หลักในผัง (${TH(p3.keyPairs.length)} คู่)</summary>${prH}</details>
-<div class="kna-note">แสดงเป็นมุมมองเสริมด้านตัวตนและคู่ดาวหลัก ไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
+<div class="kna-note pro-only">แสดงเป็นมุมมองเสริมด้านตัวตนและคู่ดาวหลัก ไม่นำไปรวมคะแนนรายเรือนหรือรายเรื่อง</div></div>`;
 }
 
 function vayajornOf(ch) {
@@ -6996,7 +6996,7 @@ function mahaphutiCard(ch) {
 <div style="display:grid;gap:6px">${mid.map(cellBox).join("")}</div>
 <div class="lab2">แถวล่าง ๓ ตำแหน่ง — ฝ่ายทดสอบและเรื่องที่ควรระวัง</div>
 <div style="display:grid;gap:6px">${bot.map(cellBox).join("")}</div>
-<div class="kna-note" style="margin-top:10px">วิธีใช้จริง: ดึงเรื่องของดาวแถวบน ๓ ดวงมาเป็นจุดขายและแนวทางสร้างโอกาส ส่วนดาวแถวล่าง ๓ ดวงให้รู้เท่าทันเพื่อวางแผนรับมือล่วงหน้า · คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เดินลำดับ ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</div></div>`;
+<div class="kna-note" style="margin-top:10px">วิธีใช้จริง: ดึงเรื่องของดาวแถวบน ๓ ดวงมาเป็นจุดขายและแนวทางสร้างโอกาส ส่วนดาวแถวล่าง ๓ ดวงให้รู้เท่าทันเพื่อวางแผนรับมือล่วงหน้า<span class="pro-only"> · คำนวณจาก จ.ศ. (ตัดปีสงกรานต์ ๑๖ เม.ย.) หาร ๗ เดินลำดับ ๑→๔→๗→๓→๖→๒→๕ (มุมมองเสริม ไม่รวมคะแนนหลัก)</span></div></div>`;
 }
 
 function specRulesCard(ch) {
@@ -7620,11 +7620,11 @@ function mtCard(ch, nowIn) {
 <div class="mtn">${strip}</div>
 <div class="kv"${hlA("mtS", hlPl(ch, c.sub, null, "มหาทักษา · ดาวแทรก " + P[c.sub].n))}>• <b>ดาวเสวยอายุ</b> ${esc(P[c.m].n)} (กำลัง ${TH(MT_PWR[c.m])} ปี) ช่วงอายุ ${mtAgeTxt(c.mFrom)} ถึง ${mtAgeTxt(c.mTo)}<br>
 <span style="color:var(--sub)">${esc(P[c.m].tay)}</span></div>
-<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">อายุที่ใช้คืออายุจริง ${TH(Math.floor(A.ageY))} ปีเศษ (ไม่ใช่อายุย่าง) นับจากวันเกิดตามที่ตำราวางตารางไว้${A.cyc ? ` · ครบ ๑๐๘ ปีแล้ว ${TH(A.cyc)} รอบ จึงวนนับใหม่` : ""}</div>
-<details><summary>ดาวแทรกทั้ง ๘ ช่วงในรอบ${esc(P[c.m].n)}</summary><div class="foot">
+<div class="kv pro-only" style="color:var(--tx3);font-size:var(--fs6)">อายุที่ใช้คืออายุจริง ${TH(Math.floor(A.ageY))} ปีเศษ (ไม่ใช่อายุย่าง) นับจากวันเกิดตามที่ตำราวางตารางไว้${A.cyc ? ` · ครบ ๑๐๘ ปีแล้ว ${TH(A.cyc)} รอบ จึงวนนับใหม่` : ""}</div>
+<details class="pro-only"><summary>ดาวแทรกทั้ง ๘ ช่วงในรอบ${esc(P[c.m].n)}</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ดาวแทรก</th><th>ยาว</th><th>เริ่มเมื่ออายุ</th><th>ตำราว่า</th></tr>${A.subs.map(row).join("")}</table></div>
 </div></details>
-<details><summary>ลำดับดาวเสวยอายุทั้งชีวิต ๑๐๘ ปี</summary><div class="foot">
+<details class="pro-only"><summary>ลำดับดาวเสวยอายุทั้งชีวิต ๑๐๘ ปี</summary><div class="foot">
 <div class="tbw"><table class="tb"><tr><th>ดาวเสวยอายุ</th><th>กำลัง</th><th>ช่วงอายุ</th></tr>${A.mains.map(mrow).join("")}</table></div>
 </div></details>
 <details><summary>วิธีคำนวณและที่มา</summary><div class="foot">
@@ -7826,9 +7826,9 @@ function carCard(ch, nowIn) {
 <span style="color:var(--sub)">ถัดไป: ${c.next.map(dS).join(" · ")}${c.sri === 8 ? " (ช่วงกลางคืน)" : ""}</span></div>
 <div class="kv">• <b>วันที่ควรเลี่ยง</b> วัน${esc(CAR_DAY(c.kal))} (กาลกิณีของวันเกิด) <span class="pill b">🔥 กาลกิณี</span></div>
 <div class="kv">• <b>ภพนาวังในดวง</b> ${verdict}<br><span style="color:var(--tx3);font-size:var(--fs6)">${nvTxt}</span></div>
-${c.mrn ? `<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ดวงนี้เข้าเกณฑ์นาวังเป็นมรณะ (ภาค ๒ หน้า ๒๖๙) อีกข้อหนึ่งด้วย วิธีแก้ของเกณฑ์นั้นดูได้ที่แท็บดวงจร หัวข้อจรเจาะเรื่อง</div>` : ""}
-<div class="kv">• <b>ผลตามวิธีนับจากแถววันเกิด</b> ${bLine(c.b, "ปีนี้")}<br><span style="color:var(--tx3);font-size:var(--fs6)">${bLine(c.b1, "ปีหน้า")}</span></div>
-<div class="kv" style="color:var(--tx3);font-size:var(--fs6)">ตัวอย่าง: ตกภพมาตา อริ ทาสี แล้วทำนายว่ารถที่ซื้อปีนั้นจะเกิดอุบัติเหตุแต่ไม่ถึงตาย ส่วนการเลือกเดือนและวันที่จะซื้อ ตำราอ่านเป็นรายดวงและไม่ได้ให้กฎตายตัว แอปจึงแสดงเฉพาะภพที่ตก</div>
+${c.mrn ? `<div class="kv pro-only" style="color:var(--tx3);font-size:var(--fs6)">ดวงนี้เข้าเกณฑ์นาวังเป็นมรณะ (ภาค ๒ หน้า ๒๖๙) อีกข้อหนึ่งด้วย วิธีแก้ของเกณฑ์นั้นดูได้ที่แท็บดวงจร หัวข้อจรเจาะเรื่อง</div>` : ""}
+<div class="kv pro-only">• <b>ผลตามวิธีนับจากแถววันเกิด</b> ${bLine(c.b, "ปีนี้")}<br><span style="color:var(--tx3);font-size:var(--fs6)">${bLine(c.b1, "ปีหน้า")}</span></div>
+<div class="kv pro-only" style="color:var(--tx3);font-size:var(--fs6)">ตัวอย่าง: ตกภพมาตา อริ ทาสี แล้วทำนายว่ารถที่ซื้อปีนั้นจะเกิดอุบัติเหตุแต่ไม่ถึงตาย ส่วนการเลือกเดือนและวันที่จะซื้อ ตำราอ่านเป็นรายดวงและไม่ได้ให้กฎตายตัว แอปจึงแสดงเฉพาะภพที่ตก</div>
 <details><summary>วิธีนับและที่มา</summary><div class="foot">
 <b>ภาค ๑ หน้า ๑๖๓</b> เอารถออกมาใช้ให้หาวันดี คือวันที่เป็นศรีของวันเกิด และเลี่ยงวันกาลกิณีของวันเกิด (ดูตารางทักษาด้านบน) · นาวังดีประกอบกับธนังและโภคาดี ได้รถหรูราคาแพง · นาวังเป็นเลขบาปพระเคราะห์ (๑ ๓ ๗) ชนเสีย (หินะ อริ มรณะ พยายะ มหาอุบาทว์) และฐานรองรับอยู่กลุ่มไม่ดี (๓ ๗ ๘ ๑๐ ๑๒ ๑๓ ๒๐) ต้องระวังอุบัติเหตุ · นาวังไม่ดีให้แก้เคล็ดโดยใส่ชื่อคนอื่นเป็นเจ้าของ<br>
 แอปถือว่าภพ "ดี" เมื่อไม่ชนเสียและฐานรองรับอยู่กลุ่มดี<br>
@@ -14425,7 +14425,7 @@ function trNavBar(ch, Sin, nowIn) {
 <div class="srw" data-age="${Y.age}">${bt("y=-1", "l", "ปี", 1)}<div class="src"><span class="srm" title="ปีจร อายุย่าง ${TH(Y.age)}">${trnRng(Y)}</span>${trnPill(Y)}</div>${bt("y=1", "r", "ปี", 1)}</div>
 <div class="srw">${Mo ? bt("mo=-1", "l", "เดือน") : "<span></span>"}<div class="src">${Mo ? `<span class="srm" title="เดือนจร ${simMonTxt(Mo.L)}">${trnRng(Mo)}</span>${trnPill(Mo)}${cut}` : `<small>คำนวณเดือนจรไม่ได้ (นอกปฏิทินในตัว ${LUN_RANGE})</small>`}</div>${Mo ? bt("mo=1", "r", "เดือน") : "<span></span>"}</div>
 ${S.msg ? `<div class="sbn">${esc(S.msg)}</div>` : ""}
-<div class="trnote"><div class="kv foot"><b>วิธีดูรอบ:</b> ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div></div>`;
+<div class="trnote"><div class="kv foot pro-only"><b>วิธีดูรอบ:</b> ปีจรเปลี่ยนวันเกิด · เดือนจรเปลี่ยนวันขึ้น ๑ ค่ำ · ทั้งแท็บนี้คิด ณ รอบที่ดู แท็บอื่นเป็นเวลาจริง · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด</div></div></div>`;
 }
 const SIM_TQN = 12;
 function simTqRow(ch, X) {   // เรื่องในรอบ X: { t: ดวงจรของรอบ, L: trTopics }
@@ -14596,7 +14596,7 @@ function trTq(ch, Sin, nowIn) {
 ${trTopic28Detail(ch, r0)}
 <div class="lab2">เรื่อง${esc(d.k)} ${TH(SIM_TQN)} รอบจากรอบที่ดู · จรเข้า ${TH(on.length)} ใน ${TH(cells.length)} รอบ</div>
 <div class="stl">${cells.map(c => c.h).join("")}</div>
-<div class="kv foot">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ตัดสินด้วยฐานรองรับปีจร ✎ · ทักษาจรมีผลเฉพาะเรื่องที่เข้าเกณฑ์ทักษา) · แตะช่องเพื่อเลื่อนไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด (ข้อตัดสิน 68)</div></div>`;
+<div class="kv foot pro-only">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ตัดสินด้วยฐานรองรับปีจร ✎ · ทักษาจรมีผลเฉพาะเรื่องที่เข้าเกณฑ์ทักษา) · แตะช่องเพื่อเลื่อนไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด</div></div>`;
   }
   return d ? `<div class="card simtq" id="tr-tq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>เกณฑ์สัตตเลขจร + ทักษาจร (±๒๐%) · ${who} · ${lab0}</span></h2>${tog}${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
     : `<div class="card simtq" id="tr-tq"><h2>🎯 ดูรายเรื่อง <span>เกณฑ์สัตตเลขจร + ทักษาจร (±๒๐%) · ${who} · ๒๘ เรื่อง</span></h2>${tog}${head}${groups}</div>`;
