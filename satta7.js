@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-17T07:44:18+07:00";
+const BUILD_AT = "2026-12-17T08:11:49+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1317,39 +1317,38 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:10px 0 2px;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:opacity .15s,background .15s}
 .cell:last-child{border-right:0}
 .cell.lo{padding:6px 0 2px}
-.cell.is-sri:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs){background:color-mix(in srgb,var(--mid) 11%,var(--card));border-radius:10px}
-.cell.is-kal:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs){background:color-mix(in srgb,var(--bad) 10%,var(--card));border-radius:10px}
-.cell b{font:700 calc(var(--fs0) * 1.24)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;min-width:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:-.5px}
+.cell::before{content:"";position:absolute;inset:2px 3px;border-radius:10px;pointer-events:none;z-index:0;transition:background .15s,box-shadow .15s}
+.cell.is-sri:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--mid) 11%,var(--card))}
+.cell.is-kal:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.cell b{position:relative;z-index:1;font:700 calc(var(--fs0) * 1.24)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;min-width:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:-.5px}
 .cell.sm b{width:auto;min-width:34px;border-radius:99px;font-size:calc(var(--fs1) * 1.12);letter-spacing:-.4px}
-.cell .chn{display:block;max-width:100%;padding:0 1px;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
+.cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 1px;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
 .cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
 .cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
-.cell.sm{background:var(--tile);border-radius:10px;border-right:2px solid var(--card);padding:6px 0 2px}
-.cell.sm:last-child{border-right:0}
+.cell.sm{background:transparent;border-right:0;padding:6px 0 2px}
+.cell.sm::before{inset:2px 2px;background:var(--tile)}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
-.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf){background:transparent}
+.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf)::before{background:transparent}
 .grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf)>b,.grid.tap .cell:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rs):not(.rpf)>.chn{opacity:.34}
-/* v2.1.3 สีตอนแตะแบบ yam7 v7.6.5: สีประจำดาวตามตำรา ภาค ๒ หน้า ๓๔๐ (๑ แดง ๒ เหลืองอ่อน ๓ ชมพู ๔ เขียว ๕ แสด ๖ ฟ้า ๗ ม่วง)
-   เลขที่แตะ/เลขเดียวกัน = พื้นอ่อน + กรอบสีดาว · ช่องที่แตะ = พื้นสีดาวเต็ม · เลขคู่ (ชิ่ง) = วงกลมสีของดาวคู่ ทุกฐานรวม ๕–๗ */
+/* v2.1.3 สีตอนแตะแบบ yam7 v7.6.5: สีประจำดาวตามตำรา ภาค ๒ หน้า ๓๔๐ · ลอยมนด้านใน (::before) ไม่ทับเส้นตาราง */
 .cell{--pc:var(--acc)}a.cell{color:inherit;text-decoration:none}
 .cell.p1{--pc:var(--p1)}.cell.p2{--pc:var(--p2)}.cell.p3{--pc:var(--p3)}.cell.p4{--pc:var(--p4)}.cell.p5{--pc:var(--p5)}.cell.p6{--pc:var(--p6)}.cell.p7{--pc:var(--p7)}.cell.p8{--pc:var(--p8)}
-.cell.rp,.cell.rb,.cell.rpc,.cell.rpf,.cell.rs{border-radius:10px;border-right-color:transparent}
-.cell.rp{background:color-mix(in srgb,var(--pc) 20%,var(--card));box-shadow:inset 0 0 0 2.5px var(--pc)}
+.cell.rp::before{background:color-mix(in srgb,var(--pc) 20%,var(--card));box-shadow:inset 0 0 0 2px var(--pc)}
 .cell.rp:not(.sm) b{color:var(--pc)}
 .cell.rp .chn{color:color-mix(in srgb,var(--pc) 55%,var(--mixw))}
 
 .cell.rpf b,.cell.rpf:not(.sm) b{color:var(--onpc)}
-.cell.rb{background:color-mix(in srgb,var(--pc) 13%,var(--card));box-shadow:none}
-.cell.rpc{background:color-mix(in srgb,var(--pc) 24%,var(--card));box-shadow:none}
-.cell.rb b,.cell.rpc b{width:38px;height:38px;color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2.5px var(--pc)}
+.cell.rb::before{background:color-mix(in srgb,var(--pc) 13%,var(--card));box-shadow:none}
+.cell.rpc::before{background:color-mix(in srgb,var(--pc) 24%,var(--card));box-shadow:none}
+.cell.rb b,.cell.rpc b{width:36px;height:36px;color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2px var(--pc)}
 .cell.rb .chn,.cell.rpc .chn{color:color-mix(in srgb,var(--pc) 45%,var(--mixw))}
-.cell.rp.rb:not(.rpf){background:color-mix(in srgb,var(--pc) 30%,var(--card));box-shadow:none}
-.cell.rpf.rb b,.cell.rpf.rpc b{background:transparent;color:var(--onpc);box-shadow:inset 0 0 0 2.5px var(--onpc)}
+.cell.rp.rb:not(.rpf)::before{background:color-mix(in srgb,var(--pc) 30%,var(--card));box-shadow:none}
+.cell.rpf.rb b,.cell.rpf.rpc b{background:transparent;color:var(--onpc);box-shadow:inset 0 0 0 2px var(--onpc)}
 /* v2.1.4 ช่องที่แตะต้องพื้นสีดาวเต็มเสมอ แม้เป็นเลขคู่ของตัวเองด้วย (เดิม .rb ที่อยู่หลังทับพื้นของ .rpf) */
-.cell.rpf,.cell.rpf.rb,.cell.rpf.rpc{background:var(--pc);box-shadow:none}
+.cell.rpf::before,.cell.rpf.rb::before,.cell.rpf.rpc::before{background:var(--pc);box-shadow:none}
 .cell.rpf .chn,.cell.rpf.rb .chn,.cell.rpf.rpc .chn{color:var(--onpc)}
-.cell.rs{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.cell.rs::before{box-shadow:inset 0 0 0 2px var(--acc)}
 .leg2{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:var(--fs6);color:var(--tx3);margin-top:8px;line-height:1.5}
 .leg2 i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .pane{margin:12px 0 0;padding:14px 2px 10px;border-radius:0;background:none;color:var(--tx);border:0;border-top:1px solid var(--line);scroll-margin-top:8px}
@@ -12702,8 +12701,12 @@ function karmaAnalyze(ch) {
     });
     const kilesa = findKilesa(lak.star);
     const rahuExtra = lakBase === 12 ? { kilesa: findKilesa(8), fix: mFixMap["8"] || "" } : null;
+    const hitRel = relHouses.filter(x => x.sila);
+    const hitCount = hitRel.length;
+    const baseCount = hitCount > 0 ? hitCount : relHouses.length;
+    const fixYears = baseCount * 9;
     lakSila = {
-      lak, base: lakBase, mainSila, relHouses, matchedSilas,
+      lak, base: lakBase, mainSila, relHouses, hitRel, hitCount, baseCount, fixYears, matchedSilas,
       kilesa, monthlyFix: mFixMap[String(lak.star)] || "", rahuExtra
     };
   }
@@ -12751,7 +12754,6 @@ function karmaAnalyze(ch) {
 function karmaTabCards(ch) {
   const K = karmaAnalyze(ch);
   const code = `${TH(ch.dayNum)}–${TH(ch.monthForRow)}–${TH(ch.naksat)}`;
-  // Helper to register chart highlight keys into HLREG when rendering inside natalCards (tab s7)
   let kmSeq = 0;
   const regHL = (spec, title) => {
     if (!HLREG || !spec) return "";
@@ -12763,9 +12765,10 @@ function karmaTabCards(ch) {
 
   const headline = `อดีต: ${K.pastSex} (อัตตะ ${TH(K.atta.star)}/ฐาน ${TH(K.atta.base)}) · ปัจจุบัน: หยุดกรรมภพอริ (ดาว ${TH(K.ari.star)}) เพื่อตัดแรงมรณะ`;
   const subTakeaway = K.lakSila && K.lakSila.kilesa
-    ? `ลัคนาตกภพ${K.lakSila.lak.house} (ดาว ${TH(K.lakSila.lak.star)}) · เน้นลด${K.lakSila.kilesa.name} ด้วย${K.lakSila.kilesa.brahma.split(" ")[0]}`
+    ? `ลัคนาตกภพ${K.lakSila.lak.house} (ดาว ${TH(K.lakSila.lak.star)}) · เน้นลด${K.lakSila.kilesa.name} · แก้กรรมรายเดือนต่อเนื่อง ${TH(K.lakSila.fixYears)} ปี`
     : (K.ariDim ? `จุดลงมืออันดับแรกของดวงนี้: ${K.ariDim.ari}` : "หัวใจของการแก้กรรมคือการยอมรับผิดอย่างแท้จริงและหยุดสร้างกรรมใหม่ในภพอริ");
 
+  // 0. สรุปแก่นกรรมวิภาค ๓ กาลเวลา (ตอบก่อนอธิบาย)
   const c0 = `<div class="card"><h2>🪷 สรุปแก่นกรรมวิภาค ๓ กาลเวลา <span>รหัสผัง ${code} · เฉพาะโหมดนักพยากรณ์</span></h2>
 <div class="km-hero"><div class="km-ht">${esc(headline)}</div><div class="km-hs">${esc(subTakeaway)}</div></div>
 <div class="km-t3">
@@ -12778,35 +12781,7 @@ function karmaTabCards(ch) {
   <div class="km-eqb"${hlCol(K.ubat, `แก้อุบาทว์ ดาว ${TH(K.ubat.star)} → พยายะเบาบาง`)}><b>แก้อุบาทว์ (ดาว ${TH(K.ubat.star)}) → พยายะเบาบาง</b>${esc(K.ubatDim ? K.ubatDim.ubatForbid : "เลี่ยงข้อห้ามภพมหาอุบาทว์")}</div>
 </div></div>`;
 
-  // NEW CARD: สูตรเศษกรรมจากลัคนาเลข ๗ ตัว (ศีล ๕ · กิเลส ๔ ธาตุ · แก้กรรมรายเดือน · พรหมวิหาร ๔ · ๔ บุญใหญ่ · เคล็ดเจริญตามวันเกิด)
-  let cLak = "";
-  if (K.lakSila) {
-    const L = K.lakSila;
-    const lakHL = regHL(hlCell(ch, L.lak.row, L.lak.col), `ลัคนาภพ${L.lak.house} (ดาว ${TH(L.lak.star)} · ฐาน ${TH(L.base)})`);
-    const relTxt = L.relHouses.map(x => `${x.h}${x.sila ? ` (ศีลข้อ ${TH(x.sila.no)})` : ""}`).join(" · ");
-    const silaBadges = L.matchedSilas.length
-      ? L.matchedSilas.map(s => `<span class="km-pill">${esc(s.name)}</span>`).join("")
-      : `<span class="km-pill">ภพ${esc(L.lak.house)} (ไม่อยู่ในกลุ่มศีล ๕ โดยตรง)</span>`;
-    const silaDetails = L.matchedSilas.map(s => `<div class="km-row"><b>${esc(s.name)}:</b> ${esc(s.focus)}</div>`).join("");
-    cLak = `<div class="card"><h2>🧭 สูตรเศษกรรมจากลัคนาเลข ๗ ตัว &amp; กิเลส ๔ ธาตุ <span>ลัคนาภพ${esc(L.lak.house)} · ดาว ${TH(L.lak.star)} (${esc(L.lak.starName)}) · ฐาน ${TH(L.base)}</span></h2>
-<div class="km-row"${lakHL}><b>จุดลัคนาและภพที่ดาว ${TH(L.lak.star)} สัมพันธ์:</b> ${esc(relTxt)}<br>${silaBadges}</div>
-${silaDetails}
-${L.kilesa ? `<div class="km-ce">
-  <div class="km-ceb"><b>กิเลสประจำดาวลัคนา · ${esc(L.kilesa.elem)}</b>${esc(L.kilesa.name)}</div>
-  <div class="km-ceb ef"><b>พรหมวิหาร ๔ &amp; รีเช็คร่างกาย (${esc(L.kilesa.body)})</b>${esc(L.kilesa.brahma)}<br>${esc(L.kilesa.check)}</div>
-</div>` : ""}
-<div class="km-row"${lakHL}><b>วิธีแก้กรรมรายเดือน (ตามดาวที่สถิตภพลัคนา):</b> ${esc(L.monthlyFix)}${L.rahuExtra ? `<br>• <i>ฐานราหู ๑๒ เสริม:</i> ${esc(L.rahuExtra.fix)} (${esc(L.rahuExtra.kilesa ? L.rahuExtra.kilesa.name : "")})` : ""}</div>
-<div class="km-row"><b>หลักขออโหสิกรรม:</b> ทำสมาธิและตั้งจิตขออโหสิกรรมศีล ๕ จากนั้นใช้พรหมวิหาร ๔ เป็นตัวตั้ง แล้วสังเกตรีเช็คอาการทางกาย (กระดูก · อารมณ์ · เลือด/น้ำ · เนื้อหนัง) ว่าดีขึ้นหรือไม่</div></div>`;
-  } else {
-    cLak = `<div class="card"><h2>🧭 สูตรเศษกรรมจากลัคนาเลข ๗ ตัว &amp; กิเลส ๔ ธาตุ <span>ต้องระบุเวลาเกิด</span></h2>
-<div class="km-row">ดวงนี้ยังไม่ได้ระบุเวลาเกิด จึงยังไม่สามารถวางลัคนาเลข ๗ ตัว (ยามอัฐกาล) เพื่อเทียบศีล ๕ และกิเลส ๔ ธาตุได้ · แตะ <b>⚙︎ เมนู → แก้ดวงที่เลือก</b> เพื่อกรอกเวลาเกิดครับ</div></div>`;
-  }
-
-  const cBoon = `<div class="card"><h2>🌟 เคล็ดควรทำตัวถึงจะเจริญ &amp; ๔ บุญใหญ่ส่งผลในชาตินี้ <span>${esc(K.prosper ? K.prosper.day : "ตามวันเกิด")}</span></h2>
-${K.prosper ? `<div class="km-hero"><div class="km-ht">${esc(K.prosper.day)}</div><div class="km-hs">${esc(K.prosper.tip)}</div></div>` : ""}
-<div class="km-row"><b>๔ บุญใหญ่ที่ส่งผลในชาตินี้ไม่ต้องรอชาติหน้า:</b></div>
-${K.boon4.map((b, i) => `<div class="km-boon"><b>${TH(i + 1)}.</b> ${esc(b)}</div>`).join("")}</div>`;
-
+  // ๑. อดีตชาติ & วิบากกรรมเก่า (แถว ๑ ดิ่งฐาน ๔)
   const attaHinaHL = regHL(hlJoin(hlCell(ch, K.atta.row, K.atta.col), hlCell(ch, K.hina.row, K.hina.col)), `อดีตชาติ: อัตตะ ${TH(K.atta.star)}/${TH(K.atta.base)} · หินะ ${TH(K.hina.star)}/${TH(K.hina.base)}`);
   const c1 = `<div class="card"><h2>๑. อดีตชาติ &amp; วิบากกรรมเก่า (แถว ๑ ดิ่งฐาน ๔) <span>อัตตะ ${TH(K.atta.star)}/${TH(K.atta.base)} · หินะ ${TH(K.hina.star)}/${TH(K.hina.base)} · มัชฌิมา ${TH(K.mach.star)}</span></h2>
 <div class="km-row"${attaHinaHL}><b>เพศและบทบาทอดีตชาติ:</b> ${esc(K.pastSex)} <span class="sub">(${esc(K.pastSexWhy)})</span></div>
@@ -12818,35 +12793,70 @@ ${K.hinaStar || K.hinaBase ? `<div class="km-ce">
 </div>` : ""}
 ${K.imageRule ? `<div class="km-row"><b>สมดุลภาพลักษณ์ (อัตตะ/ตนุ–พันธุ–ศุภะ):</b> ${esc(K.imageRule)}</div>` : ""}</div>`;
 
+  // ๒. กรรมปัจจุบัน & สภาพแวดล้อมรอบตัว (แถว ๒–๓)
   const kpHL = K.kpHit ? regHL(hlJoin(hlCell(ch, K.kamma.row, K.kamma.col), hlCell(ch, K.pita.row, K.pita.col)), `กัมมะ + ปิตา ชนเสีย (ดาว ${TH(K.kamma.star)})`) : "";
   const s5HL = K.star5Notes.length ? regHL(hlNum(ch, 5), "กฎพิเศษดาว ๕ ชนเสีย") : "";
-  const c2 = `<div class="card"><h2>๒. กรรมปัจจุบัน &amp; สภาพแวดล้อมรอบตัว <span>อริ ${TH(K.ari.star)} · ศุภะ ${TH(K.supa.star)} · ลาภะ ${TH(K.labha.star)}/${TH(K.labha.base)}</span></h2>
+  const c2 = `<div class="card"><h2>๒. กรรมปัจจุบัน &amp; สภาพแวดล้อมรอบตัว (แถว ๒–๓) <span>อริ ${TH(K.ari.star)} · ศุภะ ${TH(K.supa.star)} · ลาภะ ${TH(K.labha.star)}/${TH(K.labha.base)}</span></h2>
 <div class="km-row"${hlCol(K.ari, `ภพอริ ดาว ${TH(K.ari.star)}`)}><b>แรงต้านในภพอริ (ดาว ${TH(K.ari.star)}):</b> ${esc(K.ariTxt)}</div>
 ${K.supaCombos.length ? `<div class="km-row"${hlCol(K.supa, `คู่ผสมภพศุภะ ดาว ${TH(K.supa.star)}`)}><b>คู่ผสมภพศุภะ:</b> ${K.supaCombos.map(esc).join(" · ")}</div>` : ""}
 ${K.kpHit ? `<div class="km-row"${kpHL}><b>กัมมะ + ปิตา ชนเสีย (กรรมทางวาจา ดาว ${TH(K.kamma.star)}):</b> ${esc(K.kpTxt)}</div>` : ""}
 <div class="km-row"${hlCol(K.labha, `ภพลาภะ ดาว ${TH(K.labha.star)} ฐาน ${TH(K.labha.base)}`)}><b>สภาพการเป็นอยู่และสังคม (ลาภะ ดาว ${TH(K.labha.star)} ฐาน ${TH(K.labha.base)}):</b> ${esc(K.labhaTxt)}${K.labhaHoard ? `<br>• ${esc(K.labhaHoard)}` : ""}</div>
 ${K.star5Notes.length ? `<div class="km-row"${s5HL}><b>กฎพิเศษดาว ๕ ชนเสีย:</b><br>• ${K.star5Notes.map(esc).join("<br>• ")}</div>` : ""}</div>`;
 
-  const c3 = `<div class="card"><h2>๓. แนวทางแก้กรรม &amp; เสริมดวง ๕ มิติประจำดวงนี้ <span>ศุภะ ${TH(K.supa.star)} · อุปถัมภ์ ${TH(K.upat.star)} · อุบาทว์ ${TH(K.ubat.star)}</span></h2>
+  // ๓. สูตรเศษกรรมจากลัคนาเลข ๗ ตัว · กิเลส ๔ ธาตุ · ระยะเวลาแก้กรรม (กระทบฐาน ๑–๓ × ๙ ปี)
+  let c3 = "";
+  if (K.lakSila) {
+    const L = K.lakSila;
+    const lakHL = regHL(hlCell(ch, L.lak.row, L.lak.col), `ลัคนาภพ${L.lak.house} (ดาว ${TH(L.lak.star)} · ฐาน ${TH(L.base)})`);
+    const relTxt = L.relHouses.map(x => `${x.h}${x.sila ? ` (ศีลข้อ ${TH(x.sila.no)})` : ""}`).join(" · ");
+    const hitTxt = L.hitCount > 0
+      ? `กระทบภพศีลในฐาน ๑–๓ จำนวน ${TH(L.hitCount)} ดวง (${L.hitRel.map(x => x.h).join(", ")}) × ๙ = ${TH(L.fixYears)} ปี`
+      : `ดาวลัคนาปรากฏครบ ๓ ฐาน (ฐาน ๑–๓) × ๙ = ${TH(L.fixYears)} ปี (ไม่ตกภพศีล ๕ โดยตรง ทำต่อเนื่องตามกำลังศรัทธา)`;
+    const silaBadges = L.matchedSilas.length
+      ? L.matchedSilas.map(s => `<span class="km-pill">${esc(s.name)}</span>`).join("")
+      : `<span class="km-pill">ภพ${esc(L.lak.house)} (ไม่อยู่ในกลุ่มศีล ๕ โดยตรง)</span>`;
+    const silaDetails = L.matchedSilas.map(s => `<div class="km-row"><b>${esc(s.name)}:</b> ${esc(s.focus)}</div>`).join("");
+    c3 = `<div class="card"><h2>๓. เศษกรรมจากลัคนาเลข ๗ ตัว · กิเลส ๔ ธาตุ · ระยะเวลาแก้กรรม <span>ลัคนาภพ${esc(L.lak.house)} · ดาว ${TH(L.lak.star)} (${esc(L.lak.starName)}) · ฐาน ${TH(L.base)}</span></h2>
+<div class="km-row"${lakHL}><b>จุดลัคนาและภพที่ดาว ${TH(L.lak.star)} กระทบในฐาน ๑–๓:</b> ${esc(relTxt)}<br>${silaBadges}</div>
+${silaDetails}
+${L.kilesa ? `<div class="km-ce">
+  <div class="km-ceb"><b>กิเลสประจำดาวลัคนา · ${esc(L.kilesa.elem)}</b>${esc(L.kilesa.name)}</div>
+  <div class="km-ceb ef"><b>พรหมวิหาร ๔ &amp; รีเช็คร่างกาย (${esc(L.kilesa.body)})</b>${esc(L.kilesa.brahma)}<br>${esc(L.kilesa.check)}</div>
+</div>` : ""}
+<div class="km-row"${lakHL}><b>วิธีแก้กรรมรายเดือน &amp; ระยะเวลาที่แนะนำ (${TH(L.fixYears)} ปี):</b><br>• ${esc(L.monthlyFix)}<br>• <i>สูตรคำนวณระยะเวลา:</i> ${esc(hitTxt)}${L.rahuExtra ? `<br>• <i>ฐานราหู ๑๒ เสริม:</i> ${esc(L.rahuExtra.fix)} (${esc(L.rahuExtra.kilesa ? L.rahuExtra.kilesa.name : "")})` : ""}</div>
+<div class="km-row"><b>หลักขออโหสิกรรม:</b> ทำสมาธิและตั้งจิตขออโหสิกรรมศีล ๕ จากนั้นใช้พรหมวิหาร ๔ เป็นตัวตั้ง แล้วรีเช็คอาการทางกาย (กระดูก · อารมณ์ · เลือด/น้ำ · เนื้อหนัง) ว่าทุเลาลงหรือไม่</div></div>`;
+  } else {
+    c3 = `<div class="card"><h2>๓. เศษกรรมจากลัคนาเลข ๗ ตัว · กิเลส ๔ ธาตุ · ระยะเวลาแก้กรรม <span>ต้องระบุเวลาเกิด</span></h2>
+<div class="km-row">ดวงนี้ยังไม่ได้ระบุเวลาเกิด จึงยังไม่สามารถวางลัคนาเลข ๗ ตัวเพื่อเทียบศีล ๕ กิเลส ๔ ธาตุ และคำนวณจำนวนปีแก้กรรม (× ๙ ปี) ได้ · แตะ <b>⚙︎ เมนู → แก้ดวงที่เลือก</b> เพื่อกรอกเวลาเกิดครับ</div></div>`;
+  }
+
+  // ๔. เกณฑ์เฉพาะทางในผังนี้
+  const c4 = `<div class="card"><h2>๔. เกณฑ์เฉพาะทางในผังนี้ <span>เจ้าที่ · คุณไสย · กฎเหล็กฐาน ๙ · บ้าน ๒ ชื่อ</span></h2>
+${K.special.length ? K.special.map(x => `<div class="km-row"${x.hl ? hlCol(x.hl, x.t) : ""}><b>${esc(x.t)}:</b> ${esc(x.d)}</div>`).join("") : `<div class="km-row">ผังนี้ไม่เข้าเกณฑ์เฉพาะทางพิเศษ (เจ้าที่ฐานราหู/คุณไสย/ฐาน ๙/บ้าน ๒ ชื่อ)</div>`}</div>`;
+
+  // ๕. คู่มือลงมือปฏิบัติ: แก้กรรม ๕ มิติ · เคล็ดเจริญตามวันเกิด · ๔ บุญใหญ่ส่งผลในชาตินี้
+  const c5 = `<div class="card"><h2>๕. แนวทางปฏิบัติ: เสริมดวง ๕ มิติ · เคล็ดวันเกิด · ๔ บุญใหญ่ <span>${esc(K.prosper ? K.prosper.day : "ตามวันเกิด")}</span></h2>
+${K.prosper ? `<div class="km-hero"><div class="km-ht">เคล็ดควรทำตัวถึงจะเจริญ (${esc(K.prosper.day)})</div><div class="km-hs">${esc(K.prosper.tip)}</div></div>` : ""}
 <div class="km-rem">
   ${K.supaDim ? `<div class="km-remc"><b>🙏 สิ่งศักดิ์สิทธิ์ประจำภพศุภะ (ดาว ${TH(K.supa.star)})</b>${esc(K.supaDim.sacred)}</div>` : ""}
   ${K.supaDim ? `<div class="km-remc"><b>🏮 การจัดวางห้องพระ (ศุภะ ดาว ${TH(K.supa.star)})</b>${esc(K.supaDim.altar)}</div>` : ""}
   ${K.upatDim ? `<div class="km-remc"><b>🌿 เสริมดวงมหาอุปถัมภ์ (ดาว ${TH(K.upat.star)})</b>${esc(K.upatDim.upatham)}</div>` : ""}
   ${K.ubatDim ? `<div class="km-remc"><b>🛡️ แก้มหาอุบาทว์ (ดาว ${TH(K.ubat.star)})</b><b>ห้าม:</b> ${esc(K.ubatDim.ubatForbid)}<br>${esc(K.ubatDim.ubatFix)}</div>` : ""}
-</div></div>`;
+</div>
+<div class="km-row"><b>๔ บุญใหญ่ที่ส่งผลในชาตินี้ไม่ต้องรอชาติหน้า:</b></div>
+${K.boon4.map((b, i) => `<div class="km-boon"><b>${TH(i + 1)}.</b> ${esc(b)}</div>`).join("")}</div>`;
 
-  const c4 = `<div class="card"><h2>๔. เกณฑ์เฉพาะทางในผังนี้ <span>เจ้าที่ · คุณไสย · กฎเหล็กฐาน ๙ · บ้าน ๒ ชื่อ</span></h2>
-${K.special.length ? K.special.map(x => `<div class="km-row"${x.hl ? hlCol(x.hl, x.t) : ""}><b>${esc(x.t)}:</b> ${esc(x.d)}</div>`).join("") : `<div class="km-row">ผังนี้ไม่เข้าเกณฑ์เฉพาะทางพิเศษ (เจ้าที่ฐานราหู/คุณไสย/ฐาน ๙/บ้าน ๒ ชื่อ)</div>`}</div>`;
-
+  // ๖. ผังตั้งต้น "ดวงชาติหน้า" (สูตร ๓ แถวส่งต่อ)
   const nl = K.nextLife;
   const nlRow = (arr, isSm) => `<div class="km-grid">${arr.map(v => `<div class="km-c${isSm ? " sm" : ""}">${TH(v)}</div>`).join("")}</div>`;
-  const c5 = `<div class="card"><h2>๕. ผังตั้งต้น "ดวงชาติหน้า" (สูตร ๓ แถวส่งต่อ) <span>แถว ๓→๑ · แถว ๘→๒ · แถว ๙→๓</span></h2>
+  const c6 = `<div class="card"><h2>๖. ผังตั้งต้น "ดวงชาติหน้า" (สูตร ๓ แถวส่งต่อ) <span>แถว ๓→๑ · แถว ๘→๒ · แถว ๙→๓</span></h2>
 <div class="km-grid">${HOUSES.day.map(h => `<div class="km-c hd">${esc(h)}</div>`).join("")}</div>
 ${nlRow(nl.r1, false)}${nlRow(nl.r2, false)}${nlRow(nl.r3, false)}${nlRow(nl.sum, true)}
 <div class="km-row"${hlCol(K.kamma, `ภพกัมมะส่งต่อชาติหน้า ดาว ${TH(K.kamma.star)}/ฐาน ${TH(K.kamma.base)}`)}><b>แนวทางการอ่าน:</b> ดวงชาติหน้าแสดงแรงส่งหากปล่อยชีวิตไปตามวิบากเดิมโดยไม่แก้ไข · ภพ <b>กัมมะ</b> ปัจจุบัน (ดาว ${TH(K.kamma.star)}/ฐาน ${TH(K.kamma.base)}) คือแกนหลักที่ส่งผลข้ามภพ ยิ่งชนเสียยิ่งควรเร่งสร้างกรรมดีในเรื่องงานและหน้าที่</div></div>`;
 
+  // ๗. อุปมาเสาร์จร & อ้างอิงสำนัก [พยากรณ์กรรม]
   const b4Keys = ["3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21"];
-  const c6 = `<div class="card"><h2>๖. อุปมาเสาร์จร &amp; อ้างอิงสำนัก [พยากรณ์กรรม] <span>${esc(K.meta.authors || "")}</span></h2>
+  const c7 = `<div class="card"><h2>๗. อุปมาเสาร์จร &amp; อ้างอิงสำนัก [พยากรณ์กรรม] <span>${esc(K.meta.authors || "")}</span></h2>
 <div class="km-sat">
   <div class="km-satc"><b>ฐาน ๗</b>อึดอัด (ลูกโป่งเริ่มตึง)</div>
   <div class="km-satc"><b>ฐาน ๑๐</b>อึดอัดมาก (ลมเต็ม)</div>
@@ -12855,7 +12865,7 @@ ${nlRow(nl.r1, false)}${nlRow(nl.r2, false)}${nlRow(nl.r3, false)}${nlRow(nl.sum
 <div class="km-row"><b>หมายเหตุจุดต่างสำนัก [Note/Conflict]:</b> สำนักนี้แบ่งแถว ๑–๓ เป็นอดีต–ปัจจุบัน–อนาคต, นิยาม ทาสา = บริวารเพศเดียวกับเจ้าชะตา / ทาสี = เพศตรงข้าม, จัดดาวเสาร์ (๗) คู่ปางป่าเลไลยก์ และยกเว้นภพหินะในเกณฑ์คุณไสย · ใช้เป็นมุมมองเสริมเฉพาะนักพยากรณ์ ไม่กระทบคะแนนแกนหลัก ✦</div>
 <details><summary>ตารางความหมายฐานแถวที่ ๔ ครบ ๓ มิติ (ฐาน ๓–๒๑)</summary><div class="foot">${b4Keys.map(k => { const o = K.base4All[k]; return o ? `<b>ฐาน ${TH(k)} (${esc(o.n)}):</b> ดี — ${esc(o.g)} · เสียกรรม — ${esc(o.c)} · ผลกรรม — ${esc(o.e)}` : ""; }).filter(Boolean).join("<br>")}</div></details></div>`;
 
-  return [c0, cLak, cBoon, c1, c2, c3, c4, c5, c6];
+  return [c0, c1, c2, c3, c4, c5, c6, c7];
 }
 
 function karmaHTML(ch) {
