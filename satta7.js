@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-17T08:11:49+07:00";
+const BUILD_AT = "2026-12-17T09:28:28+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1314,18 +1314,19 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .crow{position:absolute;z-index:1;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0}
 .cl{position:absolute;background:var(--ln);border-radius:1px;pointer-events:none;z-index:0;opacity:.85}
 .cl.v{width:2px;margin-left:-1px}.cl.h{height:2px;margin-top:-1px}
-.cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:10px 0 2px;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:opacity .15s,background .15s}
+.cell{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:transparent;color:var(--tx);cursor:pointer;padding:9px 0 4px;border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent);transition:opacity .15s,background .15s}
 .cell:last-child{border-right:0}
-.cell.lo{padding:6px 0 2px}
+.cell.lo{padding:0}
 .cell::before{content:"";position:absolute;inset:2px 3px;border-radius:10px;pointer-events:none;z-index:0;transition:background .15s,box-shadow .15s}
 .cell.is-sri:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--mid) 11%,var(--card))}
 .cell.is-kal:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
-.cell b{position:relative;z-index:1;font:700 calc(var(--fs0) * 1.24)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;min-width:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:-.5px}
-.cell.sm b{width:auto;min-width:34px;border-radius:99px;font-size:calc(var(--fs1) * 1.12);letter-spacing:-.4px}
-.cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 1px;font-size:calc(var(--k)*10px);line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
+.cell b{position:relative;z-index:1;box-sizing:border-box;font:700 calc(var(--fs0) * 1.16)/1 -apple-system,"Thonburi",sans-serif;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0 0 1px;border-radius:50%;text-align:center;letter-spacing:0}
+.cell.lo b{width:30px;height:30px}
+.cell.sm b{width:auto;min-width:34px;height:28px;padding:0 5px 1px;border-radius:99px;font-size:calc(var(--fs1) * 1.12);letter-spacing:-.3px}
+.cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 2px;font-size:calc(var(--k)*10px);line-height:1.15;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
 .cell .chn.n8{font-size:calc(var(--k)*9px);letter-spacing:-.4px}.cell .chn.n9{font-size:calc(var(--k)*8.5px);letter-spacing:-.45px}.cell .chn.n10{font-size:calc(var(--k)*8px);letter-spacing:-.5px}
 .cell .tki{position:absolute;line-height:1;font-style:normal;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
-.cell.sm{background:transparent;border-right:0;padding:6px 0 2px}
+.cell.sm{background:transparent;border-right:0;padding:6px 0 4px}
 .cell.sm::before{inset:2px 2px;background:var(--tile)}
 .cell.sg-good b{color:var(--good)}.cell.sg-mid b{color:var(--mid)}.cell.sg-bad b{color:var(--bad)}
 /* v2.1.1 หรี่เฉพาะเลขและชื่อภพ ไม่หรี่ ⭐🔥 และไม่หรี่ฐาน ๔ */
@@ -1341,7 +1342,7 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .cell.rpf b,.cell.rpf:not(.sm) b{color:var(--onpc)}
 .cell.rb::before{background:color-mix(in srgb,var(--pc) 13%,var(--card));box-shadow:none}
 .cell.rpc::before{background:color-mix(in srgb,var(--pc) 24%,var(--card));box-shadow:none}
-.cell.rb b,.cell.rpc b{width:36px;height:36px;color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2px var(--pc)}
+.cell.rb b,.cell.rpc b{color:var(--pc);background:var(--card);box-shadow:inset 0 0 0 2px var(--pc)}
 .cell.rb .chn,.cell.rpc .chn{color:color-mix(in srgb,var(--pc) 45%,var(--mixw))}
 .cell.rp.rb:not(.rpf)::before{background:color-mix(in srgb,var(--pc) 30%,var(--card));box-shadow:none}
 .cell.rpf.rb b,.cell.rpf.rpc b{background:transparent;color:var(--onpc);box-shadow:inset 0 0 0 2px var(--onpc)}
@@ -1513,7 +1514,7 @@ input[type=date],input[type=time]{text-align:left}
 
 
 
-body.big .cell b{width:40px;height:40px}body.big .cell.sm b{width:auto;min-width:40px}body.big .crow{column-gap:5px}
+body.big .cell b{width:36px;height:36px}body.big .cell.lo b{width:34px;height:34px}body.big .cell.sm b{width:auto;min-width:38px;height:32px}body.big .crow{column-gap:5px}
 
 
 /* v2.3.0 แถบแท็บติดหัวจออย่างเดียว · ผังเต็มย้ายตามแท็บ (ไม่ติดหัวจอ) */
@@ -1820,8 +1821,8 @@ div.tkgrid{grid-auto-rows:minmax(112px,auto);gap:8px}
 .tkc>.transit-mark{inset:6px auto auto 6px}
 .tkc>.transit-mark.tr-Y{inset:auto 6px 6px auto}
 /* สัญลักษณ์จร/ศรี/กาลกิณีในผังสัตตเลข: อยู่ในช่อง ไม่ล้นไปทับเส้นแบ่ง */
-.cell .tki{top:3px;right:3px;display:inline-flex;align-items:center;gap:1px}.cell .tkis{display:block;width:calc(var(--k)*9.5px);height:calc(var(--k)*9.5px)}
-.cell .transit-stack{inset:3px auto auto 3px;max-width:calc(100% - 18px);flex-wrap:wrap}
+.cell .tki{top:5px;right:6px;display:inline-flex;align-items:center;gap:1px}.cell .tkis{display:block;width:calc(var(--k)*9.5px);height:calc(var(--k)*9.5px)}
+.cell .transit-stack{inset:5px auto auto 6px;max-width:calc(100% - 22px);flex-wrap:wrap}
 /* ---- รอบ 36 แบบ A “อ่านเป็นเรื่อง” (การ์ดรู้จักเจ้าชะตา) · ไม่มีกล่อง ใช้ตัวอักษรนำ · บทที่ ๑–๖ คั่นด้วยเส้นบาง ---- */
 .card.kna{padding-top:18px}
 .kna-kick{font-size:var(--fs6);font-weight:700;letter-spacing:.12em;color:var(--acc)}
