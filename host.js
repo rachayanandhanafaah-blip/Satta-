@@ -177,9 +177,13 @@
         return { ok: false, reason: "no_api_key" };
       }
       const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
-      const entry = (mode === "natal" && bundle && bundle.natalPrompt)
-        ? bundle.natalPrompt
-        : (bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null);
+      const entry = (mode === "trover" && typeof G !== "undefined" && G.__S7V6_TR_OVER)
+        ? G.__S7V6_TR_OVER
+        : (mode === "trtopic" && typeof G !== "undefined" && G.__S7V6_TR_TOPIC)
+          ? G.__S7V6_TR_TOPIC
+          : (mode === "natal" && bundle && bundle.natalPrompt)
+            ? bundle.natalPrompt
+            : (bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null);
       if (!entry) {
         await A.dialog({ title: "ไม่พบข้อมูลดวง", message: "กรุณาเปิดผังดวงก่อนกดปุ่มทำนายด้วย AI", actions: ["ตกลง"], cancel: null });
         return { ok: false, reason: "no_chart" };

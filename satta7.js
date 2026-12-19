@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-19T18:00:00+07:00";
+const BUILD_AT = "2026-12-19T18:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -13579,14 +13579,16 @@ const analyze_chart = analyzeChart;
     });
   }
 
-  function runAll(ch) {
+  function runAll(ch, ageOverride) {
     const day = ch && ch.rows && ch.rows.day ? ch.rows.day[0] : 1;
     const month = ch && ch.rows && ch.rows.month ? ch.rows.month[0] : 1;
     const year = ch && ch.rows && ch.rows.year ? ch.rows.year[0] : 1;
     const nowD = typeof appNow === "function" ? appNow() : new Date();
     const iso = ch && ch.p ? ch.p.iso : null;
     const btime = ch && ch.p ? ch.p.time : null;
-    const age = ageYingFromIso(iso, nowD);
+    const age = (typeof ageOverride === "number" && ageOverride >= 1)
+      ? Math.trunc(ageOverride)
+      : (ch && ch.born && typeof ageYang === "function" ? Math.max(1, ageYang(ch.born, nowD)) : ageYingFromIso(iso, nowD));
     const ty = transitYearFromNow(nowD);
     const byDom = {};
     DOMAINS.forEach(dom => {
@@ -13712,7 +13714,80 @@ const analyze_chart = analyzeChart;
     </div></details></div>`;
   }
 
-  return { runAll, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, getLast: () => LAST };
+  const TOPIC_TO_DOM = {
+    "เงิน ทรัพย์": "การเงิน–สินเชื่อ", "ที่ดิน อสังหา": "การเงิน–สินเชื่อ", "โชคลาภ ผลกำไร": "การเงิน–สินเชื่อ", "บ้าน ที่อยู่": "การเงิน–สินเชื่อ",
+    "งาน อาชีพ": "การงาน–ธุรกิจ", "ชื่อเสียง ตำแหน่ง": "การงาน–ธุรกิจ", "ยศ อำนาจ": "การงาน–ธุรกิจ", "เจรจา ไหวพริบ": "การงาน–ธุรกิจ",
+    "ความกล้า แข่งขัน": "การงาน–ธุรกิจ", "ลูกน้อง บริวารชาย": "การงาน–ธุรกิจ", "ลูกน้อง บริวารหญิง": "การงาน–ธุรกิจ", "เดินทาง ยานพาหนะ": "การงาน–ธุรกิจ", "ศิลปะ ความสวยงาม": "การงาน–ธุรกิจ",
+    "ความรัก คู่ครอง": "ความรัก–แต่งงาน", "เสน่ห์ การเอาใจคน": "ความรัก–แต่งงาน", "บุตร เด็ก": "ความรัก–แต่งงาน", "บิดา ผู้ใหญ่ชาย": "ความรัก–แต่งงาน", "มารดา ผู้ใหญ่หญิง": "ความรัก–แต่งงาน", "พี่น้อง ญาติ": "ความรัก–แต่งงาน", "เพื่อน": "ความรัก–แต่งงาน",
+    "การศึกษา": "การศึกษา–การสอบ", "ปัญญา คุณธรรม": "การศึกษา–การสอบ", "ญาณ ศาสตร์ลึกลับ": "การศึกษา–การสอบ",
+    "สุขภาพ เจ็บป่วย": "สุขภาพ", "ป่วยหนัก สูญเสีย อุบัติเหตุ": "สุขภาพ", "ความอดทน ความกังวล": "สุขภาพ",
+    "อุปสรรค ศัตรู คดี หนี้": "วิกฤต–คดีความ", "หุ้นส่วน คู่สัญญา": "วิกฤต–คดีความ"
+  };
+
+  function domainForTopic(topicName) {
+    return TOPIC_TO_DOM[topicName] || "การงาน–ธุรกิจ";
+  }
+
+  const STYLE_RULE = "\n\nกติกาการเขียนคำตอบ (บังคับ):\n- เขียนภาษาไทยที่สุภาพ อบอุ่น ลื่นไหล อ่านเข้าใจง่ายเหมือนนักพยากรณ์มืออาชีพคุยให้ฟัง ไม่ใช้ภาษาหุ่นยนต์หรือทับศัพท์เทคนิคเกินจำเป็น\n- ห้ามใส่เครื่องหมายดอกจัน ** หรือรหัส Markdown ดิบ ให้ขึ้นหัวข้อด้วยตัวเลขหรืออิโมจิและเว้นบรรทัดให้อ่านสบายตา\n- Zero-Pali 100% และยึดกฎจรรยาบรรณ 4 ข้อห้ามเคร่งครัด";
+
+  function renderUnifiedTrOverview(ch, ageNum, who, lab0, hitList) {
+    const b = runAll(ch, ageNum);
+    const hits = (hitList || []).map(x => x.tp.k);
+    const allDomSummary = DOMAINS.map(dom => {
+      const dr = b.byDom[dom].res, sc = dr.scorecard;
+      const gm = dr.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(",") || "-";
+      const am = dr.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(",") || "-";
+      return { domain: dom, score: sc.total_score, zone: sc.zone_label, golden_months: gm, avoid_months: am };
+    });
+    const promptObj = {
+      title: `ภาพรวม${who} (${lab0})`,
+      systemPrompt: KB.prompts.core + `\n\nบทบาทเฉพาะรอบนี้: สรุปภาพรวมดวงจรช่วง "${who} ${lab0}" ให้ครบทุกมิติชีวิต พร้อมเจาะจงหัวข้อที่จรเข้าโดยตรงในรอบนี้ (${hits.join(", ") || "ภาพรวมทั่วไป"}) เรียงเป็น 4 ส่วนสั้นๆ อ่านเข้าใจง่าย` + STYLE_RULE,
+      userPrompt: "ข้อมูลดวงจรจาก Engine (ห้ามคำนวณใหม่):\n" + JSON.stringify({
+        timeframe: `${who} ${lab0}`, age_ying: ageNum, hit_topics: hits, domains: allDomSummary
+      })
+    };
+    try { globalThis.__S7V6_TR_OVER = promptObj; } catch (_) {}
+    return `<div class="kv" style="margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(promptObj.title)}&mode=trover&box=s7v6-ai-tr-over">🔮 สรุปภาพรวม${eH(who)} (${eH(lab0)}) ด้วย AI (๑ คลิก)</a>
+    </div>
+    <div class="v6-ai-box" id="s7v6-ai-tr-over"></div>`;
+  }
+
+  function renderUnifiedTrTopic(ch, topicName, ageNum, who, lab0, r0) {
+    const dom = domainForTopic(topicName);
+    const b = runAll(ch, ageNum);
+    const r = b.byDom[dom].res, sc = r.scorecard, tpl = KB.dict.zones_by_domain[dom][sc.zone];
+    const zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+    const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(", ") || "—";
+    const gd = r.day_transits.filter(d => d.quality === "golden").map(d => d.day_name).join(", ") || "—";
+    const am = r.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(", ") || "—";
+    const promptObj = {
+      title: `เรื่อง${topicName} (${who} ${lab0})`,
+      systemPrompt: KB.prompts.core + "\n\n" + KB.prompts.domains[dom] + `\n\nโจทย์เฉพาะเจาะจงของผู้ใช้: เรื่อง "${topicName}" ในช่วง "${who} ${lab0}" — ให้ผสานทั้งผลจรเฉพาะเรื่องนี้กับผลสอบยัน 5 ระบบ สรุปเป็นภาษาคนเข้าใจง่าย 4 ส่วน` + STYLE_RULE,
+      userPrompt: "ข้อมูลดวงจรเฉพาะเรื่องจาก Engine (ห้ามคำนวณใหม่):\n" + JSON.stringify({
+        topic: topicName, mapped_domain: dom, timeframe: `${who} ${lab0}`, age_ying: ageNum,
+        native_signal: r0 ? { level: r0.lv, how: r0.how, score: r0.sc, tkDir: r0.tkDir || 0 } : null,
+        scorecard: { total_score: sc.total_score, zone_label: sc.zone_label, systems: sc.systems },
+        timing: { golden_months: gm, golden_days: gd, avoid_months: am }
+      })
+    };
+    try { globalThis.__S7V6_TR_TOPIC = promptObj; } catch (_) {}
+    return `<div class="v6-row" style="margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--tile);">
+      <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนนสอบยัน ${sc.total_score}/10</span> <span style="opacity:.78;font-size:.88em;">(${eH(who)} · ${eH(lab0)})</span></div>
+      <div class="v6-timing">
+        <span class="pill g">เดือนทอง: ${eH(gm)}</span>
+        <span class="pill g">วันทอง: ${eH(gd)}</span>
+        <span class="pill b">เดือนควรเลี่ยง: ${eH(am)}</span>
+      </div>
+      <div class="kv" style="margin-top:6px;"><b>แผนปฏิบัติ ๓ ข้อ:</b><ol class="v6-actlist">${tpl.beat4_actions.map(a => `<li>${eH(a)}</li>`).join("")}</ol></div>
+      <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(promptObj.title)}&mode=trtopic&box=s7v6-ai-tr-topic">🔮 สรุปคำทำนายเรื่อง${eH(topicName)}ด้วย AI (๑ คลิก)</a>
+      </div>
+      <div class="v6-ai-box" id="s7v6-ai-tr-topic"></div>
+    </div>`;
+  }
+
+  return { runAll, domainForTopic, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, renderUnifiedTrOverview, renderUnifiedTrTopic, getLast: () => LAST };
 })();
 
 function mpBuild0(ch) {
@@ -13762,7 +13837,7 @@ function mpBuild0(ch) {
     const _v6 = S7V6.runAll(ch);
     const _pro = typeof proOn === "function" && proOn();
     if (tabs.s1) tabs.s1.html = S7V6.renderNatalCard(_v6) + tabs.s1.html + (_pro ? S7V6.renderNatalEvidence(_v6) : "");
-    if (tabs.s3) tabs.s3.html = S7V6.renderDomainCard(_v6, "v6s3") + tabs.s3.html + (_pro ? S7V6.renderTransitEvidence(_v6) : "");
+    if (tabs.s3) tabs.s3.html = tabs.s3.html + (_pro ? S7V6.renderTransitEvidence(_v6) : "");
   } catch (_e6) {}
   Object.keys(tabs).forEach(k => { tabs[k].html = tpLink(tabs[k].html); }); Object.keys(nodes).forEach(k => { nodes[k].html = tpLink(nodes[k].html); });
   return { ch, T, HL, variants: variantCharts(ch), D: JSON.parse(chartPanes(ch, T)), chartH, tabs, order: SECS.map(x => x.id), nodes };
@@ -16703,12 +16778,13 @@ function trTq(ch, Sin, nowIn) {
     const on = cells.filter(c => c.r && c.r.how === "hit"), r0 = list[qi];
     body = `<div class="tqr"><a class="sbt pri bk" href="satta7://tr?q=">← กลับภาพรวม ๒๘ เรื่อง</a><div class="lab2">อ่านละเอียด</div>
 ${trTopic28Detail(ch, r0)}
+${S7V6.renderUnifiedTrTopic(ch, d.k, R0.age || ageYang(ch.born, appNow()), who, lab0, r0)}
 <div class="lab2">เรื่อง${esc(d.k)} ${TH(SIM_TQN)} รอบจากรอบที่ดู · จรเข้า ${TH(on.length)} ใน ${TH(cells.length)} รอบ</div>
 <div class="stl">${cells.map(c => c.h).join("")}</div>
 <div class="kv foot pro-only">ช่องจาง = รอบที่${who}ไม่ตกภพหลักของเรื่องนี้ (ตัดสินด้วยฐานรองรับปีจร ✎ · ทักษาจรมีผลเฉพาะเรื่องที่เข้าเกณฑ์ทักษา) · แตะช่องเพื่อเลื่อนไปรอบนั้น · ไม่ได้ทายว่าเรื่องจะเกิดหรือเปลี่ยนเมื่อใด</div></div>`;
   }
   return d ? `<div class="card simtq" id="tr-tq"><h2>${d.ic} เรื่อง${esc(d.k)} <span>เกณฑ์สัตตเลขจร + ทักษาจร (±๒๐%) · ${who} · ${lab0}</span></h2>${tog}${body}<div class="lab2">เลือกเรื่องอื่น</div>${groups}</div>`
-    : `<div class="card simtq" id="tr-tq"><h2>🎯 ดูรายเรื่อง <span>เกณฑ์สัตตเลขจร + ทักษาจร (±๒๐%) · ${who} · ๒๘ เรื่อง</span></h2>${tog}${head}${groups}</div>`;
+    : `<div class="card simtq" id="tr-tq"><h2>🎯 ดูรายเรื่อง <span>เกณฑ์สัตตเลขจร + ทักษาจร (±๒๐%) · ${who} · ๒๘ เรื่อง</span></h2>${tog}${head}${S7V6.renderUnifiedTrOverview(ch, R0.age || ageYang(ch.born, appNow()), who, lab0, hitL)}${groups}</div>`;
 }
 
 // ================= รอบ 70 (UX_PLAN ข้อ 7 · ข้อตัดสิน 74–76): หน้าเรื่องสองชั้น · ตัวช่วย/ต้องระวังเป็นภาษาคน =================
