@@ -197,7 +197,7 @@
       const pid = (bundle && (bundle.code || bundle.name)) || "cur";
       const modeTag = entry && entry.pro ? "P" : "U";
       const cacheKey = [pid, modeTag, dom, mode || "domain", cfg.provider, cfg.model || spec.model].join("|");
-      return await A.callAi(cfg, spec, dom, entry.systemPrompt, entry.userPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: mode || "domain" });
+      return await A.callAi(cfg, spec, dom, entry.systemPrompt, entry.userPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: mode || "domain", isPro: !!(entry && entry.pro) });
     }
     async function invokeWhyAi(boxId, force) {
       const cfg = getAiCfg();
@@ -219,8 +219,8 @@
           if (!el) return null;
           var wrap = el.closest(".s7d.why");
           var body = wrap ? wrap.querySelector(".s7b") : null;
-          var card = wrap ? wrap.closest(".hr,.tcard,.tans,.card") : null;
-          var hd = card ? card.querySelector(".hn2 .nm,.ut,h2") : null;
+          var card = wrap ? wrap.closest(".hr,.tcard,.tans,.pane,.card") : null;
+          var hd = card ? (card.querySelector(".hn2 .nm") || card.querySelector(".ut") || card.querySelector(".ph b") || card.querySelector("h2")) : null;
           return { title: (hd ? hd.textContent : "").trim().slice(0, 120) || "เหตุผลที่ได้ผลรวมนี้", text: (body ? body.innerText : "").trim().slice(0, 3200) };
         })(${JSON.stringify(String(boxId || ""))})`);
       } catch (e) {}
@@ -243,7 +243,7 @@
 แรงปะทะและจุดสมดุล: อธิบายว่าปัจจัยหนุนกับปัจจัยถ่วง (หรือจุดสังเกตที่ไม่ได้หักคะแนน) หักล้างหรือประคองกันอย่างไร
 ตัวอย่างประโยคสื่อสารกับลูกดวง: เขียนตัวอย่างคำพูดภาษาคน 2–3 ประโยคที่นักพยากรณ์มือใหม่หยิบไปเล่าให้ลูกดวงฟังได้ทันทีอย่างสุภาพและตรงประเด็น`;
       const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
-      return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why" });
+      return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why", isPro: true });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
@@ -583,58 +583,76 @@
     const rawUrl = (cfg.provider === "custom" && cfg.customUrl) ? String(cfg.customUrl).trim() : spec.url;
 
     const renderInline = async (htmlText, statusBadge, rawPlain) => {
-      if (!boxId) return false;
-      const escJs = JSON.stringify({ boxId, dom, statusBadge, text: htmlText, plain: rawPlain || htmlText, mode: opts.mode || "domain" });
+      if (!boxId || !pageWin || !pageWin.document) return false;
       try {
-        const ok = await evalPage(`(function(d){
-          var el = document.getElementById(d.boxId);
-          if (!el) return false;
-          el.classList.add("show");
-          el.innerHTML = "";
-          var hd = document.createElement("div"); hd.className = "v6-ai-hd";
-          var t = document.createElement("span"); t.textContent = "🔮 คำทำนายสรุปโดย AI — " + d.dom;
-          var b = document.createElement("span"); b.style.cssText = "font-size:.78em;opacity:.75;font-weight:500;"; b.textContent = d.statusBadge || "";
-          hd.appendChild(t); hd.appendChild(b);
-          var bd = document.createElement("div");
-          var escH = function(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
-          var rawClean = String(d.text || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s*/gm, "").replace(/\*/g, "").trim();
-          var blocks = rawClean.split(/\n\s*\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
-          if (blocks.length >= 2) {
-            var parts = [];
-            blocks.forEach(function(blk, idx){
-              var m = /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
-              if (idx === 0 && !m) {
-                parts.push('<div class="v6-lead">' + escH(blk).replace(/\n/g, "<br>") + '</div>');
-              } else if (m) {
-                var h = m[1].trim(), b2 = m[2].trim();
-                if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา|ตัวอย่างประโยค|วิธีสื่อสาร)/.test(h)) {
-                  parts.push('<div class="v6-rule"><div class="v6-pt-h">📌 ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
-                } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(h)) {
-                  parts.push('<div class="v6-pt warn"><div class="v6-pt-h">⚠️ ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
-                } else {
-                  parts.push('<div class="v6-pt good"><div class="v6-pt-h">✦ ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
-                }
+        const doc = pageWin.document;
+        const targetEl = doc.getElementById(boxId);
+        if (!targetEl) return false;
+        const isPro = !!opts.isPro;
+        const mode = opts.mode || "domain";
+        const plain = rawPlain || htmlText;
+        targetEl.classList.add("show");
+        targetEl.innerHTML = "";
+        const hd = doc.createElement("div"); hd.className = "v6-ai-hd";
+        const t = doc.createElement("span"); t.textContent = "🔮 คำทำนายสรุปโดย AI — " + dom;
+        const b = doc.createElement("span"); b.style.cssText = "font-size:.82em;opacity:.78;font-weight:500;"; b.textContent = statusBadge || "";
+        hd.appendChild(t); hd.appendChild(b);
+
+        const escH = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const fmtBody = (txt, kind) => {
+          const safe = escH(txt).replace(/\n/g, "<br>");
+          if (!isPro) return safe;
+          const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
+          const evIc = tone === "pos" ? "✦" : tone === "neg" ? "⚡" : "🔎";
+          return safe.replace(/\(([^()]{4,280})\)/g, (m, inner) => {
+            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร)/.test(inner)) return m;
+            const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว)/.test(inner) ? "neg"
+              : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน)/.test(inner) ? "pos" : tone;
+            const cIc = cTone === "pos" ? "✦" : cTone === "neg" ? "⚡" : evIc;
+            return `<span class="v6-ev ${cTone}" data-pro="1">${cIc} ${inner}</span>`;
+          });
+        };
+
+        const bd = doc.createElement("div");
+        const rawClean = String(htmlText || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s*/gm, "").replace(/\*/g, "").trim();
+        const blocks = rawClean.split(/\n\s*\n+/).map(x => x.trim()).filter(Boolean);
+        if (blocks.length >= 2) {
+          const parts = [];
+          blocks.forEach((blk, idx) => {
+            const m = /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
+            if (idx === 0 && !m) {
+              parts.push(`<div class="v6-lead"><div class="v6-lead-tag">✨ สรุปแก่นสำคัญ</div><div>${fmtBody(blk, "lead")}</div></div>`);
+            } else if (m) {
+              const hTxt = m[1].trim(), b2 = m[2].trim();
+              if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา|ตัวอย่างประโยค|วิธีสื่อสาร)/.test(hTxt)) {
+                parts.push(`<div class="v6-rule"><div class="v6-pt-h"><span>📌</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "rule")}</div></div>`);
+              } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(hTxt)) {
+                parts.push(`<div class="v6-pt warn"><div class="v6-pt-h"><span>⚠️</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "warn")}</div></div>`);
               } else {
-                parts.push('<div class="v6-pt"><div class="v6-pt-b">' + escH(blk).replace(/\n/g, "<br>") + '</div></div>');
+                parts.push(`<div class="v6-pt good"><div class="v6-pt-h"><span>✦</span><span>${escH(hTxt)}</span></div><div class="v6-pt-b">${fmtBody(b2, "good")}</div></div>`);
               }
-            });
-            bd.innerHTML = '<div class="v6-tpl">' + parts.join("") + '</div>';
-          } else {
-            bd.innerHTML = '<div class="v6-tpl"><div class="v6-lead">' + escH(rawClean).replace(/\n/g, "<br>") + '</div></div>';
-          }
-          var act = document.createElement("div"); act.className = "v6-ai-act";
-          var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
-          bCopy.onclick = function(){ try{ navigator.clipboard.writeText(d.plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(function(){ bCopy.textContent = "📋 คัดลอก"; }, 1800); }catch(e){} };
-          var bRe = document.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
-          bRe.href = d.mode === "why" ? ("satta7://aiwhy?box=" + encodeURIComponent(d.boxId) + "&force=1") : ("satta7://ai?dom=" + encodeURIComponent(d.dom) + "&mode=" + encodeURIComponent(d.mode) + "&box=" + encodeURIComponent(d.boxId) + "&force=1");
-          var bHide = document.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
-          bHide.onclick = function(){ el.classList.remove("show"); };
-          act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
-          el.appendChild(hd); el.appendChild(bd); el.appendChild(act);
-          try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch(e) {}
-          return true;
-        })(${escJs})`);
-        return !!ok;
+            } else {
+              parts.push(`<div class="v6-pt"><div class="v6-pt-b">${fmtBody(blk, "info")}</div></div>`);
+            }
+          });
+          bd.innerHTML = `<div class="v6-tpl">${parts.join("")}</div>`;
+        } else {
+          bd.innerHTML = `<div class="v6-tpl"><div class="v6-lead">${fmtBody(rawClean, "lead")}</div></div>`;
+        }
+
+        const act = doc.createElement("div"); act.className = "v6-ai-act";
+        const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
+        bCopy.onclick = () => { try { navigator.clipboard.writeText(plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { bCopy.textContent = "📋 คัดลอก"; }, 1800); } catch (e) {} };
+        const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
+        bRe.href = mode === "why"
+          ? ("satta7://aiwhy?box=" + encodeURIComponent(boxId) + "&force=1")
+          : ("satta7://ai?dom=" + encodeURIComponent(dom) + "&mode=" + encodeURIComponent(mode) + "&box=" + encodeURIComponent(boxId) + "&force=1");
+        const bHide = doc.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
+        bHide.onclick = () => { targetEl.classList.remove("show"); };
+        act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
+        targetEl.appendChild(hd); targetEl.appendChild(bd); targetEl.appendChild(act);
+        try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        return true;
       } catch (e) { return false; }
     };
 
