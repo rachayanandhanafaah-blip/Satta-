@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-18T07:47:52+07:00";
+const BUILD_AT = "2026-12-18T14:16:33+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -4245,7 +4245,7 @@ function natRichPred(ch, s, tc) {
   // รอบ ๑๒๔: หน้าเรื่องพื้นดวงแบบเดียวกับการ์ดเรือนและจรเจาะเรื่อง — กรอบผลรวม (แถบไล่สี) → ตารางข้อเท็จจริง → ส่งผลให้ → พับ "เหตุผลที่ได้ผลรวมนี้"
   const row = (k, v) => v ? `<span class="fk${FK_C[k] ? " " + FK_C[k] : ""}">${esc(k)}</span><span class="fv">${v}</span>` : "";
   const grid = [row("ควรทำ ✎", esc(((tc ? ADV_C : ADV_N)[s.lv] || "") + (s.tp.off ? ` (${s.tp.off})` : ""))), row("ตัวช่วย", tpFacH(f.posX, "ไม่มีจุดเด่นชัดเจน")), row("ต้องระวัง", tpFacH(f.negX, "ไม่มีจุดที่ชัดเจน")), row("เรื่องนี้ดู", relList.length ? esc(relList.join(" · ")) : "ดูจากเกณฑ์ในการ์ดด้านล่าง")].join("");
-  const ans = `<div class="tans"><div class="ubox lv" style="--lv:${lvColor(s.score)}"><div class="ut">เรื่อง${esc(s.tp.k)} ${mkW(s.word)}</div><div class="um"><div class="uf" style="width:${Math.max(3, s.score)}%"></div></div><div class="us">ผลรวม ${TH(s.score)} จาก ๑๐๐</div>${scoringHTML(s.secondary)}</div>${["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"].includes(s.tp.k) ? `<div class="kv sub">คะแนนไม่ใช่การวินิจฉัย การประเมินโอกาสเจ็บป่วย หรือคำแนะนำทางการแพทย์</div>` : ""}${tc ? `<div class="kv sub">เรื่องนี้ดูจากเรือนเสีย: ผลดี = เรื่องต้องระวังเบาบาง คลี่คลาย · ควรระวัง/ต้องระวัง = อุปสรรคสำแดงชัด</div>` : ""}
+  const ans = `<div class="tans"><div class="ubox lv" style="--lv:${lvColor(s.score)}"><div class="ut">เรื่อง${esc(s.tp.k)} ${mkW(s.word)}</div><div class="um"><div class="uf" style="width:${Math.max(3, s.score)}%"></div></div><div class="us">ผลรวม ${TH(s.score)} จาก ๑๐๐</div>${scoringHTML(s.secondary)}</div>${inthaCompositeStripHTML("topic", s.score, inthaTopicModOf(ch, s.tp.k))}${["สุขภาพ เจ็บป่วย", "ป่วยหนัก สูญเสีย อุบัติเหตุ"].includes(s.tp.k) ? `<div class="kv sub">คะแนนไม่ใช่การวินิจฉัย การประเมินโอกาสเจ็บป่วย หรือคำแนะนำทางการแพทย์</div>` : ""}${tc ? `<div class="kv sub">เรื่องนี้ดูจากเรือนเสีย: ผลดี = เรื่องต้องระวังเบาบาง คลี่คลาย · ควรระวัง/ต้องระวัง = อุปสรรคสำแดงชัด</div>` : ""}
 <div class="fg">${grid}</div><div class="hl"><b>ส่งผลให้</b> ${natRichPred(ch, s, tc)}</div>${s.tp.k === "ความรัก คู่ครอง" ? patniRow(ch) + satRowH(ch) : ""}</div>`;
   let bec = "";
   if (s.seerV) {
@@ -11177,14 +11177,104 @@ function inthaScoreModOf(ch, nowIn) {
   return { hasTime: true, age, natalMod, transitMod, natalReasons, transitReasons };
 }
 
+const INTHA_TOPIC_MAP = {
+  "เงิน ทรัพย์": { h: [2], p: [6, 2] },
+  "ที่ดิน อสังหา": { h: [4], p: [2, 7] },
+  "โชคลาภ ผลกำไร": { h: [11], p: [5, 6] },
+  "งาน อาชีพ": { h: [10], p: [1, 7] },
+  "ชื่อเสียง ตำแหน่ง": { h: [9, 10], p: [1, 5] },
+  "ความรัก คู่ครอง": { h: [7], p: [6] },
+  "หุ้นส่วน คู่สัญญา": { h: [7], p: [6, 4] },
+  "บิดา ผู้ใหญ่ชาย": { h: [9, 10], p: [1, 5] },
+  "มารดา ผู้ใหญ่หญิง": { h: [4], p: [2] },
+  "พี่น้อง ญาติ": { h: [3], p: [4] },
+  "บุตร เด็ก": { h: [5], p: [4, 5] },
+  "เพื่อน": { h: [3, 11], p: [4] },
+  "ลูกน้อง บริวารชาย": { h: [5], p: [4, 3] },
+  "ลูกน้อง บริวารหญิง": { h: [5], p: [4, 6] },
+  "บ้าน ที่อยู่": { h: [4], p: [2, 7] },
+  "เดินทาง ยานพาหนะ": { h: [3, 9], p: [3, 4] },
+  "สุขภาพ เจ็บป่วย": { h: [6], p: [3, 7], inv: true },
+  "ป่วยหนัก สูญเสีย อุบัติเหตุ": { h: [8, 12], p: [7, 8], inv: true },
+  "อุปสรรค ศัตรู คดี หนี้": { h: [6], p: [3, 7], inv: true },
+  "การศึกษา": { h: [5, 9], p: [5, 4] },
+  "ญาณ ศาสตร์ลึกลับ": { h: [8, 12], p: [5, 8] },
+  "ยศ อำนาจ": { h: [9, 10], p: [1, 5] },
+  "เสน่ห์ การเอาใจคน": { h: [1, 7], p: [6, 2] },
+  "ความกล้า แข่งขัน": { h: [1, 3], p: [3, 1] },
+  "เจรจา ไหวพริบ": { h: [3], p: [4] },
+  "ปัญญา คุณธรรม": { h: [5, 9], p: [5] },
+  "ศิลปะ ความสวยงาม": { h: [1, 7], p: [6, 2] },
+  "ความอดทน ความกังวล": { h: [1, 6], p: [7, 2] }
+};
+const INTHA_BHAVA_TH = ["", "ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ", "มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "วินาศ"];
+
+function inthaTopicModOf(ch, topicKey) {
+  if (!ch || ch.synth || !ch.hasTime) return { hasTime: false, mod: 0, reasons: [] };
+  const cfg = INTHA_TOPIC_MAP[topicKey];
+  if (!cfg) return { hasTime: false, mod: 0, reasons: [] };
+  const L = lakna12Of(ch);
+  if (!L) return { hasTime: false, mod: 0, reasons: [] };
+  const ib = inthaBatjanOf(ch), dg = starDignityOf(ch);
+  const reasons = [];
+
+  // 1) อินทภาส / บาทจันทร์ลงภพของเรื่องนี้ (±3)
+  let s1 = 0;
+  const inHit = ib && ib.intha && cfg.h.includes(ib.intha.bhava);
+  const btHit = ib && ib.batjan && cfg.h.includes(ib.batjan.bhava);
+  if (inHit || btHit) {
+    const w = (inHit && ib.intha.isWathana) || (btHit && ib.batjan.isWathana);
+    const who = inHit && btHit ? "อินทภาสและบาทจันทร์" : inHit ? "อินทภาส" : "บาทจันทร์";
+    const bhNm = INTHA_BHAVA_TH[inHit ? ib.intha.bhava : ib.batjan.bhava] || "";
+    if (cfg.inv) {
+      s1 = w ? 2 : -3;
+      reasons.push(`${who}ลงภพ${bhNm} (${w ? "วัฒนะช่วยคลี่คลาย +๒" : "ภพเสื่อมแรงต้านชัด −๓"})`);
+    } else {
+      s1 = w ? 3 : -2;
+      reasons.push(`${who}ลงภพ${bhNm} (${w ? "ภพวัฒนะหนุนตรง +๓" : "ภพเสื่อมต้องระวัง −๒"})`);
+    }
+  } else if (ib && ib.intha && ib.batjan) {
+    if (ib.intha.isWathana && ib.batjan.isWathana) { s1 = 1; reasons.push("พื้นอินทภาส–บาทจันทร์วัฒนะคู่หนุน (+๑)"); }
+    else if (!ib.intha.isWathana && !ib.batjan.isWathana) { s1 = -1; reasons.push("พื้นอินทภาส–บาทจันทร์เสื่อมคู่ (−๑)"); }
+  }
+
+  // 2) มาตรฐานและเรือนของดาวเจ้าเรื่องในดวงกำเนิด (±3)
+  let s2 = 0;
+  if (dg && dg.all) {
+    const goodB = [1, 4, 5, 7, 9, 10, 11], badB = [6, 8, 12];
+    for (const pNum of cfg.p) {
+      const it = dg.all.find(x => x.p === pNum);
+      if (!it) continue;
+      let pPts = 0;
+      for (const t of (it.tags || [])) {
+        if (t.key === "kaset" || t.key === "uch") pPts += 2;
+        else if (t.key === "rachachok" || t.key === "mahajak") pPts += 1;
+        else if (t.key === "pra" || t.key === "nit") pPts -= 2;
+      }
+      if (goodB.includes(it.bhava)) pPts += 1;
+      else if (badB.includes(it.bhava)) pPts -= 1;
+      if (pPts) {
+        s2 += pPts;
+        const bhNm = INTHA_BHAVA_TH[it.bhava] || "";
+        reasons.push(`ดาว${it.name}ภพ${bhNm} (${pPts > 0 ? `+${TH(pPts)}` : `−${TH(Math.abs(pPts))}`})`);
+      }
+    }
+  }
+  s2 = clamp(s2, -3, 3);
+  const mod = clamp(Math.round(s1 + s2), -6, 6);
+  return { hasTime: true, mod, reasons, houses: cfg.h };
+}
+
 function inthaCompositeStripHTML(kind, basePct, modObj) {
-  const isTr = kind === "transit";
-  const title = isTr ? "คะแนนปีจรรวม ๒ วิชา" : "คะแนนพื้นดวงรวม ๒ วิชา";
+  const isTr = kind === "transit", isTp = kind === "topic";
+  const title = isTr ? "คะแนนปีจรรวม ๒ วิชา" : isTp ? "คะแนนเรื่องนี้รวม ๒ วิชา" : "คะแนนพื้นดวงรวม ๒ วิชา";
   if (!modObj || !modObj.hasTime) {
+    if (isTp) return "";
     return `<div class="ic-bar m"><div class="ic-top"><span class="ic-sc">${title} · ใช้คะแนนสัตตเลข <em>${TH(basePct)}</em>/๑๐๐</span><span class="ic-flag">ยังไม่ระบุเวลาเกิด</span></div><div class="ic-note">กรอกเวลาเกิดในหน้าแก้ไขดวงเพื่อเปิดชั้นคะแนนเสริมอินทภาส</div></div>`;
   }
-  const mod = isTr ? modObj.transitMod : modObj.natalMod;
-  const reasons = isTr ? modObj.transitReasons : modObj.natalReasons;
+  const mod = isTr ? modObj.transitMod : isTp ? modObj.mod : modObj.natalMod;
+  const reasons = isTr ? modObj.transitReasons : isTp ? modObj.reasons : modObj.natalReasons;
+  const cap = isTr ? 12 : isTp ? 6 : 8;
   const comp = clamp(Math.round(basePct + mod), 0, 100);
   const signTxt = mod > 0 ? `+${TH(mod)}` : mod < 0 ? `−${TH(Math.abs(mod))}` : "±๐";
   const barCls = comp >= 65 ? "g" : comp < 45 ? "b" : "m";
@@ -11192,7 +11282,7 @@ function inthaCompositeStripHTML(kind, basePct, modObj) {
   const proLine = reasons.length ? reasons.map(esc).join(" · ") : "เกณฑ์อินทภาสอยู่ในช่วงกลาง สมดุล";
   return `<div class="ic-bar ${barCls}">
 <div class="ic-top"><span class="ic-sc">${title} <em>${TH(comp)}</em>/๑๐๐</span><span class="ic-flag ${fl.tone}">${esc(fl.label)}</span></div>
-<div class="ic-eq">สัตตเลข ${TH(basePct)} · เสริมอินทภาส ${signTxt} (เพดาน ±${TH(isTr ? 12 : 8)})</div>
+<div class="ic-eq">สัตตเลข ${TH(basePct)} · เสริมอินทภาส ${signTxt} (เพดาน ±${TH(cap)})</div>
 <div class="ic-note">${esc(fl.note)}</div>
 <div class="ic-pro pro-only"><b>ที่มาเกณฑ์อินทภาส:</b> ${proLine} <a class="hlgo" href="satta7://tab?t=s6">เปิดแท็บ อินทภาส ›</a></div>
 </div>`;
@@ -16082,7 +16172,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
