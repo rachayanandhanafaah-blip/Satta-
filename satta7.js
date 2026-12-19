@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-19T16:30:00+07:00";
+const BUILD_AT = "2026-12-19T17:30:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1666,7 +1666,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .tp-fb{flex:0 0 auto;font-size:var(--fs6);font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
 /* ---- รอบ 84: แถบกรองโซน s2 และหมวดวิชา s4 + หัวคั่นหมวด ---- */
 .sec-div{font-size:var(--fs6);font-weight:700;color:var(--sub);letter-spacing:.03em;margin:14px 2px 4px;padding:6px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 8px 8px 0}
-.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));background:color-mix(in srgb,var(--acc) 6%,var(--card));line-height:1.65;white-space:pre-wrap;font-size:.94em}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:700;font-size:.9em}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v6-ai-btn{display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);text-decoration:none;font-size:.82em;cursor:pointer}
+.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));background:color-mix(in srgb,var(--acc) 6%,var(--card));line-height:1.65;white-space:pre-wrap;font-size:.94em}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:700;font-size:.9em}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v6-ai-btn{display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);text-decoration:none;font-size:.82em;cursor:pointer}
 #s2f-z1:checked~.tp-fbar label[for="s2f-z1"],#s2f-z2:checked~.tp-fbar label[for="s2f-z2"],#s2f-z3:checked~.tp-fbar label[for="s2f-z3"],#s4f-tk:checked~.tp-fbar label[for="s4f-tk"],#s4f-rk:checked~.tp-fbar label[for="s4f-rk"],#s4f-pd:checked~.tp-fbar label[for="s4f-pd"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #s2f-z1:checked~.s2-z:not(.s2-z1),#s2f-z2:checked~.s2-z:not(.s2-z2),#s2f-z3:checked~.s2-z:not(.s2-z3),#s4f-tk:checked~.s4-z:not(.s4-tk),#s4f-rk:checked~.s4-z:not(.s4-rk),#s4f-pd:checked~.s4-z:not(.s4-pd){display:none}
 
@@ -13605,26 +13605,34 @@ const analyze_chart = analyzeChart;
   function renderNatalCard(bundle) {
     const r = bundle.byDom["การงาน–ธุรกิจ"].res;
     const cal = r.three_point_calibration, hl = r.auto_highlights, D = KB.dict;
+    const banks = hl.bank_color_guide.recommended.map(b => `<span class="pill g">${eH(b.color)}</span>`).join(" ") + " " +
+                  hl.bank_color_guide.avoid.map(b => `<span class="pill b">เลี่ยง ${eH(b.color)}</span>`).join(" ");
+    return `<div class="card" id="s7v6-natal">
+      <h2>✨ สรุปภาพรวมพื้นดวง (๓ จุดหลัก)</h2>
+      <div class="v6-row"><b>๑. วาจาและการสื่อสาร (ปิตา):</b> ${eH(D.three_point_calibration.pita_mouth[String(cal.pita_mouth.star)])}</div>
+      <div class="v6-row"><b>๒. จิตใจและแรงขับภายใน (พันธุ):</b> ${eH(D.three_point_calibration.phanthu_heart[String(cal.phanthu_heart.star)])}</div>
+      <div class="v6-row"><b>๓. วิถีชีวิตและโอกาส (ลาภะ):</b> ${eH(D.three_point_calibration.lapha_seat[String(cal.lapha_seat.star)])}</div>
+      <div class="kv" style="margin-top:8px;"><b>โทนสีที่ถูกโฉลก:</b> ${banks}</div>
+      <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent("การงาน–ธุรกิจ")}&mode=natal&box=s7v6-ai-natal">🔮 สรุปพื้นดวงด้วย AI (๑ คลิก)</a>
+      </div>
+      <div class="v6-ai-box" id="s7v6-ai-natal"></div>
+    </div>`;
+  }
+
+  function renderNatalEvidence(bundle) {
+    const r = bundle.byDom["การงาน–ธุรกิจ"].res;
+    const cal = r.three_point_calibration, hl = r.auto_highlights;
     const warns = (r.input_normalized.boundary_warnings || []).map(w => `<div class="kv"><span class="pill m">⚠ ${eH(w)}</span></div>`).join("");
     const locks = hl.locks.length
       ? hl.locks.map(l => `<div class="kv">• <span class="pill b">${eH(l.level)}</span> ภพ <b>${eH(l.house)}</b> (ดาว ${l.star} ฐาน ${l.base4}) — ${eH(l.triggers.join(", "))}</div>`).join("")
       : `<div class="kv">• <span class="pill g">ปกติ</span> ไม่พบสัญญาณ Double/Triple Lock เชิงวิกฤตในปีจรนี้</div>`;
-    const banks = hl.bank_color_guide.recommended.map(b => `<span class="pill g">${eH(b.color)} (${b.star}/ฐาน${b.base4})</span>`).join(" ") + " " +
-                  hl.bank_color_guide.avoid.map(b => `<span class="pill b">เลี่ยง ${eH(b.color)}</span>`).join(" ");
-    return `<div class="card" id="s7v6-natal">
-      <h2>🧭 สอบทาน 3 จุด &amp; ภาพรวมพื้นดวง (ระบบใหม่ KB_01/KB_04)</h2>
+    return `<div class="card" id="s7v6-natal-ev"><details class="grp"><summary>🔬 หลักฐานการสอบยัน &amp; Auto-Highlighter (สำหรับนักพยากรณ์)</summary><div class="gb" style="padding-top:8px;">
       ${warns}
-      <div class="kv"><b>1. ปาก (ปิตา · ดาว ${cal.pita_mouth.star} ฐาน ${cal.pita_mouth.base4}):</b> ${eH(D.three_point_calibration.pita_mouth[String(cal.pita_mouth.star)])}</div>
-      <div class="kv"><b>2. ใจ (พันธุ · ดาว ${cal.phanthu_heart.star} ฐาน ${cal.phanthu_heart.base4}):</b> ${eH(D.three_point_calibration.phanthu_heart[String(cal.phanthu_heart.star)])}</div>
-      <div class="kv"><b>3. วิถีชีวิต (ลาภะ · ดาว ${cal.lapha_seat.star} ฐาน ${cal.lapha_seat.base4}):</b> ${eH(D.three_point_calibration.lapha_seat[String(cal.lapha_seat.star)])}</div>
+      <div class="kv"><b>รหัส ๓ จุดสอบทาน:</b> ปิตา ${cal.pita_mouth.star}/ฐาน${cal.pita_mouth.base4} · พันธุ ${cal.phanthu_heart.star}/ฐาน${cal.phanthu_heart.base4} · ลาภะ ${cal.lapha_seat.star}/ฐาน${cal.lapha_seat.base4}</div>
       <div class="kv"><b>Auto-Highlighter:</b></div>${locks}
-      <div class="kv"><b>แนวทางสีธนาคาร:</b> ${banks}</div>
-      <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
-        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent("การงาน–ธุรกิจ")}&mode=natal&box=s7v6-ai-natal">🔮 สรุปพื้นดวงด้วย AI (1 คลิก)</a>
-        <a class="pill" style="text-decoration:none;padding:7px 12px;" href="satta7://exportcsv">📊 ส่งออก Validation Log (CSV 13 คอลัมน์)</a>
-      </div>
-      <div class="v6-ai-box" id="s7v6-ai-natal"></div>
-    </div>`;
+      <div class="kv" style="margin-top:10px;"><a class="pill" style="text-decoration:none;padding:6px 12px;" href="satta7://exportcsv">📊 ส่งออก Validation Log (CSV 13 คอลัมน์)</a></div>
+    </div></details></div>`;
   }
 
   function renderDomainCard(bundle, prefix) {
@@ -13640,21 +13648,48 @@ const analyze_chart = analyzeChart;
       const am = r.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(", ") || "—";
       const boxId = `s7v6-ai-${prefix}-${i}`;
       return `<div class="v6pane ${prefix}pane ${prefix}p-${i}">
-        <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนน ${sc.total_score}/10</span> (อายุย่าง ${r.input_normalized.age_ying} · ปีจรเลข ${r.input_normalized.transit_year_num})</div>
-        <div class="kv"><b>สอบยัน 5 ระบบ:</b> 1.วัย+ปี (${sc.systems.s1_wai_and_year.score}/2) · 2.ทักษา (${sc.systems.s2_taksa_transit.score}/2) · 3.รังสี B59 [${r.b59_rays.rays.join("-")}] (${sc.systems.s3_b59_rays.score}/2) · 4.พับดวง (${sc.systems.s4_yearly_fold.score}/2) · 5.พื้นดวง+จังหวะ (${sc.systems.s5_natal_and_timing.score}/2)</div>
-        <div class="kv"><b>จังหวะที่ 2 (แกนเรื่อง ${eH(dom)}):</b> ${eH(tpl.beat2_core)}</div>
-        <div class="kv"><b>จังหวะที่ 3 (ฟันธง &amp; จังหวะเวลา):</b> ${eH(tpl.beat3_verdict.replace("{score}", String(sc.total_score)))}<br><b>เดือนทอง:</b> ${eH(gm)} · <b>วันทอง:</b> ${eH(gd)} · <b>เดือนเลี่ยง:</b> ${eH(am)}</div>
-        <div class="kv"><b>จังหวะที่ 4 (แผนปฏิบัติ 3 ข้อ):</b><br>${tpl.beat4_actions.map((a, idx) => `${idx+1}. ${eH(a)}`).join("<br>")}</div>
+        <div class="kv" style="margin-top:6px;"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนน ${sc.total_score}/10</span> <span style="opacity:.75;font-size:.9em;">(อายุย่าง ${r.input_normalized.age_ying} · ปีจรเลข ${r.input_normalized.transit_year_num})</span></div>
+        <div class="v6-row"><b>แก่นเรื่อง (${eH(dom)}):</b> ${eH(tpl.beat2_core)}</div>
+        <div class="v6-row"><b>แนวโน้ม &amp; จังหวะเวลา:</b> ${eH(tpl.beat3_verdict.replace("{score}", String(sc.total_score)))}
+          <div class="v6-timing">
+            <span class="pill g">เดือนทอง: ${eH(gm)}</span>
+            <span class="pill g">วันทอง: ${eH(gd)}</span>
+            <span class="pill b">เดือนควรเลี่ยง: ${eH(am)}</span>
+          </div>
+        </div>
+        <div class="v6-row"><b>แผนปฏิบัติ ๓ ข้อ:</b><ol class="v6-actlist">${tpl.beat4_actions.map(a => `<li>${eH(a)}</li>`).join("")}</ol></div>
         <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
-          <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(dom)}&box=${boxId}">🔮 ทำนายสรุปเรื่อง${eH(dom.split("–")[0])}ด้วย AI (1 คลิก)</a>
+          <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(dom)}&box=${boxId}">🔮 ทำนายสรุปเรื่อง${eH(dom.split("–")[0])}ด้วย AI (๑ คลิก)</a>
         </div>
         <div class="v6-ai-box" id="${boxId}"></div>
       </div>`;
     }).join("");
-    return `<div class="card" id="s7v6-${prefix}"><details class="grp"><summary>🧭 สอบยัน 5 ระบบ &amp; คำพยากรณ์ 4 จังหวะ (แตะเพื่อเปิด/เลือกสายโจทย์)</summary><div class="gb" style="padding-top:8px;">${radios}${nav}${panes}</div></details></div>`;
+    return `<div class="card" id="s7v6-${prefix}"><h2>✨ สรุปคำทำนายดวงจรรายเรื่อง (เลือกหัวข้อ)</h2>${radios}${nav}${panes}</div>`;
   }
 
-  return { runAll, renderNatalCard, renderDomainCard, getLast: () => LAST };
+  function renderTransitEvidence(bundle) {
+    const rows = DOMAINS.map(dom => {
+      const r = bundle.byDom[dom].res, sc = r.scorecard, zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+      return `<tr>
+        <td><b>${eH(dom.split("–")[0])}</b></td>
+        <td><span class="pill ${zCls}">${sc.total_score}/10</span></td>
+        <td>${sc.systems.s1_wai_and_year.score}/2</td>
+        <td>${sc.systems.s2_taksa_transit.score}/2</td>
+        <td>${sc.systems.s3_b59_rays.score}/2 [${r.b59_rays.rays.join("-")}]</td>
+        <td>${sc.systems.s4_yearly_fold.score}/2</td>
+        <td>${sc.systems.s5_natal_and_timing.score}/2</td>
+      </tr>`;
+    }).join("");
+    return `<div class="card" id="s7v6-s3-ev"><details class="grp"><summary>🔬 ตารางสอบยัน ๕ ระบบครบ ๖ สายโจทย์ (สำหรับนักพยากรณ์)</summary><div class="gb" style="padding-top:8px;">
+      <div class="v6-ev-wrap"><table class="v6-ev-tbl">
+        <thead><tr><th>สายโจทย์</th><th>รวม</th><th>๑.วัย+ปี</th><th>๒.ทักษา</th><th>๓.รังสี B59</th><th>๔.พับดวง</th><th>๕.พื้น+จังหวะ</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <div class="kv" style="margin-top:10px;"><a class="pill" style="text-decoration:none;padding:6px 12px;" href="satta7://exportcsv">📊 ส่งออก Validation Log (CSV 13 คอลัมน์)</a></div>
+    </div></details></div>`;
+  }
+
+  return { runAll, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, getLast: () => LAST };
 })();
 
 function mpBuild0(ch) {
@@ -13702,9 +13737,9 @@ function mpBuild0(ch) {
   const tpLink = h => h.replace(/satta7:\/\/tp\?k=(tp\d+)/g, (m, k) => tpNode[k] ? `satta7://p?k=${tpNode[k]}` : `satta7://hl?k=${k}`);
   try {
     const _v6 = S7V6.runAll(ch);
-    if (tabs.s1) tabs.s1.html = S7V6.renderNatalCard(_v6) + tabs.s1.html;
-    if (tabs.s2) tabs.s2.html = S7V6.renderDomainCard(_v6, "v6s2") + tabs.s2.html;
-    if (tabs.s3) tabs.s3.html = S7V6.renderDomainCard(_v6, "v6s3") + tabs.s3.html;
+    const _pro = typeof proOn === "function" && proOn();
+    if (tabs.s1) tabs.s1.html = S7V6.renderNatalCard(_v6) + tabs.s1.html + (_pro ? S7V6.renderNatalEvidence(_v6) : "");
+    if (tabs.s3) tabs.s3.html = S7V6.renderDomainCard(_v6, "v6s3") + tabs.s3.html + (_pro ? S7V6.renderTransitEvidence(_v6) : "");
   } catch (_e6) {}
   Object.keys(tabs).forEach(k => { tabs[k].html = tpLink(tabs[k].html); }); Object.keys(nodes).forEach(k => { nodes[k].html = tpLink(nodes[k].html); });
   return { ch, T, HL, variants: variantCharts(ch), D: JSON.parse(chartPanes(ch, T)), chartH, tabs, order: SECS.map(x => x.id), nodes };
@@ -17584,7 +17619,7 @@ function settingsGateHTML(errMsg) {
 <div class="kv sub">กรุณากรอกรหัสผ่านเพื่อเข้าสู่หน้าตั้งค่าโหมดนักพยากรณ์และการเชื่อมต่อ AI API</div>
 ${fb}
 <div class="pm-form">
-<input id="gate-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสผ่าน (ค่าเริ่มต้น ๗๙๗๙)" autocomplete="off">
+<input id="gate-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสผ่าน PIN" autocomplete="off">
 <button type="button" class="btn pri2 pm-go" id="gate-go">🔓 เข้าสู่หน้าตั้งค่าแอปพลิเคชัน</button>
 </div></div>`;
   const js = `(function(){var b=document.getElementById("gate-go"),i=document.getElementById("gate-in");if(b&&i){var go=function(){try{i.blur();}catch(e){}location.href="satta7://settings?a=enter&p="+encodeURIComponent(i.value||"");};b.addEventListener("click",go);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});}})();`;
@@ -17597,7 +17632,7 @@ function settingsHTML(o) {
   const modeFb = o.modeMsg ? `<div class="pm-msg">✓ ${esc(o.modeMsg)}</div>` : o.modeErr ? `<div class="pm-err">✕ ${esc(o.modeErr)}</div>` : "";
   const modeCard = `<div class="card" id="mode-card"><h2>1. ปลดล็อกโหมดนักพยากรณ์</h2>
 <div class="pm-st"><span class="pm-badge${isPro ? " pro" : ""}">${isPro ? "🧭 โหมดนักพยากรณ์ (ปลดล็อกแล้ว)" : "👤 โหมดผู้ใช้ทั่วไป (ค่าเริ่มต้น)"}</span></div>
-<div class="kv sub">${isPro ? "แสดงหลักการตามผัง กลไก/คะแนน ผังตำราเต็ม และแผงเทคนิคครบทุกหน้า" : "กรอกรหัสผ่าน (ค่าเริ่มต้น ๗๙๗๙) เพื่อปลดล็อกโหมดนักพยากรณ์"}</div>
+<div class="kv sub">${isPro ? "แสดงหลักการตามผัง กลไก/คะแนน ผังตำราเต็ม และแผงเทคนิคครบทุกหน้า" : "กรอกรหัสผ่าน PIN เพื่อปลดล็อกโหมดนักพยากรณ์"}</div>
 ${modeFb}
 ${isPro
   ? `<a class="btn pm-lock" href="satta7://mode?a=lock">🔒 ล็อกกลับเป็นโหมดผู้ใช้ทั่วไป</a>
@@ -17608,7 +17643,7 @@ ${isPro
 <button type="button" class="btn pri2 pm-go" id="pin-save">✓ บันทึกรหัสผ่านใหม่</button>
 </div></details>`
   : `<div class="pm-form">
-<input id="pin-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัส PIN (ค่าเริ่มต้น ๗๙๗๙)" autocomplete="off">
+<input id="pin-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสผ่าน PIN" autocomplete="off">
 <button type="button" class="btn pri2 pm-go" id="pin-unlock">🔓 ปลดล็อกโหมดนักพยากรณ์</button>
 </div>`}
 </div>`;

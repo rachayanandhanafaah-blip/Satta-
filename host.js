@@ -28,11 +28,23 @@
   // ลบข้อมูลแอปใน localStorage ทุกคีย์ ยกเว้น profiles.json (ดวงทั้งหมด) · state.json เหลือแค่ curId (ดวงที่เปิดอยู่)
   // แตะเฉพาะคีย์ s7fs:/s7dir: ของ Satta7 ไม่กระทบแอปอื่นที่อยู่โดเมนเดียวกัน (เช่น Yam7)
   function keepOnlyCharts(st) {
-    let cur = null; try { cur = (JSON.parse(st.getItem(KEY + F_ST) || "{}") || {}).curId || null; } catch (e) {}
-    const gone = keysOf(st).filter(k => k && (k.indexOf(KEY) === 0 || k.indexOf(DKEY) === 0) && k !== KEY + F_PROF);
+    let cur = null, pinHash = null;
+    try {
+      const sv = JSON.parse(st.getItem(KEY + F_ST) || "{}") || {};
+      cur = sv.curId || null;
+      pinHash = sv.pinHash || null;
+    } catch (e) {}
+    const F_AI = "/Documents/satta7/ai_cfg.json";
+    const keepKeys = new Set([KEY + F_PROF, KEY + F_AI, "s7_ai_cfg_v1"]);
+    const gone = keysOf(st).filter(k => k && (k.indexOf(KEY) === 0 || k.indexOf(DKEY) === 0) && !keepKeys.has(k));
     gone.forEach(k => st.removeItem(k));
-    if (st.getItem(KEY + F_PROF) !== null) st.setItem(DKEY + "/Documents/satta7", "1");
-    if (cur) st.setItem(KEY + F_ST, JSON.stringify({ curId: cur }));
+    if (st.getItem(KEY + F_PROF) !== null || st.getItem(KEY + F_AI) !== null) st.setItem(DKEY + "/Documents/satta7", "1");
+    if (cur || pinHash) {
+      const nextSt = {};
+      if (cur) nextSt.curId = cur;
+      if (pinHash) nextSt.pinHash = pinHash;
+      st.setItem(KEY + F_ST, JSON.stringify(nextSt));
+    }
     return gone.length;
   }
   // อ่านเลขรุ่นจากไฟล์แอป satta7.js (const BUILD_AT = "…" อยู่ช่วงต้นไฟล์) หรือ version.json ({"build": ISO}) · คืน null ถ้าไฟล์ผิด (เช่นหน้า 404)
@@ -267,7 +279,7 @@
       // รอบ 92 ข้อ 122 · ๒ ธ.ค. ๒๕๖๙: ล้างแคช คุกกี้ และข้อมูลแอป เก็บไว้แค่ดวง แล้วโหลดรุ่นล่าสุด · run(true) = ไม่ถาม (ปุ่มอัปเดตบนแถบลอย)
       { label: "🔄 อัปเดตแอป (ล้างแคช · ดวงไม่หาย)", run: async (now) => {
           if (now !== true) {
-            const i = await A.dialog({ title: "อัปเดตแอป", message: "ล้างแคช คุกกี้ และข้อมูลแอปที่เบราว์เซอร์เก็บไว้ แล้วโหลดรุ่นล่าสุดจากเว็บ\nเก็บไว้แค่ดวงที่บันทึกไว้ · ธีมและขนาดตัวอักษรกลับเป็นค่าเริ่มต้น · ต้องต่อเน็ตอยู่", actions: ["🔄 อัปเดตเลย"], cancel: "ยกเลิก" });
+            const i = await A.dialog({ title: "อัปเดตแอป", message: "ล้างแคช คุกกี้ และข้อมูลแอปที่เบราว์เซอร์เก็บไว้ แล้วโหลดรุ่นล่าสุดจากเว็บ\nเก็บดวงที่บันทึกไว้และ AI API Key ไว้ครบ · ธีมและขนาดตัวอักษรกลับเป็นค่าเริ่มต้น · ต้องต่อเน็ตอยู่", actions: ["🔄 อัปเดตเลย"], cancel: "ยกเลิก" });
             if (i !== 0) return;
           }
           keepOnlyCharts(st);
@@ -315,7 +327,7 @@
           box.appendChild(g);
         };
         mkGrp("ดวงชะตา", "dg3", [[0, "📜", "ดวงที่บันทึก"], [1, "➕", "เพิ่มดวงใหม่"], [2, "✎", "แก้ดวงนี้"]]);
-        mkGrp("การตั้งค่าและข้อมูล", "dg2", [[3, "🔤", "ขนาดตัวอักษร"], [4, "ℹ️", "เกี่ยวกับและโหมด"]]);
+        mkGrp("การตั้งค่าและข้อมูล", "dg2", [[3, "⚙️", "ตั้งค่าแอปพลิเคชัน"], [4, "ℹ️", "เกี่ยวกับและอ้างอิง"]]);
         mkGrp("เอกสารและสำรองข้อมูล", "dg2", [[5, "📄", "บันทึกเป็น PDF"], [6, "⇧", "ส่งออกดวง"], [7, "⇩", "นำเข้าดวง"], [8, "🔄", "อัปเดตแอป"]]);
       } else {
         o.actions.forEach((t, i) => box.appendChild(el("button", { className: "db", onclick: () => done(i) }, [t])));
