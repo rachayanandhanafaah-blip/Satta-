@@ -177,7 +177,9 @@
         return { ok: false, reason: "no_api_key" };
       }
       const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
-      const entry = bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null;
+      const entry = (mode === "natal" && bundle && bundle.natalPrompt)
+        ? bundle.natalPrompt
+        : (bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null);
       if (!entry) {
         await A.dialog({ title: "ไม่พบข้อมูลดวง", message: "กรุณาเปิดผังดวงก่อนกดปุ่มทำนายด้วย AI", actions: ["ตกลง"], cancel: null });
         return { ok: false, reason: "no_chart" };
@@ -533,7 +535,13 @@
           var t = document.createElement("span"); t.textContent = "🔮 คำทำนายสรุปโดย AI — " + d.dom;
           var b = document.createElement("span"); b.style.cssText = "font-size:.78em;opacity:.75;font-weight:500;"; b.textContent = d.statusBadge || "";
           hd.appendChild(t); hd.appendChild(b);
-          var bd = document.createElement("div"); bd.textContent = d.text;
+          var bd = document.createElement("div");
+          var fmt = String(d.text || "")
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/^#{1,3}\s*(.+)$/gm, "<div style=\"font-weight:700;margin:8px 0 3px;\">$1</div>")
+            .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+            .replace(/\*/g, "");
+          bd.innerHTML = fmt;
           var act = document.createElement("div"); act.className = "v6-ai-act";
           var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
           bCopy.onclick = function(){ try{ navigator.clipboard.writeText(d.plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(function(){ bCopy.textContent = "📋 คัดลอก"; }, 1800); }catch(e){} };
