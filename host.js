@@ -122,7 +122,7 @@
     const AI_KEY = "s7_ai_cfg_v1";
     const AI_PROVIDERS = {
       groq:   { label: "Groq (ฟรี ~200K tok/วัน)", url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile", style: "openai" },
-      openai: { label: "OpenAI (ChatGPT API)", url: "https://api.openai.com/openai/v1/chat/completions", model: "gpt-4o-mini", style: "openai" },
+      openai: { label: "OpenAI (ChatGPT API)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", style: "openai" },
       gemini: { label: "Google Gemini API", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-2.0-flash", style: "gemini" },
       claude: { label: "Anthropic Claude API", url: "https://api.anthropic.com/v1/messages", model: "claude-3-5-haiku-latest", style: "anthropic" },
       custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-4o-mini", style: "openai" }
@@ -134,9 +134,25 @@
         return { provider: o.provider || "groq", apiKey: (o.apiKey || "").trim(), model: (o.model || "").trim(), customUrl: (o.customUrl || "").trim() };
       } catch (e) { return { provider: "groq", apiKey: "", model: "", customUrl: "" }; }
     }
-    function setAiCfg(cfg) { try { st.setItem(AI_KEY, JSON.stringify(cfg)); } catch (e) {} }
-    function clearAiCfg() { try { st.removeItem(AI_KEY); } catch (e) {} }
-    async function invokeAiSummary(dom, mode) {
+    function setAiCfg(cfg) {
+      const clean = {
+        provider: (cfg && cfg.provider) || "groq",
+        apiKey: String((cfg && cfg.apiKey) || "").replace(/[\r\n\s]+/g, ""),
+        model: String((cfg && cfg.model) || "").trim(),
+        customUrl: String((cfg && cfg.customUrl) || "").trim()
+      };
+      try { st.setItem(AI_KEY, JSON.stringify(clean)); } catch (e) {}
+      try {
+        if (!fmObj.isDirectory("/Documents/satta7")) fmObj.createDirectory("/Documents/satta7");
+        fmObj.writeString("/Documents/satta7/ai_cfg.json", JSON.stringify(clean));
+      } catch (e) {}
+    }
+    function clearAiCfg() {
+      try { st.removeItem(AI_KEY); } catch (e) {}
+      try { fmObj.writeString("/Documents/satta7/ai_cfg.json", "{}"); } catch (e) {}
+    }
+    const __AI_CACHE = {};
+    async function invokeAiSummary(dom, mode, boxId, force) {
       const cfg = getAiCfg();
       if (!cfg.apiKey) {
         const ans = await A.dialog({
@@ -155,13 +171,55 @@
         return { ok: false, reason: "no_chart" };
       }
       if (!A.callAi) return { ok: false, reason: "no_adapter" };
-      return await A.callAi(cfg, AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq, dom, entry.systemPrompt, entry.userPrompt);
+      const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
+      const pid = (bundle && bundle.meta && (bundle.meta.name || bundle.meta.birth)) || "cur";
+      const cacheKey = [pid, dom, mode || "domain", cfg.provider, cfg.model || spec.model].join("|");
+      return await A.callAi(cfg, spec, dom, entry.systemPrompt, entry.userPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: mode || "domain" });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
       if (u.indexOf("satta7://ai?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
-        invokeAiSummary(qs.get("dom") || "การงาน–ธุรกิจ", qs.get("mode") || "domain");
+        invokeAiSummary(qs.get("dom") || "การงาน–ธุรกิจ", qs.get("mode") || "domain", qs.get("box") || "", qs.get("force") === "1");
+        return true;
+      }
+      if (u.indexOf("satta7://exportcsv") === 0) {
+        const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
+        if (!bundle || !bundle.byDom) {
+          A.dialog({ title: "ไม่พบข้อมูลดวง", message: "กรุณาเปิดผังดวงก่อนส่งออก Validation Log", actions: ["ตกลง"], cancel: null });
+          return true;
+        }
+        const HEADERS = [
+          "รหัสเคส", "วันที่ลงทะเบียน", "สายโจทย์", "รหัส 3 ตัว (ว-ด-ป)",
+          "ตรวจเวลาเกิด + 3 จุด", "อายุย่าง", "โจทย์คำถาม 1 ประโยค & 3 ดาวเป้าหมาย",
+          "เส้นแบ่งเวลา (วันเกิด / ด.5)", "1. วัยจร + ปีจร", "2. ทักษาจร 3 ดาว",
+          "3. รังสี [B59]", "4. พับดวง อ.ศ. ดุสิต", "5. พื้นดวง + ด./ว.จร"
+        ];
+        const escC = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+        const today = new Date().toISOString().slice(0, 10);
+        const rows = Object.keys(bundle.byDom).map((dom, idx) => {
+          const r = bundle.byDom[dom].res, sc = r.scorecard, norm = r.input_normalized, cal = r.three_point_calibration;
+          const code3 = `${norm.day_num}-${norm.month_num}-${norm.year_num}`;
+          const calStr = `${norm.day_shifted ? "ถอยวัน <06:00" : "ปกติ"} · ปาก=${cal.pita_mouth.star} ใจ=${cal.phanthu_heart.star} วิถี=${cal.lapha_seat.star}`;
+          const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join("/") || "-";
+          return [
+            `C-${String(idx + 1).padStart(2, "0")}`,
+            today,
+            dom,
+            code3,
+            calStr,
+            String(norm.age_ying),
+            `${dom} · คะแนน ${sc.total_score}/10 (${sc.zone_label})`,
+            `ปีจรเลข ${norm.transit_year_num} · เดือนทอง ${gm}`,
+            `${sc.systems.s1_wai_and_year.score}/2`,
+            `${sc.systems.s2_taksa_transit.score}/2`,
+            `[${r.b59_rays.rays.join("-")}] (${sc.systems.s3_b59_rays.score}/2)`,
+            `${sc.systems.s4_yearly_fold.score}/2`,
+            `${sc.systems.s5_natal_and_timing.score}/2`
+          ];
+        });
+        const csv = "\uFEFF" + [HEADERS.map(escC).join(",")].concat(rows.map(r => r.map(escC).join(","))).join("\r\n");
+        if (A.exportFile) A.exportFile(`Satta7_Validation_Log_${today.replace(/-/g, "")}.csv`, csv);
         return true;
       }
       if (u.indexOf("satta7://aiprompt?") === 0) {
@@ -198,7 +256,6 @@
       return { ok: true, n: good.length, total: Math.min(merged.length, 30), cut: merged.length > 30 };
     }
     const HOST_MENU = [
-      { label: "⚙️ ตั้งค่า AI API (รองรับทุกค่าย)", run: async () => { if (A.openAiSettings) await A.openAiSettings(getAiCfg, setAiCfg, clearAiCfg, AI_PROVIDERS); } },
       // รอบ 25: พิมพ์/บันทึก PDF ทั้งหน้า (ไม่ใช่แค่ส่วนที่เห็นบนจอ) · adapter ขยาย iframe ให้สูงเท่าเนื้อหาก่อนสั่งพิมพ์
       { label: "📄 บันทึกหน้านี้เป็น PDF (ทั้งหน้า)", run: async () => { if (A.print) await A.print(); } },
       { label: "⇪ ส่งออกดวงที่บันทึกไว้", run: async () => { await A.exportFile("satta7_profiles.json", exportData()); } },
@@ -442,39 +499,99 @@
       ov.appendChild(box); D.body.appendChild(ov);
     });
   }
-  async function callAi(cfg, spec, dom, sysPrompt, usrPrompt) {
-    const ov = el("div", { style: "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;" });
-    const box = el("div", { style: "background:#fff;color:#111;max-width:600px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);" });
-    const bodyEl = el("div", { style: "white-space:pre-wrap;font-size:.92rem;line-height:1.6;margin:10px 0;" }, [`กำลังเรียก AI (${spec.label}) สรุปคำทำนายเรื่อง ${dom}...`]);
-    const btnClose = el("button", { style: "padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;", onclick: () => ov.remove() }, ["ปิด"]);
-    const btnCopy = el("button", { style: "padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;", onclick: () => { share(bodyEl.textContent); } }, ["📋 คัดลอกคำทำนาย"]);
-    box.append(el("h3", { style: "margin:0;font-size:1.05rem;" }, [`🔮 คำทำนายสรุปโดย AI — ${dom}`]), bodyEl, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
-    ov.appendChild(box); D.body.appendChild(ov);
+  async function callAi(cfg, spec, dom, sysPrompt, usrPrompt, opts) {
+    opts = opts || {};
+    const boxId = opts.boxId || "";
+    const cache = opts.cache || {};
+    const cacheKey = opts.cacheKey || "";
+    const cleanKey = String(cfg.apiKey || "").replace(/[\r\n\s]+/g, "");
+    const model = String(cfg.model || spec.model || "").trim();
+    const rawUrl = (cfg.provider === "custom" && cfg.customUrl) ? String(cfg.customUrl).trim() : spec.url;
+
+    const renderInline = async (htmlText, statusBadge, rawPlain) => {
+      if (!boxId) return false;
+      const escJs = JSON.stringify({ boxId, dom, statusBadge, text: htmlText, plain: rawPlain || htmlText, mode: opts.mode || "domain" });
+      try {
+        const ok = await evalPage(`(function(d){
+          var el = document.getElementById(d.boxId);
+          if (!el) return false;
+          el.classList.add("show");
+          el.innerHTML = "";
+          var hd = document.createElement("div"); hd.className = "v6-ai-hd";
+          var t = document.createElement("span"); t.textContent = "🔮 คำทำนายสรุปโดย AI — " + d.dom;
+          var b = document.createElement("span"); b.style.cssText = "font-size:.78em;opacity:.75;font-weight:500;"; b.textContent = d.statusBadge || "";
+          hd.appendChild(t); hd.appendChild(b);
+          var bd = document.createElement("div"); bd.textContent = d.text;
+          var act = document.createElement("div"); act.className = "v6-ai-act";
+          var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
+          bCopy.onclick = function(){ try{ navigator.clipboard.writeText(d.plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(function(){ bCopy.textContent = "📋 คัดลอก"; }, 1800); }catch(e){} };
+          var bRe = document.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
+          bRe.href = "satta7://ai?dom=" + encodeURIComponent(d.dom) + "&mode=" + encodeURIComponent(d.mode) + "&box=" + encodeURIComponent(d.boxId) + "&force=1";
+          var bHide = document.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
+          bHide.onclick = function(){ el.classList.remove("show"); };
+          act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
+          el.appendChild(hd); el.appendChild(bd); el.appendChild(act);
+          try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch(e) {}
+          return true;
+        })(${escJs})`);
+        return !!ok;
+      } catch (e) { return false; }
+    };
+
+    if (!opts.force && cacheKey && cache[cacheKey]) {
+      const inlined = await renderInline(cache[cacheKey], "⚡ แคชในเครื่อง (0 Token)", cache[cacheKey]);
+      if (inlined) return { ok: true, cached: true };
+    }
+
+    let modalBody = null, ov = null;
+    const inlinedLoading = await renderInline(`กำลังเรียก AI (${spec.label} · ${model}) สรุปคำทำนายเรื่อง ${dom}...`, "⏳ กำลังวิเคราะห์", "");
+    if (!inlinedLoading) {
+      ov = el("div", { style: "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;" });
+      const box = el("div", { style: "background:#fff;color:#111;max-width:600px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);" });
+      modalBody = el("div", { style: "white-space:pre-wrap;font-size:.92rem;line-height:1.6;margin:10px 0;" }, [`กำลังเรียก AI (${spec.label}) สรุปคำทำนายเรื่อง ${dom}...`]);
+      const btnClose = el("button", { style: "padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;", onclick: () => ov.remove() }, ["ปิด"]);
+      const btnCopy = el("button", { style: "padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;", onclick: () => { share(modalBody.textContent); } }, ["📋 คัดลอกคำทำนาย"]);
+      box.append(el("h3", { style: "margin:0;font-size:1.05rem;" }, [`🔮 คำทำนายสรุปโดย AI — ${dom}`]), modalBody, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
+      ov.appendChild(box); D.body.appendChild(ov);
+    }
+
+    const showResult = async (txt, badge) => {
+      if (inlinedLoading) await renderInline(txt, badge, txt);
+      else if (modalBody) modalBody.textContent = txt;
+    };
+
     try {
-      const model = cfg.model || spec.model;
+      if (!/^https?:\/\//i.test(rawUrl)) throw new Error("URL ไม่ถูกต้อง (ต้องขึ้นต้นด้วย https://)");
+      if (/[^\x21-\x7E]/.test(cleanKey)) throw new Error("API Key มีอักขระที่ไม่รองรับหรือช่องว่าง กรุณาวางคีย์ใหม่อีกครั้ง");
       let resp, text = "";
       if (spec.style === "gemini") {
-        const url = spec.url.replace("{model}", encodeURIComponent(model)) + `?key=${encodeURIComponent(cfg.apiKey)}`;
+        const url = rawUrl.replace("{model}", encodeURIComponent(model)) + `?key=${encodeURIComponent(cleanKey)}`;
         resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }] }) });
-        if (resp.status === 429) { bodyEl.textContent = "⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านหลังได้ทันที"; return { ok: false, status: 429 }; }
-        const data = await resp.json();
+        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านบนได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else if (spec.style === "anthropic") {
-        resp = await G.fetch(spec.url, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cfg.apiKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 900, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
-        if (resp.status === 429) { bodyEl.textContent = "⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่"; return { ok: false, status: 429 }; }
-        const data = await resp.json();
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 900, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
+        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่", "HTTP 429"); return { ok: false, status: 429 }; }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else {
-        const url = (cfg.provider === "custom" && cfg.customUrl) ? cfg.customUrl : spec.url;
-        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cfg.apiKey}` }, body: JSON.stringify({ model, temperature: 0.4, max_tokens: 900, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
-        if (resp.status === 429) { bodyEl.textContent = "⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที"; return { ok: false, status: 429 }; }
-        const data = await resp.json();
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.4, max_tokens: 900, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.choices?.[0]?.message?.content || JSON.stringify(data).slice(0, 300);
       }
-      bodyEl.textContent = text;
+      if (cacheKey) cache[cacheKey] = text;
+      await showResult(text, `${spec.label.split(" ")[0]} · ${model}`);
       return { ok: true };
     } catch (err) {
-      bodyEl.textContent = `⚠️ เรียก AI ไม่สำเร็จ (${err.message}) — ตรวจสอบ API Key หรืออินเทอร์เน็ต แล้วลองใหม่อีกครั้ง`;
+      const hint = /Failed to fetch/i.test(String(err.message))
+        ? "\n• สาเหตุที่เป็นไปได้: (1) อินเทอร์เน็ต/เครือข่ายองค์กรบล็อกโดเมน API, (2) CORS ของ Custom URL, หรือ (3) ชื่อ Model/Endpoint ไม่ถูกต้อง\n• ตรวจสอบค่ายที่เลือกใน ⚙️ ตั้งค่าแอปพลิเคชัน → ตั้งค่า AI API"
+        : "";
+      await showResult(`⚠️ เรียก AI ไม่สำเร็จ (${err.message})${hint}`, "ผิดพลาด");
       return { ok: false, error: err.message };
     }
   }
