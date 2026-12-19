@@ -1666,7 +1666,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .tp-fb{flex:0 0 auto;font-size:var(--fs6);font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
 /* ---- รอบ 84: แถบกรองโซน s2 และหมวดวิชา s4 + หัวคั่นหมวด ---- */
 .sec-div{font-size:var(--fs6);font-weight:700;color:var(--sub);letter-spacing:.03em;margin:14px 2px 4px;padding:6px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 8px 8px 0}
-.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));background:color-mix(in srgb,var(--acc) 6%,var(--card));line-height:1.65;white-space:pre-wrap;font-size:.94em}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:700;font-size:.9em}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v6-ai-btn{display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);text-decoration:none;font-size:.82em;cursor:pointer}
+.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));background:color-mix(in srgb,var(--acc) 6%,var(--card));line-height:1.65;white-space:pre-wrap;font-size:.94em}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:700;font-size:.9em}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.v6-ai-btn{display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);text-decoration:none;font-size:.82em;cursor:pointer}.v6-narr{margin:8px 0;padding:11px 13px;border-radius:11px;border:1px solid color-mix(in srgb,var(--acc) 22%,var(--bd));background:color-mix(in srgb,var(--acc) 4%,var(--card));line-height:1.72;font-size:.96em}
 #s2f-z1:checked~.tp-fbar label[for="s2f-z1"],#s2f-z2:checked~.tp-fbar label[for="s2f-z2"],#s2f-z3:checked~.tp-fbar label[for="s2f-z3"],#s4f-tk:checked~.tp-fbar label[for="s4f-tk"],#s4f-rk:checked~.tp-fbar label[for="s4f-rk"],#s4f-pd:checked~.tp-fbar label[for="s4f-pd"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #s2f-z1:checked~.s2-z:not(.s2-z1),#s2f-z2:checked~.s2-z:not(.s2-z2),#s2f-z3:checked~.s2-z:not(.s2-z3),#s4f-tk:checked~.s4-z:not(.s4-tk),#s4f-rk:checked~.s4-z:not(.s4-rk),#s4f-pd:checked~.s4-z:not(.s4-pd){display:none}
 
@@ -13537,6 +13537,219 @@ const analyze_chart = analyzeChart;
   let LAST = {};
 
   function eH(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function isProMode() { try { return typeof proOn === "function" && !!proOn(); } catch (_) { return false; } }
+
+  const STAR_TH = { 1: "๑ อาทิตย์", 2: "๒ จันทร์", 3: "๓ อังคาร", 4: "๔ พุธ", 5: "๕ พฤหัสบดี", 6: "๖ ศุกร์", 7: "๗ เสาร์", 8: "๘ ราหู" };
+  const STAR_DESC_PRO = { 1: "๑ อาทิตย์ เดช", 2: "๒ จันทร์ เสน่ห์", 3: "๓ อังคาร ขยันลุย", 4: "๔ พุธ ศุภเคราะห์เจรจา", 5: "๕ พฤหัสบดี ปัญญา", 6: "๖ ศุกร์ การเงิน-ศิลป์", 7: "๗ เสาร์ อดทนหนักแน่น", 8: "๘ ราหู ไหวพริบ" };
+
+  // Pure human-Thai personality & life-foundation traits (Zero-Pali, Zero astrological jargon)
+  const NATAL_PLAIN = {
+    mouth: {
+      1: "พูดตรงไปตรงมา ชัดเจน ไม่อ้อมค้อม และมีน้ำหนักเมื่อเอาจริง",
+      2: "พูดจานุ่มนวล มีเสน่ห์ รู้จังหวะเอาใจคนฟัง ทำให้ผู้ใหญ่และคนรอบข้างเอ็นดูง่าย",
+      3: "พูดไว ตรงประเด็น กล้าชนเมื่อเห็นสิ่งไม่ถูกต้อง แต่เวลาหงุดหงิดอาจเผลอพูดแรง",
+      4: "ช่างเจรจา คิดไวพูดไว มีไหวพริบในการสื่อสารและต่อรองผลประโยชน์เก่ง",
+      5: "พูดจามีหลักการ น่าเชื่อถือ อธิบายเป็นเหตุเป็นผลและมักเป็นที่ปรึกษาให้คนรอบข้าง",
+      6: "พูดจาไพเราะ มีอารมณ์ขัน สร้างบรรยากาศสบายใจและเข้ากับผู้คนได้ดี",
+      7: "พูดน้อยแต่คิดเยอะ พูดคำไหนคำนั้น เวลากดดันมักเลือกเงียบเก็บความรู้สึกไว้กับตัว"
+    },
+    heart: {
+      1: "ข้างในรักศักดิ์ศรี มีความเป็นผู้นำสูง ยอมเหนื่อยได้แต่ไม่ยอมเสียหน้า",
+      2: "ข้างในอ่อนโยน ละเอียดอ่อน แคร์ความรู้สึกคนอื่นมากจนบางครั้งลังเลง่าย",
+      3: "ข้างในเด็ดเดี่ยว กล้าลุย ไม่กลัวโจทย์ยาก แต่ใจร้อนเมื่อถูกท้าทาย",
+      4: "ข้างในช่างคิดช่างวิเคราะห์ ปรับตัวไว และหวงพื้นที่ส่วนตัวพอสมควร",
+      5: "ข้างในรักความถูกต้อง ชอบวางระบบและเรียนรู้สิ่งใหม่ เป็นหลักคิดให้คนในบ้านได้ดี",
+      6: "ข้างในรักความสงบ ความสวยงาม และให้ความสำคัญกับความรักและครอบครัวมาก",
+      7: "ข้างในอึดและอดทนสูง แบกรับภาระเงียบๆ คิดระยะยาว แต่เก็บความเครียดไว้นาน"
+    },
+    seat: {
+      1: "วิถีชีวิตเติบโตได้ดีกับงานที่มีชื่อเสียง มีบทบาทนำ หรือได้ออกหน้าบริหาร",
+      2: "วิถีชีวิตไปได้ดีกับงานบริการ ผู้คน ความสัมพันธ์ และงานที่ต้องใช้ความประณีต",
+      3: "วิถีชีวิตต้องลงมือทำจริง ลุยหน้างาน หรือแก้ปัญหาเฉพาะหน้า ยิ่งขยับยิ่งเห็นผล",
+      4: "วิถีชีวิตเด่นเรื่องการค้าขาย สื่อสาร เอกสาร ตัวเลข และเครือข่าย ยิ่งเจรจายิ่งเปิดรายได้",
+      5: "วิถีชีวิตเหมาะกับสายวิชาการ ที่ปรึกษา การวางระบบ หรือธุรกิจที่ขายความน่าเชื่อถือ",
+      6: "วิถีชีวิตเด่นด้านการเงิน ศิลปะ อาหาร ความงาม หรือธุรกิจที่สร้างประสบการณ์ดีให้ลูกค้า",
+      7: "วิถีชีวิตเป็นสายสร้างฐานะระยะยาว งานโครงสร้างใหญ่ อสังหา หรือธุรกิจที่ต้องใช้ความอึด"
+    },
+    blindspot: {
+      1: "อีโก้และความเกรงใจเสียหน้า ทำให้บางครั้งฝืนรับภาระหนักไว้คนเดียว",
+      2: "ความขี้เกรงใจและคิดเผื่อคนอื่นมากเกินไป จนตัดสินใจช้าและเสียจังหวะของตัวเอง",
+      3: "ความใจร้อนและตอบสนองไวเกินไปในจังหวะกดดัน จนเกิดแรงปะทะโดยไม่จำเป็น",
+      4: "การคิดหลายทางพร้อมกันจนกระจายพลัง และเผลอรับปากหลายเรื่องในเวลาเดียวกัน",
+      5: "การยึดหลักการเป๊ะเกินไปจนเหนื่อยกับการคุมมาตรฐานให้คนอื่นทำตาม",
+      6: "การใช้ใจนำเหตุผลหรือยอมจ่ายเพื่อความสบายใจ จนเผลอปล่อยขอบเขตเรื่องเงินและเวลา",
+      7: "การแบกรับปัญหาเงียบๆ ไม่ค่อยขอความช่วยเหลือ จนความเครียดสะสมหนักเกินจำเป็น"
+    },
+    fixes: {
+      1: ["เปิดใจฟังความเห็นต่างก่อนฟันธงเรื่องใหญ่", "แบ่งงานและกระจายอำนาจให้ทีมแทนการคุมเองทุกจุด", "ตั้งเกณฑ์วัดผลที่เป็นตัวเลขแทนการวัดด้วยความรู้สึก"],
+      2: ["ฝึกปฏิเสธอย่างสุภาพเมื่อภาระเกินกำลัง", "ตั้งเส้นตายตัดสินใจเรื่องสำคัญไม่ให้ยืดเยื้อ", "แยกความเกรงใจออกจากข้อตกลงเรื่องงานและการเงิน"],
+      3: ["เว้นจังหวะพักใจ 10 นาทีก่อนตอบโต้ในเรื่องตึงเครียด", "เขียนแผนเป็นขั้นตอนก่อนลงมือลุยจริง", "เปลี่ยนพลังความกล้าลุยมาโฟกัสที่เป้าหมายหลักเพียง 1–2 เรื่อง"],
+      4: ["จดขอบเขตงานและข้อตกลงทุกอย่างเป็นลายลักษณ์อักษร", "จัดลำดับความสำคัญวันละไม่เกิน 3 เรื่องหลักเพื่อลดงานค้าง", "ตรวจทานตัวเลขและเอกสารซ้ำก่อนส่งมอบทุกครั้ง"],
+      5: ["ยืดหยุ่นมาตรฐานกับเรื่องรองเพื่อเก็บพลังไว้ใช้กับเรื่องหลัก", "ลงมือทดสอบจริงในสเกลเล็กก่อนรอให้แผนสมบูรณ์ร้อยเปอร์เซ็นต์", "จัดเวลาพักสมองและออกกำลังกายสม่ำเสมอ"],
+      6: ["ตั้งงบรายเดือนและแยกบัญชีเงินเก็บออกจากบัญชีใช้จ่ายทันที", "วางขอบเขตเวลาส่วนตัวและเวลางานให้ชัด", "ตรวจเงื่อนไขและตัวเลขจริงก่อนตัดสินใจลงทุนหรือช่วยเหลือใคร"],
+      7: ["สื่อสารความต้องการและขอความช่วยเหลือจากคนไว้ใจเร็วขึ้น", "แบ่งเป้าหมายระยะยาวเป็นหมุดย่อยที่เห็นผลทุกเดือน", "จัดตารางพักผ่อนและคลายความตึงเครียดอย่างเป็นระบบทุกสัปดาห์"]
+    }
+  };
+
+  // Dual-Mode 1-Paragraph Transit Templates (Zero-Pali, Zero astrological jargon, Tone-Anchor calibrated)
+  const DUAL_TPL = {
+    "การงาน–ธุรกิจ": {
+      green: {
+        headline: "จังหวะงานเปิดทางชัด เดินหน้าขยายผลหรือรับบทบาทใหญ่ได้เต็มที่",
+        overview: "ภาพรวมงานช่วงนี้ลื่นไหลและมีแรงส่งต่อเนื่องกว่าปกติ",
+        reasonPos: "ตัวงานชัดเจน มีคนเห็นผลงาน และผู้ใหญ่หรือพันธมิตรพร้อมเปิดทางให้ขยับบทบาท",
+        reasonNeg: "แม้จะมีงานเข้าพร้อมกันหลายทางจนต้องจัดคิวให้ดี แต่ภาพรวมยังอยู่ในมือที่คุมได้",
+        caution: "กระจายแรงไปหลายโปรเจกต์พร้อมกันจนเสียโฟกัสจากงานเรือธง",
+        fixes: ["เลือกดันโปรเจกต์หลักที่วัดผลได้ชัด 1–2 เรื่องก่อน", "สื่อสารความคืบหน้าให้ผู้มีอำนาจตัดสินใจเห็นเป็นระยะ", "วางระบบงานและเอกสารให้รองรับปริมาณงานที่โตขึ้นตั้งแต่ต้น"]
+      },
+      yellow: {
+        headline: "งานได้ทำแน่ แต่เหนื่อยเพราะต้องแก้และคุมรายละเอียดเอง",
+        overview: "ภาพรวมงานช่วงนี้ไม่ตัน แต่ไม่ลื่นเหมือนวิ่งทางเรียบ",
+        reasonPos: "ตัวงานชัดเจนและมีแรงส่งพอไปได้",
+        reasonNeg: "แต่มีจุดสะดุดซ้ำหลายจุด ทำให้มักได้งานแก้ งานต่อยอด หรือต้องรับหน้าเสื่อแทนคนอื่น",
+        caution: "รับปากกว้างเกินไปจนขอบเขตงานบวมและดึงเวลาชีวิตไปหมด",
+        fixes: ["เขียนขอบเขตงานกับเดดไลน์ให้ชัดก่อนเริ่มทุกชิ้น", "แยกงานที่ต้องทำเองออกจากงานที่ควรมอบหมายให้คนอื่นช่วย", "เลือกดันแค่ 1–2 เรื่องที่วัดผลได้จริงแทนการเหมาทำทุกอย่าง"]
+      },
+      red: {
+        headline: "งานมีแรงกดดันสูง ควรประคองโครงสร้างและเลี่ยงการปะทะตรงๆ",
+        overview: "ภาพรวมงานช่วงนี้ค่อนข้างตึง มีเงื่อนไขซ้อนและเปลี่ยนแผนง่ายกว่าปกติ",
+        reasonPos: "ประสบการณ์และพื้นฐานเดิมยังพอช่วยประคองไม่ให้หลุดกรอบ",
+        reasonNeg: "แต่แรงต้านจากระบบงาน เอกสาร หรือคนรอบข้างมีน้ำหนักสูงกว่าปกติ จึงไม่เหมาะจะฝืนเปิดศึกใหม่",
+        caution: "ตัดสินใจเปลี่ยนงานหรือทุ่มลงทุนก้อนใหญ่ด้วยอารมณ์โดยยังไม่มีแผนสำรอง",
+        fixes: ["ชะลอการขยับขยายที่ต้องเสี่ยงเงินก้อนและรักษาฐานรายได้เดิมก่อน", "เก็บหลักฐานข้อตกลงและการสื่อสารงานทุกชิ้นเป็นลายลักษณ์อักษร", "ใช้เวลานี้ปรับปรุงระบบหลังบ้านและเตรียมแผนสำรองเงียบๆ รอจังหวะเปิด"]
+      }
+    },
+    "การเงิน–สินเชื่อ": {
+      green: {
+        headline: "กระแสเงินสดและเครดิตเปิดทาง เหมาะขยับขยายหรือยื่นขอวงเงิน",
+        overview: "ภาพรวมการเงินช่วงนี้คล่องตัวและมีช่องทางรับเงินเข้าชัดเจนขึ้น",
+        reasonPos: "รายได้หลักและเครดิตความน่าเชื่อถือทำงานสอดประสานกันดี ทำให้ปิดยอดหรือเจรจาเงื่อนไขได้เปรียบ",
+        reasonNeg: "อาจมีรายจ่ายเพื่อต่อยอดหรือลงทุนตามมาบ้าง แต่ยังจัดสรรให้อยู่ในงบได้สบาย",
+        caution: "เผลอขยายภาระผูกพันระยะยาวเกินจังหวะกระแสเงินสดจริง",
+        fixes: ["เตรียมเอกสารรายได้และบัญชีให้พร้อมแล้วยื่นเรื่องในช่วงจังหวะดี", "แยกบัญชีเงินเก็บออกจากบัญชีเงินหมุนทันทีที่เงินก้อนเข้า", "ล็อกเงื่อนไขดอกเบี้ยและค่างวดให้อยู่ในระดับที่ผ่อนสบายแม้รายได้แกว่ง"]
+      },
+      yellow: {
+        headline: "เงินยังหมุนไปได้และมีลุ้นผ่าน แต่ต้องอุดจุดรั่วและคุมเอกสารให้เป๊ะ",
+        overview: "ภาพรวมการเงินช่วงนี้ไม่ได้ฝืดสนิท แต่มีจังหวะตึงมือและได้ช้ากว่าที่คาด",
+        reasonPos: "ยังมีช่องทางรับรายได้หรือผ่านเกณฑ์พิจารณาจากพื้นฐานเดิมที่รองรับอยู่",
+        reasonNeg: "แต่มีจุดสะดุดเรื่องเอกสาร บัญชีหมุนเวียน หรือเงื่อนไขงวดจ่ายที่ทำให้เงินเข้าไม่เต็มเม็ดเต็มหน่วย",
+        caution: "ใช้เงินปนกันระหว่างเงินหมุนกับเงินส่วนตัว หรือปล่อยเครดิตให้ลูกค้ายืดเยื้อเกินไป",
+        fixes: ["แยกบัญชีเงินหมุนกับเงินส่วนตัวให้ขาดและจัดระเบียบเอกสารรายรับให้สะอาด", "ปรับเงื่อนไขรับเงินเป็นมัดจำต้นงวดเพื่อลดแรงตึงกระแสเงินสด", "เผื่อแผนสำรองกรณีวงเงินหรือยอดขายเข้ามาต่ำกว่าเป้า 20–30 เปอร์เซ็นต์"]
+      },
+      red: {
+        headline: "ควรเข้าโหมดรักษาสภาพคล่องสูงสุด ห้ามค้ำประกันหรือลงทุนเสี่ยง",
+        overview: "ภาพรวมการเงินช่วงนี้ตึงตัว มีเกณฑ์เงินรั่วไหลหรือรายจ่ายแทรกเข้ามากะทันหัน",
+        reasonPos: "การตั้งสติคุมงบตั้งแต่ต้นยังช่วยกันไม่ให้ปัญหาลุกลามเป็นภาระระยะยาวได้",
+        reasonNeg: "แต่แรงกดดันด้านสภาพคล่องและเงื่อนไขข้อตกลงค่อนข้างเข้ม หากขยับผิดจังหวะจะเสียเงินต้นง่าย",
+        caution: "ให้ยืมเงิน ค้ำประกัน หรือลงเงินกับข้อเสนอที่ให้ผลตอบแทนสูงผิดปกติ",
+        fixes: ["งดการค้ำประกัน ให้ยืมเงิน และการเก็งกำไรทุกชนิดในช่วงนี้", "ทำบัญชีรายรับรายจ่ายรายสัปดาห์และตัดต้นทุนคงที่ที่ไม่จำเป็นทันที", "หากมีภาระผ่อนให้รีบเจรจาปรับโครงสร้างงวดล่วงหน้าก่อนเกิดการค้างชำระ"]
+      }
+    },
+    "ความรัก–แต่งงาน": {
+      green: {
+        headline: "บรรยากาศความรักอบอุ่นเปิดกว้าง เหมาะพัฒนาความสัมพันธ์หรือคุยอนาคต",
+        overview: "ภาพรวมความสัมพันธ์ช่วงนี้ราบรื่น คุยกันเข้าใจง่ายและมีแรงหนุนจากคนรอบข้าง",
+        reasonPos: "ความจริงใจและจังหวะเวลาสอดคล้องกัน ทำให้ความใกล้ชิดและการวางแผนระยะยาวเดินหน้าได้ดี",
+        reasonNeg: "มีเพียงเรื่องตารางเวลาหรืองานที่ต้องแบ่งสรรให้ลงตัว แต่ไม่กระทบความมั่นคงของใจ",
+        caution: "คาดหวังให้อีกฝ่ายเข้าใจเองโดยไม่ได้พูดความต้องการออกมาตรงๆ",
+        fixes: ["ใช้ช่วงจังหวะดีนัดคุยเรื่องอนาคตหรือทำความรู้จักครอบครัวทั้งสองฝ่าย", "สื่อสารความคาดหวังเรื่องเวลาและการเงินอย่างเปิดเผยตั้งแต่ต้น", "รักษาความสม่ำเสมอและเคารพพื้นที่ส่วนตัวของกันและกัน"]
+      },
+      yellow: {
+        headline: "คบหาและประคองกันได้ แต่ควรค่อยๆ ปรับจูนและอย่าเพิ่งเร่งผูกพันเรื่องเงิน",
+        overview: "ภาพรวมความรักช่วงนี้มีทั้งมุมอบอุ่นและมุมที่ต้องใช้ความอดทนควบคู่กัน",
+        reasonPos: "ความรู้สึกดีและแรงดึงดูดยังมีอยู่ ทำให้ยังคุยและเดินไปด้วยกันได้",
+        reasonNeg: "แต่มีเงื่อนไขเรื่องเวลา ความคิดต่าง หรือคนรอบข้างเข้ามาแทรก ทำให้เข้าใจผิดกันง่ายหากรีบร้อน",
+        caution: "เร่งรัดสถานะ จัดงานใหญ่ หรือผูกพันทรัพย์สินร่วมกันตอนที่ยังมีเรื่องค้างคาใจ",
+        fixes: ["ให้เวลาดูตัวตนจริงของกันและกันในยามกดดันก่อนตัดสินใจผูกพันระยะยาว", "แยกเรื่องความรักออกจากเรื่องเงินและเลี่ยงการกู้ร่วมหรือค้ำประกันช่วงนี้", "คุยเรื่องสำคัญเฉพาะตอนอารมณ์เย็นและฟังกันให้จบก่อนสรุป"]
+      },
+      red: {
+        headline: "เป็นช่วงทดสอบความสัมพันธ์ ต้องตั้งสติลดการปะทะและไม่ด่วนตัดสินใจด้วยอารมณ์",
+        overview: "ภาพรวมความรักช่วงนี้เปราะบางกว่าปกติ มีแรงเสียดทานและความเครียดจากภายนอกเข้ามากระทบง่าย",
+        reasonPos: "การเว้นจังหวะและคุยกันด้วยเหตุผลยังช่วยลดความเสียหายทางใจได้มาก",
+        reasonNeg: "แต่คำพูดแรงๆ ความเข้าใจคลาดเคลื่อน หรือแรงกดดันจากคนรอบข้างมีแนวโน้มทำให้เรื่องเล็กบานปลาย",
+        caution: "ใช้อารมณ์ยื่นคำขาด ตัดสินใจเรื่องใหญ่แบบฉับพลัน หรือทุ่มเงินเพื่อเอาใจอีกฝ่าย",
+        fixes: ["ชะลอการตัดสินใจใหญ่เรื่องงานแต่ง การจดทะเบียน หรือการโอนทรัพย์สินออกไปก่อน", "เว้นระยะสงบใจเมื่อเริ่มเถียงกันแทนการโต้ตอบด้วยคำพูดที่ทำร้ายความรู้สึก", "ดูแลสุขภาพใจของตัวเองและค่อยๆ ประเมินความสัมพันธ์ด้วยเหตุผลเมื่ออารมณ์นิ่งแล้ว"]
+      }
+    },
+    "การศึกษา–การสอบ": {
+      green: {
+        headline: "สมาธิและจังหวะการสอบเปิดทาง ทำผลงานเด่นและผ่านเกณฑ์เป้าหมายได้สูง",
+        overview: "ภาพรวมการเรียนและการสอบช่วงนี้ปลอดโปร่ง จับประเด็นไวและได้แรงหนุนจากผู้สอนหรือระบบสอบ",
+        reasonPos: "พื้นฐานความรู้และการเรียบเรียงคำตอบทำงานเข้าขากันดี ทำให้อ่านแล้วจำแม่นและต่อยอดได้เร็ว",
+        reasonNeg: "มีเพียงความล้าเล็กน้อยหากโหมอ่านติดต่อกันนานเกินไป",
+        caution: "ชะล่าใจจนละเลยการทบทวนโจทย์พื้นฐานหรือรายละเอียดวันเวลาสอบ",
+        fixes: ["วางตารางทบทวนและฝึกทำข้อสอบเก่าแบบจับเวลาสม่ำเสมอ", "ใช้จังหวะดีขอคำแนะนำจากอาจารย์หรือยื่นผลงานสมัครสอบ", "รักษาวินัยการนอนให้พอในสัปดาห์ก่อนสอบเพื่อให้สมองทำงานเต็มร้อย"]
+      },
+      yellow: {
+        headline: "สอบผ่านได้จริงแต่ต้องสู้หนักและคุมความรอบคอบไม่ให้พลาดจุดเล็กน้อย",
+        overview: "ภาพรวมการเรียนและการสอบช่วงนี้มีลุ้นผ่านตามเป้า แต่ไม่ได้มาแบบสบายๆ",
+        reasonPos: "ความรู้พื้นฐานยังรองรับสนามสอบนี้ได้ดีและมีโอกาสเก็บคะแนนจากวิชาถนัด",
+        reasonNeg: "แต่มีจุดสะดุดเรื่องความสะเพร่าในข้อสอบ เอกสารสมัคร หรือความเครียดจากการปรับตัว",
+        caution: "อ่านโจทย์ไม่ครบ กรอกเอกสารผิด หรือเสียสมาธิเพราะกังวลกับสิ่งแวดล้อม",
+        fixes: ["ตรวจทานเอกสารสมัคร วันเวลา และคำตอบข้อสอบซ้ำ 2 รอบทุกครั้ง", "เก็บวิชาที่ทำคะแนนได้ชัวร์ก่อนแล้วค่อยอุดจุดอ่อนทีละบทตามแผนรายสัปดาห์", "จัดเวลาพักผ่อนและเลือกกลุ่มติวที่ช่วยดึงสมาธิแทนกลุ่มที่เพิ่มความกังวล"]
+      },
+      red: {
+        headline: "แรงกดดันการสอบสูง ต้องปรับแผนอ่านใหม่และวางทางเลือกสำรองให้ชัด",
+        overview: "ภาพรวมการเรียนและการสอบช่วงนี้เหนื่อยและมีเงื่อนไขจุกจิกมากกว่าปกติ",
+        reasonPos: "การวางระบบอ่านใหม่ตั้งแต่ตอนนี้ยังช่วยดึงคะแนนและลดความเสี่ยงได้มาก",
+        reasonNeg: "แต่ความล้า สมาธิแกว่ง หรือกติกาการสอบที่เข้มงวดอาจทำให้การเร่งอ่านโค้งสุดท้ายไม่ทันการณ์",
+        caution: "พึ่งพาดวงหรือรออ่านอัดช่วงใกล้สอบโดยไม่มีแผนสำรอง",
+        fixes: ["วางแผนสอบสำรองไว้ 2–3 ทางเลือกเพื่อลดความกดดัน", "ตรวจสอบระเบียบการและเอกสารสมัครทั้งหมดล่วงหน้าอย่างน้อย 2 สัปดาห์", "ขอคำชี้แนะจากอาจารย์หรือติวเตอร์เฉพาะจุดที่อ่อนควบคู่กับการนอนให้พอ"]
+      }
+    },
+    "สุขภาพ": {
+      green: {
+        headline: "ภาพรวมร่างกายแข็งแรงดี เน้นดูแลสมดุลการพักผ่อนและความเครียดจากงาน",
+        overview: "ภาพรวมสุขภาพช่วงนี้มั่นคง ไม่มีสัญญาณน่ากังวลรุนแรง",
+        reasonPos: "ความแข็งแรงพื้นฐานและการฟื้นตัวของร่างกายอยู่ในเกณฑ์ดี",
+        reasonNeg: "หากมีอาการล้า ปวดตึง หรืออ่อนเพลีย มักเกิดจากการทำงานหนักและพักผ่อนไม่พอมากกว่า",
+        caution: "ใช้งานร่างกายเกินกำลังเพราะคิดว่ายังไหวจนความเหนื่อยล้าสะสม",
+        fixes: ["รักษาวินัยการนอน การดื่มน้ำ และออกกำลังกายสม่ำเสมอ 3–4 วันต่อสัปดาห์", "แบ่งเวลาพักสายตาและคลายเครียดระหว่างวันทำงาน", "ตรวจสุขภาพประจำปีตามรอบปกติเพื่อรักษาความแข็งแรงต่อเนื่อง"]
+      },
+      yellow: {
+        headline: "ร่างกายส่งสัญญาณล้า ควรตรวจเช็กและเคลียร์อาการสะสมก่อนลุกลาม",
+        overview: "ภาพรวมสุขภาพช่วงนี้ไม่ได้รุนแรง แต่มีอาการจุกจิกหรือเหนื่อยง่ายกว่าปกติ",
+        reasonPos: "ร่างกายยังฟื้นตัวได้ดีหากปรับพฤติกรรมและตรวจเช็กตั้งแต่เนิ่นๆ",
+        reasonNeg: "แต่ความเครียดสะสม การนอนดึก หรือจุดอ่อนเดิมของร่างกายถูกกระตุ้นได้ง่ายในช่วงนี้",
+        caution: "ปล่อยผ่านอาการเล็กน้อยหรือกินยาประคองอาการเองโดยไม่ตรวจหาสาเหตุ",
+        fixes: ["นัดตรวจสุขภาพประจำปีและตรวจเฉพาะจุดที่เคยมีอาการมาก่อน", "ลดการโหมงานดึก อาหารรสจัด และเพิ่มชั่วโมงพักผ่อนฟื้นฟูร่างกาย", "จัดตารางออกกำลังกายเบาๆ ต่อเนื่องแทนการหักโหมเป็นครั้งคราว"]
+      },
+      red: {
+        headline: "ควรดูแลสุขภาพเชิงป้องกันอย่างจริงจังและพบแพทย์ทันทีเมื่อมีอาการผิดปกติ",
+        overview: "ภาพรวมสุขภาพช่วงนี้ร่างกายและภูมิคุ้มกันเปราะบางกว่าปกติ จึงไม่ควรประมาท",
+        reasonPos: "การตรวจเช็กเร็วและปฏิบัติตามแผนแพทย์จะช่วยควบคุมและฟื้นตัวได้ทันท่วงที",
+        reasonNeg: "แต่ความล้าสะสม สภาพแวดล้อม หรือความเสี่ยงจากการเดินทางและกิจกรรมหนักส่งผลกระทบได้ง่ายกว่าช่วงอื่น",
+        caution: "ฝืนทำงานหนัก เดินทางดึก หรือชะลอการพบแพทย์เมื่อร่างกายส่งสัญญาณเตือน",
+        fixes: ["นัดตรวจสุขภาพเชิงลึกกับแพทย์เฉพาะทางโดยเร็วโดยไม่รอให้อาการหนัก", "เลี่ยงพื้นที่เสี่ยง กิจกรรมอันตราย การเดินทางดึก และพักผ่อนให้เพียงพอทุกคืน", "ปฏิบัติตามคำแนะนำแพทย์อย่างเคร่งครัดและตรวจสอบสิทธิการรักษาหรือประกันให้พร้อม"]
+      }
+    },
+    "วิกฤต–คดีความ": {
+      green: {
+        headline: "สถานการณ์ควบคุมได้ มีแรงหนุนจากหลักฐานและคนช่วยไกล่เกลี่ย",
+        overview: "ภาพรวมข้อพิพาทหรือเรื่องติดขัดช่วงนี้มีทางออกชัดเจนและคุยกันได้",
+        reasonPos: "ข้อเท็จจริง หลักฐาน และคนกลางที่พร้อมช่วยประสานงานอยู่ในฝั่งที่ได้เปรียบ",
+        reasonNeg: "อาจต้องใช้ความใจเย็นในการเจรจารายละเอียดเอกสารให้ครบถ้วน",
+        caution: "ประมาทไม่ทำข้อตกลงเป็นลายลักษณ์อักษรจนเกิดช่องโหว่ทีหลัง",
+        fixes: ["รวบรวมเอกสารและข้อเท็จจริงทั้งหมดให้ครบแล้วเข้าสู่โต๊ะเจรจาอย่างสุขุม", "ปรึกษาผู้เชี่ยวชาญหรือนักกฎหมายเพื่อร่างข้อตกลงเป็นลายลักษณ์อักษร", "เน้นทางออกที่ทุกฝ่ายยอมรับได้เพื่อปิดเรื่องให้จบอย่างถาวร"]
+      },
+      yellow: {
+        headline: "ข้อพิพาทแก้ได้แต่ต้องรอบคอบ ห้ามพลาดเรื่องเอกสารและคำพูดเด็ดขาด",
+        overview: "ภาพรวมเรื่องขัดแย้งหรือเงื่อนไขสัญญาช่วงนี้ยังเจรจาได้ แต่มีความเปราะบางสูง",
+        reasonPos: "ยังมีช่องทางไกล่เกลี่ยและปรับเงื่อนไขหากตั้งสติเดินเกมตามลำดับ",
+        reasonNeg: "แต่เอกสารที่ไม่รัดกุมหรือคำพูดที่หลุดออกไปด้วยอารมณ์อาจถูกหยิบมาเป็นประเด็นเสียเปรียบได้ง่าย",
+        caution: "โพสต์ระบาย โต้เถียงผ่านสื่อออนไลน์ หรือเซ็นเอกสารโดยไม่ให้ผู้เชี่ยวชาญตรวจ",
+        fixes: ["งดการโพสต์ โต้เถียง หรือให้ข้อมูลเรื่องพิพาทผ่านช่องทางออนไลน์ทุกชนิด", "ตรวจสอบสัญญา เอกสาร และหลักฐานการเงินทั้งหมดร่วมกับทนายความหรือที่ปรึกษา", "เร่งเจรจาไกล่เกลี่ยตั้งแต่ชั้นต้นเพื่อไม่ให้เรื่องยืดเยื้อและบานปลาย"]
+      },
+      red: {
+        headline: "สัญญาณความเสี่ยงสูง ต้องหยุดเรื่องเสี่ยงทันทีและเข้าสู่แนวทางกฎหมายอย่างเป็นระบบ",
+        overview: "ภาพรวมช่วงนี้มีแรงกดดันสูงจากข้อพิพาท สัญญา หรือความขัดแย้งกับคู่ค้าและคนใกล้ตัว",
+        reasonPos: "การตั้งสติจำกัดความเสียหายและเดินตามขั้นตอนกฎหมายทันทีคือจุดพลิกที่ช่วยประคองสถานการณ์ได้ดีที่สุด",
+        reasonNeg: "แต่หากฝืนเดินหน้าต่อหรือปะทะด้วยอารมณ์ หลักฐานและเงื่อนไขจะยิ่งเสียเปรียบหนักขึ้น",
+        caution: "ฝืนทำข้อตกลงสีเทา ปกปิดปัญหา หรือตอบโต้ด้วยอารมณ์โดยไม่มีที่ปรึกษากฎหมาย",
+        fixes: ["ยุติกิจกรรม ข้อตกลง หรือความร่วมมือที่มีความเสี่ยงทางกฎหมายทันที", "แต่งตั้งทนายความหรือที่ปรึกษาเพื่อจัดแฟ้มหลักฐานและวางแนวเจรจาตั้งแต่ต้น", "เตรียมแผนสำรองด้านสภาพคล่องและการดูแลครอบครัวรองรับสถานการณ์ที่อาจยืดเยื้อ"]
+      }
+    }
+  };
 
   function ageYingFromIso(iso, nowD) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
@@ -13553,11 +13766,246 @@ const analyze_chart = analyzeChart;
     return ((n12 - 1) % 7) + 1;
   }
 
-  function buildCompactJson(res) {
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v))); }
+
+  function houseBase4Info(chart, houseName) {
+    for (const rKey of ["base1", "base2", "base3"]) {
+      const idx = HOUSE_NAMES[rKey].indexOf(houseName);
+      if (idx !== -1) {
+        return { row: rKey, col: idx + 1, star: chart.bases[rKey][idx], base4: chart.base4[idx], grade: chart.base4_grades[idx] };
+      }
+    }
+    return { row: "base1", col: 1, star: chart.bases.base1[0], base4: chart.base4[0], grade: chart.base4_grades[0] };
+  }
+
+  // 0–100 Transit Score (4 pillars x 25 = 100)
+  function computeScore100(res, r0) {
+    const ch = res.chart, sc = res.scorecard, tk = res.taksa, hl = res.auto_highlights, yt = res.year_transit;
+    const sys = sc.systems;
+    const gmCount = res.month_transits.filter(m => m.quality === "golden").length;
+    const amCount = res.month_transits.filter(m => m.quality === "avoid").length;
+
+    // 1. Foundation (0-25)
+    let targetGradeBonus = 0;
+    (sc.target_houses || []).slice(0, 3).forEach(h => {
+      const inf = houseBase4Info(ch, h);
+      targetGradeBonus += inf.grade === "good" ? 2 : inf.grade === "medium" ? 0.5 : -1.5;
+    });
+    const foundation = clamp((sys.s5_natal_and_timing.score === 2 ? 19 : sys.s5_natal_and_timing.score === 1 ? 13 : 6) + targetGradeBonus + Math.min(2, Math.floor(gmCount / 2)), 0, 25);
+
+    // 2. Timing (0-25)
+    const ytBonus = yt.base4_grade === "good" ? 3 : yt.base4_grade === "medium" ? 1 : -2;
+    let r0Adj = 0;
+    if (r0 && typeof r0.lv === "number") {
+      if (r0.lv >= 4) r0Adj = 2;
+      else if (r0.lv === 3) r0Adj = 1;
+      else if (r0.lv <= 1) r0Adj = -2;
+    }
+    const timing = clamp((sys.s1_wai_and_year.score === 2 ? 20 : sys.s1_wai_and_year.score === 1 ? 13 : 6) + ytBonus + r0Adj, 0, 25);
+
+    // 3. Support (Taksa + B59 Rays, 0-25)
+    const s2Pts = sys.s2_taksa_transit.score === 2 ? 13 : sys.s2_taksa_transit.score === 1 ? 7 : 1;
+    const s3Pts = sys.s3_b59_rays.score === 2 ? 12 : sys.s3_b59_rays.score === 1 ? 6 : 1;
+    const support = clamp(s2Pts + s3Pts, 0, 25);
+
+    // 4. Friction (25 minus penalties, 0-25)
+    let fric = 25;
+    if (sys.s4_yearly_fold.score === 0) fric -= 10;
+    else if (sys.s4_yearly_fold.score === 1) fric -= 5;
+    const hasTriple = hl.locks.some(l => l.level === "Triple Lock" && l.severity === "critical");
+    const hasDouble = hl.locks.some(l => l.level === "Double Lock");
+    if (hasTriple) fric -= 7;
+    else if (hasDouble) fric -= 4;
+    const kaliHits = (sc.target_stars || []).filter(s => tk.roles_by_star[String(s)] === "กาลี").length;
+    if (kaliHits > 0) fric -= Math.min(6, kaliHits * 4);
+    if (amCount >= 3) fric -= 2;
+    if (r0 && r0.tkDir < 0) fric -= 2;
+    const friction = clamp(fric, 0, 25);
+
+    const total = foundation + timing + support + friction;
+    const zone = total >= 72 ? "green" : total >= 45 ? "yellow" : "red";
+    const zoneLabel = zone === "green" ? "จังหวะเปิดกว้าง" : zone === "yellow" ? "ไปได้แต่ต้องคุมจังหวะ" : "ควรตั้งรับและลดความเสี่ยง";
+    return { total, zone, zoneLabel, foundation, timing, support, friction };
+  }
+
+  // 0–100 Strictly-Natal Score (4 pillars x 25 = 100 — ZERO transit data)
+  function computeNatalScore100(res) {
+    const ch = res.chart, cal = res.three_point_calibration;
+    const grades = ch.base4_grades;
+    const goodCnt = grades.filter(g => g === "good").length;
+    const medCnt = grades.filter(g => g === "medium").length;
+    const weakCnt = grades.filter(g => g === "weak").length;
+
+    // 1. Base power (0-25)
+    const base_power = clamp(goodCnt * 3.8 + medCnt * 2.4 + weakCnt * 0.8, 0, 25);
+
+    // 2. Identity alignment (0-25)
+    const att = houseBase4Info(ch, "อัตตะ"), tan = houseBase4Info(ch, "ตนุ");
+    const gScore = g => g === "good" ? 10 : g === "medium" ? 7 : 4;
+    const identity = clamp(gScore(att.grade) + gScore(tan.grade) + (cal.mouth_matches_heart ? 5 : 2), 0, 25);
+
+    // 3. Life potential (0-25)
+    const keyHouses = ["กัมมะ", "ธนัง", "ลาภะ", "ศุภะ"].map(h => houseBase4Info(ch, h));
+    const potential = clamp(keyHouses.reduce((a, x) => a + (x.grade === "good" ? 6.25 : x.grade === "medium" ? 4.2 : 2.2), 0), 0, 25);
+
+    // 4. Natal friction (25 minus weak/pressure points, 0-25)
+    let nf = 25;
+    if (att.grade === "weak") nf -= 4;
+    if (tan.grade === "weak") nf -= 4;
+    if (houseBase4Info(ch, "กัมมะ").grade === "weak") nf -= 3;
+    if (houseBase4Info(ch, "ปัตนิ").grade === "weak") nf -= 3;
+    if (ch.base4.includes(12)) nf -= 2;
+    if (ch.base4.includes(20)) nf -= 2;
+    if (!cal.mouth_matches_heart) nf -= 1;
+    const natal_friction = clamp(nf, 0, 25);
+
+    const total = base_power + identity + potential + natal_friction;
+    const zone = total >= 72 ? "green" : total >= 45 ? "yellow" : "red";
+    return { total, zone, base_power, identity, potential, natal_friction, goodCnt, weakCnt };
+  }
+
+  // Dual-Mode 1-Paragraph Natal Narrative (Strictly Identity, 3-Point Calibration & Life Foundation)
+  function buildNatalNarrative(res, isPro) {
+    const ch = res.chart, cal = res.three_point_calibration, ns = computeNatalScore100(res);
+    const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
+    const pStar = cal.pita_mouth.star, hStar = cal.phanthu_heart.star, lStar = cal.lapha_seat.star;
+    const att = houseBase4Info(ch, "อัตตะ"), tan = houseBase4Info(ch, "ตนุ"), mor = houseBase4Info(ch, "มรณะ");
+    const kam = houseBase4Info(ch, "กัมมะ"), tha = houseBase4Info(ch, "ธนัง");
+
+    const headline = ns.zone === "green"
+      ? "พื้นฐานชีวิตแน่น ตัวตนชัดเจน และมีแรงส่งสร้างความสำเร็จได้ด้วยตัวเอง"
+      : ns.zone === "yellow"
+        ? "พื้นฐานชีวิตไปได้ไกล แต่ต้องคุมสมดุลระหว่างแรงคิดกับการลงมือทำ"
+        : "พื้นฐานชีวิตเป็นสายสู้ ต้องวางระบบรองรับและไม่แบกภาระทุกอย่างไว้คนเดียว";
+
+    const matchTxt = cal.mouth_matches_heart
+      ? "คำพูดกับความรู้สึกข้างในไปทางเดียวกัน เป็นคนปากตรงกับใจชัดเจน"
+      : "วิธีพูดภายนอกกับความรู้สึกข้างในมีจังหวะต่างกัน ทำให้บางครั้งคนอื่นอ่านใจคุณได้ไม่หมด";
+
+    const strongCols = ch.base4.map((v, i) => ({ v, i: i + 1, g: ch.base4_grades[i] })).filter(x => x.g === "good").map(x => String(x.v));
+    const weakCols = ch.base4.map((v, i) => ({ v, i: i + 1, g: ch.base4_grades[i] })).filter(x => x.g === "weak").map(x => String(x.v));
+
+    const coreEv = `ปิตา ${STAR_TH[pStar]} · พันธุ ${STAR_TH[hStar]} · ลาภะ ${STAR_TH[lStar]} ฐาน ${cal.pita_mouth.base4}`;
+    const strEv = `แกน อัตตะ ${STAR_TH[att.star]}–ตนุ ${STAR_TH[tan.star]}–มรณะ ${STAR_TH[mor.star]} · หมวดฐานกำลัง ${ns.base_power}/25 · ศักยภาพ ${ns.potential}/25` + (strongCols.length ? ` · ฐานแข็ง ${strongCols.slice(0, 3).join("/")}` : "");
+    const fricEv = `หมวดแรงเสียดทานพื้นดวง ${ns.natal_friction}/25` + (weakCols.length ? ` · ฐานกดดัน ${weakCols.slice(0, 2).join("/")}` : "");
+    const fixList = NATAL_PLAIN.fixes[att.star] || NATAL_PLAIN.fixes[1];
+    const flags = res.input_normalized.day_shifted ? " หมายเหตุเวลาเกิดก่อน 06:00 น. บุคลิกจะผสานลักษณะของทั้งสองวันเข้าด้วยกัน" : "";
+
+    const text =
+      `พื้นดวงและตัวตน (${ns.total}/100): ${headline} ` +
+      `ภาพรวมตัวตนของคุณคือ${NATAL_PLAIN.mouth[pStar]} ขณะที่${NATAL_PLAIN.heart[hStar]} โดย${matchTxt} และ${NATAL_PLAIN.seat[lStar]}${ev(coreEv)}${flags} ` +
+      `เหตุผลหลักของพื้นฐานชีวิตคือคุณมีแกนตัวตนที่จับทิศทางได้ชัดและต่อยอดงานหรือรายได้ได้จริงเมื่ออยู่ถูกทาง${ev(strEv)} แต่ยังมีแรงกดดันเฉพาะตัวที่ทำให้เหนื่อยกว่าปกติหากฝืนทำในแบบที่ไม่ใช่ตัวเอง${ev(fricEv)} ` +
+      `ระวังที่สุดคือ${NATAL_PLAIN.blindspot[hStar]}${ev(`กัมมะ ฐาน ${kam.base4} · ธนัง ฐาน ${tha.base4}`)} ` +
+      `วิธีแก้คือ${fixList[0]}${ev("เสริมสมดุลแกนตัวตน")} ${fixList[1]}${ev("ลดแรงเสียดทานพื้นดวง")} และ${fixList[2]}${ev("ต่อยอดจุดแข็งระยะยาว")}`;
+
+    return { text, score100: ns, isPro: !!isPro };
+  }
+
+  // Dual-Mode 1-Paragraph Transit Narrative (Topic or Domain)
+  function buildTransitTopicNarrative(res, topicLabel, timeframeLabel, r0, isPro) {
+    const dom = res.scorecard.domain;
+    const sc = res.scorecard, s100 = computeScore100(res, r0);
+    const tpl = (DUAL_TPL[dom] && DUAL_TPL[dom][s100.zone]) || DUAL_TPL["การงาน–ธุรกิจ"][s100.zone];
+    const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
+    const ch = res.chart, wai = res.wai_transit, yt = res.year_transit, tk = res.taksa, hl = res.auto_highlights;
+    const primaryH = (sc.target_houses && sc.target_houses[0]) || "กัมมะ";
+    const pInf = houseBase4Info(ch, primaryH);
+
+    const overviewEv = `วัยจร${wai.wai_house} ฐาน ${wai.base4} · ปีจร${yt.house} ${STAR_TH[yt.star]} ฐาน ${yt.base4} · หมวดจังหวะ ${s100.timing}/25`;
+    const posEv = `ภพ${primaryH} ${STAR_DESC_PRO[pInf.star] || STAR_TH[pInf.star]} ฐาน ${pInf.base4} · หมวดฐานรองรับ ${s100.foundation}/25 · ทักษา+รังสี ${s100.support}/25`;
+    const lockNote = hl.locks.length ? ` · ${hl.locks[0].level} ${hl.locks[0].house}` : "";
+    const foldNote = sc.systems.s4_yearly_fold.score < 2 ? ` · ${sc.systems.s4_yearly_fold.reason}` : "";
+    const negEv = `หมวดแรงเสียดทานถูกหักเหลือ ${s100.friction}/25${lockNote}${foldNote}`;
+    const cautionEv = `กาลีจรดาว ${STAR_TH[tk.kali] || tk.kali} · รังสี [${res.b59_rays.rays.join("-")}]`;
+    const gm = res.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).slice(0, 3).join("/");
+    const am = res.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).slice(0, 2).join("/");
+
+    const tf = timeframeLabel ? ` ${timeframeLabel}` : "";
+    const text =
+      `${topicLabel}${tf} (${s100.total}/100): ${tpl.headline} ` +
+      `${tpl.overview}${ev(overviewEv)} ` +
+      `เหตุผลหลักคือ${tpl.reasonPos}${ev(posEv)} ${tpl.reasonNeg}${ev(negEv)} ` +
+      `ระวังที่สุดคือ${tpl.caution}${ev(cautionEv)} ` +
+      `วิธีแก้คือ${tpl.fixes[0]}${ev(gm ? `เน้นลงมือช่วงเดือนทอง ${gm}` : "จัดลำดับงานให้ชัด")} ${tpl.fixes[1]}${ev("กันฐาน 8–9 รั่ว")} และ${tpl.fixes[2]}${ev(am ? `ชะลอเรื่องเสี่ยงช่วง ${am}` : "คุมขอบเขตความเสี่ยง")}`;
+
+    return { text, score100: s100, isPro: !!isPro };
+  }
+
+  // Dual-Mode 1-Paragraph Transit Overview Narrative (for trTq overview)
+  function buildTransitOverviewNarrative(bundle, who, lab0, hitList, isPro) {
+    const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
+    const items = DOMAINS.map(dom => {
+      const res = bundle.byDom[dom].res;
+      return { dom, short: dom.split("–")[0], res, s100: computeScore100(res, null) };
+    });
+    const avg = Math.round(items.reduce((a, x) => a + x.s100.total, 0) / items.length);
+    const zone = avg >= 72 ? "green" : avg >= 45 ? "yellow" : "red";
+    const sorted = [...items].sort((a, b) => b.s100.total - a.s100.total);
+    const best = sorted[0], watch = sorted[sorted.length - 1];
+    const baseRes = bundle.byDom["การงาน–ธุรกิจ"].res;
+    const yt = baseRes.year_transit, wai = baseRes.wai_transit, tk = baseRes.taksa;
+    const hitNames = (hitList || []).slice(0, 3).map(x => x.tp.k).join(", ");
+
+    const headline = zone === "green"
+      ? "ภาพรวมจังหวะชีวิตเปิดกว้าง เดินหน้าเรื่องเด่นได้เต็มที่"
+      : zone === "yellow"
+        ? "ภาพรวมเดินหน้าได้แบบมีเงื่อนไข เลือกลุยจุดเด่นและคุมจุดเปราะบางให้ดี"
+        : "ภาพรวมมีแรงกดดันหลายด้าน ควรเน้นตั้งรับและรักษากำลังไว้ก่อน";
+
+    const tfPlain = who === "เดือนจร" ? "เดือนนี้" : "ปีนี้";
+    const overview = zone === "green"
+      ? `ภาพรวม${tfPlain}ค่อนข้างคล่องตัว โดยเฉพาะด้าน${best.short}ที่ขยับแล้วเห็นผลชัด`
+      : zone === "yellow"
+        ? `ภาพรวม${tfPlain}ไม่ได้ตันแต่มีจังหวะผสม ด้านที่เด่นคือ${best.short} ส่วนด้านที่ต้องดูแลใกล้ชิดคือ${watch.short}`
+        : `ภาพรวม${tfPlain}แรงเสียดทานสูงกว่าปกติ โดยเฉพาะด้าน${watch.short}ที่ต้องคุมเข้ม ส่วนด้าน${best.short}ยังพอช่วยประคองได้`;
+
+    const hitClause = hitNames ? `โดยเรื่องที่ถูกกระตุ้นชัดในรอบนี้คือ ${hitNames}` : "โดยจังหวะหลักขึ้นอยู่กับการจัดลำดับความสำคัญของแต่ละเรื่อง";
+
+    const text =
+      `ภาพรวม${tfPlain} (${avg}/100): ${headline} ` +
+      `${overview}${ev(`วัยจร${wai.wai_house} · ปีจร${yt.house} ${STAR_TH[yt.star]} ฐาน ${yt.base4}`)} ` +
+      `เหตุผลหลักคือแรงหนุนรวมยังเปิดช่องให้สร้างผลงานในด้าน${best.short}ได้จริง${ev(`${best.short} ${best.s100.total}/100 · ศรีจร ${STAR_TH[tk.sri] || tk.sri}`)} ${hitClause} ขณะที่ด้าน${watch.short}ยังมีจุดสะดุดที่ดึงคะแนนลง${ev(`${watch.short} ${watch.s100.total}/100 · แรงเสียดทาน ${watch.s100.friction}/25`)} ` +
+      `ระวังที่สุดคือการเทแรงหรือเงินไปแก้เรื่องที่ไม่ใช่จุดเด่นจนเสียจังหวะในเรื่องที่ทำได้จริง${ev(`กาลีจร ${STAR_TH[tk.kali] || tk.kali}`)} ` +
+      `วิธีแก้คือเร่งเดินหน้าเรื่อง${best.short}เป็นแกนหลักก่อน${ev("รับแรงส่งช่วงเปิด")} ตั้งกติกาคุมความเสี่ยงในเรื่อง${watch.short}ให้รัดกุม${ev("กันแรงเสียดทานซ้ำ")} และเลือกตัดสินใจเรื่องสำคัญเฉพาะช่วงจังหวะดีโดยไม่เร่งรีบด้วยอารมณ์${ev(`คะแนนเฉลี่ย 6 ด้าน ${avg}/100`)}`;
+
+    return { text, score100: { total: avg, zone, best: best.short, watch: watch.short }, isPro: !!isPro };
+  }
+
+  // Dual-Mode AI System Prompt Builder (User Mode vs Practitioner Mode)
+  const TONE_ANCHOR_USER = `ตัวอย่างน้ำเสียงมาตรฐาน (โหมดผู้ใช้ทั่วไป — เขียนให้ลื่นไหลแบบนี้):
+"การงานปีนี้ (58/100): งานได้ทำแน่ แต่เหนื่อยเพราะต้องแก้และคุมคนอื่น ภาพรวมงานปีนี้ไม่ตัน แต่ไม่ลื่นเหมือนวิ่งทางเรียบ เหตุผลหลักคือตัวงานชัดเจนและมีแรงส่งพอไปได้ แต่มีจุดสะดุดซ้ำหลายจุด ทำให้มักได้งานแก้ งานต่อยอด หรือต้องรับหน้าเสื่อแทนคนอื่น ระวังที่สุดคือรับปากกว้างเกินไปจนขอบเขตงานบวม วิธีแก้คือเขียนขอบเขตงานกับเดดไลน์ให้ชัดก่อนเริ่ม แยกเงินหมุนกับเงินส่วนตัว และเลือกดันแค่ 1–2 เรื่องที่วัดผลได้จริง"`;
+
+  const TONE_ANCHOR_PRO = `ตัวอย่างน้ำเสียงมาตรฐาน (โหมดนักพยากรณ์ — ใช้ย่อหน้าภาษาคนเดียวกันเป๊ะ แล้วแทรกวงเล็บหลักฐานต่อท้ายแต่ละประเด็น):
+"การงานปีนี้ (58/100): งานได้ทำแน่ แต่เหนื่อยเพราะต้องแก้และคุมคนอื่น ภาพรวมงานปีนี้ไม่ตัน แต่ไม่ลื่นเหมือนวิ่งทางเรียบ เหตุผลหลักคือตัวงานชัดเจนและมีแรงส่งพอไปได้ (ฐาน 3 กัมมะชัดและมีคำบรรยาย ๔ พุธ ศุภเคราะห์) แต่มีจุดสะดุดซ้ำหลายจุด ทำให้มักได้งานแก้ งานต่อยอด หรือต้องรับหน้าเสื่อแทนคนอื่น (หมวดแรงเสียดทานถูกหักเหลือ 9/25) ระวังที่สุดคือรับปากกว้างเกินไปจนขอบเขตงานบวม วิธีแก้คือเขียนขอบเขตงานกับเดดไลน์ให้ชัดก่อนเริ่ม แยกเงินหมุนกับเงินส่วนตัว (กันฐาน 8–9 รั่ว) และเลือกดันแค่ 1–2 เรื่องที่วัดผลได้จริง"`;
+
+  function buildDualModeAiRule(isPro, extraScope) {
+    const baseGuard = `คุณคือนักพยากรณ์และที่ปรึกษาชีวิตระบบ "เลข 7 ตัว 9 ฐาน มาตรฐาน" (KB_01/KB_04)
+กฎเหล็กบังคับ:
+1. ห้ามคำนวณเลขใหม่เองเด็ดขาด — ยึดตัวเลข คะแนน 0–100 และข้อมูลจาก JSON ที่ส่งให้เป็นความจริง 100%
+2. แยกขาดจากสายพิสดาร [บรมครู 72] · Zero-Pali 100% (ห้ามใช้บทสวดหรือคำบาลี) · ห้ามถามนำลูกดวง (ไม่ลงท้ายว่า "ใช่ไหม/ถูกไหม")
+3. กฎจรรยาบรรณ 4 ข้อห้าม: (1) ห้ามทายวันตายหรืออายุขัย (2) ห้ามสาปแช่งหรือตราหน้าว่าแก้ไม่ได้ (3) ห้ามยุยงให้เลิกรา/หย่าร้าง (4) ห้ามขายของขลังหรือพิธีกรรมสะเดาะเคราะห์
+4. ห้ามใส่เครื่องหมายดอกจัน ** หรือรหัส Markdown ดิบทุกชนิด`;
+
+    const formatRule = isPro
+      ? `\n\nรูปแบบคำตอบบังคับ (โหมดนักพยากรณ์ — 1 ย่อหน้าภาษาคนล้วน + วงเล็บหลักฐาน):
+- เขียนเป็น "1 ย่อหน้าต่อเนื่อง" ภาษาไทยที่อบอุ่น กระชับ อ่านลื่นไหล เรียงลำดับครบ 5 จุด: พาดหัวฟันธงสั้นพร้อมคะแนน (XX/100) → ภาพรวม → เหตุผลหลัก → ระวังที่สุด → วิธีแก้ 3 ข้อที่ทำได้จริง
+- แทรกวงเล็บหลักฐานจากผัง (ฐาน/ดาว/ทักษา/คะแนนย่อยจาก JSON) ต่อท้ายแต่ละประเด็นที่สำคัญ เพื่อให้นักพยากรณ์อ้างอิงจุดชี้ชัดได้ทันที
+- ${TONE_ANCHOR_PRO}`
+      : `\n\nรูปแบบคำตอบบังคับ (โหมดผู้ใช้ทั่วไป — 1 ย่อหน้าภาษาคนล้วน 100%):
+- เขียนเป็น "1 ย่อหน้าต่อเนื่อง" ภาษาไทยที่อบอุ่น กระชับ อ่านลื่นไหล เรียงลำดับครบ 5 จุด: พาดหัวฟันธงสั้นพร้อมคะแนน (XX/100) → ภาพรวม → เหตุผลหลัก → ระวังที่สุด → วิธีแก้ 3 ข้อที่ทำได้จริง
+- ห้ามใส่ศัพท์โหร ชื่อภพ เลขดาว เลขฐาน ทักษา รังสี พับดวง หรือวงเล็บเทคนิคใดๆ ทั้งสิ้น ให้แปลงความหมายทั้งหมดเป็นภาษาคนธรรมดาที่เข้าใจได้ทันที
+- ${TONE_ANCHOR_USER}`;
+
+    return baseGuard + (extraScope ? "\n\n" + extraScope : "") + formatRule;
+  }
+
+  function buildCompactJson(res, r0) {
     const norm = res.input_normalized, ch = res.chart, cal = res.three_point_calibration;
     const wai = res.wai_transit, yt = res.year_transit, tk = res.taksa, sc = res.scorecard, hl = res.auto_highlights;
+    const s100 = computeScore100(res, r0);
     return JSON.stringify({
       code: ch.code, age_ying: norm.age_ying, transit_year_num: norm.transit_year_num, domain: sc.domain,
+      score_100: s100,
       flags: { day_shifted: norm.day_shifted, is_wednesday_night: norm.is_wednesday_night, warnings: norm.boundary_warnings },
       base4: ch.base4,
       calibration: { pita: cal.pita_mouth.star, phanthu: cal.phanthu_heart.star, lapha: cal.lapha_seat.star, base4: cal.pita_mouth.base4, mouth_matches_heart: cal.mouth_matches_heart },
@@ -13569,13 +14017,39 @@ const analyze_chart = analyzeChart;
       highlights: {
         locks: hl.locks.map(l => `${l.level}:${l.house}(${l.star}/ฐาน${l.base4})`),
         enemy_strong_base: hl.enemy_pairs_on_strong_base.map(e => `${e.pair[0]}-${e.pair[1]}/ฐาน${e.base4}`),
-        banks_ok: hl.bank_color_guide.recommended.map(b => `${b.color}(${b.star}/ฐาน${b.base4})`),
-        banks_avoid: hl.bank_color_guide.avoid.map(b => `${b.color}(${b.star}/${b.taksa_role})`),
         golden_months: res.month_transits.filter(m => m.quality === "golden").map(m => m.thai_month),
         avoid_months: res.month_transits.filter(m => m.quality === "avoid").map(m => m.thai_month),
         golden_days: res.day_transits.filter(d => d.quality === "golden").map(d => d.day_name),
         avoid_days: res.day_transits.filter(d => d.quality === "avoid").map(d => d.day_name)
       }
+    });
+  }
+
+  function buildNatalOnlyJson(res) {
+    const ch = res.chart, cal = res.three_point_calibration, norm = res.input_normalized;
+    const ns = computeNatalScore100(res);
+    return JSON.stringify({
+      code: ch.code,
+      scope: "natal_only",
+      natal_score_100: ns,
+      flags: { day_shifted: norm.day_shifted, is_wednesday_night: norm.is_wednesday_night, warnings: norm.boundary_warnings },
+      three_point_calibration: {
+        pita_mouth: { star: cal.pita_mouth.star, base4: cal.pita_mouth.base4, grade: cal.pita_mouth.base4_grade },
+        phanthu_heart: { star: cal.phanthu_heart.star, base4: cal.phanthu_heart.base4, grade: cal.phanthu_heart.base4_grade },
+        lapha_seat: { star: cal.lapha_seat.star, base4: cal.lapha_seat.base4, grade: cal.lapha_seat.base4_grade },
+        mouth_matches_heart: cal.mouth_matches_heart
+      },
+      core_natal: {
+        atta: houseBase4Info(ch, "อัตตะ"),
+        tanu: houseBase4Info(ch, "ตนุ"),
+        morana: houseBase4Info(ch, "มรณะ"),
+        kamma: houseBase4Info(ch, "กัมมะ"),
+        thanang: houseBase4Info(ch, "ธนัง"),
+        patni: houseBase4Info(ch, "ปัตนิ"),
+        supha: houseBase4Info(ch, "ศุภะ")
+      },
+      base4: ch.base4,
+      base4_grades: ch.base4_grades
     });
   }
 
@@ -13585,63 +14059,54 @@ const analyze_chart = analyzeChart;
     const year = ch && ch.rows && ch.rows.year ? ch.rows.year[0] : 1;
     const nowD = typeof appNow === "function" ? appNow() : new Date();
     const iso = ch && ch.p ? ch.p.iso : null;
-    const btime = ch && ch.p ? ch.p.time : null;
+    const btime = (ch && ch.p && ch.p.time && /^\d{1,2}:\d{2}/.test(String(ch.p.time).trim())) ? String(ch.p.time).trim() : null;
     const age = (typeof ageOverride === "number" && ageOverride >= 1)
       ? Math.trunc(ageOverride)
       : (ch && ch.born && typeof ageYang === "function" ? Math.max(1, ageYang(ch.born, nowD)) : ageYingFromIso(iso, nowD));
     const ty = transitYearFromNow(nowD);
+    const pro = isProMode();
     const byDom = {};
     DOMAINS.forEach(dom => {
       const res = analyzeChart({ day, month, year, gregorian_date: iso, birth_time: btime, age_ying: age, transit_year_num: ty, domain: dom });
       byDom[dom] = {
         res,
-        systemPrompt: KB.prompts.core + "\n\n" + KB.prompts.domains[dom],
-        userPrompt: "ข้อมูลดวงชะตาจาก Engine (ห้ามคำนวณใหม่):\n" + buildCompactJson(res)
+        pro,
+        score100: computeScore100(res, null),
+        systemPrompt: buildDualModeAiRule(pro, KB.prompts.domains[dom]),
+        userPrompt: "ข้อมูลดวงจรจาก Engine (ห้ามคำนวณใหม่):\n" + buildCompactJson(res, null)
       };
     });
     const baseRes = byDom["การงาน–ธุรกิจ"].res;
-    const allDomSummary = DOMAINS.map(dom => {
-      const dr = byDom[dom].res, sc = dr.scorecard;
-      const gm = dr.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(",") || "-";
-      const am = dr.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(",") || "-";
-      return { domain: dom, score: sc.total_score, zone: sc.zone_label, golden_months: gm, avoid_months: am };
-    });
-    const styleRule = "\n\nกติกาการเขียนคำตอบ (บังคับ):\n- เขียนภาษาไทยที่สุภาพ อบอุ่น ลื่นไหล อ่านเข้าใจง่ายเหมือนนักพยากรณ์มืออาชีพคุยให้ฟัง ไม่ใช้ภาษาหุ่นยนต์หรือทับศัพท์เทคนิคเกินจำเป็น\n- ห้ามใส่เครื่องหมายดอกจัน ** หรือรหัส Markdown ดิบ ให้ขึ้นหัวข้อด้วยตัวเลขหรืออิโมจิและเว้นบรรทัดให้อ่านสบายตา\n- Zero-Pali 100% และยึดกฎจรรยาบรรณ 4 ข้อห้ามเคร่งครัด";
-    DOMAINS.forEach(dom => {
-      byDom[dom].systemPrompt = byDom[dom].systemPrompt + styleRule;
-    });
+    const natalScope = `บทบาทเฉพาะรอบนี้ (หน้าภาพรวมพื้นดวง s1):
+- สรุปเฉพาะ "ตัวตน นิสัยใจคอ สอบทาน 3 จุด (ปาก–ใจ–วิถีชีวิต) จุดแข็ง จุดอ่อน และพื้นฐานชีวิต" เท่านั้น
+- ห้ามนำภาพรวมดวงจรรายปี เดือนทอง หรือเหตุการณ์รายปีมาปนเด็ดขาด
+- ใช้คะแนนพื้นดวง natal_score_100.total (สเกล 0–100) เป็นตัวเลขพาดหัว`;
     const natalPrompt = {
-      systemPrompt: KB.prompts.core + "\n\nบทบาทเฉพาะรอบนี้: สรุปภาพรวมพื้นดวงและดวงจรปีนี้ให้ครบทุกมิติชีวิต (ไม่เจาะเฉพาะเรื่องการงาน) โดยเรียงโครงสร้าง 4 ส่วนชัดเจน:\n1) ภาพรวมตัวตนและนิสัย (สอบทาน 3 จุด: ปาก-ใจ-วิถีชีวิต)\n2) ภาพรวมดวงปีนี้ครบทุกด้าน (การงาน, การเงิน, ความรัก, การศึกษา, สุขภาพ, หุ้นส่วน — สรุปสั้นๆ ให้เห็นภาพรวมว่าด้านไหนเด่น ด้านไหนต้องระวัง)\n3) จังหวะเวลาสำคัญ (เดือนทอง/วันทอง และช่วงที่ควรชะลอ)\n4) แนวทางวางแผนชีวิตที่ใช้ได้จริง 3 ข้อ" + styleRule,
-      userPrompt: "ข้อมูลดวงชะตาภาพรวมครบทุกด้านจาก Engine (ห้ามคำนวณใหม่):\n" + JSON.stringify({
-        code: `${day}-${month}-${year}`,
-        age_ying: age,
-        transit_year_num: ty,
-        three_point_calibration: baseRes.three_point_calibration,
-        all_domains: allDomSummary,
-        auto_highlights: baseRes.auto_highlights
-      })
+      title: "ภาพรวมพื้นดวงและตัวตน",
+      pro,
+      systemPrompt: buildDualModeAiRule(pro, natalScope),
+      userPrompt: "ข้อมูลพื้นดวงเดิม (เฉพาะตัวตนและพื้นฐานชีวิต — ห้ามคำนวณใหม่):\n" + buildNatalOnlyJson(baseRes)
     };
-    LAST = { code: `${day}-${month}-${year}`, age, ty, name: (ch && ch.p && ch.p.name) || "", byDom, natalPrompt };
+    LAST = { code: `${day}-${month}-${year}`, age, ty, pro, name: (ch && ch.p && ch.p.name) || "", byDom, natalPrompt };
     try { globalThis.__S7V6_LAST = LAST; } catch (_) {}
     return LAST;
   }
 
   function renderNatalCard(bundle) {
+    const pro = isProMode();
     const r = bundle.byDom["การงาน–ธุรกิจ"].res;
     const hl = r.auto_highlights;
+    const narr = buildNatalNarrative(r, pro);
+    const zCls = narr.score100.zone === "green" ? "g" : narr.score100.zone === "yellow" ? "m" : "b";
     const banks = hl.bank_color_guide.recommended.map(b => `<span class="pill g">${eH(b.color)}</span>`).join(" ") + " " +
                   hl.bank_color_guide.avoid.map(b => `<span class="pill b">เลี่ยง ${eH(b.color)}</span>`).join(" ");
-    const domPills = DOMAINS.map(dom => {
-      const sc = bundle.byDom[dom].res.scorecard;
-      const zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
-      return `<span class="pill ${zCls}">${DOM_IC[dom]} ${eH(dom.split("–")[0])} ${sc.total_score}/10</span>`;
-    }).join(" ");
     return `<div class="card" id="s7v6-natal">
-      <h2>✨ สรุปภาพรวมดวงชะตาทุกมิติ</h2>
-      <div class="kv" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${domPills}</div>
+      <h2>✨ สรุปภาพรวมพื้นดวงและตัวตน</h2>
+      <div class="kv" style="margin-top:4px;"><span class="pill ${zCls}" style="font-weight:700;">คะแนนพื้นฐานชีวิต ${narr.score100.total}/100</span> <span style="opacity:.78;font-size:.86em;">(${pro ? "โหมดนักพยากรณ์ · แสดงหลักฐานในวงเล็บ" : "สรุปภาษาคนล้วน · เฉพาะตัวตนและพื้นฐานชีวิต"})</span></div>
+      <div class="v6-narr" id="s7v6-natal-narr">${eH(narr.text)}</div>
       <div class="kv" style="margin-top:8px;"><b>โทนสีที่ถูกโฉลก:</b> ${banks}</div>
       <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
-        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent("ภาพรวมพื้นดวงทุกด้าน")}&mode=natal&box=s7v6-ai-natal">🔮 สรุปพื้นดวงภาพรวมด้วย AI (๑ คลิก)</a>
+        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent("ภาพรวมพื้นดวงและตัวตน")}&mode=natal&box=s7v6-ai-natal">🔮 สรุปพื้นดวงและตัวตนด้วย AI (๑ คลิก)</a>
       </div>
       <div class="v6-ai-box" id="s7v6-ai-natal"></div>
     </div>`;
@@ -13649,41 +14114,40 @@ const analyze_chart = analyzeChart;
 
   function renderNatalEvidence(bundle) {
     const r = bundle.byDom["การงาน–ธุรกิจ"].res;
-    const cal = r.three_point_calibration, hl = r.auto_highlights;
+    const cal = r.three_point_calibration, hl = r.auto_highlights, ns = computeNatalScore100(r);
     const warns = (r.input_normalized.boundary_warnings || []).map(w => `<div class="kv"><span class="pill m">⚠ ${eH(w)}</span></div>`).join("");
     const locks = hl.locks.length
       ? hl.locks.map(l => `<div class="kv">• <span class="pill b">${eH(l.level)}</span> ภพ <b>${eH(l.house)}</b> (ดาว ${l.star} ฐาน ${l.base4}) — ${eH(l.triggers.join(", "))}</div>`).join("")
       : `<div class="kv">• <span class="pill g">ปกติ</span> ไม่พบสัญญาณ Double/Triple Lock เชิงวิกฤตในปีจรนี้</div>`;
     return `<div class="card" id="s7v6-natal-ev"><details class="grp"><summary>🔬 หลักฐานการสอบยัน &amp; Auto-Highlighter (สำหรับนักพยากรณ์)</summary><div class="gb" style="padding-top:8px;">
       ${warns}
+      <div class="kv"><b>คะแนนพื้นดวงย่อย (0–100):</b> รวม ${ns.total}/100 (ฐานกำลัง ${ns.base_power}/25 · ตัวตน ${ns.identity}/25 · ศักยภาพ ${ns.potential}/25 · แรงเสียดทาน ${ns.natal_friction}/25)</div>
       <div class="kv"><b>รหัส ๓ จุดสอบทาน:</b> ปิตา ${cal.pita_mouth.star}/ฐาน${cal.pita_mouth.base4} · พันธุ ${cal.phanthu_heart.star}/ฐาน${cal.phanthu_heart.base4} · ลาภะ ${cal.lapha_seat.star}/ฐาน${cal.lapha_seat.base4}</div>
       <div class="kv"><b>Auto-Highlighter:</b></div>${locks}
     </div></details></div>`;
   }
 
   function renderDomainCard(bundle, prefix) {
-    const D = KB.dict;
+    const pro = isProMode();
     const radios = DOMAINS.map((dom, i) => `<input type="radio" name="${prefix}d" id="${prefix}d-${i}" class="kn-r"${i===0?" checked":""}>`).join("");
     const nav = `<div class="tp-fbar subnav v6bar" style="flex-wrap:wrap;gap:4px;">` +
       DOMAINS.map((dom, i) => `<label for="${prefix}d-${i}" class="tp-fb">${DOM_IC[dom]} ${eH(dom.split("–")[0])}</label>`).join("") + `</div>`;
     const panes = DOMAINS.map((dom, i) => {
-      const r = bundle.byDom[dom].res, sc = r.scorecard, tpl = D.zones_by_domain[dom][sc.zone];
-      const zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+      const r = bundle.byDom[dom].res;
+      const narr = buildTransitTopicNarrative(r, dom.split("–")[0] + "ปีนี้", "", null, pro);
+      const zCls = narr.score100.zone === "green" ? "g" : narr.score100.zone === "yellow" ? "m" : "b";
       const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(", ") || "—";
       const gd = r.day_transits.filter(d => d.quality === "golden").map(d => d.day_name).join(", ") || "—";
       const am = r.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(", ") || "—";
       const boxId = `s7v6-ai-${prefix}-${i}`;
       return `<div class="v6pane ${prefix}pane ${prefix}p-${i}">
-        <div class="kv" style="margin-top:6px;"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนน ${sc.total_score}/10</span> <span style="opacity:.75;font-size:.9em;">(อายุย่าง ${r.input_normalized.age_ying} · ปีจรเลข ${r.input_normalized.transit_year_num})</span></div>
-        <div class="v6-row"><b>แก่นเรื่อง (${eH(dom)}):</b> ${eH(tpl.beat2_core)}</div>
-        <div class="v6-row"><b>แนวโน้ม &amp; จังหวะเวลา:</b> ${eH(tpl.beat3_verdict.replace("{score}", String(sc.total_score)))}
-          <div class="v6-timing">
-            <span class="pill g">เดือนทอง: ${eH(gm)}</span>
-            <span class="pill g">วันทอง: ${eH(gd)}</span>
-            <span class="pill b">เดือนควรเลี่ยง: ${eH(am)}</span>
-          </div>
+        <div class="kv" style="margin-top:6px;"><span class="pill ${zCls}" style="font-weight:700;">${eH(narr.score100.zoneLabel)} · ${narr.score100.total}/100</span> <span style="opacity:.75;font-size:.9em;">(อายุย่าง ${r.input_normalized.age_ying} · ปีจรเลข ${r.input_normalized.transit_year_num})</span></div>
+        <div class="v6-narr">${eH(narr.text)}</div>
+        <div class="v6-timing">
+          <span class="pill g">เดือนทอง: ${eH(gm)}</span>
+          <span class="pill g">วันทอง: ${eH(gd)}</span>
+          <span class="pill b">เดือนควรเลี่ยง: ${eH(am)}</span>
         </div>
-        <div class="v6-row"><b>แผนปฏิบัติ ๓ ข้อ:</b><ol class="v6-actlist">${tpl.beat4_actions.map(a => `<li>${eH(a)}</li>`).join("")}</ol></div>
         <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
           <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(dom)}&box=${boxId}">🔮 ทำนายสรุปเรื่อง${eH(dom.split("–")[0])}ด้วย AI (๑ คลิก)</a>
         </div>
@@ -13695,20 +14159,21 @@ const analyze_chart = analyzeChart;
 
   function renderTransitEvidence(bundle) {
     const rows = DOMAINS.map(dom => {
-      const r = bundle.byDom[dom].res, sc = r.scorecard, zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+      const r = bundle.byDom[dom].res, sc = r.scorecard, s100 = computeScore100(r, null);
+      const zCls = s100.zone === "green" ? "g" : s100.zone === "yellow" ? "m" : "b";
       return `<tr>
         <td><b>${eH(dom.split("–")[0])}</b></td>
-        <td><span class="pill ${zCls}">${sc.total_score}/10</span></td>
-        <td>${sc.systems.s1_wai_and_year.score}/2</td>
-        <td>${sc.systems.s2_taksa_transit.score}/2</td>
-        <td>${sc.systems.s3_b59_rays.score}/2 [${r.b59_rays.rays.join("-")}]</td>
-        <td>${sc.systems.s4_yearly_fold.score}/2</td>
-        <td>${sc.systems.s5_natal_and_timing.score}/2</td>
+        <td><span class="pill ${zCls}">${s100.total}/100</span></td>
+        <td>${sc.total_score}/10</td>
+        <td>${s100.foundation}/25</td>
+        <td>${s100.timing}/25</td>
+        <td>${s100.support}/25 [${r.b59_rays.rays.join("-")}]</td>
+        <td>${s100.friction}/25</td>
       </tr>`;
     }).join("");
-    return `<div class="card" id="s7v6-s3-ev"><details class="grp"><summary>🔬 ตารางสอบยัน ๕ ระบบครบ ๖ สายโจทย์ (สำหรับนักพยากรณ์)</summary><div class="gb" style="padding-top:8px;">
+    return `<div class="card" id="s7v6-s3-ev"><details class="grp"><summary>🔬 ตารางสอบยัน ๕ ระบบ &amp; คะแนน 0–100 ครบ ๖ สายโจทย์ (สำหรับนักพยากรณ์)</summary><div class="gb" style="padding-top:8px;">
       <div class="v6-ev-wrap"><table class="v6-ev-tbl">
-        <thead><tr><th>สายโจทย์</th><th>รวม</th><th>๑.วัย+ปี</th><th>๒.ทักษา</th><th>๓.รังสี B59</th><th>๔.พับดวง</th><th>๕.พื้น+จังหวะ</th></tr></thead>
+        <thead><tr><th>สายโจทย์</th><th>0–100</th><th>๕ ระบบ</th><th>ฐานรองรับ</th><th>วัย+ปีจร</th><th>ทักษา+รังสี</th><th>แรงเสียดทาน</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
     </div></details></div>`;
@@ -13728,58 +14193,72 @@ const analyze_chart = analyzeChart;
     return TOPIC_TO_DOM[topicName] || "การงาน–ธุรกิจ";
   }
 
-  const STYLE_RULE = "\n\nกติกาการเขียนคำตอบ (บังคับ):\n- เขียนภาษาไทยที่สุภาพ อบอุ่น ลื่นไหล อ่านเข้าใจง่ายเหมือนนักพยากรณ์มืออาชีพคุยให้ฟัง ไม่ใช้ภาษาหุ่นยนต์หรือทับศัพท์เทคนิคเกินจำเป็น\n- ห้ามใส่เครื่องหมายดอกจัน ** หรือรหัส Markdown ดิบ ให้ขึ้นหัวข้อด้วยตัวเลขหรืออิโมจิและเว้นบรรทัดให้อ่านสบายตา\n- Zero-Pali 100% และยึดกฎจรรยาบรรณ 4 ข้อห้ามเคร่งครัด";
-
   function renderUnifiedTrOverview(ch, ageNum, who, lab0, hitList) {
+    const pro = isProMode();
     const b = runAll(ch, ageNum);
     const hits = (hitList || []).map(x => x.tp.k);
+    const narr = buildTransitOverviewNarrative(b, who, lab0, hitList, pro);
+    const zCls = narr.score100.zone === "green" ? "g" : narr.score100.zone === "yellow" ? "m" : "b";
     const allDomSummary = DOMAINS.map(dom => {
-      const dr = b.byDom[dom].res, sc = dr.scorecard;
+      const dr = b.byDom[dom].res, s100 = computeScore100(dr, null);
       const gm = dr.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(",") || "-";
       const am = dr.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(",") || "-";
-      return { domain: dom, score: sc.total_score, zone: sc.zone_label, golden_months: gm, avoid_months: am };
+      return { domain: dom, score_100: s100.total, breakdown: { foundation: s100.foundation, timing: s100.timing, support: s100.support, friction: s100.friction }, golden_months: gm, avoid_months: am };
     });
+    const scope = `บทบาทเฉพาะรอบนี้: สรุปภาพรวมดวงจรช่วง "${who} ${lab0}" ด้วยคะแนนรวม ${narr.score100.total}/100 พร้อมชี้ด้านเด่น (${narr.score100.best}) ด้านที่ต้องคุม (${narr.score100.watch}) และหัวข้อที่จรเข้าโดยตรง (${hits.join(", ") || "ภาพรวมทั่วไป"})`;
     const promptObj = {
       title: `ภาพรวม${who} (${lab0})`,
-      systemPrompt: KB.prompts.core + `\n\nบทบาทเฉพาะรอบนี้: สรุปภาพรวมดวงจรช่วง "${who} ${lab0}" ให้ครบทุกมิติชีวิต พร้อมเจาะจงหัวข้อที่จรเข้าโดยตรงในรอบนี้ (${hits.join(", ") || "ภาพรวมทั่วไป"}) เรียงเป็น 4 ส่วนสั้นๆ อ่านเข้าใจง่าย` + STYLE_RULE,
+      pro,
+      systemPrompt: buildDualModeAiRule(pro, scope),
       userPrompt: "ข้อมูลดวงจรจาก Engine (ห้ามคำนวณใหม่):\n" + JSON.stringify({
-        timeframe: `${who} ${lab0}`, age_ying: ageNum, hit_topics: hits, domains: allDomSummary
+        timeframe: `${who} ${lab0}`, age_ying: ageNum, overall_score_100: narr.score100.total, hit_topics: hits, domains: allDomSummary
       })
     };
     try { globalThis.__S7V6_TR_OVER = promptObj; } catch (_) {}
-    return `<div class="kv" style="margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-      <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(promptObj.title)}&mode=trover&box=s7v6-ai-tr-over">🔮 สรุปภาพรวม${eH(who)} (${eH(lab0)}) ด้วย AI (๑ คลิก)</a>
-    </div>
-    <div class="v6-ai-box" id="s7v6-ai-tr-over"></div>`;
+    return `<div class="v6-row" style="margin:8px 0 6px;">
+      <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">ภาพรวม${eH(who)} ${narr.score100.total}/100</span> <span style="opacity:.78;font-size:.86em;">(${eH(lab0)})</span></div>
+      <div class="v6-narr" id="s7v6-tr-over-narr">${eH(narr.text)}</div>
+      <div class="kv" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(promptObj.title)}&mode=trover&box=s7v6-ai-tr-over">🔮 สรุปภาพรวม${eH(who)} (${eH(lab0)}) ด้วย AI (๑ คลิก)</a>
+      </div>
+      <div class="v6-ai-box" id="s7v6-ai-tr-over"></div>
+    </div>`;
   }
 
   function renderUnifiedTrTopic(ch, topicName, ageNum, who, lab0, r0) {
+    const pro = isProMode();
     const dom = domainForTopic(topicName);
     const b = runAll(ch, ageNum);
-    const r = b.byDom[dom].res, sc = r.scorecard, tpl = KB.dict.zones_by_domain[dom][sc.zone];
-    const zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+    const r = b.byDom[dom].res, sc = r.scorecard;
+    const tfPlain = who === "เดือนจร" ? "เดือนนี้" : "ปีนี้";
+    const narr = buildTransitTopicNarrative(r, topicName, tfPlain, r0, pro);
+    const zCls = narr.score100.zone === "green" ? "g" : narr.score100.zone === "yellow" ? "m" : "b";
     const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(", ") || "—";
     const gd = r.day_transits.filter(d => d.quality === "golden").map(d => d.day_name).join(", ") || "—";
     const am = r.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(", ") || "—";
+    const scope = KB.prompts.domains[dom] + `\n\nโจทย์เฉพาะเจาะจงของผู้ใช้: เรื่อง "${topicName}" ในช่วง "${who} ${lab0}" — ใช้คะแนน ${narr.score100.total}/100 และผสานผลจรเฉพาะเรื่องนี้เข้ากับผลสอบยัน 5 ระบบ`;
     const promptObj = {
       title: `เรื่อง${topicName} (${who} ${lab0})`,
-      systemPrompt: KB.prompts.core + "\n\n" + KB.prompts.domains[dom] + `\n\nโจทย์เฉพาะเจาะจงของผู้ใช้: เรื่อง "${topicName}" ในช่วง "${who} ${lab0}" — ให้ผสานทั้งผลจรเฉพาะเรื่องนี้กับผลสอบยัน 5 ระบบ สรุปเป็นภาษาคนเข้าใจง่าย 4 ส่วน` + STYLE_RULE,
+      pro,
+      systemPrompt: buildDualModeAiRule(pro, scope),
       userPrompt: "ข้อมูลดวงจรเฉพาะเรื่องจาก Engine (ห้ามคำนวณใหม่):\n" + JSON.stringify({
         topic: topicName, mapped_domain: dom, timeframe: `${who} ${lab0}`, age_ying: ageNum,
+        score_100: narr.score100,
         native_signal: r0 ? { level: r0.lv, how: r0.how, score: r0.sc, tkDir: r0.tkDir || 0 } : null,
         scorecard: { total_score: sc.total_score, zone_label: sc.zone_label, systems: sc.systems },
-        timing: { golden_months: gm, golden_days: gd, avoid_months: am }
+        timing: { golden_months: gm, golden_days: gd, avoid_months: am },
+        chart_evidence: { wai: r.wai_transit.wai_house, year_house: r.year_transit.house, year_star: r.year_transit.star, year_base4: r.year_transit.base4, taksa_kali: r.taksa.kali, b59_rays: r.b59_rays.rays }
       })
     };
     try { globalThis.__S7V6_TR_TOPIC = promptObj; } catch (_) {}
     return `<div class="v6-row" style="margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--tile);">
-      <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนนสอบยัน ${sc.total_score}/10</span> <span style="opacity:.78;font-size:.88em;">(${eH(who)} · ${eH(lab0)})</span></div>
+      <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">${eH(narr.score100.zoneLabel)} · ${narr.score100.total}/100</span> <span style="opacity:.78;font-size:.88em;">(${eH(who)} · ${eH(lab0)})</span></div>
+      <div class="v6-narr" id="s7v6-tr-topic-narr">${eH(narr.text)}</div>
       <div class="v6-timing">
         <span class="pill g">เดือนทอง: ${eH(gm)}</span>
         <span class="pill g">วันทอง: ${eH(gd)}</span>
         <span class="pill b">เดือนควรเลี่ยง: ${eH(am)}</span>
       </div>
-      <div class="kv" style="margin-top:6px;"><b>แผนปฏิบัติ ๓ ข้อ:</b><ol class="v6-actlist">${tpl.beat4_actions.map(a => `<li>${eH(a)}</li>`).join("")}</ol></div>
       <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
         <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(promptObj.title)}&mode=trtopic&box=s7v6-ai-tr-topic">🔮 สรุปคำทำนายเรื่อง${eH(topicName)}ด้วย AI (๑ คลิก)</a>
       </div>
@@ -13787,7 +14266,7 @@ const analyze_chart = analyzeChart;
     </div>`;
   }
 
-  return { runAll, domainForTopic, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, renderUnifiedTrOverview, renderUnifiedTrTopic, getLast: () => LAST };
+  return { runAll, domainForTopic, computeScore100, computeNatalScore100, buildNatalNarrative, buildTransitTopicNarrative, buildTransitOverviewNarrative, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, renderUnifiedTrOverview, renderUnifiedTrTopic, getLast: () => LAST };
 })();
 
 function mpBuild0(ch) {
@@ -17953,7 +18432,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, mahaphutB29Analyze, mahaphutB29Cards, phisadan7Analyze, phisadan7Cards };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, modeSet, S7V6, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, mahaphutB29Analyze, mahaphutB29Cards, phisadan7Analyze, phisadan7Cards };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {

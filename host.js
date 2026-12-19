@@ -169,7 +169,7 @@
       if (!cfg.apiKey) {
         const ans = await A.dialog({
           title: "⚠️ ไม่มี API Key — ไม่สามารถใช้งานโหมด AI ได้",
-          message: "คุณยังไม่ได้ตั้งค่า API Key จึงไม่สามารถเรียกโหมดทำนายด้วย AI ได้ในขณะนี้\n\n• สามารถอ่านคำพยากรณ์ 4 จังหวะแบบ Zero-AI ในหน้าแอปได้ฟรีทันที\n• หรือกดปุ่มด้านล่างเพื่อใส่ API Key (รองรับ Groq ฟรี, OpenAI, Gemini, Claude และค่ายอื่นๆ)",
+          message: "คุณยังไม่ได้ตั้งค่า API Key จึงไม่สามารถเรียกโหมดทำนายด้วย AI ได้ในขณะนี้\n\n• สามารถอ่านคำพยากรณ์แบบ Zero-AI ในหน้าแอปได้ฟรีทันที\n• หรือกดปุ่มด้านล่างเพื่อใส่ API Key (รองรับ Groq ฟรี, OpenAI, Gemini, Claude และค่ายอื่นๆ)",
           actions: ["⚙️ ไปตั้งค่าแอปพลิเคชัน"],
           cancel: "ปิด"
         });
@@ -190,8 +190,9 @@
       }
       if (!A.callAi) return { ok: false, reason: "no_adapter" };
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
-      const pid = (bundle && bundle.meta && (bundle.meta.name || bundle.meta.birth)) || "cur";
-      const cacheKey = [pid, dom, mode || "domain", cfg.provider, cfg.model || spec.model].join("|");
+      const pid = (bundle && (bundle.code || bundle.name)) || "cur";
+      const modeTag = entry && entry.pro ? "P" : "U";
+      const cacheKey = [pid, modeTag, dom, mode || "domain", cfg.provider, cfg.model || spec.model].join("|");
       return await A.callAi(cfg, spec, dom, entry.systemPrompt, entry.userPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: mode || "domain" });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
