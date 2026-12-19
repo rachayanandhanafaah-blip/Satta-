@@ -375,7 +375,7 @@
       const done = i => { wrap.remove(); closeDlg = null; res(i); };
       if (o.title) box.appendChild(el("div", { className: "dt" }, [o.title]));
       if (o.message) dlgMsg(box, String(o.message));
-      const isAppMenu = Array.isArray(o.actions) && o.actions.length === 9 && String(o.title || "").indexOf("Satta7") >= 0;
+      const isAppMenu = Array.isArray(o.actions) && o.actions.length === 7 && String(o.title || "").indexOf("Satta7") >= 0;
       if (isAppMenu) {
         const mkGrp = (label, gridCls, items) => {
           const g = el("div", { className: "dgrp" }, [el("div", { className: "dgl" }, [label])]);
@@ -388,9 +388,8 @@
           g.appendChild(row);
           box.appendChild(g);
         };
-        mkGrp("ดวงชะตา", "dg3", [[0, "📜", "ดวงที่บันทึก"], [1, "➕", "เพิ่มดวงใหม่"], [2, "✎", "แก้ดวงนี้"]]);
-        mkGrp("การตั้งค่าและข้อมูล", "dg2", [[3, "⚙️", "ตั้งค่าแอปพลิเคชัน"], [4, "ℹ️", "เกี่ยวกับและอ้างอิง"]]);
-        mkGrp("เอกสารและสำรองข้อมูล", "dg2", [[5, "📄", "บันทึกเป็น PDF"], [6, "⇧", "ส่งออกดวง"], [7, "⇩", "นำเข้าดวง"], [8, "🔄", "อัปเดตแอป"]]);
+        mkGrp("ดวงชะตาและการตั้งค่า", "dg3", [[0, "📜", "ดวงที่บันทึก"], [1, "⚙️", "ตั้งค่าแอปฯ"], [2, "ℹ️", "เกี่ยวกับ"]]);
+        mkGrp("เอกสารและสำรองข้อมูล", "dg2", [[3, "📄", "บันทึกเป็น PDF"], [4, "⇧", "ส่งออกดวง"], [5, "⇩", "นำเข้าดวง"], [6, "🔄", "อัปเดตแอป"]]);
       } else {
         o.actions.forEach((t, i) => box.appendChild(el("button", { className: "db", onclick: () => done(i) }, [t])));
       }

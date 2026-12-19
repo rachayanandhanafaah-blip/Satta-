@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-20T17:00:00+07:00";
+const BUILD_AT = "2026-12-20T18:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -18615,17 +18615,13 @@ async function openApp() {
           await sleep(250);
           const m = new Alert(); m.title = `🔮 ${APP}`;
           m.message = menuMsg();   // รอบ 88 ข้อตัดสิน 115
-          const mItems = ["📜 ดวงที่บันทึกไว้", "＋ เพิ่มดวงใหม่", "✎ แก้ดวงที่เลือก", "⚙️ ตั้งค่าแอปพลิเคชัน", "ℹ️ เกี่ยวกับและอ้างอิง"];
-          if (proOn()) mItems.push("🪷 กรรมวิภาค");
+          const mItems = ["📜 ดวงที่บันทึกไว้", "⚙️ ตั้งค่าแอปพลิเคชัน", "ℹ️ เกี่ยวกับและอ้างอิง"];
           mItems.forEach(t => m.addAction(t));
           m.addCancelAction("ปิด");
           const i = await m.present();
           if (i === 0) await load(listHTML());
-          else if (i === 1) await load(formHTML(null, null));
-          else if (i === 2) await load(formHTML(curProfile(), null));
-          else if (i === 3) await load(settingsHTML({}), false);
-          else if (i === 4) await loadX(aboutHTML(aboutChart(), CHK_RES, {}));
-          else if (i === 5 && proOn()) { writeJSON(F_STATE, { ...stateGet(), tab: "s5" }); NAV = [{ r: "tab", k: "s5", sub: "s5v3", y: 0 }]; await showChart(false); }
+          else if (i === 1) await load(settingsHTML({}), false);
+          else if (i === 2) await loadX(aboutHTML(aboutChart(), CHK_RES, {}));
         }
         else if (path === "term") { const p2 = curProfile(), c2 = p2 && natalChart(p2), th = termHTML(c2 && !c2.err ? c2 : null, q.k || "");   // v3.9.38 รอบ 66
           if (XS && XS.term) { XS.stack.push({ html: CURHTML, y: await getY() }); await load(th, false); } else { await loadX(th); XS.term = true; } }
