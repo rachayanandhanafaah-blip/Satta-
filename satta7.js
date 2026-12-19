@@ -17535,7 +17535,7 @@ ${isPro
 </div>`}
 </div>`;
   const body = `<div class="top"><div class="toph"><div class="tt"><h1>เกี่ยวกับและอ้างอิง</h1><div class="ts">${esc(APPV)}</div></div></div></div>
-${modeCard}${devCard()}<div class="card"><h2>เกี่ยวกับแอป</h2><div class="kv">รุ่น <b>${esc(VERSION)}</b> · ปรับปรุง ${esc(updTH(BUILD_AT))}</div><div class="kv"><a href="satta7://updcheck">🔔 ตรวจหารุ่นใหม่</a></div><div class="kv">ปฏิทินในตัว ${esc(LUN_RANGE)}</div>
+${devCard()}<div class="card"><h2>เกี่ยวกับแอป</h2><div class="kv">รุ่น <b>${esc(VERSION)}</b> · ปรับปรุง ${esc(updTH(BUILD_AT))}</div><div class="kv"><a href="satta7://updcheck">🔔 ตรวจหารุ่นใหม่</a></div><div class="kv">ปฏิทินในตัว ${esc(LUN_RANGE)}</div>
 <div class="kv">ดูดวงเลข ๗ ตัว ๙ ฐานจากวันเดือนปีเกิด อ่านตามตำราทีละขั้น: ดูเลข → ตามเลขเดียวกันทุกฐาน → ฐานรองรับ → ชนเสีย</div>
 <div class="kv" style="color:var(--tx3)">๓๕ ภพ · ๒๘ เรื่อง · กฎ ${TH(NAT_RULE.length)} ข้อ · เกณฑ์ดวงหมอดู ๖ ข้อ · ตำรับโบราณ · ดวงจร · จรเจาะเรื่อง ${TH(TQ.length)} เรื่อง · ทักษา · ฐานบวก ๙๑ ช่อง · ดวงแฝด · สำนวนเล่ม B</div></div>
 ${masterCanonAboutCard()}
@@ -17551,6 +17551,100 @@ ${ch ? twCard(ch) : ""}${refIndexBox()}
   const pinJs = `(function(){var u=document.getElementById("pin-unlock"),i=document.getElementById("pin-in"),sv=document.getElementById("pin-save");if(u&&i){var goU=function(){try{i.blur();}catch(e){}location.href="satta7://mode?a=unlock&p="+encodeURIComponent(i.value||"");};u.onclick=goU;i.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();goU();}};}if(sv){sv.onclick=function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");try{if(o)o.blur();if(n)n.blur();if(c)c.blur();}catch(e){}location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");};}})();`;
   const js = pinJs + (tgt ? `(function(){var e=document.getElementById(${JSON.stringify(tgt)});if(e&&e.scrollIntoView)e.scrollIntoView();})();` : "");
   return page(`เกี่ยวกับ · ${APP}`, body, js, BAR_BACK);
+}
+
+const F_AI_CFG = DIR + "/ai_cfg.json";
+const AI_PROV_LIST = [
+  ["groq", "Groq (ฟรี ~200K tok/วัน)", "llama-3.3-70b-versatile"],
+  ["openai", "OpenAI (ChatGPT API)", "gpt-4o-mini"],
+  ["gemini", "Google Gemini API", "gemini-2.0-flash"],
+  ["claude", "Anthropic Claude API", "claude-3-5-haiku-latest"],
+  ["custom", "Custom OpenAI-Compatible (OpenRouter / DeepSeek)", "openai/gpt-4o-mini"]
+];
+function aiCfgGet() {
+  const o = readJSON(F_AI_CFG, {}) || {};
+  return { provider: o.provider || "groq", apiKey: String(o.apiKey || "").trim(), model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
+}
+function aiCfgSet(o) {
+  const clean = { provider: o.provider || "groq", apiKey: String(o.apiKey || "").trim(), model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
+  writeJSON(F_AI_CFG, clean);
+  try { if (typeof localStorage !== "undefined") localStorage.setItem("s7_ai_cfg_v1", JSON.stringify(clean)); } catch (_) {}
+}
+function aiCfgClear() {
+  writeJSON(F_AI_CFG, { provider: "groq", apiKey: "", model: "", customUrl: "" });
+  try { if (typeof localStorage !== "undefined") localStorage.removeItem("s7_ai_cfg_v1"); } catch (_) {}
+}
+
+function settingsGateHTML(errMsg) {
+  const fb = errMsg ? `<div class="pm-err">✕ ${esc(errMsg)}</div>` : "";
+  const body = `<div class="top"><div class="toph"><div class="tt"><h1>⚙️ ตั้งค่าแอปพลิเคชัน</h1><div class="ts">ยืนยันรหัสผ่านก่อนเข้าสู่การตั้งค่า</div></div></div></div>
+<div class="card" id="settings-gate"><h2>🔐 ยืนยันรหัสเข้าตั้งค่าแอปพลิเคชัน</h2>
+<div class="kv sub">กรุณากรอกรหัสผ่านเพื่อเข้าสู่หน้าตั้งค่าโหมดนักพยากรณ์และการเชื่อมต่อ AI API</div>
+${fb}
+<div class="pm-form">
+<input id="gate-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสผ่าน (ค่าเริ่มต้น ๗๙๗๙)" autocomplete="off">
+<button type="button" class="btn pri2 pm-go" id="gate-go">🔓 เข้าสู่หน้าตั้งค่าแอปพลิเคชัน</button>
+</div></div>`;
+  const js = `(function(){var b=document.getElementById("gate-go"),i=document.getElementById("gate-in");if(b&&i){var go=function(){try{i.blur();}catch(e){}location.href="satta7://settings?a=enter&p="+encodeURIComponent(i.value||"");};b.addEventListener("click",go);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});}})();`;
+  return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
+}
+
+function settingsHTML(o) {
+  o = o || {};
+  const isPro = proOn();
+  const modeFb = o.modeMsg ? `<div class="pm-msg">✓ ${esc(o.modeMsg)}</div>` : o.modeErr ? `<div class="pm-err">✕ ${esc(o.modeErr)}</div>` : "";
+  const modeCard = `<div class="card" id="mode-card"><h2>1. ปลดล็อกโหมดนักพยากรณ์</h2>
+<div class="pm-st"><span class="pm-badge${isPro ? " pro" : ""}">${isPro ? "🧭 โหมดนักพยากรณ์ (ปลดล็อกแล้ว)" : "👤 โหมดผู้ใช้ทั่วไป (ค่าเริ่มต้น)"}</span></div>
+<div class="kv sub">${isPro ? "แสดงหลักการตามผัง กลไก/คะแนน ผังตำราเต็ม และแผงเทคนิคครบทุกหน้า" : "กรอกรหัสผ่าน (ค่าเริ่มต้น ๗๙๗๙) เพื่อปลดล็อกโหมดนักพยากรณ์"}</div>
+${modeFb}
+${isPro
+  ? `<a class="btn pm-lock" href="satta7://mode?a=lock">🔒 ล็อกกลับเป็นโหมดผู้ใช้ทั่วไป</a>
+<details class="grp pm-ch"${o.openPin ? " open" : ""}><summary>🔑 เปลี่ยนรหัสผ่าน PIN</summary><div class="gb pm-chf">
+<input id="pin-old" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="รหัส PIN เดิม" autocomplete="off">
+<input id="pin-new" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="รหัส PIN ใหม่ (๔–๖ หลัก)" autocomplete="off">
+<input id="pin-cfm" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="ยืนยันรหัส PIN ใหม่" autocomplete="off">
+<button type="button" class="btn pri2 pm-go" id="pin-save">✓ บันทึกรหัสผ่านใหม่</button>
+</div></details>`
+  : `<div class="pm-form">
+<input id="pin-in" class="pm-in" type="password" inputmode="numeric" maxlength="6" placeholder="กรอกรหัส PIN (ค่าเริ่มต้น ๗๙๗๙)" autocomplete="off">
+<button type="button" class="btn pri2 pm-go" id="pin-unlock">🔓 ปลดล็อกโหมดนักพยากรณ์</button>
+</div>`}
+</div>`;
+
+  const cfg = aiCfgGet();
+  const aiFb = o.aiMsg ? `<div class="pm-msg">✓ ${esc(o.aiMsg)}</div>` : o.aiErr ? `<div class="pm-err">✕ ${esc(o.aiErr)}</div>` : "";
+  const curSpec = AI_PROV_LIST.find(x => x[0] === cfg.provider) || AI_PROV_LIST[0];
+  const optsHtml = AI_PROV_LIST.map(([k, lab]) => `<option value="${k}"${k === cfg.provider ? " selected" : ""}>${esc(lab)}</option>`).join("");
+  const aiCard = `<div class="card" id="ai-api-card"><h2>2. ตั้งค่า AI API (รองรับทุกค่าย)</h2>
+<div class="kv sub">ใส่ API Key ของค่ายที่ใช้งานเพื่อเปิดปุ่ม "🔮 ทำนายสรุปด้วย AI (1 คลิก)" · เก็บคีย์เฉพาะในเครื่องของคุณเท่านั้น</div>
+<div class="kv"><b>สถานะปัจจุบัน:</b> ${cfg.apiKey ? `<span class="pill g">✓ เชื่อมต่อแล้ว (${esc(curSpec[1])})</span>` : `<span class="pill b">ยังไม่ได้ใส่ API Key (ใช้ได้เฉพาะโหมด Zero-AI)</span>`}</div>
+${aiFb}
+<div class="pm-form" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+<label style="font-size:.82rem;font-weight:700;">เลือกค่าย AI</label>
+<select id="ai-prov" class="pm-in" style="width:100%;padding:8px;">${optsHtml}</select>
+<label style="font-size:.82rem;font-weight:700;">API Key</label>
+<input id="ai-key" class="pm-in" type="password" value="${esc(cfg.apiKey)}" placeholder="วาง API Key เช่น gsk_..., AIza..., sk-..., sk-ant-..." autocomplete="off">
+<label style="font-size:.82rem;font-weight:700;">ชื่อ Model (ปรับเปลี่ยนได้)</label>
+<input id="ai-mod" class="pm-in" type="text" value="${esc(cfg.model || curSpec[2])}" placeholder="ชื่อ Model">
+<label style="font-size:.82rem;font-weight:700;">Custom Endpoint URL (เฉพาะเมื่อเลือก Custom)</label>
+<input id="ai-url" class="pm-in" type="text" value="${esc(cfg.customUrl)}" placeholder="https://openrouter.ai/api/v1/chat/completions">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+<button type="button" class="btn pri2 pm-go" id="ai-save">✓ บันทึก AI API</button>
+<a class="btn pm-lock" href="satta7://aiclear">🗑 ลบ API Key</a>
+</div>
+</div></div>`;
+
+  const body = `<div class="top"><div class="toph"><div class="tt"><h1>⚙️ ตั้งค่าแอปพลิเคชัน</h1><div class="ts">โหมดนักพยากรณ์ &amp; การเชื่อมต่อ AI API</div></div></div></div>${modeCard}${aiCard}`;
+  const js = `(function(){
+    var u=document.getElementById("pin-unlock"),i=document.getElementById("pin-in"),sv=document.getElementById("pin-save");
+    if(u&&i){var goU=function(){try{i.blur();}catch(e){}location.href="satta7://mode?a=unlock&p="+encodeURIComponent(i.value||"");};u.addEventListener("click",goU);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goU();}});}
+    if(sv){sv.addEventListener("click",function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");});}
+    var DEF={groq:"llama-3.3-70b-versatile",openai:"gpt-4o-mini",gemini:"gemini-2.0-flash",claude:"claude-3-5-haiku-latest",custom:"openai/gpt-4o-mini"};
+    var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save");
+    if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
+    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"");});}
+  })();`;
+  return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
 }
 
 // ================= ทางเข้าและการนำทาง =================
@@ -17653,7 +17747,7 @@ async function openApp() {
           await sleep(250);
           const m = new Alert(); m.title = `🔮 ${APP}`;
           m.message = menuMsg();   // รอบ 88 ข้อตัดสิน 115
-          const mItems = ["📜 ดวงที่บันทึกไว้", "＋ เพิ่มดวงใหม่", "✎ แก้ดวงที่เลือก", "🔠 ขนาดตัวอักษร", "ℹ️ เกี่ยวกับและอ้างอิง"];
+          const mItems = ["📜 ดวงที่บันทึกไว้", "＋ เพิ่มดวงใหม่", "✎ แก้ดวงที่เลือก", "🔠 ขนาดตัวอักษร", "⚙️ ตั้งค่าแอปพลิเคชัน", "ℹ️ เกี่ยวกับและอ้างอิง"];
           if (proOn()) mItems.push("🪷 กรรมวิภาค");
           mItems.forEach(t => m.addAction(t));
           m.addCancelAction("ปิด");
@@ -17667,8 +17761,9 @@ async function openApp() {
             f.addCancelAction("ยกเลิก"); const ix = await f.present();
             if (ix >= 0 && FONT_MODES[ix]) { fontPick(FONT_MODES[ix][0]); await showChart(); }
           }
-          else if (i === 4) await loadX(aboutHTML(aboutChart(), CHK_RES, {}));
-          else if (i === 5 && proOn()) { writeJSON(F_STATE, { ...stateGet(), tab: "s7" }); NAV = [{ r: "tab", k: "s7", y: 0 }]; await showChart(false); }
+          else if (i === 4) await load(settingsGateHTML(""), false);
+          else if (i === 5) await loadX(aboutHTML(aboutChart(), CHK_RES, {}));
+          else if (i === 6 && proOn()) { writeJSON(F_STATE, { ...stateGet(), tab: "s7" }); NAV = [{ r: "tab", k: "s7", y: 0 }]; await showChart(false); }
         }
         else if (path === "term") { const p2 = curProfile(), c2 = p2 && natalChart(p2), th = termHTML(c2 && !c2.err ? c2 : null, q.k || "");   // v3.9.38 รอบ 66
           if (XS && XS.term) { XS.stack.push({ html: CURHTML, y: await getY() }); await load(th, false); } else { await loadX(th); XS.term = true; } }
@@ -17678,19 +17773,35 @@ async function openApp() {
         else if (path === "extra3" && (!CFG.extra3 || !proOn())) { await showChart(); }
         else if (path === "extra3") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(extra3HTML(c2, q), false); else await showChart(); }
         else if (path === "about") await loadX(aboutHTML(aboutChart(), CHK_RES, { a: q.a }));
+        else if (path === "settings") {
+          if (q.a === "enter") {
+            if (pinVerify(q.p)) await load(settingsHTML({}), false);
+            else await load(settingsGateHTML("รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่"), false);
+          } else {
+            await load(settingsGateHTML(""), false);
+          }
+        }
+        else if (path === "aisave") {
+          aiCfgSet({ provider: q.provider || "groq", apiKey: q.key || "", model: q.model || "", customUrl: q.url || "" });
+          await load(settingsHTML({ aiMsg: "บันทึกการตั้งค่า AI API ลงเครื่องเรียบร้อยแล้ว" }), false);
+        }
+        else if (path === "aiclear") {
+          aiCfgClear();
+          await load(settingsHTML({ aiMsg: "ลบ API Key ออกจากเครื่องเรียบร้อยแล้ว" }), false);
+        }
         else if (path === "mode") {
           const act = q.a || "";
           if (act === "unlock") {
-            if (pinVerify(q.p)) { modeSet("pro"); MPC = null; await loadX(aboutHTML(aboutChart(), CHK_RES, { modeMsg: "ปลดล็อกโหมดนักทำนายแล้ว · แสดงหลักการ กลไก และผังตำราเต็มครบทุกหน้า" })); }
-            else await loadX(aboutHTML(aboutChart(), CHK_RES, { modeErr: "รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่" }));
+            if (pinVerify(q.p)) { modeSet("pro"); MPC = null; await load(settingsHTML({ modeMsg: "ปลดล็อกโหมดนักพยากรณ์แล้ว · แสดงหลักการ กลไก และผังตำราเต็มครบทุกหน้า" }), false); }
+            else await load(settingsHTML({ modeErr: "รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่" }), false);
           } else if (act === "lock") {
-            modeSet("user"); MPC = null; await loadX(aboutHTML(aboutChart(), CHK_RES, { modeMsg: "ล็อกกลับเป็นโหมดผู้ใช้ทั่วไปแล้ว" }));
+            modeSet("user"); MPC = null; await load(settingsHTML({ modeMsg: "ล็อกกลับเป็นโหมดผู้ใช้ทั่วไปแล้ว" }), false);
           } else if (act === "chpin") {
-            if (!pinVerify(q.old)) await loadX(aboutHTML(aboutChart(), CHK_RES, { modeErr: "รหัส PIN เดิมไม่ถูกต้อง", openPin: true }));
-            else if (!pinValid(q.n)) await loadX(aboutHTML(aboutChart(), CHK_RES, { modeErr: "รหัสใหม่ต้องเป็นตัวเลข ๔–๖ หลัก", openPin: true }));
-            else if (pinNorm(q.n) !== pinNorm(q.c)) await loadX(aboutHTML(aboutChart(), CHK_RES, { modeErr: "รหัสใหม่และยืนยันรหัสไม่ตรงกัน", openPin: true }));
-            else { pinSet(q.n); await loadX(aboutHTML(aboutChart(), CHK_RES, { modeMsg: "เปลี่ยนรหัสผ่าน PIN เรียบร้อยแล้ว" })); }
-          } else await loadX(aboutHTML(aboutChart(), CHK_RES, {}));
+            if (!pinVerify(q.old)) await load(settingsHTML({ modeErr: "รหัส PIN เดิมไม่ถูกต้อง", openPin: true }), false);
+            else if (!pinValid(q.n)) await load(settingsHTML({ modeErr: "รหัสใหม่ต้องเป็นตัวเลข ๔–๖ หลัก", openPin: true }), false);
+            else if (pinNorm(q.n) !== pinNorm(q.c)) await load(settingsHTML({ modeErr: "รหัสใหม่และยืนยันรหัสไม่ตรงกัน", openPin: true }), false);
+            else { pinSet(q.n); await load(settingsHTML({ modeMsg: "เปลี่ยนรหัสผ่าน PIN เรียบร้อยแล้ว" }), false); }
+          } else await load(settingsHTML({}), false);
         }
         else if (path === "chk") { (q.k === "all" ? CHK.map(c => c[0]) : [q.k]).forEach(k => { const c = CHK.find(x => x[0] === k); if (c) CHK_RES[k] = c[3](); });
           await loadX(aboutHTML(aboutChart(), CHK_RES, { open: q.k })); }

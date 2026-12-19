@@ -128,8 +128,11 @@
       custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-4o-mini", style: "openai" }
     };
     function getAiCfg() {
-      try { const o = JSON.parse(st.getItem(AI_KEY) || "{}"); return { provider: o.provider || "groq", apiKey: (o.apiKey || "").trim(), model: (o.model || "").trim(), customUrl: (o.customUrl || "").trim() }; }
-      catch (e) { return { provider: "groq", apiKey: "", model: "", customUrl: "" }; }
+      try {
+        const raw = fmObj.readString("/Documents/satta7/ai_cfg.json") || st.getItem(AI_KEY) || "{}";
+        const o = JSON.parse(raw);
+        return { provider: o.provider || "groq", apiKey: (o.apiKey || "").trim(), model: (o.model || "").trim(), customUrl: (o.customUrl || "").trim() };
+      } catch (e) { return { provider: "groq", apiKey: "", model: "", customUrl: "" }; }
     }
     function setAiCfg(cfg) { try { st.setItem(AI_KEY, JSON.stringify(cfg)); } catch (e) {} }
     function clearAiCfg() { try { st.removeItem(AI_KEY); } catch (e) {} }
@@ -139,10 +142,10 @@
         const ans = await A.dialog({
           title: "⚠️ ไม่มี API Key — ไม่สามารถใช้งานโหมด AI ได้",
           message: "คุณยังไม่ได้ตั้งค่า API Key จึงไม่สามารถเรียกโหมดทำนายด้วย AI ได้ในขณะนี้\n\n• สามารถอ่านคำพยากรณ์ 4 จังหวะแบบ Zero-AI ในหน้าแอปได้ฟรีทันที\n• หรือกดปุ่มด้านล่างเพื่อใส่ API Key (รองรับ Groq ฟรี, OpenAI, Gemini, Claude และค่ายอื่นๆ)",
-          actions: ["⚙️ ไปตั้งค่า AI API"],
+          actions: ["⚙️ ไปตั้งค่าแอปพลิเคชัน"],
           cancel: "ปิด"
         });
-        if (ans === 0 && A.openAiSettings) await A.openAiSettings(getAiCfg, setAiCfg, clearAiCfg, AI_PROVIDERS);
+        if (ans === 0) nav("satta7://settings");
         return { ok: false, reason: "no_api_key" };
       }
       const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
