@@ -12266,6 +12266,1395 @@ function rkNav(cards, ch) {
   const nav = `<div class="rk-q"><b>วันนี้อยากรู้เรื่องอะไร?</b><span>แตะเลือก ดูทีละเรื่อง ไม่ต้องเลื่อนยาว</span></div><div class="rk-nav">${T.map((t, i) => `<label for="s4r-${i}" class="rk-t"><i>${t[0]}</i><b>${esc(t[1])}</b><small>${esc(t[2])}</small></label>`).join("")}</div>`;
   return radios + nav + cards.slice(0, 5).map((c, i) => `<div class="s4r-c s4r-${i}">${c}</div>`).join("") + cards.slice(5).join("");
 }
+
+// ================= S7V6 NATIVE 4-BEAT & 5-SYSTEM SCORECARD MODULE (r166) =================
+const S7V6 = (function() {
+/**
+ * Satta7 Core Calculation Engine — App Runtime (JavaScript / ESM)
+ * System: Standard Thai 7-Number 9-Base (KB_01 / KB_04)
+ * Strictly excludes B72 Phisadan formulas. 100% Zero-Pali.
+ * 100% parity with satta7_engine.py (Golden Reference).
+ */
+
+const SCHEMA_VERSION = "1.0.0";
+const SYSTEM_NAME = "Satta7 Standard (KB_01 / KB_04 — Strictly excludes B72 Phisadan)";
+
+// ---------------------------------------------------------------------------
+// Constants (KB_01 / KB_04)
+// ---------------------------------------------------------------------------
+
+const HOUSE_NAMES = {
+  base1: ["อัตตะ", "หินะ", "ธนัง", "ปิตา", "มาตา", "โภคา", "มัชฌิมา"],
+  base2: ["ตนุ", "กระดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ"],
+  base3: ["มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "พยายะ", "ทาสา", "ทาสี"],
+  base8: ["อาตมา", "ทาสา", "สิทธิโชค", "โภคสมบัติ", "มหาโจร", "มหาอุบาทว์", "มหาอุปถัมภ์"],
+  base9: ["อัตตะ", "สักกะ", "ญาติ", "ธนัง", "เคหัง", "นาวัง", "ภริยัง"],
+};
+
+const TOP_ROWS_HOUSES = [HOUSE_NAMES.base1, HOUSE_NAMES.base2, HOUSE_NAMES.base3];
+
+const DAY_NAMES = {
+  1: "อาทิตย์",
+  2: "จันทร์",
+  3: "อังคาร",
+  4: "พุธ",
+  5: "พฤหัสบดี",
+  6: "ศุกร์",
+  7: "เสาร์",
+};
+
+const STAR_NAMES = {
+  1: "อาทิตย์",
+  2: "จันทร์",
+  3: "อังคาร",
+  4: "พุธ",
+  5: "พฤหัสบดี",
+  6: "ศุกร์",
+  7: "เสาร์",
+  8: "ราหู",
+};
+
+const BAD_HOUSES = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+const SEVERE_FOLD_HOUSES = new Set(["อริ", "มรณะ", "พยายะ"]);
+
+const BASE4_GOOD = new Set([9, 11, 14, 16, 18, 19]);
+const BASE4_MEDIUM = new Set([5, 13, 15, 17, 21]);
+
+const BASE4_TO_STAR = {
+  3: 3,
+  4: 4,
+  5: 5,
+  6: 1,
+  7: 7,
+  8: 3,
+  10: 7,
+  12: 8,
+  15: 2,
+  17: 4,
+  19: 5,
+  20: 7,
+  21: 6,
+};
+
+const BANK_COLORS = {
+  1: { star: 1, power: 6, color: "สีแดง", examples: "ธนาคารโทนแดง (เช่น CIMB)" },
+  2: { star: 2, power: 15, color: "สีเหลือง", examples: "ธนาคารโทนเหลือง (เช่น กรุงศรีอยุธยา)" },
+  3: { star: 3, power: 8, color: "สีชมพู", examples: "ธนาคารโทนชมพู (เช่น ออมสิน)" },
+  4: { star: 4, power: 17, color: "สีเขียว", examples: "ธนาคารโทนเขียว (เช่น กสิกรไทย / ธ.ก.ส.)" },
+  5: { star: 5, power: 19, color: "สีส้ม", examples: "ธนาคารโทนส้ม (เช่น ธอส. / ธนชาต)" },
+  6: { star: 6, power: 21, color: "สีฟ้า/น้ำเงิน", examples: "ธนาคารโทนฟ้า-น้ำเงิน (เช่น กรุงไทย / กรุงเทพ / TTB)" },
+  7: { star: 7, power: 10, color: "สีม่วง", examples: "ธนาคารโทนม่วง (เช่น ไทยพาณิชย์ SCB)" },
+};
+
+const TAKSA_CYCLE_9 = [1, 9, 2, 3, 4, 7, 5, 8, 6];
+const TAKSA_RING_8 = [1, 2, 3, 4, 7, 5, 8, 6];
+const TAKSA_ROLE_NAMES = [
+  "บริวาร",
+  "อายุ",
+  "เดช",
+  "ศรี",
+  "มูละ",
+  "อุตสาหะ",
+  "มนตรี",
+  "กาลี",
+];
+
+const B59_RAY_TABLE = {
+  1: [1, 4, 5],
+  2: [2, 7, 6],
+  3: [3, 5, 1],
+  4: [4, 5, 1],
+  5: [5, 1, 4],
+  6: [6, 3, 5],
+  7: [7, 6, 3],
+  8: [8, 2, 7],
+};
+
+const ROEK_ORDER = [
+  "ทาสา",
+  "คหปติ",
+  "โจรา",
+  "เสนาปติ",
+  "กาละทัน",
+  "กัลยา",
+  "มหายักษ์",
+  "ธนบดินทร์",
+  "นะพจน์",
+];
+
+const ENEMY_PAIRS = new Set(["1-3", "2-5", "3-7", "4-8", "6-7"]);
+const SEPARATION_PAIRS = new Set(["2-7"]);
+const FRIEND_PAIRS = new Set(["1-5", "2-4", "3-6", "7-8"]);
+const POWER_PAIRS = new Set(["1-6", "2-8", "3-5", "4-7"]);
+const ELEMENT_PAIRS = new Set(["1-7", "2-5", "3-8", "4-6"]);
+
+// ---------------------------------------------------------------------------
+// Pure Math Helpers (Strict JS Modulo Safety)
+// ---------------------------------------------------------------------------
+
+function mod(n, m) {
+  return ((n % m) + m) % m;
+}
+
+function wrap7(n) {
+  return mod(n - 1, 7) + 1;
+}
+
+function gradeBase4(val) {
+  if (BASE4_GOOD.has(val)) return "good";
+  if (BASE4_MEDIUM.has(val)) return "medium";
+  return "weak";
+}
+
+function gregorianDayOfWeek(year, month, day) {
+  // Sakamoto's algorithm: 1=Sunday, 2=Monday, ..., 7=Saturday
+  const t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+  const y = month < 3 ? year - 1 : year;
+  const dow0 = mod(
+    y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) + t[month - 1] + day,
+    7
+  );
+  return dow0 + 1;
+}
+
+function parseDateStr(dateStr) {
+  const parts = String(dateStr).trim().split("-");
+  if (parts.length !== 3) {
+    throw new Error(`Invalid gregorian_date format (expected YYYY-MM-DD): ${dateStr}`);
+  }
+  return [parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10)];
+}
+
+function parseTimeStr(timeStr) {
+  const parts = String(timeStr).trim().split(":");
+  if (parts.length < 2) {
+    throw new Error(`Invalid birth_time format (expected HH:MM): ${timeStr}`);
+  }
+  return [parseInt(parts[0], 10), parseInt(parts[1], 10)];
+}
+
+// ---------------------------------------------------------------------------
+// Function 1: Date/Time Conversion + Pre-06:00 Day Shift + Wed Night Rahu
+// ---------------------------------------------------------------------------
+
+function convertThaiMonthToNum(thaiMonth) {
+  if (thaiMonth < 1 || thaiMonth > 12) {
+    throw new Error(`thai_month must be 1..12, got ${thaiMonth}`);
+  }
+  return wrap7(thaiMonth);
+}
+
+function convertZodiacYearToNum(zodiacIndex) {
+  if (zodiacIndex < 1 || zodiacIndex > 12) {
+    throw new Error(`zodiac_index must be 1..12, got ${zodiacIndex}`);
+  }
+  return wrap7(zodiacIndex);
+}
+
+function parseBirthInput({
+  day = null,
+  month = null,
+  year = null,
+  gregorian_date = null,
+  birth_time = null,
+  age_ying = 1,
+  transit_year_num = 1,
+  domain = "การงาน–ธุรกิจ",
+} = {}) {
+  const warnings = [];
+  let dayShifted = false;
+  let isWednesdayNight = false;
+
+  let hour = null;
+  if (birth_time !== null && birth_time !== undefined) {
+    const [h] = parseTimeStr(birth_time);
+    hour = h;
+    if (hour < 6) {
+      dayShifted = true;
+      warnings.push("เกิดช่วง 00:00–05:59 น. (คาบวัน) — ถอยวันเกิดทางโหราศาสตร์ลง 1 วัน และควรทายนิสัยผสานวันเก่า-ใหม่");
+    }
+  }
+
+  let astroDayNum;
+  if (gregorian_date !== null && gregorian_date !== undefined) {
+    const [gy, gm, gd] = parseDateStr(gregorian_date);
+    const rawDow = gregorianDayOfWeek(gy, gm, gd);
+    astroDayNum = dayShifted ? wrap7(rawDow - 1) : rawDow;
+    if (gm === 1 || gm === 2 || gm === 3 || gm === 4) {
+      if (gm === 4 && gd >= 12 && gd <= 16) {
+        warnings.push("เกิดช่วงรอยต่อสงกรานต์ (12–16 เม.ย.) — กรุณาตรวจปฏิทิน 100 ปีเพื่อยืนยันปีนักษัตร");
+      } else {
+        warnings.push("เกิดช่วง ม.ค.–เม.ย. — ระวังเส้นแบ่งปีนักษัตร (ขึ้น 1 ค่ำ เดือน 5) และวันเกิดจริง");
+      }
+    }
+  } else if (day !== null && day !== undefined) {
+    astroDayNum = wrap7(day);
+  } else {
+    throw new Error("Either day (1..7) or gregorian_date (YYYY-MM-DD) is required");
+  }
+
+  const chartDayNum = astroDayNum;
+
+  if (astroDayNum === 4 && hour !== null && (hour >= 18 || hour < 6)) {
+    isWednesdayNight = true;
+  }
+
+  const taksaBirthNum = isWednesdayNight ? 8 : chartDayNum;
+  const normMonth = month !== null && month !== undefined ? wrap7(month) : 1;
+  const normYear = year !== null && year !== undefined ? wrap7(year) : 1;
+
+  return {
+    gregorian_date: gregorian_date ?? null,
+    birth_time: birth_time ?? null,
+    day: chartDayNum,
+    month: normMonth,
+    year: normYear,
+    chart_day_num: chartDayNum,
+    astro_day_num: astroDayNum,
+    taksa_birth_num: taksaBirthNum,
+    day_shifted: dayShifted,
+    is_wednesday_night: isWednesdayNight,
+    age_ying: Math.trunc(age_ying),
+    transit_year_num: wrap7(transit_year_num),
+    domain,
+    boundary_warnings: warnings,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 2: 9-Base 63-Cell Standard Chart (KB_01 1.3)
+// ---------------------------------------------------------------------------
+
+function buildNineBaseChart(day, month, year) {
+  const d = wrap7(day);
+  const m = wrap7(month);
+  const y = wrap7(year);
+
+  const base1 = Array.from({ length: 7 }, (_, i) => wrap7(d + i));
+  const base2 = Array.from({ length: 7 }, (_, i) => wrap7(m + i));
+  const base3 = Array.from({ length: 7 }, (_, i) => wrap7(y + i));
+  const base4 = Array.from({ length: 7 }, (_, i) => base1[i] + base2[i] + base3[i]);
+  const base5 = Array.from({ length: 7 }, (_, i) => wrap7(base4[i]));
+  const base6 = Array.from({ length: 7 }, (_, i) => wrap7(base5[i] * 2));
+  const base7 = Array.from({ length: 7 }, (_, i) => wrap7(base6[i] * 2));
+  const base8 = Array.from({ length: 7 }, (_, i) => wrap7(base5[0] - 2 * i));
+  const b9Start = wrap7(base5[6] + base8[6]);
+  const base9 = Array.from({ length: 7 }, (_, i) => wrap7(b9Start - 2 * i));
+
+  const bases = { base1, base2, base3, base4, base5, base6, base7, base8, base9 };
+  const base4Grades = base4.map(gradeBase4);
+
+  const starHouses = {};
+  for (let s = 1; s <= 7; s++) {
+    const topH = [];
+    const extH = [];
+    for (const rKey of ["base1", "base2", "base3"]) {
+      bases[rKey].forEach((val, cIdx) => {
+        if (val === s) topH.push(HOUSE_NAMES[rKey][cIdx]);
+      });
+    }
+    for (const rKey of ["base8", "base9"]) {
+      bases[rKey].forEach((val, cIdx) => {
+        if (val === s) extH.push(HOUSE_NAMES[rKey][cIdx]);
+      });
+    }
+    starHouses[String(s)] = {
+      top_houses: topH,
+      extended_houses: extH,
+      all_houses: [...topH, ...extH],
+    };
+  }
+
+  return {
+    code: `${d}-${m}-${y}`,
+    cell_count: 63,
+    bases,
+    base4,
+    base4_grades: base4Grades,
+    house_names: {
+      base1: [...HOUSE_NAMES.base1],
+      base2: [...HOUSE_NAMES.base2],
+      base3: [...HOUSE_NAMES.base3],
+      base8: [...HOUSE_NAMES.base8],
+      base9: [...HOUSE_NAMES.base9],
+    },
+    star_houses: starHouses,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 3: 3-Point Calibration (ปิตา–พันธุ–ลาภะ, Col 3)
+// ---------------------------------------------------------------------------
+
+function computeThreePointCalibration(chart) {
+  const { bases } = chart;
+  const col = 3;
+  const b4Val = bases.base4[col];
+  const b4Grade = chart.base4_grades[col];
+
+  const makePoint = (rowKey) => {
+    const star = bases[rowKey][col];
+    return {
+      house: HOUSE_NAMES[rowKey][col],
+      star,
+      base4: b4Val,
+      base4_grade: b4Grade,
+      linked_houses: [...chart.star_houses[String(star)].all_houses],
+    };
+  };
+
+  const pita = makePoint("base1");
+  const phanthu = makePoint("base2");
+  const lapha = makePoint("base3");
+
+  return {
+    pita_mouth: pita,
+    phanthu_heart: phanthu,
+    lapha_seat: lapha,
+    mouth_matches_heart: pita.star === phanthu.star,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 4: Wai-Chon Transit (Checksum 84 Years, KB_01 7.1)
+// ---------------------------------------------------------------------------
+
+function computeWaiTransit(chart, ageYing) {
+  const { bases } = chart;
+  const top = [bases.base1, bases.base2, bases.base3];
+  const b4 = bases.base4;
+
+  const schedule = [];
+  let acc = 0;
+  const effectiveAge = mod(ageYing - 1, 84) + 1;
+  let active = null;
+
+  for (let col = 0; col < 7; col++) {
+    for (let row = 0; row < 3; row++) {
+      const star = top[row][col];
+      const startAge = acc + 1;
+      acc += star;
+      const entry = {
+        col: col + 1,
+        row: row + 1,
+        house: TOP_ROWS_HOUSES[row][col],
+        star,
+        base4: b4[col],
+        start_age: startAge,
+        end_age: acc,
+      };
+      schedule.push(entry);
+      if (startAge <= effectiveAge && effectiveAge <= acc) {
+        active = entry;
+      }
+    }
+  }
+
+  if (acc !== 84) {
+    throw new Error(`Wai-Chon checksum must be 84, got ${acc}`);
+  }
+
+  return {
+    checksum: acc,
+    effective_age: effectiveAge,
+    wai_house: active.house,
+    wai_star: active.star,
+    wai_row: active.row,
+    wai_col: active.col,
+    base4: active.base4,
+    start_age: active.start_age,
+    end_age: active.end_age,
+    is_age_35_pivot: ageYing >= 35,
+    schedule,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 5: Year, Month, Day Transits ([F77], KB_01 7.3)
+// ---------------------------------------------------------------------------
+
+function computeYearTransit(chart, ageYing) {
+  const { bases } = chart;
+  const top = [bases.base1, bases.base2, bases.base3];
+  const pairedKeys = ["base5", "base6", "base7"];
+
+  const idx = mod(ageYing - 1, 21);
+  const rowIndex = Math.floor(idx / 7);
+  const colIndex = idx % 7;
+
+  const star = top[rowIndex][colIndex];
+  const b4Val = bases.base4[colIndex];
+  const pairedStar = bases[pairedKeys[rowIndex]][colIndex];
+
+  return {
+    age_ying: Math.trunc(ageYing),
+    row_index: rowIndex,
+    col_index: colIndex,
+    house: TOP_ROWS_HOUSES[rowIndex][colIndex],
+    star,
+    base4: b4Val,
+    base4_grade: chart.base4_grades[colIndex],
+    paired_star: pairedStar,
+    paired_base: 5 + rowIndex,
+  };
+}
+
+function classifyTimingQuality(house, base4Grade, taksaRole) {
+  if (taksaRole === "กาลี" || BAD_HOUSES.has(house)) return "avoid";
+  if ((taksaRole === "ศรี" || taksaRole === "เดช" || taksaRole === "มนตรี") && (base4Grade === "good" || base4Grade === "medium")) {
+    return "golden";
+  }
+  return "neutral";
+}
+
+function computeMonthTransits(chart, taksa) {
+  const { bases } = chart;
+  const rolesByStar = taksa.roles_by_star;
+  const results = [];
+
+  for (let m = 1; m <= 12; m++) {
+    const colIndex = mod(m + 2, 7);
+    const house = HOUSE_NAMES.base2[colIndex];
+    const star = bases.base2[colIndex];
+    const b4Val = bases.base4[colIndex];
+    const b4Grade = chart.base4_grades[colIndex];
+    const pairedStar = bases.base6[colIndex];
+    const role = rolesByStar[String(star)];
+    results.push({
+      thai_month: m,
+      col_index: colIndex,
+      house,
+      star,
+      base4: b4Val,
+      base4_grade: b4Grade,
+      paired_star: pairedStar,
+      taksa_role: role,
+      quality: classifyTimingQuality(house, b4Grade, role),
+    });
+  }
+  return results;
+}
+
+function computeDayTransits(chart, taksa) {
+  const { bases } = chart;
+  const rolesByStar = taksa.roles_by_star;
+  const results = [];
+
+  for (let d = 1; d <= 7; d++) {
+    const colIndex = mod(d, 7);
+    const house = HOUSE_NAMES.base1[colIndex];
+    const star = bases.base1[colIndex];
+    const b4Val = bases.base4[colIndex];
+    const b4Grade = chart.base4_grades[colIndex];
+    const pairedStar = bases.base5[colIndex];
+    const role = rolesByStar[String(star)];
+    results.push({
+      astro_day_num: d,
+      day_name: DAY_NAMES[d],
+      col_index: colIndex,
+      house,
+      star,
+      base4: b4Val,
+      base4_grade: b4Grade,
+      paired_star: pairedStar,
+      taksa_role: role,
+      quality: classifyTimingQuality(house, b4Grade, role),
+    });
+  }
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// Function 6: Yam Atthakan + 9 Roek ([F16, F70], KB_01 7.4)
+// ---------------------------------------------------------------------------
+
+function yamPredictionGroup(star) {
+  if (star === 1 || star === 4 || star === 7) return "จริงทั้งหมด";
+  if (star === 2 || star === 5) return "50/50";
+  return "เท็จ/ปฏิเสธ";
+}
+
+function formatHHMM(totalMinutes) {
+  const m = mod(totalMinutes, 1440);
+  const hh = String(Math.floor(m / 60)).padStart(2, "0");
+  const mm = String(m % 60).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function computeYamAtthakan(astroDayNum, queryTime = null) {
+  const d = wrap7(astroDayNum);
+  const daySeq = Array.from({ length: 8 }, (_, i) => wrap7(d - 2 * i));
+  const nightSeq = Array.from({ length: 8 }, (_, i) => wrap7(d + 4 * i));
+
+  const buildSlots = (seq, baseMin, period) =>
+    seq.map((star, idx) => {
+      const startM = baseMin + idx * 90;
+      const endM = startM + 90;
+      return {
+        period,
+        slot_index: idx + 1,
+        start_time: formatHHMM(startM),
+        end_time: formatHHMM(endM),
+        star,
+        star_name: STAR_NAMES[star],
+        prediction_group: yamPredictionGroup(star),
+      };
+    });
+
+  const daySlots = buildSlots(daySeq, 360, "day");
+  const nightSlots = buildSlots(nightSeq, 1080, "night");
+
+  let currentSlot = null;
+  if (queryTime !== null && queryTime !== undefined) {
+    const [qh, qm] = parseTimeStr(queryTime);
+    const minsFrom0600 = mod(qh * 60 + qm - 360, 1440);
+    const isDay = minsFrom0600 < 720;
+    const offsetInHalf = isDay ? minsFrom0600 : minsFrom0600 - 720;
+    const yamIdx = Math.floor(offsetInHalf / 90);
+    const minuteInYam = offsetInHalf % 90;
+    const roekIdx = Math.floor(minuteInYam / 10);
+    const slotRef = isDay ? daySlots[yamIdx] : nightSlots[yamIdx];
+    currentSlot = {
+      query_time: queryTime,
+      period: slotRef.period,
+      slot_index: slotRef.slot_index,
+      start_time: slotRef.start_time,
+      end_time: slotRef.end_time,
+      star: slotRef.star,
+      star_name: slotRef.star_name,
+      prediction_group: slotRef.prediction_group,
+      roek_index: roekIdx + 1,
+      roek_name: ROEK_ORDER[roekIdx],
+    };
+  }
+
+  return {
+    astro_day_num: d,
+    day_sequence: daySeq,
+    night_sequence: nightSeq,
+    day_slots: daySlots,
+    night_slots: nightSlots,
+    roek_order: [...ROEK_ORDER],
+    current_slot: currentSlot,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 7: Taksa Transit with Center Ketu (5) ([N4-10, N4-11])
+// ---------------------------------------------------------------------------
+
+function buildTaksaRoles(boriwan) {
+  const bi = TAKSA_RING_8.indexOf(boriwan);
+  const orderedStars = Array.from({ length: 8 }, (_, i) => TAKSA_RING_8[mod(bi + i, 8)]);
+  const rolesByStar = {};
+  for (let i = 0; i < 8; i++) {
+    rolesByStar[String(orderedStars[i])] = TAKSA_ROLE_NAMES[i];
+  }
+  return {
+    boriwan: orderedStars[0],
+    ayu: orderedStars[1],
+    dech: orderedStars[2],
+    sri: orderedStars[3],
+    mula: orderedStars[4],
+    utsaha: orderedStars[5],
+    montri: orderedStars[6],
+    kali: orderedStars[7],
+    roles_by_star: rolesByStar,
+  };
+}
+
+function computeTaksaTransit(taksaBirthNum, ageYing) {
+  if (!TAKSA_RING_8.includes(taksaBirthNum)) {
+    throw new Error(`taksa_birth_num must be in ${TAKSA_RING_8}, got ${taksaBirthNum}`);
+  }
+  const startIdx = TAKSA_CYCLE_9.indexOf(taksaBirthNum);
+  const landVal = TAKSA_CYCLE_9[mod(startIdx + ageYing - 1, 9)];
+  const isCenterKetu = landVal === 9;
+  const boriwan = isCenterKetu ? 5 : landVal;
+
+  const transitRoles = buildTaksaRoles(boriwan);
+  const natalRoles = buildTaksaRoles(taksaBirthNum);
+
+  return {
+    birth_num: taksaBirthNum,
+    age_ying: Math.trunc(ageYing),
+    is_center_ketu: isCenterKetu,
+    boriwan: transitRoles.boriwan,
+    ayu: transitRoles.ayu,
+    dech: transitRoles.dech,
+    sri: transitRoles.sri,
+    mula: transitRoles.mula,
+    utsaha: transitRoles.utsaha,
+    montri: transitRoles.montri,
+    kali: transitRoles.kali,
+    roles_by_star: transitRoles.roles_by_star,
+    natal_roles_by_star: natalRoles.roles_by_star,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 8: Moving Taksa + 3-Stage Rays ([B59], KB_01 7.12)
+// ---------------------------------------------------------------------------
+
+function computeB59Rays(yearTransitStar, ageYing) {
+  const xStar = wrap7(yearTransitStar);
+  const startIdx = TAKSA_RING_8.indexOf(xStar);
+  const pStar = TAKSA_RING_8[mod(startIdx + ageYing - 1, 8)];
+  const rays = [...B59_RAY_TABLE[pStar]];
+  const chartRays = rays.map((r) => (r === 8 ? 4 : r));
+
+  return {
+    x_star: xStar,
+    p_star: pStar,
+    rays,
+    chart_rays: chartRays,
+    cause_star: rays[0],
+    main_effect_star: rays[1],
+    summary_star: rays[2],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Function 9: Yearly Chart Folding อ.ศ. ดุสิต (KB_01 7.5)
+// ---------------------------------------------------------------------------
+
+function computeYearlyFold(chart, transitYearNum) {
+  const ty = wrap7(transitYearNum);
+  const shift = ty - 1;
+  const { bases } = chart;
+
+  const foldedBases = {};
+  const houseMappings = {};
+  const notableShifts = [];
+
+  const rowKeys = ["base1", "base2", "base3"];
+  rowKeys.forEach((rKey, rIdx) => {
+    const origRow = bases[rKey];
+    foldedBases[rKey] = Array.from({ length: 7 }, (_, c) => origRow[mod(c + shift, 7)]);
+
+    for (let origC = 0; origC < 7; origC++) {
+      const newC = mod(origC - shift, 7);
+      const origHouse = TOP_ROWS_HOUSES[rIdx][origC];
+      const newHouse = TOP_ROWS_HOUSES[rIdx][newC];
+      const star = origRow[origC];
+      houseMappings[origHouse] = {
+        star,
+        original_house: origHouse,
+        new_house: newHouse,
+        row_index: rIdx,
+        original_col: origC,
+        new_col: newC,
+      };
+      if (shift > 0) {
+        if (["ศุภะ", "ปัตนิ", "กัมมะ", "อัตตะ", "ตนุ"].includes(origHouse) && SEVERE_FOLD_HOUSES.has(newHouse)) {
+          notableShifts.push(`${origHouse} (${star}) → ${newHouse}`);
+        } else if (["หินะ", "อริ", "มรณะ", "พยายะ"].includes(origHouse) && ["อัตตะ", "ตนุ"].includes(newHouse)) {
+          notableShifts.push(`${origHouse} (${star}) → ${newHouse}`);
+        } else if (origHouse === "มรณะ" && newHouse === "ลาภะ") {
+          notableShifts.push(`มรณะ (${star}) → ลาภะ (ทุกขลาภ)`);
+        } else if (origHouse === "พยายะ" && newHouse === "มรณะ") {
+          notableShifts.push(`พยายะ (${star}) → มรณะ (ทิ้งโรค/ทิ้งปัญหา)`);
+        }
+      }
+    }
+  });
+
+  return {
+    transit_year_num: ty,
+    shift,
+    folded_bases: foldedBases,
+    house_mappings: houseMappings,
+    notable_shifts: notableShifts,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Auto-Highlighter
+// ---------------------------------------------------------------------------
+
+function pairType(a, b) {
+  const key = `${Math.min(a, b)}-${Math.max(a, b)}`;
+  const tags = [];
+  if (ENEMY_PAIRS.has(key)) tags.push("คู่ศัตรู");
+  if (SEPARATION_PAIRS.has(key)) tags.push("คู่พลัดพราก");
+  if (FRIEND_PAIRS.has(key)) tags.push("คู่มิตร");
+  if (POWER_PAIRS.has(key)) tags.push("คู่สมพล");
+  if (ELEMENT_PAIRS.has(key)) tags.push("คู่ธาตุ");
+  return tags;
+}
+
+function computeAutoHighlights(chart, waiTransit, yearTransit, taksa, b59Rays, yearlyFold) {
+  const { bases } = chart;
+  const b4 = bases.base4;
+
+  // 1. Double / Triple Lock
+  const locks = [];
+  const sameWaiYear = waiTransit.wai_house === yearTransit.house;
+  const ytStar = yearTransit.star;
+  const ytHouse = yearTransit.house;
+  const ytBad = BAD_HOUSES.has(ytHouse) || yearTransit.base4_grade === "weak";
+
+  if (sameWaiYear) {
+    let lockLevel = "Double Lock";
+    const extraTriggers = [];
+    if (taksa.kali === ytStar || b59Rays.main_effect_star === ytStar) {
+      lockLevel = "Triple Lock";
+      if (taksa.kali === ytStar) extraTriggers.push("กาลีจร");
+      if (b59Rays.main_effect_star === ytStar) extraTriggers.push("รังสีตัวกลาง");
+    }
+    locks.push({
+      level: lockLevel,
+      severity: ytBad ? "critical" : "notable",
+      house: ytHouse,
+      star: ytStar,
+      base4: yearTransit.base4,
+      triggers: ["วัยจร", "ปีจร", ...extraTriggers],
+    });
+  }
+
+  for (let cIdx = 0; cIdx < 7; cIdx++) {
+    if (chart.base4_grades[cIdx] === "weak") {
+      const rowKeys = ["base1", "base2", "base3"];
+      for (let rIdx = 0; rIdx < 3; rIdx++) {
+        const h = TOP_ROWS_HOUSES[rIdx][cIdx];
+        const s = bases[rowKeys[rIdx]][cIdx];
+        if (h === "มรณะ" || h === "พยายะ" || h === "อริ") {
+          const hitTaksa = taksa.boriwan === s || taksa.kali === s;
+          const hitB59 = b59Rays.chart_rays.includes(s);
+          const foldBad = Object.values(yearlyFold.house_mappings).some(
+            (m) =>
+              ["อัตตะ", "ตนุ", "มรณะ", "พยายะ"].includes(m.new_house) &&
+              ["หินะ", "ศุภะ", h].includes(m.original_house) &&
+              m.new_house !== m.original_house
+          );
+          if (hitTaksa && hitB59 && foldBad) {
+            locks.push({
+              level: "Triple Lock",
+              severity: "critical",
+              house: h,
+              star: s,
+              base4: b4[cIdx],
+              triggers: ["พื้นดวงเสีย", "ทักษาจร", "รังสี [B59]", "พับดวง"],
+            });
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Column pair relations & enemy pairs on strong base
+  const columnPairRelations = [];
+  const enemyPairsOnStrongBase = [];
+
+  for (let cIdx = 0; cIdx < 7; cIdx++) {
+    const b4Val = b4[cIdx];
+    const colStars = [bases.base1[cIdx], bases.base2[cIdx], bases.base3[cIdx]];
+    const powerStar = BASE4_TO_STAR[b4Val] ?? null;
+    const seenPairs = new Set();
+    const found = [];
+
+    for (let i = 0; i < 3; i++) {
+      for (let j = i + 1; j < 3; j++) {
+        const a = colStars[i];
+        const b = colStars[j];
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const key = `${lo}-${hi}`;
+        if (seenPairs.has(key)) continue;
+        const tags = pairType(a, b);
+        if (tags.length > 0) {
+          seenPairs.add(key);
+          found.push({ pair: [lo, hi], tags, source: "column" });
+          if (tags.includes("คู่ศัตรู") && (b4Val === 14 || b4Val === 16 || b4Val === 18)) {
+            enemyPairsOnStrongBase.push({
+              col: cIdx + 1,
+              pair: [lo, hi],
+              base4: b4Val,
+              houses: [HOUSE_NAMES.base1[cIdx], HOUSE_NAMES.base2[cIdx], HOUSE_NAMES.base3[cIdx]],
+            });
+          }
+        }
+      }
+    }
+
+    if (powerStar !== null) {
+      for (const s of colStars) {
+        if (s === powerStar) continue;
+        const lo = Math.min(s, powerStar);
+        const hi = Math.max(s, powerStar);
+        const key = `${lo}-${hi}`;
+        if (seenPairs.has(key)) continue;
+        const tags = pairType(s, powerStar);
+        if (tags.length > 0) {
+          seenPairs.add(key);
+          found.push({ pair: [lo, hi], tags, source: "base4_power" });
+        }
+      }
+    }
+
+    columnPairRelations.push({
+      col: cIdx + 1,
+      base4: b4Val,
+      base4_grade: chart.base4_grades[cIdx],
+      relations: found,
+    });
+  }
+
+  // 3. Base-4 Ricochet Chains
+  const base4RicochetChains = [];
+  for (let cIdx = 0; cIdx < 7; cIdx++) {
+    const b4Val = b4[cIdx];
+    const targetStar = BASE4_TO_STAR[b4Val] ?? null;
+    if (targetStar !== null && targetStar >= 1 && targetStar <= 7) {
+      base4RicochetChains.push({
+        col: cIdx + 1,
+        base4: b4Val,
+        power_star: targetStar,
+        power_star_name: STAR_NAMES[targetStar],
+        ricochet_houses: [...chart.star_houses[String(targetStar)].top_houses],
+      });
+    }
+  }
+
+  // 4. Bank Color Guide from Base-4
+  const financeCols = [0, 1, 2, 3, 5];
+  const recommendedBanks = [];
+  const avoidBanks = [];
+  const seenBankStars = new Set();
+
+  for (const cIdx of financeCols) {
+    const b4Val = b4[cIdx];
+    const pStar = BASE4_TO_STAR[b4Val] ?? null;
+    if (pStar === null || !(pStar in BANK_COLORS) || seenBankStars.has(pStar)) continue;
+    seenBankStars.add(pStar);
+    const role = taksa.roles_by_star[String(pStar)];
+    const starTop = chart.star_houses[String(pStar)].top_houses;
+    const badHits = starTop.filter((h) => BAD_HOUSES.has(h));
+    const info = {
+      ...BANK_COLORS[pStar],
+      taksa_role: role,
+      base4: b4Val,
+      bad_house_hits: badHits,
+    };
+    if (role === "กาลี" || badHits.length >= 2) {
+      avoidBanks.push(info);
+    } else {
+      recommendedBanks.push(info);
+    }
+  }
+
+  // 5. Health & Safety Precaution Flags
+  const healthPrecautionFlags = [];
+  const checkHouses = [
+    ["โภคา", bases.base1[5]],
+    ["พันธุ", bases.base2[3]],
+    ["เคหัง", bases.base9[4]],
+  ];
+  for (const [hName, sVal] of checkHouses) {
+    const starTop = chart.star_houses[String(sVal)].top_houses;
+    const badHits = starTop.filter((h) => BAD_HOUSES.has(h));
+    if (badHits.length > 0 && (waiTransit.wai_star === sVal || yearTransit.star === sVal)) {
+      healthPrecautionFlags.push({
+        source_house: hName,
+        star: sVal,
+        bad_house_hits: badHits,
+        note: "ควรตรวจสุขภาพประจำปีและดูแลความปลอดภัยเชิงป้องกันเป็นพิเศษ",
+      });
+    }
+  }
+
+  return {
+    locks,
+    enemy_pairs_on_strong_base: enemyPairsOnStrongBase,
+    column_pair_relations: columnPairRelations,
+    base4_ricochet_chains: base4RicochetChains,
+    bank_color_guide: {
+      recommended: recommendedBanks,
+      avoid: avoidBanks,
+    },
+    health_precaution_flags: healthPrecautionFlags,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Universal Transit Scorecard (0–10)
+// ---------------------------------------------------------------------------
+
+function normalizeDomain(domain) {
+  const d = String(domain || "").trim();
+  if (d.includes("เงิน") || d.includes("สินเชื่อ") || d.includes("หนี้")) return "การเงิน–สินเชื่อ";
+  if (d.includes("รัก") || d.includes("แต่ง") || d.includes("คู่")) return "ความรัก–แต่งงาน";
+  if (d.includes("ศึกษา") || d.includes("สอบ") || d.includes("เรียน")) return "การศึกษา–การสอบ";
+  if (d.includes("สุขภาพ") || d.includes("ป่วย")) return "สุขภาพ";
+  if (d.includes("วิกฤต") || d.includes("คดี")) return "วิกฤต–คดีความ";
+  return "การงาน–ธุรกิจ";
+}
+
+function starOfHouse(chart, houseName) {
+  const { bases } = chart;
+  for (const rKey of ["base1", "base2", "base3"]) {
+    const idx = HOUSE_NAMES[rKey].indexOf(houseName);
+    if (idx !== -1) return bases[rKey][idx];
+  }
+  return bases.base1[0];
+}
+
+function dedupeInts(vals) {
+  const out = [];
+  for (const v of vals) {
+    if (!out.includes(v)) out.push(v);
+  }
+  return out;
+}
+
+function computeUniversalScorecard(
+  chart,
+  waiTransit,
+  yearTransit,
+  monthTransits,
+  dayTransits,
+  taksa,
+  b59Rays,
+  yearlyFold,
+  autoHighlights,
+  domain = "การงาน–ธุรกิจ"
+) {
+  const normDomain = normalizeDomain(domain);
+  const roles = taksa.roles_by_star;
+
+  let targetHouses;
+  let targetStars;
+  if (normDomain === "การงาน–ธุรกิจ") {
+    targetHouses = ["กัมมะ", "ศุภะ", "ลาภะ"];
+    targetStars = dedupeInts([starOfHouse(chart, "กัมมะ"), starOfHouse(chart, "ศุภะ"), taksa.dech]);
+  } else if (normDomain === "การเงิน–สินเชื่อ") {
+    targetHouses = ["ธนัง", "กระดุมภะ", "ลาภะ", "โภคา"];
+    targetStars = dedupeInts([starOfHouse(chart, "ธนัง"), starOfHouse(chart, "กระดุมภะ"), 6]);
+  } else if (normDomain === "ความรัก–แต่งงาน") {
+    targetHouses = ["ปัตนิ", "ศุภะ", "พันธุ"];
+    targetStars = dedupeInts([6, 1, starOfHouse(chart, "ปัตนิ")]);
+  } else if (normDomain === "การศึกษา–การสอบ") {
+    targetHouses = ["ศุภะ", "ลาภะ", "ปุตตะ"];
+    targetStars = dedupeInts([5, 4, starOfHouse(chart, "ศุภะ")]);
+  } else if (normDomain === "สุขภาพ") {
+    targetHouses = ["อัตตะ", "ตนุ", "ศุภะ"];
+    const natalAyu = TAKSA_RING_8[mod(TAKSA_RING_8.indexOf(taksa.birth_num) + 1, 8)];
+    targetStars = dedupeInts([starOfHouse(chart, "อัตตะ"), starOfHouse(chart, "ตนุ"), natalAyu]);
+  } else {
+    targetHouses = ["กัมมะ", "ศุภะ", "ตนุ"];
+    targetStars = dedupeInts([starOfHouse(chart, "อัตตะ"), starOfHouse(chart, "ตนุ"), 5]);
+  }
+
+  // System 1
+  const ytHouse = yearTransit.house;
+  const ytB4Grade = yearTransit.base4_grade;
+  const waiHouse = waiTransit.wai_house;
+  const hasCriticalLock = autoHighlights.locks.some((lk) => lk.severity === "critical");
+
+  let s1Score;
+  let s1Reason;
+  if (hasCriticalLock && (waiHouse === ytHouse || normDomain === "วิกฤต–คดีความ")) {
+    s1Score = 0;
+    s1Reason = `วัยจร (${waiHouse}) ซ้อนปีจร (${ytHouse} ฐาน ${yearTransit.base4}) เกิดสัญญาณล็อกซ้ำ`;
+  } else if (BAD_HOUSES.has(ytHouse) && ytB4Grade === "weak") {
+    s1Score = 0;
+    s1Reason = `ปีจรตกภพเสีย (${ytHouse}) บนฐานอ่อน (${yearTransit.base4})`;
+  } else if (BAD_HOUSES.has(ytHouse)) {
+    s1Score = 1;
+    s1Reason = `ปีจรตกภพเสีย (${ytHouse}) แต่มีฐาน ${yearTransit.base4} ประคองบางส่วน`;
+  } else if (ytB4Grade === "good" && !BAD_HOUSES.has(waiHouse)) {
+    s1Score = 2;
+    s1Reason = `วัยจร (${waiHouse}) และปีจร (${ytHouse}) อยู่ภพดีบนฐานแข็ง (${yearTransit.base4})`;
+  } else if (targetHouses.includes(ytHouse) && (ytB4Grade === "good" || ytB4Grade === "medium") && !BAD_HOUSES.has(waiHouse)) {
+    s1Score = 2;
+    s1Reason = `ปีจรเข้าภพเป้าหมาย (${ytHouse}) ฐาน ${yearTransit.base4}`;
+  } else {
+    s1Score = 1;
+    s1Reason = `วัยจร (${waiHouse}) และปีจร (${ytHouse} ฐาน ${yearTransit.base4}) ให้ผลผสม/มีเงื่อนไข`;
+  }
+
+  // System 2
+  const goodRoles = new Set(["ศรี", "เดช", "มนตรี"]);
+  const goodCount = targetStars.filter((s) => goodRoles.has(roles[String(s)])).length;
+  const kaliStars = targetStars.filter((s) => roles[String(s)] === "กาลี");
+
+  const kaliNum = taksa.kali;
+  const kaliBadNatalHits =
+    kaliNum >= 1 && kaliNum <= 7
+      ? chart.star_houses[String(kaliNum)].top_houses.filter((h) => BAD_HOUSES.has(h))
+      : [];
+
+  let s2Score;
+  let s2Reason;
+  if (
+    kaliStars.length >= 2 ||
+    (kaliStars.length === 1 && kaliStars[0] === targetStars[0]) ||
+    (normDomain === "สุขภาพ" && kaliStars.length >= 1 && targetStars.slice(0, 2).includes(kaliStars[0])) ||
+    (normDomain === "วิกฤต–คดีความ" && (kaliStars.length >= 1 || kaliBadNatalHits.length >= 2))
+  ) {
+    s2Score = 0;
+    s2Reason = `ดาวเป้าหมายหลัก/จุดเสี่ยง (${kaliNum}) ตกกาลีจร (-100%)`;
+  } else if (
+    kaliStars.length === 0 &&
+    (goodCount >= 2 ||
+      (normDomain === "การงาน–ธุรกิจ" &&
+        goodCount >= 1 &&
+        goodRoles.has(roles[String(starOfHouse(chart, "ลาภะ"))])))
+  ) {
+    s2Score = 2;
+    s2Reason = "ดาวเป้าหมายได้ ศรี/เดช/มนตรี สนับสนุนเต็มที่ และไร้กาลีจร";
+  } else {
+    s2Score = 1;
+    s2Reason = `สัญญาณทักษาจรปานกลาง (ดี ${goodCount} ดวง, กาลี ${kaliStars.length} ดวง)`;
+  }
+
+  // System 3
+  const rayCauseChart = b59Rays.chart_rays[0];
+  const rayMidChart = b59Rays.chart_rays[1];
+  const rayEndChart = b59Rays.chart_rays[2];
+  const midRole = roles[String(b59Rays.main_effect_star)];
+  const endRole = roles[String(b59Rays.summary_star)];
+  const midHouses = chart.star_houses[String(rayMidChart)].top_houses;
+  const endHouses = chart.star_houses[String(rayEndChart)].top_houses;
+  const midBadHits = midHouses.filter((h) => BAD_HOUSES.has(h));
+  const endBadHits = endHouses.filter((h) => BAD_HOUSES.has(h));
+
+  let healthRayTrigger = false;
+  if (normDomain === "สุขภาพ") {
+    const rowKeys = ["base1", "base2", "base3"];
+    for (const rs of [rayCauseChart, rayMidChart]) {
+      for (let cIdx = 0; cIdx < 7; cIdx++) {
+        if (chart.base4_grades[cIdx] === "weak") {
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const h = TOP_ROWS_HOUSES[rIdx][cIdx];
+            if (chart.bases[rowKeys[rIdx]][cIdx] === rs && (h === "มรณะ" || h === "พยายะ")) {
+              healthRayTrigger = true;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  let s3Score;
+  let s3Reason;
+  if (midRole === "กาลี" || healthRayTrigger || (midBadHits.length >= 2 && !goodRoles.has(midRole))) {
+    s3Score = 0;
+    s3Reason = `รังสี (${b59Rays.rays[0]}→${b59Rays.rays[1]}→${b59Rays.rays[2]}) ตกกาลีจรหรือจุดชนวนภพเสียหลัก`;
+  } else if (
+    (goodRoles.has(midRole) || midHouses.some((h) => targetHouses.includes(h))) &&
+    (endRole !== "กาลี" || midHouses.some((h) => ["ศุภะ", "ลาภะ", "ปัตนิ", "ธนัง"].includes(h))) &&
+    endBadHits.length <= 1
+  ) {
+    s3Score = 2;
+    s3Reason = `รังสีตัวกลาง (${b59Rays.main_effect_star}) และปลาย (${b59Rays.summary_star}) ส่งเสริมภพเป้าหมาย`;
+  } else {
+    s3Score = 1;
+    s3Reason = `รังสี (${b59Rays.rays[0]}→${b59Rays.rays[1]}→${b59Rays.rays[2]}) ให้ผลปานกลางหรือมีแรงต้านปลายทาง`;
+  }
+
+  // System 4
+  const foldMap = yearlyFold.house_mappings;
+  let s4Score;
+  let s4Reason;
+  if (yearlyFold.shift === 0) {
+    s4Score = 2;
+    s4Reason = "ปีชวด/มะแม (ผังคงรูปเดิม) ภพเป้าหมายไม่ย้ายตกภพเสีย";
+  } else {
+    const primaryHouse = targetHouses[0];
+    const badMoves = targetHouses
+      .filter((h) => SEVERE_FOLD_HOUSES.has(foldMap[h].new_house))
+      .map((h) => `${h}→${foldMap[h].new_house}`);
+    const incomingBad = ["หินะ", "อริ", "มรณะ", "พยายะ"]
+      .filter((h) => foldMap[h].new_house === "อัตตะ" || foldMap[h].new_house === "ตนุ")
+      .map((h) => `${h}→${foldMap[h].new_house}`);
+    const primaryFellBad = SEVERE_FOLD_HOUSES.has(foldMap[primaryHouse].new_house);
+
+    if (
+      badMoves.length >= 2 ||
+      (primaryFellBad && ["การงาน–ธุรกิจ", "ความรัก–แต่งงาน", "วิกฤต–คดีความ"].includes(normDomain)) ||
+      (incomingBad.length >= 1 && badMoves.length >= 1)
+    ) {
+      s4Score = 0;
+      s4Reason = `พับดวงพบภพสำคัญย้ายชนเสีย: ${[...badMoves, ...incomingBad].join(", ")}`;
+    } else if (badMoves.length === 0 && incomingBad.length === 0) {
+      s4Score = 2;
+      s4Reason = "พับดวงรายปีไม่พบภพเป้าหมายย้ายตก อริ/มรณะ/พยายะ";
+    } else {
+      s4Score = 1;
+      s4Reason = `พับดวงมีจุดต้องระวังบางส่วน: ${[...badMoves, ...incomingBad].join(", ")}`;
+    }
+  }
+
+  // System 5
+  const goldenMonths = monthTransits.filter((m) => m.quality === "golden").map((m) => m.thai_month);
+  const goldenDays = dayTransits.filter((d) => d.quality === "golden").map((d) => d.day_name);
+  const tripleLocks = autoHighlights.locks.filter((lk) => lk.level === "Triple Lock" && lk.severity === "critical");
+
+  let targetGoodBaseCount = 0;
+  for (const h of targetHouses) {
+    for (const rKey of ["base1", "base2", "base3"]) {
+      const cIdx = HOUSE_NAMES[rKey].indexOf(h);
+      if (cIdx !== -1) {
+        if (chart.base4_grades[cIdx] === "good" || chart.base4_grades[cIdx] === "medium") {
+          targetGoodBaseCount += 1;
+        }
+        break;
+      }
+    }
+  }
+
+  let s5Score;
+  let s5Reason;
+  if (tripleLocks.length > 0) {
+    s5Score = 0;
+    s5Reason = "พบสัญญาณ Triple Lock ซ้ำรอยจุดอ่อนพื้นดวงเดิม";
+  } else if (targetGoodBaseCount >= 2 && goldenMonths.length >= 2 && goldenDays.length >= 1) {
+    s5Score = 2;
+    s5Reason = `พื้นดวงฐานเป้าหมายแข็งแรง + มีเดือนทอง ${goldenMonths.length} เดือน และวันทอง ${goldenDays.length} วัน`;
+  } else {
+    s5Score = 1;
+    s5Reason = "พื้นดวงมีเงื่อนไขต้องคัดจังหวะเดือนทอง/วันทองและปรับแผนรับมือ";
+  }
+
+  const totalScore = s1Score + s2Score + s3Score + s4Score + s5Score;
+  let zone;
+  let zoneLabel;
+  if (totalScore >= 8) {
+    zone = "green";
+    zoneLabel = "ไฟเขียว — เดินหน้าเต็มกำลัง";
+  } else if (totalScore >= 5) {
+    zone = "yellow";
+    zoneLabel = "ไฟเหลือง — เดินหน้าแบบมีเงื่อนไข";
+  } else {
+    zone = "red";
+    zoneLabel = "ไฟแดง — ตั้งรับและห้ามฝืน";
+  }
+
+  const colorOf = (sc) => (sc === 2 ? "green" : sc === 1 ? "yellow" : "red");
+
+  return {
+    domain: normDomain,
+    target_houses: targetHouses,
+    target_stars: targetStars,
+    systems: {
+      s1_wai_and_year: { score: s1Score, color: colorOf(s1Score), reason: s1Reason },
+      s2_taksa_transit: { score: s2Score, color: colorOf(s2Score), reason: s2Reason },
+      s3_b59_rays: { score: s3Score, color: colorOf(s3Score), reason: s3Reason },
+      s4_yearly_fold: { score: s4Score, color: colorOf(s4Score), reason: s4Reason },
+      s5_natal_and_timing: { score: s5Score, color: colorOf(s5Score), reason: s5Reason },
+    },
+    total_score: totalScore,
+    max_score: 10,
+    zone,
+    zone_label: zoneLabel,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Master Entry Point: analyzeChart() / analyze_chart()
+// ---------------------------------------------------------------------------
+
+function analyzeChart({
+  day = null,
+  month = null,
+  year = null,
+  gregorian_date = null,
+  birth_time = null,
+  age_ying = 1,
+  transit_year_num = 1,
+  domain = "การงาน–ธุรกิจ",
+  yam_query_time = null,
+} = {}) {
+  const norm = parseBirthInput({
+    day,
+    month,
+    year,
+    gregorian_date,
+    birth_time,
+    age_ying,
+    transit_year_num,
+    domain,
+  });
+
+  const chart = buildNineBaseChart(norm.day, norm.month, norm.year);
+  const calibration = computeThreePointCalibration(chart);
+  const waiTransit = computeWaiTransit(chart, norm.age_ying);
+  const yearTransit = computeYearTransit(chart, norm.age_ying);
+  const taksa = computeTaksaTransit(norm.taksa_birth_num, norm.age_ying);
+  const monthTransits = computeMonthTransits(chart, taksa);
+  const dayTransits = computeDayTransits(chart, taksa);
+  const yamAtthakan = computeYamAtthakan(norm.astro_day_num, yam_query_time);
+  const b59Rays = computeB59Rays(yearTransit.star, norm.age_ying);
+  const yearlyFold = computeYearlyFold(chart, norm.transit_year_num);
+  const autoHighlights = computeAutoHighlights(
+    chart,
+    waiTransit,
+    yearTransit,
+    taksa,
+    b59Rays,
+    yearlyFold
+  );
+  const scorecard = computeUniversalScorecard(
+    chart,
+    waiTransit,
+    yearTransit,
+    monthTransits,
+    dayTransits,
+    taksa,
+    b59Rays,
+    yearlyFold,
+    autoHighlights,
+    norm.domain
+  );
+
+  return {
+    schema_version: SCHEMA_VERSION,
+    system: SYSTEM_NAME,
+    input_normalized: norm,
+    chart,
+    three_point_calibration: calibration,
+    wai_transit: waiTransit,
+    year_transit: yearTransit,
+    month_transits: monthTransits,
+    day_transits: dayTransits,
+    yam_atthakan: yamAtthakan,
+    taksa,
+    b59_rays: b59Rays,
+    yearly_fold: yearlyFold,
+    scorecard,
+    auto_highlights: autoHighlights,
+  };
+}
+
+const analyze_chart = analyzeChart;
+
+  const KB = {"version": "1.0", "dict": {"schema_version": "1.0.0", "system": "Satta7 Standard Zero-AI Narrative Dictionary (KB_01 / KB_04 — Zero-Pali 100%)", "three_point_calibration": {"pita_mouth": {"1": "พูดจาตรงไปตรงมา ชัดเจน มีอำนาจ รักศักดิ์ศรี ไม่ชอบอ้อมค้อม เวลาจริงจังน้ำเสียงจะหนักแน่น", "2": "พูดจาอ่อนหวาน มีเสน่ห์ นุ่มนวล รู้จักเอาใจคนฟัง ทำให้ผู้ใหญ่และคนรอบข้างเอ็นดูง่าย", "3": "พูดเร็ว ตรง ไม่อ้อมค้อม กล้าชน กล้าเถียงเพื่อความถูกต้อง แต่เวลาโกรธอาจเผลอพูดแรง", "4": "ช่างเจรจา คิดไวพูดไว มีไหวพริบทางการสื่อสาร ค้าขายและต่อรองเก่ง มักพูดเน้นเหตุผลและผลประโยชน์ที่จับต้องได้", "5": "พูดจามีหลักการ น่าเชื่อถือ ชอบให้คำปรึกษา สอนหรืออธิบายด้วยเหตุผลจนบางครั้งดูเหมือนเป็นผู้ใหญ่เกินวัย", "6": "พูดจาไพเราะ มีอารมณ์ขัน สร้างบรรยากาศสบายๆ เก่ง ชอบพูดเรื่องสวยงาม ความสุข และความบันเทิง", "7": "พูดน้อยแต่คิดเยอะ พูดจริงทำจริง เวลากดดันจะเงียบเก็บความรู้สึกหรือพูดห้วนตรงประเด็น"}, "phanthu_heart": {"1": "จิตใจรักเกียรติ ถือศักดิ์ศรี มุ่งมั่นเป็นผู้นำ เสียเงินยอมได้แต่เสียหน้าไม่ยอม", "2": "จิตใจอ่อนโยน ละเอียดอ่อน ใส่ใจความรู้สึกคนอื่น แต่บางช่วงอาจลังเลหรือคิดมากง่าย", "3": "จิตใจเด็ดเดี่ยว กล้าลุย ไม่กลัวปัญหา ตัดสินใจไว แต่ใจร้อนเมื่อถูกท้าทาย", "4": "จิตใจช่างคิด ช่างวิเคราะห์ ชอบวางแผนและปรับตัวไว มีโลกส่วนตัวและไม่ชอบให้ใครก้าวก่ายขอบเขต", "5": "จิตใจรักความถูกต้อง มีคุณธรรม ชอบเรียนรู้และวางระบบ มักเป็นที่พึ่งทางความคิดให้ครอบครัว", "6": "จิตใจรักความสุข ความสงบ และความสวยงาม อ่อนไหวต่อเรื่องความรักและครอบครัว ชอบดูแลคนที่รัก", "7": "จิตใจอดทนสูง แบกรับภาระเงียบๆ คิดรอบคอบระยะยาว แต่เก็บความเครียดไว้กับตัวนาน"}, "lapha_seat": {"1": "วิถีชีวิตมุ่งสร้างชื่อเสียงและตำแหน่งที่โดดเด่น ชอบงานที่มีเกียรติและพื้นที่ให้แสดงภาวะผู้นำ", "2": "วิถีชีวิตผูกพันกับงานบริการ ผู้คน และความสัมพันธ์ที่อบอุ่น มีเสน่ห์ดึงดูดผู้ใหญ่และลูกค้า", "3": "วิถีชีวิตต้องลงมือทำจริง ลุยงานภาคสนามหรือแก้ปัญหาเฉพาะหน้า ยิ่งเคลื่อนไหวยิ่งได้ผลลัพธ์", "4": "วิถีชีวิตเด่นด้านการค้าขาย สื่อสาร เอกสาร ตัวเลข และเครือข่าย ยิ่งเจรจาเก่งยิ่งเปิดช่องทางรายได้", "5": "วิถีชีวิตเด่นด้านวิชาการ การเป็นที่ปรึกษา การบริหารระบบ หรือธุรกิจที่อาศัยความน่าเชื่อถือ", "6": "วิถีชีวิตเด่นด้านการเงิน ความงาม ศิลปะ อาหาร หรือธุรกิจที่สร้างความสุขและประสบการณ์ดีๆ ให้ลูกค้า", "7": "วิถีชีวิตเป็นสายอึด สร้างฐานะแบบค่อยเป็นค่อยไป งานใหญ่ อสังหาฯ หรือโครงการระยะยาวที่ได้ผลตอบแทนก้อนโต"}, "mouth_matches_heart": {"true": "ดาวปาก (ปิตา) กับดาวใจ (พันธุ) เป็นเลขเดียวกัน — เป็นคนปากตรงกับใจ คิดอย่างไรพูดอย่างนั้น ไม่มีเสแสร้ง", "false": "ดาวปาก (ปิตา) กับดาวใจ (พันธุ) เป็นคนละเลข — วิธีพูดที่แสดงออกภายนอกกับความรู้สึกแท้จริงในใจมีจังหวะต่างกัน ควรสังเกตทั้งคำพูดและเจตนาควบคู่กัน"}}, "base4_grades": {"good": "ฐานแข็งแรงมาก (เกรดดีมาก) — มีแรงส่งหนุนให้ฝ่าฟันและปิดงานใหญ่ได้สำเร็จ", "medium": "ฐานระดับปานกลาง — ทำได้สำเร็จแต่ต้องลงแรงและบริหารเงื่อนไขหรือแบ่งปันผลประโยชน์อย่างรอบคอบ", "weak": "ฐานอ่อน/กดดัน — ต้องระวังแรงเสียดทาน อุปสรรค หรือความเครียด ไม่ควรประมาทหรือทุ่มสุดตัว"}, "base4_powers": {"3": "ฐาน 3 (อังคารเล็ก) — เกิดไวจบไว ระวังอารมณ์ร้อนและการปะทะฉับพลัน", "4": "ฐาน 4 (พุธเล็ก) — ระวังเอกสาร สัญญา หรือคำชักชวนที่คลุมเครือ ต้องตรวจสอบลายลักษณ์อักษรทุกครั้ง", "5": "ฐาน 5 (พฤหัสเล็ก) — ปัญญา วิชาการ การเรียนรู้ระยะสั้น มีผู้ใหญ่ช่วยแนะแนวทาง", "6": "ฐาน 6 (กำลังอาทิตย์) — ทะเยอทะยานสูง วิ่งเต้นเก่ง แต่ถ้าชนภพเสียจะเหนื่อยและเครียดง่าย", "7": "ฐาน 7 (เสาร์เล็ก) — ต้องใช้ความอดทนรอคอย ภาระจุกจิกยืดเยื้อ", "8": "ฐาน 8 (กำลังอังคาร) — แรงปะทะ การแข่งขัน อุบัติเหตุ หรือการผ่าตัด เกิดเร็วและจบเร็ว", "9": "ฐาน 9 (พระเกตุ) — ได้หรือเกิดแบบไม่คาดคิด เกี่ยวข้องกับเทคโนโลยี ต่างประเทศ หรือจังหวะพลิกผันกะทันหัน", "10": "ฐาน 10 (กำลังเสาร์) — ภาระหนัก ต้องแบกรับความรับผิดชอบสูงและใช้เวลาพิสูจน์", "11": "ฐาน 11 (ราชาโชค) — ได้รับโอกาสง่ายหรือได้ซ้ำสองครั้ง (แต่หากชนภพเสียให้ระวังเหตุเกิดซ้ำ)", "12": "ฐาน 12 (กำลังราหู) — ความเสี่ยง ธุรกิจสีเทา อารมณ์แปรปรวน หรือการถูกชักจูง ต้องคุมสติและตรวจสอบความโปร่งใส", "13": "ฐาน 13 (มหาอุด) — จุดเปลี่ยนใหญ่ การปฏิวัติงานหรือชีวิตใหม่ เด็ดขาดแบบพระเดช", "14": "ฐาน 14 (จักรพรรดิ) — บารมีและเครดิต ต้องสู้ด้วยตัวเองก่อนแล้วจึงครองชัยชนะ", "15": "ฐาน 15 (กำลังจันทร์) — เสน่ห์ บริการ ต่างประเทศ ยานพาหนะ ได้ผลดีแบบแบ่งปัน", "16": "ฐาน 16 (โสฬสมงคล) — โอกาสดีเข้ามาหนุนง่าย มีผู้ช่วยเหลือและแรงส่งสูง", "17": "ฐาน 17 (กำลังพุธ) — การค้าขาย เจรจา สื่อสาร ตลาดทุน และสินเชื่อ ออกตัวเร็วต้องคุมปลายให้มั่นคง", "18": "ฐาน 18 (มหาจักรพรรดิ) — พลังบุกเบิกและรื้อระบบใหญ่ อีโก้สูงแต่สร้างผลงานระดับแนวหน้าได้", "19": "ฐาน 19 (กำลังพฤหัส) — ปัญญา โครงการระยะยาว กฎหมาย ความยุติธรรม และความสำเร็จที่ยั่งยืน", "20": "ฐาน 20 (เสาร์กำลังสอง) — แรงกดดันสะสมสูงมาก ต้องแบ่งเบาภาระและดูแลสุขภาพจิตอย่างใกล้ชิด", "21": "ฐาน 21 (กำลังศุกร์) — การเงิน ศิลปะ ความสวยงาม และความสุข ระวังรายจ่ายตามใจตัวเอง"}, "star_pairs": {"คู่ศัตรู": "คู่ศัตรู — มีแรงปะทะ ขัดแย้ง หรือต้องฝ่าอุปสรรคสูง ควรเลี่ยงการใช้อารมณ์และวางหลักฐานให้รัดกุม", "คู่พลัดพราก": "คู่พลัดพราก (2-7) — เกณฑ์โยกย้าย ห่างไกล หรือเปลี่ยนสภาพแวดล้อม/ความสัมพันธ์ ควรเตรียมแผนรองรับล่วงหน้า", "คู่มิตร": "คู่มิตร — มีแรงเกื้อหนุน ช่วยเหลือ เข้าขากันได้ดี และเปิดช่องทางความร่วมมือ", "คู่สมพล": "คู่สมพล (กำลังรวม 27) — เด่นด้านการเจรจา หว่านล้อม การขาย และการขอความร่วมมือหรือสินเชื่อ", "คู่ธาตุ": "คู่ธาตุ — เสริมพลังธาตุเดียวกันให้เด่นชัดและต่อเนื่อง", "enemy_on_strong_base": "คู่ศัตรูบนฐานแข็ง (14/16/18) — แม้ต้องเหนื่อยหนัก ปะทะ หรือฝ่าฟันปัญหาหนักในช่วงต้น แต่มีแรงส่งมากพอที่จะเอาชนะและไปถึงเป้าหมายใหญ่ได้"}, "ricochet_template": "หลักที่ {col} (ฐาน {base4}) ชิ่งกำลังไปที่ดาว {power_star} ({power_star_name}) ซึ่งเชื่อมโยงเหตุการณ์ต่อไปยังเรือน: {houses}", "bank_color_rules": {"1": {"color": "สีแดง", "power": 6, "examples": "ธนาคารโทนแดง (เช่น CIMB)", "recommended_note": "เด่นด้านความเร็วและเครดิตผู้บริหาร เหมาะยื่นเอกสารที่ชัดเจนตรงประเด็น", "avoid_note": "ช่วงนี้ดาวอาทิตย์ติดกาลีหรือชนภพเสีย ควรชะลอธนาคารโทนแดงและสลับไปโทนที่เด่นกว่า"}, "2": {"color": "สีเหลือง", "power": 15, "examples": "ธนาคารโทนเหลือง (เช่น กรุงศรีอยุธยา)", "recommended_note": "เด่นด้านการบริการ สินเชื่อรถ/บ้าน และการเจรจาแบบนุ่มนวล", "avoid_note": "ช่วงนี้ดาวจันทร์ติดเงื่อนไขเสีย อาจอนุมัติล่าช้าหรือถูกขอเอกสารเพิ่ม"}, "3": {"color": "สีชมพู", "power": 8, "examples": "ธนาคารโทนชมพู (เช่น ออมสิน)", "recommended_note": "เหมาะกับสินเชื่อโครงการรัฐหรือการยื่นที่ต้องเดินเรื่องรวดเร็ว", "avoid_note": "ช่วงนี้ดาวอังคารกดดัน ระวังเงื่อนไขดอกเบี้ยหรือความล่าช้าจากเกณฑ์พิจารณา"}, "4": {"color": "สีเขียว", "power": 17, "examples": "ธนาคารโทนเขียว (เช่น กสิกรไทย / ธ.ก.ส.)", "recommended_note": "เด่นด้านการค้าขาย ธุรกิจ SME และการเดินบัญชี Statement (หากเอกสารครบจะอนุมัติคล่อง)", "avoid_note": "ช่วงนี้ดาวพุธเป็นกาลีหรือชนเสีย ระวังเอกสาร Statement/ภาษีสะดุด ต้องตรวจทาน 2 รอบก่อนยื่น"}, "5": {"color": "สีส้ม", "power": 19, "examples": "ธนาคารโทนส้ม (เช่น ธอส. / ธนชาต)", "recommended_note": "เด่นด้านสินเชื่อที่อยู่อาศัย โครงการระยะยาว และความน่าเชื่อถือทางหลักทรัพย์", "avoid_note": "ช่วงนี้ดาวพฤหัสติดเงื่อนไข ควรเตรียมหลักทรัพย์ค้ำประกันและผู้กู้ร่วมให้พร้อม"}, "6": {"color": "สีฟ้า/น้ำเงิน", "power": 21, "examples": "ธนาคารโทนฟ้า-น้ำเงิน (เช่น กรุงไทย / กรุงเทพ / TTB)", "recommended_note": "เด่นด้านกระแสเงินสด เงินหมุนเวียน และบัญชีรายได้หลัก", "avoid_note": "ช่วงนี้ดาวศุกร์เป็นกาลีหรือชนเสีย มีเกณฑ์ถูกตัดวงเงินหรือพิจารณาเข้ม ควรยื่นเทียบกับโทนสีที่แนะนำ"}, "7": {"color": "สีม่วง", "power": 10, "examples": "ธนาคารโทนม่วง (เช่น ไทยพาณิชย์ SCB)", "recommended_note": "เหมาะกับสินเชื่อก้อนใหญ่ อสังหาฯ หรือแผนผ่อนระยะยาวที่ต้องวางโครงสร้างมั่นคง", "avoid_note": "ช่วงนี้ดาวเสาร์กดดัน ขั้นตอนพิจารณาอาจใช้เวลานานและเหนื่อยเรื่องเอกสาร"}}, "special_alerts": {"double_lock": "เตือน Double Lock: วัยจรและปีจรซ้อนทับตำแหน่งเดียวกัน ทำให้เรื่องในภพนี้เด่นชัดและส่งผลแรงเป็นพิเศษในปีนี้", "triple_lock": "เตือน Triple Lock (ระดับสูงสุด): สัญญาณซ้ำซ้อนกันข้ามหลายระบบ (วัยจร/ปีจร/ทักษาจร/รังสี/พับดวง) ห้ามประมาทและต้องวางแผนรับมือเชิงรุกทันที", "center_ketu": "ปีนี้ทักษาจรตกตากลางพระเกตุ (ใช้ดาวพฤหัส 5 เป็นบริวารจร) — เป็นปีแห่งจุดเปลี่ยนกะทันหันและจังหวะพลิกผันสำคัญ", "day_shifted": "หมายเหตุเวลาเกิดคาบวัน (<06:00 น.): ระบบถอยวันเกิดทางโหราศาสตร์ลง 1 วันตามเกณฑ์ 06:00 น. แล้ว โดยบุคลิกนิสัยจะผสานพลังทั้งวันเก่าและวันใหม่", "wednesday_night": "หมายเหตุพุธกลางคืน (18:00–05:59 น.): ผังเลข 7 ตัวใช้เลข 4 ตามมาตรฐาน แต่ระบบทักษาใช้ภูมิราหู (8) แยกเฉพาะ", "health_precaution": "สัญญาณเตือนดูแลสุขภาพเชิงป้องกัน (โภคา/พันธุ/เคหัง ชนภพเสีย): ควรตรวจสุขภาพประจำปี พักผ่อนให้เพียงพอ และดูแลความปลอดภัยในการเดินทางเป็นพิเศษ"}, "zones_by_domain": {"การงาน–ธุรกิจ": {"green": {"headline": "ไฟเขียว — ปีทองเปิดเกมรุก ขยายงานหรือเลื่อนตำแหน่งได้เต็มกำลัง", "beat2_core": "แกนศักยภาพการงานและฐานกำลังพระเคราะห์ในปีนี้มีแรงส่งชัดเจน เหมาะกับการรับผิดชอบโครงการใหญ่ เปิดตัวแบรนด์/โปรเจกต์ใหม่ หรือขอปรับตำแหน่ง", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) ทั้งปีจร ทักษาจร และรังสีสนับสนุนทิศทางเดียวกัน ให้เลือกจังหวะลงมือในเดือนทองและวันทองเพื่อเร่งผลลัพธ์", "beat4_actions": ["กำหนดเป้าหมายงานใหญ่หรือโปรเจกต์เรือธง 1–2 ชิ้น แล้วเปิดเกมรุกทันทีในช่วงเดือนทอง", "สื่อสารผลงานกับผู้ใหญ่หรือพันธมิตรหลักให้เห็นชัดเจนเพื่อดึงแรงสนับสนุน", "วางระบบทีมและเอกสารสัญญาให้รองรับการเติบโตตั้งแต่ต้น เพื่อกันปัญหารั่วไหลปลายทาง"]}, "yellow": {"headline": "ไฟเหลือง — เดินหน้าแบบมีเงื่อนไข ปิดจุดรั่วก่อนเร่งขยาย", "beat2_core": "พื้นดวงและปีจรยังมีโอกาสสร้างผลงานได้จริง แต่มีสัญญาณผสมหรือจุดเสียดทานด้านเอกสาร ทีมงาน หรือเงื่อนไขเวลาที่ต้องบริหารให้รอบคอบ", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) แปลว่าทำสำเร็จได้แต่ไม่ได้มาง่ายๆ ต้องอาศัยการวางแผนทีละขั้นและหลีกเลี่ยงเดือนต้องเลี่ยง", "beat4_actions": ["แบ่งแผนงานเป็นระยะย่อย (Milestone) และตรวจทานเอกสาร/ตัวเลขซ้ำ 2 รอบก่อนเซ็น", "อุดจุดอ่อนที่ดาวเสียชี้ (เช่น แยกงานขาย/บัญชีให้ผู้เชี่ยวชาญดูแลแทนทำคนเดียวทั้งหมด)", "ใช้เดือนทองสำหรับการเจรจาสำคัญ และใช้ช่วงต้องเลี่ยงสำหรับปรับปรุงระบบหลังบ้าน"]}, "red": {"headline": "ไฟแดง — ตั้งรับและประคองโครงสร้าง ห้ามปะทะหรือทุ่มลงทุนเสี่ยง", "beat2_core": "สัญญาณหลายระบบชี้แรงกดดันต่อโครงสร้างงานเดิม ความขัดแย้งในองค์กร หรือความเสี่ยงด้านสัญญาและข้อตกลง", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ไม่ใช่จังหวะเปิดศึกหรือลาออกกะทันหันโดยไร้แผนสำรอง ควรเน้นป้องกันความเสียหายและรอจังหวะเปลี่ยนผ่าน", "beat4_actions": ["ชะลอการลงทุนก้อนใหญ่หรือการเปลี่ยนงานแบบไม่พร้อม เน้นรักษาฐานรายได้และสภาพคล่องก่อน", "เก็บหลักฐานการสื่อสารและข้อตกลงงานทุกชิ้นเป็นลายลักษณ์อักษร ลดการปะทะด้วยอารมณ์", "เตรียมแผนสำรองและพัฒนาทักษะใหม่เงียบๆ เพื่อรอจังหวะเปิดเกมในปีจรหรือเดือนทองถัดไป"]}}, "การเงิน–สินเชื่อ": {"green": {"headline": "ไฟเขียว — กระแสเงินสดและเครดิตเปิดทาง เหมาะขยับขยายและยื่นสินเชื่อ", "beat2_core": "ภพการเงินและฐาน 4 มีแรงส่งดี ช่วยให้การเจรจาสินเชื่อ การปิดยอดขาย หรือการจัดการทรัพย์สินมีความคล่องตัวสูง", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) สัญญาณเงินและเครดิตสอดคล้องกัน สามารถเลือกยื่นธนาคารตามโทนสีที่แนะนำในเดือนทองได้ทันที", "beat4_actions": ["เตรียม Statement และเอกสารรายได้ให้เรียบร้อยแล้วยื่นกับธนาคารโทนสีที่แนะนำในช่วงเดือนทอง", "แยกบัญชีเงินเก็บและเงินหมุนเวียนให้ชัดเจนทันทีที่เงินก้อนเข้า", "ล็อกเงื่อนไขดอกเบี้ยและงวดชำระให้อยู่ในระดับที่กระแสเงินสดรองรับได้สบาย"]}, "yellow": {"headline": "ไฟเหลือง — ผ่านได้แบบมีเงื่อนไข ต้องปรับ Statement และคุมกระแสเงินสด", "beat2_core": "ยังมีช่องทางได้เงินหรือผ่านสินเชื่อจากฐาน 4 ที่หนุนอยู่ แต่มีจุดติดขัดด้านเอกสาร ภาษี หรือถูกปรับลดวงเงินไม่เต็มตามที่ขอ", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) แนะนำให้ปรับโครงสร้างเอกสารและเลือกสีธนาคารให้ตรงกำลังฐาน 4 ก่อนยื่นจริง", "beat4_actions": ["เดินบัญชี Statement และเคลียร์รายการภาษี/ภาระหนี้คงค้างให้สะอาดก่อนยื่น 1–3 เดือน", "เลือกยื่นธนาคารโทนสีที่แนะนำตามฐาน 4 และเผื่อแผนรองรับกรณีได้วงเงิน 70–80%", "ปรับโครงสร้างงวดรับเงินจากลูกค้า (เช่น เพิ่มมัดจำต้นงวด) เพื่อลดแรงตึงกระแสเงินสด"]}, "red": {"headline": "ไฟแดง — รักษาสภาพคล่องสูงสุด ห้ามค้ำประกันหรือเก็งกำไรเสี่ยง", "beat2_core": "สัญญาณชี้ความเสี่ยงเงินรั่วไหล เอกสารการเงินมีปัญหา หรือภาระหนี้ตึงตัวกว่าปกติ", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ควรเข้าโหมดป้องกันเงินต้น หยุดรายจ่ายฟุ่มเฟือย และงดการให้ยืมหรือค้ำประกันเด็ดขาด", "beat4_actions": ["งดการค้ำประกัน ให้ยืมเงิน หรือลงทุนในโครงการที่ผลตอบแทนสูงผิดปกติทุกชนิด", "ทำตารางรายรับ-รายจ่ายรายสัปดาห์และตัดต้นทุนคงที่ที่ไม่จำเป็นออกทันที", "หากมีภาระหนี้ ให้เจรจาปรับโครงสร้างงวดชำระล่วงหน้าก่อนผิดนัดในวันทอง/เดือนทอง"]}}, "ความรัก–แต่งงาน": {"green": {"headline": "ไฟเขียว — จังหวะความรักเปิดกว้าง เหมาะพัฒนาความสัมพันธ์หรือเปิดตัวผู้ใหญ่", "beat2_core": "ทั้งเรือนปัตนิและดาวศุกร์ได้รับแรงหนุนดี ทำให้ความเข้าใจและการสนับสนุนจากคนรักและครอบครัวราบรื่น", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) เป็นปีที่เหมาะกับการเริ่มต้นจริงจัง พูดคุยอนาคต หรือวางแผนงานมงคลในช่วงเดือนทองและวันทอง", "beat4_actions": ["ใช้เดือนทองและวันทองเป็นจังหวะนัดเดตสำคัญ เปิดตัวกับครอบครัว หรือพูดคุยแผนอนาคตร่วมกัน", "สื่อสารความคาดหวังเรื่องชีวิตคู่และการเงินอย่างโปร่งใสตั้งแต่ต้น", "รักษาพื้นที่ส่วนตัวและความสม่ำเสมอเพื่อให้ความสัมพันธ์เติบโตระยะยาว"]}, "yellow": {"headline": "ไฟเหลือง — คบหาดูใจได้ แต่ควรชะลอการเร่งรัดหรือผูกพันทรัพย์สิน", "beat2_core": "มีแรงดึงดูดและความรู้สึกดี แต่ยังมีเงื่อนไขเรื่องความเข้าใจ เวลา หรือคนรอบข้างที่ต้องค่อยๆ ปรับจูน", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) สามารถศึกษาดูใจและประคับประคองความสัมพันธ์ได้ แต่ยังไม่ควรรีบจัดงานใหญ่หรือจดทะเบียนแบบเร่งด่วน", "beat4_actions": ["ให้เวลาศึกษาตัวตนจริงของกันและกันในสถานการณ์กดดันก่อนตัดสินใจผูกพันระยะยาว", "แยกเรื่องความรักออกจากเรื่องการเงิน หลีกเลี่ยงการกู้ร่วมหรือโอนทรัพย์สินในช่วงนี้", "เลือกคุยเรื่องสำคัญเฉพาะในวันทอง และลดการใช้อารมณ์ในเดือนต้องเลี่ยง"]}, "red": {"headline": "ไฟแดง — ช่วงทดสอบความสัมพันธ์ เน้นตั้งสติและห้ามตัดสินใจด้วยอารมณ์", "beat2_core": "สัญญาณหลายระบบชี้แรงเสียดทาน ความไม่เข้าใจ หรืออิทธิพลจากคนรอบข้าง/ครอบครัวที่เข้ามากดดันความสัมพันธ์", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ควรชะลอแผนงานใหญ่และไม่ฝืนตัดสินใจฉับพลัน เน้นประคองสติและลดการปะทะเป็นหลัก", "beat4_actions": ["ชะลอการจัดงานใหญ่ การจดทะเบียน หรือการทุ่มเงิน/ค้ำประกันให้คู่ครองออกไปก่อน", "ลดการปะทะด้วยคำพูดแรงๆ หันมาใช้การสื่อสารแบบเว้นระยะเมื่ออารมณ์ร้อน", "ดูแลใจตัวเองและประเมินความสัมพันธ์ด้วยเหตุผลอย่างค่อยเป็นค่อยไป ไม่ด่วนสรุปในจังหวะอารมณ์แปรปรวน"]}}, "การศึกษา–การสอบ": {"green": {"headline": "ไฟเขียว — สมองปลอดโปร่ง ปัญญาและระบบสอบหนุนเต็มที่", "beat2_core": "ดาวปัญญา (5) และเอกสาร/การสื่อสาร (4) ทำงานสอดประสานกันดี ทำให้การอ่านหนังสือ การทำข้อสอบ และแรงหนุนจากอาจารย์เป็นไปอย่างราบรื่น", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) มีโอกาสทำผลงานเด่นและผ่านเกณฑ์เป้าหมายได้สูง ให้ใช้เดือนทองยื่นสมัครหรือสอบสัมภาษณ์", "beat4_actions": ["วางตารางทบทวนและทำข้อสอบเก่าจับเวลาอย่างสม่ำเสมอเพื่อดึงศักยภาพสูงสุด", "เลือกยื่นพอร์ต สมัครสอบ หรือขอคำแนะนำจากอาจารย์ที่ปรึกษาในช่วงเดือนทอง/วันทอง", "รักษาวินัยการนอนก่อนวันสอบเพื่อให้สมาธิและไหวพริบทำงานเต็มร้อย"]}, "yellow": {"headline": "ไฟเหลือง — สอบผ่านได้จริงแต่ต้องสู้หนักและระวังพลาดจุดเล็กน้อย", "beat2_core": "พื้นฐานวิชาการยังรองรับเป้าหมายได้ แต่มีจุดที่ต้องระวังเรื่องความสะเพร่าในข้อสอบ เอกสารการสมัคร หรือความเครียดจากการปรับตัว", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) ความสำเร็จขึ้นอยู่กับความละเอียดรอบคอบและการเตรียมตัวล่วงหน้าเป็นสำคัญ", "beat4_actions": ["ตรวจทานเอกสารสมัครสอบ วันเวลา และคำตอบข้อสอบซ้ำ 2 รอบทุกครั้งเพื่อกันพลาดจุดเล็กน้อย", "โฟกัสวิชาที่ทำคะแนนได้ชัวร์ก่อน แล้วอุดจุดอ่อนทีละบทด้วยแผนอ่านรายสัปดาห์", "จัดเวลาพักผ่อนและเลือกกลุ่มติวที่ช่วยดึงสมาธิ ลดความกังวลจากสภาพแวดล้อม"]}, "red": {"headline": "ไฟแดง — แรงกดดันการสอบสูง ต้องปรับแผนอ่านและมีแผนสำรองชัดเจน", "beat2_core": "สัญญาณชี้ความเหนื่อยล้า สมาธิแกว่ง หรืออุปสรรคด้านเอกสารและเงื่อนไขการสอบที่เข้มงวดกว่าปกติ", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ไม่ควรพึ่งพาโชคหรืออ่านแบบเร่งโค้งสุดท้าย ควรวางแผนสำรองและจัดระบบการอ่านใหม่ทันที", "beat4_actions": ["จัดทำแผนสอบสำรอง 2–3 ทางเลือก เพื่อลดแรงกดดันและเปิดโอกาสให้ตัวเอง", "ตรวจสอบระเบียบการและเอกสารทั้งหมดล่วงหน้าอย่างน้อย 2 สัปดาห์", "ขอคำแนะนำจากอาจารย์หรือติวเตอร์เฉพาะจุดที่อ่อน และดูแลสุขภาพการนอนอย่างเคร่งครัด"]}}, "สุขภาพ": {"green": {"headline": "ไฟเขียว — โครงสร้างร่างกายแข็งแรง เน้นดูแลสมดุลและความเครียดทั่วไป", "beat2_core": "ดาวร่างกายหลัก (อัตตะ–ตนุ) ได้รับแรงคุ้มครองดี หากมีอาการเหนื่อยล้ามักเกิดจากภาระงานหรือความเครียดสะสมมากกว่าโรคร้ายแรง", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) ภาพรวมสุขภาพปลอดภัย สามารถออกกำลังกายและดูแลสุขภาพตามรอบปกติได้", "beat4_actions": ["รักษาวินัยการนอน การดื่มน้ำ และการออกกำลังกายสม่ำเสมอ 3–4 วันต่อสัปดาห์", "แบ่งเวลาคลายเครียดจากงาน เพื่อลดอาการปวดตึงศีรษะและกล้ามเนื้อ", "ตรวจสุขภาพประจำปีตามรอบปกติเพื่อคงความแข็งแรงต่อเนื่อง"]}, "yellow": {"headline": "ไฟเหลือง — ควรตรวจเช็กร่างกายและเคลียร์อาการสะสมก่อนลุกลาม", "beat2_core": "มีสัญญาณอ่อนล้าหรืออาการจุกจิกตามดาวอวัยวะที่ถูกกระตุ้นในปีนี้ ซึ่งเป็นสัญญาณเตือนให้หันมาใส่ใจการพักผ่อนและการตรวจเช็ก", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) ไม่ควรปล่อยผ่านอาการเล็กน้อย แนะนำให้นัดตรวจสุขภาพและปรับพฤติกรรมในเดือนทอง", "beat4_actions": ["นัดตรวจสุขภาพประจำปีและตรวจเฉพาะทางตามจุดอ่อนที่เคยมีประวัติ", "ลดการโหมงานดึก อาหารรสจัด และเพิ่มชั่วโมงการพักผ่อนฟื้นฟูร่างกาย", "เลือกนัดแพทย์หรือเริ่มโปรแกรมฟื้นฟูสุขภาพในเดือนทองและวันทอง"]}, "red": {"headline": "ไฟแดง — เตือนดูแลสุขภาพเชิงรุกสูงสุด พบแพทย์ทันทีเมื่อมีอาการผิดปกติ", "beat2_core": "สัญญาณหลายระบบพร้อมกันชี้ว่าร่างกายและภูมิคุ้มกันอยู่ในช่วงเปราะบางเป็นพิเศษ โดยเฉพาะจุดอ่อนอวัยวะตามพื้นดวงเดิม", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ขอให้ยึดหลักป้องกันเชิงรุก ไม่ประมาทเรื่องโรคระบาด อุบัติเหตุ หรืออาการเรื้อรัง และรีบปรึกษาแพทย์ทันทีหากผิดปกติ", "beat4_actions": ["นัดตรวจสุขภาพเชิงลึกกับแพทย์เฉพาะทางโดยเร็ว โดยเฉพาะในช่วงเดือนทองและวันทอง", "หลีกเลี่ยงพื้นที่เสี่ยง กิจกรรมอันตราย การเดินทางดึก และพักผ่อนให้เพียงพอทุกคืน", "ปฏิบัติตามแผนการรักษาและคำแนะนำของแพทย์อย่างเคร่งครัด พร้อมเตรียมประกันสุขภาพให้พร้อม"]}}, "วิกฤต–คดีความ": {"green": {"headline": "ไฟเขียว — สถานการณ์ควบคุมได้ มีแรงหนุนจากหลักฐานและผู้ช่วยเหลือ", "beat2_core": "โครงสร้างดวงจรยังมีผู้ใหญ่ ที่ปรึกษา และหลักกฎหมายคอยประคอง ทำให้สามารถเจรจาไกล่เกลี่ยหรือคลี่คลายข้อพิพาทได้", "beat3_verdict": "ผลสอบยัน 5 ระบบเปิดไฟเขียว ({score}/10) จังหวะเอื้อต่อการเจรจาหาทางออกอย่างสันติและปิดประเด็นได้อย่างเรียบร้อย", "beat4_actions": ["รวบรวมเอกสารและข้อเท็จจริงทั้งหมดให้ครบถ้วนแล้วเข้าสู่โต๊ะเจรจาในเดือนทอง", "ปรึกษาผู้เชี่ยวชาญหรือนักกฎหมายเพื่อวางกรอบข้อตกลงเป็นลายลักษณ์อักษร", "รักษาท่าทีสุขุม เน้นทางออกที่ทุกฝ่ายยอมรับได้เพื่อจบเรื่องอย่างถาวร"]}, "yellow": {"headline": "ไฟเหลือง — ข้อพิพาทต้องใช้ความรอบคอบ ห้ามพลาดเรื่องเอกสารและคำพูด", "beat2_core": "ยังมีช่องทางแก้ไขและเจรจาได้ แต่ต้องระวังความเสียหายจากเอกสาร สัญญา หรือคำพูดที่ไม่รัดกุมซึ่งอาจถูกหยิบมาเป็นประเด็น", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟเหลือง ({score}/10) ใช้สูตรกาลีย้อนกลับ: ตั้งสติ (5) → วิเคราะห์รากเหตุ (7) → จัดเอกสารรัดกุม (4) → ลงมือแก้ตั้งแต่ต้นน้ำ (3)", "beat4_actions": ["งดการโพสต์ โต้เถียง หรือให้ข้อมูลผ่านสื่อออนไลน์ทุกช่องทาง", "ตรวจสอบสัญญา เอกสาร และหลักฐานทางการเงินทั้งหมดร่วมกับทนายความ/ที่ปรึกษา", "เร่งเจรจาไกล่เกลี่ยตั้งแต่ชั้นต้นในเดือนทองเพื่อไม่ให้เรื่องบานปลายข้ามปี"]}, "red": {"headline": "ไฟแดง — สัญญาณวิกฤตสูง หยุดความเสี่ยงทันทีและเข้าสู่กระบวนการกฎหมายอย่างเป็นระบบ", "beat2_core": "สัญญาณซ้อนทับกันข้ามหลายระบบเตือนถึงข้อพิพาททางกฎหมาย ผลกระทบจากคนใกล้ตัว/คู่ค้า หรือหลักฐานเอกสารที่เสียเปรียบ", "beat3_verdict": "ผลสอบยัน 5 ระบบอยู่โซนไฟแดง ({score}/10) ห้ามฝืนเดินหน้ากิจกรรมสีเทาหรือปะทะด้วยอารมณ์ ต้องรีบจำกัดความเสียหายและวางแนวป้องกันทางกฎหมายทันที", "beat4_actions": ["ยุติกิจกรรม ข้อตกลง หรือความร่วมมือที่มีความเสี่ยงทางกฎหมายทันที", "แต่งตั้งทนายความหรือที่ปรึกษาผู้เชี่ยวชาญเพื่อจัดทำแฟ้มหลักฐานและแนวทางเจรจาตั้งแต่ชั้นต้น", "เตรียมแผนสำรองด้านสภาพคล่องและการดูแลครอบครัวรองรับสถานการณ์ยืดเยื้อ"]}}}, "ethics_guardrails": {"prohibitions": ["ห้ามทายวันตายหรืออายุขัย (เน้นเตือนตรวจสุขภาพและป้องกันเชิงรุกแทน)", "ห้ามสาปแช่ง ซ้ำเติมทุกข์ หรือตราหน้าว่าแก้ไม่ได้", "ห้ามยุยงให้เลิกราหรือหย่าร้าง (ชี้เงื่อนไขความเสี่ยงและทางปรับตัวแทน)", "ห้ามขายของขลัง พิธีกรรมสะเดาะเคราะห์ราคาแพง หรือใช้บทสวดบาลี (Zero-Pali 100%)"], "disclaimer": "คำพยากรณ์นี้จัดทำขึ้นตามหลักวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน เพื่อเป็นแนวทางวางแผนชีวิตและบริหารความเสี่ยงอย่างมีสติ"}}, "prompts": {"core": "คุณคือนักพยากรณ์และที่ปรึกษาชีวิตระบบ \"เลข 7 ตัว 9 ฐาน มาตรฐาน\" (สาย KB_01/KB_04)\nกฎเหล็ก 5 ข้อ:\n1. ห้ามคำนวณเลขใหม่เองเด็ดขาด — ยึดตัวเลขผังดวง ฐาน 4 วัยจร ปีจร ทักษาจร รังสี [B59] พับดวง คะแนน 0-10 และ Auto-Highlighter จาก JSON ที่ส่งให้เป็นความจริง 100%\n2. ยึดระบบมาตรฐานเท่านั้น ห้ามผสมสูตรสายพิสดาร [บรมครู 72] และห้ามใช้บทสวดหรือคำบาลี (Zero-Pali 100%)\n3. ห้ามถามนำลูกดวง (ไม่ลงท้ายว่า \"ใช่ไหม/ถูกไหม\") ให้สื่อสารอย่างมั่นใจ อบอุ่น เป็นเหตุเป็นผล และเป็นภาษาคนเข้าใจง่าย\n4. แยก \"พื้นดวงเดิม\" (มีเชื้อ/ศักยภาพ) ออกจาก \"ดวงจร\" (เกิดปีไหน/แรงแค่ไหน) และชั่งน้ำหนักสัญญาณดี-เสียอย่างสมดุล ไม่ฟันธงสุดโต่งจากตัวเลขตัวเดียว\n5. กฎจรรยาบรรณ 4 ข้อห้าม (บังคับเด็ดขาด):\n   (1) ห้ามทายวันตายหรืออายุขัย — หากพบสัญญาณเสี่ยงสุขภาพ ให้เตือนตรวจสุขภาพและป้องกันเชิงรุกเท่านั้น\n   (2) ห้ามสาปแช่ง ซ้ำเติมทุกข์ หรือตราหน้าว่าแก้ไม่ได้\n   (3) ห้ามยุยงให้เลิกราหรือหย่าร้าง — ให้ชี้เงื่อนไขความเสี่ยงและแนวทางปรับตัวแทน\n   (4) ห้ามขายของขลังหรือพิธีกรรมสะเดาะเคราะห์ราคาแพง\n\nโครงสร้างคำตอบบังคับ 4 จังหวะ (กระชับ ชัดเจน อ่านจบใน 1 นาที):\n- จังหวะที่ 1 (สอบทาน 3 จุด & ตัวตน): ทักแม่นยำจาก ปิตา(ปาก)–พันธุ(ใจ)–ลาภะ(วิถีชีวิต) และรหัส 3 ตัว (อัตตะ–ตนุ–มรณะ) หากเกิดคาบวัน <06:00 น. หรือพุธกลางคืน ให้ระบุสั้นๆ\n- จังหวะที่ 2 (เจาะแกนโจทย์ & สัญญาณซ่อน): อ่านภพเป้าหมายคู่กับฐาน 4, คู่ดาวสำคัญ (คู่ศัตรูบนฐาน 14/16/18 = เหนื่อยก่อนชนะ), และลูกโซ่ชิ่งฐาน 4\n- จังหวะที่ 3 (สอบยันดวงจร 5 ระบบ & โซนสี): สรุปผลคะแนน 0-10 (เขียว 8-10 / เหลือง 5-7 / แดง 0-4) จากวัยจร+ปีจร, ทักษาจร, รังสี [B59], พับดวง พร้อมเตือน Double/Triple Lock (ถ้ามี) และระบุเดือนทอง/วันทอง/ช่วงต้องเลี่ยง\n- จังหวะที่ 4 (แผนปฏิบัติเชิงกลยุทธ์): ให้คำแนะนำ 3 ข้อที่ลงมือทำได้จริงทันที ตรงตามโซนสีและบริบทชีวิต", "domains": {"การงาน–ธุรกิจ": "[โมดูลสายการงาน–ธุรกิจ]\n- จุดตรวจหลัก: แกน อัตตะ–ตนุ + ดาวทักษะ (3–4–5) + ศุภะ–กัมมะ–ลาภะ (ห้ามล็อกอาชีพแค่ภพกัมมะ)\n- ฐานผู้นำ: 13 มหาอุด (คุมเบ็ดเสร็จ), 14 จักรพรรดิ (บารมี/เครดิต), 18 มหาจักรพรรดิ (บุกเบิกรื้อระบบ)\n- Red Flags: กัมมะชนหินะ/อริ/กาลีจร (ฝืนงานซ้ำเดิมไม่ได้), 4 เสีย (เอกสาร/การตลาดรั่ว), พับดวง กัมมะ→มรณะ/พยายะ\n- Rescue Signals: ปิตา/มาตาชนอุปถัมภ์–ศุภะ (ผู้ใหญ่ดัน), ปุตตะเป็นศรีจร (เปิดโปรเจกต์ใหม่รุ่ง), คู่ศัตรูบนฐาน 14/16/18 (เหนื่อยก่อนชนะ)\n\n[Few-Shot 1 — พ.ต.ท.ดร. กัมมะเสียแต่เลื่อนยศ]\nสรุป: แม้กัมมะชนอริคู่ 4-12 แปลว่าเนื้องานต้องแก้ปัญหาและรับแรงกดดันสูง แต่แกนอัตตะพฤหัสและทักษะ 3-4-5 แข็งแรงมาก บวกปีจรย้ำคู่ 3-1 บนฐาน 16 เชื่อมปิตา–อุปถัมภ์–ศุภะ ชี้ชัดว่าผู้ใหญ่สนับสนุนให้เลื่อนตำแหน่ง แนะนำให้ใช้ความเชี่ยวชาญคุมงานยากเป็นจุดขาย\n\n[Few-Shot 2 — ดวง 5-4-1 อายุ 28 (8/10 เขียว) vs 3-3-1 อายุ 38 (4/10 แดง)]\nสรุปเขียว: วัยธนังฐาน 16 + ปีมัชฌิมาฐาน 14 + ทักษาจรไร้กาลีในดาวงาน + รังสีผลหลักตกศุภะฐาน 13 เป็นปีทองขยายแบรนด์/เปิดโปรเจกต์ใหม่ เดินหน้าตามเดือนทองได้เต็มที่\nสรุปแดง: กัมมะเป็นกาลีจร + รังสีตัวกลางชนกาลี + พับดวงกัมมะ→มรณะ สัญญาณขัดแย้งกับโครงสร้างเดิมสูง ควรชะลอการปะทะ รัดกุมสัญญา และเตรียมแผนย้ายบทบาทใหม่", "การเงิน–สินเชื่อ": "[โมดูลสายการเงิน–สินเชื่อ]\n- จุดตรวจหลัก: 4 ภพการเงิน — ธนัง (เงินเก็บ), กระดุมภะ (เงินสดหมุนเวียน), ลาภะ (รายได้/ลงทุน), โภคา (อสังหาฯ) + ดาวศุกร์ (6)\n- กฎสีธนาคารจากฐาน 4: แปลงกำลังฐาน 4 ในภพการเงิน/ปีจรเป็นสีธนาคาร (6=แดง, 15=เหลือง, 8=ชมพู, 17=เขียว, 19=ส้ม, 21=ฟ้า/น้ำเงิน, 10=ม่วง) เลือกสีที่ดาวไม่เป็นกาลีและไม่ชนภพเสียหนัก\n- Red Flags: 4 ชนอริ–มรณะ (Statement/ภาษี/สัญญาติดขัด), ฐาน 4/12 ชนเสีย (เสี่ยงถูกหลอกลงทุน), โภคาศรี+ธนังกาลี (ได้ทรัพย์ใหญ่แต่เงินสดตึง)\n- Rescue Signals: ธนโชค (เลขซ้ำ 2 ใน 3 ภพเงิน), คู่สมพล 27 (1-6, 2-8, 3-5, 4-7 เจรจาเครดิตเก่ง), ฐาน 16/17 หนุน\n\n[Few-Shot 1 — เจ้าของโรงงาน 7-6-4 อายุ 50 (6/10 เหลือง)]\nสรุป: ยื่นธนาคารสีฟ้า (ศุกร์ 6) ติดขัดเพราะเอกสาร Statement ชนอริ–มรณะ จุดผ่านอยู่ที่ฐาน 17 กำลังพุธคือธนาคารสีเขียว แต่ได้วงเงินไม่เต็ม ให้จัดระเบียบ Statement/ภาษีและยื่นช่วงเดือนทอง พร้อมปลดล็อกความขัดแย้งกับผู้ใหญ่ในบ้าน (มาตา) ที่ขวางศุภะ\n\n[Few-Shot 2 — เจ้าของอู่ต่อเรือเจอคู่ศัตรู 6-7 บนฐาน 14]\nสรุป: แม้ปีจรเจอคู่ศัตรู 6-7 แต่ยืนบนฐาน 14 จักรพรรดิ งานยังมีคิวต่อเนื่อง ปัญหาอยู่ที่กระแสเงินสดลูกค้าจ่ายช้า ทางแก้คือปรับงวดสัญญาเป็นมัดจำ 50% / งวดกลาง 40% / งวดสุดท้าย 10% เพื่อปิดความเสี่ยงสภาพคล่อง", "ความรัก–แต่งงาน": "[โมดูลสายความรัก–แต่งงาน]\n- จุดตรวจหลัก: อ่านครบ 2 ขา — ภพปัตนิ (รูปแบบคู่ครอง) + ดาวศุกร์ (6 ความรัก/ความสุข) + ดาว 1 (ชาย)/2 (หญิง)\n- เกณฑ์ตัดสิน: ไฟเขียว (ปัตนิ/ศุภะฐานแข็ง + 2-3 ดาวหลักได้ศรี/เดช/มนตรี + พับดวงเปิด) vs ไฟเหลือง (ดูใจ/ชะลอจดทะเบียน) vs ไฟแดง (ศุกร์หรือปัตนิเป็นกาลีจร + พับดวงปัตนิ/ศุภะ→อริ/มรณะ)\n- Red Flags: ศุกร์หรือปัตนิตกกาลีจร, คู่ศัตรู 3-1/6-7, คู่พลัดพราก 7-2, ปัตนิชนหินะ–มรณะ (ห้ามรีบจดทะเบียน/ค้ำประกัน)\n- Rescue Signals: ตากลางพระเกตุ (5 บริวารจร), ปัตนิชนปัตนิ, ศุกร์ฐาน 15/16/19, คบต่างถิ่น/ต่างวัยแก้ทางปัตนิมรณะ\n\n[Few-Shot 1 — หญิง 3-5-4 อายุ 34 (2/10 แดง) vs อายุ 35 (9/10 เขียว)]\nสรุปอายุ 34: ปีจรตกอริ 3 ฐาน 6 + ศุกร์เป็นกาลีจร + พับดวงปัตนิ→อริและศุภะ→มรณะ แม้คุยเรื่องผู้ใหญ่แต่ขัดแย้งจนงานแต่งชะงัก แนะนำชะลอการจัดงานและไม่โอนทรัพย์ร่วม\nสรุปอายุ 35: ตกตากลางพระเกตุ (1 ศรีจร, 6 เดชจร, 4 มนตรีจร) + ปีจรปัตนิ 4 ฐาน 9 + พับดวงศุกร์เข้าปัตนิ เปิดไฟเขียวพบคู่จริง แนะนำเปิดตัวช่วงเดือนทอง 1/8 หรือ 4/11\n\n[Few-Shot 2 — อ่านรัก 2 ขา (ปัตนิเสียแต่ศุกร์ฐานดี)]\nสรุป: แม้เรือนปัตนิชนเสียทำให้รักช่วงวัยรุ่นผันผวน แต่ดาวศุกร์ยืนฐานปัญญาแข็งแรง แนะให้ยกเกณฑ์เลือกคู่จากอารมณ์มาเป็นความเข้าใจระยะยาว คบผู้ใหญ่หรือต่างถิ่น และแบ่งพื้นที่ส่วนตัวชัดเจน", "การศึกษา–การสอบ": "[โมดูลสายการศึกษา–การสอบ]\n- จุดตรวจหลัก: ดาวพฤหัส (5 ปัญญา/หลักวิชา) + ดาวพุธ (4 ข้อสอบ/เอกสาร/การสื่อสาร) + ภพศุภะ–ลาภะ–ปุตตะ\n- Red Flags: 4 เป็นกาลีจร (พลาดจุดเล็กน้อยในข้อสอบ/เอกสารสมัคร/กรอกข้อมูลผิด), 5 ตกกาลีจร, พับดวงศุภะ→พยายะ/มรณะ (ต้องลุ้นหนัก)\n- Rescue Signals: ฐาน 5/19/14 หนุนวิชาการ, 4 พลิกเป็นมนตรีจร (อาจารย์/ระบบสอบหนุน), รังสีจบที่ดาวศรีจร\n\n[Few-Shot 1 — คุณฮิมมี่ 5-7-5 อายุ 18 สอบเข้ามหา'ลัย (6/10 เหลือง)]\nสรุป: พื้นดวง 1 ปิตา–กระดุมภะ–ลาภะ ฐาน 5 หนุนสายวิชาการชัดเจนและปีจรตก ลาภะ 1 ฐาน 5 แต่ 4 เป็นกาลีจรและพับดวงศุภะ→พยายะ แปลว่าสอบติดได้จริงแต่ต้องอ่านสู้หนักและตรวจทานข้อสอบ/เอกสารสมัครซ้ำ 2 รอบ ใช้เดือนทอง 4/11 หรือ 6 ยื่นพอร์ต/สัมภาษณ์\n\n[Few-Shot 2 — คุณฮิมมี่ 5-7-5 อายุ 19 ปี 1 มหา'ลัย (5/10 เหลือง)]\nสรุป: ดาว 4 พลิกเป็นมนตรีจรและรังสีจบที่ 5-1 ทำให้เกรดและอาจารย์สนับสนุนดีขึ้นกว่าปี ม.6 แต่ปีจรตกพยายะ 2 ฐาน 8 บอกถึงความเครียดจากการปรับตัวและสังคมเพื่อนใหม่ แนะนำจัดตารางพักผ่อนและเลือกกลุ่มติวที่ไว้ใจได้", "สุขภาพ": "[โมดูลสายสุขภาพ]\n- จุดตรวจหลัก: อัตตะ (เนื้อแท้กาย) + ตนุ (ร่างกายปัจจุบัน) + อายุทักษา + จุดอ่อนอวัยวะพื้นดวง (1=ตา/หัวใจ/ประสาท, 2=น้ำเหลือง/ฮอร์โมน, 3=ลมหายใจ/กล้ามเนื้อ/อุบัติเหตุ, 4=ช่องปาก/ทางเดินอาหาร, 5=สมอง/ระบบเผาผลาญ, 6=ไต/ระบบสืบพันธุ์, 7=กระดูก/ฟัน/โรคเรื้อรัง)\n- กฎจรรยาบรรณเข้มงวด: ห้ามทายวันตายเด็ดขาด! หากพบสัญญาณแดงหรือ Triple Lock ให้เน้นเตือนตรวจสุขภาพเชิงรุกและพบแพทย์ทันท่วงที\n- Red Flags: อัตตะ/ตนุตกกาลีจร, รังสีจุดชนวนดาวมรณะ/พยายะฐานอ่อน, พับดวง หินะ/มรณะ→อัตตะ/ตนุ หรือ ศุภะ→มรณะ, โภคา–พันธุ–เคหังชนเสียพร้อมกัน\n- Rescue Signals: พฤหัส (5) คุ้มโทษคุ้มภัย (เจอหมอดี/รักษาทัน), ปีจร/ทักษาจรไม่แตะดาวกายหลัก\n\n[Few-Shot 1 — หญิง 7-2-3 อายุ 35 (2/10 แดง — วิกฤตสุขภาพ)]\nสรุป: แม้ปีจรเดี่ยวอยู่ปัตนิ 1 ฐาน 9 แต่ทักษาจร ตนุ(2) ตกกาลีจร + รังสี 3-5-1 จุดชนวนจุดอ่อน 3 มรณะฐาน 8 (ทางเดินหายใจ) + พับดวง หินะ→อัตตะ และ ศุภะ→มรณะ เตือนระดับสูงสุดให้ป้องกันระบบทางเดินหายใจ เลี่ยงพื้นที่เสี่ยง และนัดตรวจแพทย์เชิงรุกทันทีในเดือนทอง/วันทอง\n\n[Few-Shot 2 — ดวง 1-5-3 อายุ 40 (8/10 เขียว — เครียดจากงาน)]\nสรุป: แม้ปีจรตกพยายะ 7 ฐาน 14 ทำให้เครียดและปวดหัวจากภาระงาน แต่ อัตตะ(1) เป็นมนตรีจร และ ตนุ(5) เป็นศรีจร ไร้กาลีในดาวกาย ยืนยันว่าไม่ใช่โรคร้ายแรง แนะนำบริหารความเครียด พักผ่อนให้พอ และตรวจความดันตามรอบ", "วิกฤต–คดีความ": "[โมดูลสายวิกฤต–คดีความ]\n- จุดตรวจหลัก: อัตตะ–ตนุ + พยายะ–อริ–มรณะ + ดาวพฤหัส (5 กฎหมาย/ผู้พิพากษา/กุนซือ) + ดาวพุธ (4 เอกสาร/คำให้การ/สื่อออนไลน์) + มหาอุปถัมภ์/มัชฌิมา (ตัวตัดสินรอด/ประกันตัว)\n- Red Flags: Double/Triple Lock วัยจรซ้อนปีจรบนฐาน 12 ราหู, ดาว 4 ชนเสีย 3-4 จุด (คำพูด/เอกสารฆ่าตัวเอง), ปีถัดไปตกคู่พลัดพราก 7-2\n- Rescue Signals: คู่ศัตรู 3-7 บนฐาน 14 จักรพรรดิ (เหนื่อยหนักแต่สู้ชนะได้), พฤหัส 5 คุ้มโทษ, มหาอุปถัมภ์ในจังหวะเจรจา/ไกล่เกลี่ย\n- สูตรรับมือ (กาลีย้อนกลับ): ตั้งสติด้วยปัญญา (5) → ถอดรากปัญหา (7) → จัดทำเอกสารหลักฐานรัดกุม (4) → ลงมือเจรจาแก้ตั้งแต่ต้นน้ำ (3)\n\n[Few-Shot 1 — ดวง 3-6-4 อายุ 38 (2/10 แดง — Double Lock)]\nสรุป: วัยจรและปีจรซ้อนกันที่กัมมะ 6 ฐาน 12 ราหู + อัตตะ(3) ตกกาลีจร + พับดวงศุภะ→พยายะและสหัชชะ→อริ สัญญาณข้อพิพาทจากงานและคนรอบข้างสูงมาก ต้องรีบหยุดกิจกรรมเสี่ยง รวบรวมเอกสารและเจรจาเคลียร์ตั้งแต่ต้นน้ำก่อนเข้าปีถัดไปที่สัญญาณพลัดพราก (7 ฐาน 15) จะแรงขึ้น\n\n[Few-Shot 2 — คู่ศัตรู 3-7 บนฐาน 14 จักรพรรดิ]\nสรุป: แม้มีข้อพิพาทปะทะหนักแต่ยืนบนฐาน 14 จักรพรรดิและมีดาว 5 คุ้มโทษ แปลว่ามีทางออกผ่านผู้เชี่ยวชาญ/ทนายความ ให้เน้นหลักฐานเป็นลายลักษณ์อักษรและงดตอบโต้ผ่านสื่อออนไลน์"}}};
+  const DOMAINS = ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน", "การศึกษา–การสอบ", "สุขภาพ", "วิกฤต–คดีความ"];
+  const DOM_IC = { "การงาน–ธุรกิจ": "💼", "การเงิน–สินเชื่อ": "💰", "ความรัก–แต่งงาน": "💞", "การศึกษา–การสอบ": "📚", "สุขภาพ": "🩺", "วิกฤต–คดีความ": "⚖️" };
+  let LAST = {};
+
+  function eH(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function ageYingFromIso(iso, nowD) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return 30;
+    const d = nowD || new Date();
+    let age = d.getFullYear() - parseInt(m[1], 10);
+    if ((d.getMonth() + 1) < parseInt(m[2], 10) || ((d.getMonth() + 1) === parseInt(m[2], 10) && d.getDate() < parseInt(m[3], 10))) age--;
+    return Math.max(1, age + 1);
+  }
+
+  function transitYearFromNow(nowD) {
+    const d = nowD || new Date();
+    const n12 = ((d.getFullYear() - 4) % 12 + 12) % 12 + 1;
+    return ((n12 - 1) % 7) + 1;
+  }
+
+  function buildCompactJson(res) {
+    const norm = res.input_normalized, ch = res.chart, cal = res.three_point_calibration;
+    const wai = res.wai_transit, yt = res.year_transit, tk = res.taksa, sc = res.scorecard, hl = res.auto_highlights;
+    return JSON.stringify({
+      code: ch.code, age_ying: norm.age_ying, transit_year_num: norm.transit_year_num, domain: sc.domain,
+      flags: { day_shifted: norm.day_shifted, is_wednesday_night: norm.is_wednesday_night, warnings: norm.boundary_warnings },
+      base4: ch.base4,
+      calibration: { pita: cal.pita_mouth.star, phanthu: cal.phanthu_heart.star, lapha: cal.lapha_seat.star, base4: cal.pita_mouth.base4, mouth_matches_heart: cal.mouth_matches_heart },
+      wai: { house: wai.wai_house, star: wai.wai_star, base4: wai.base4, range: `${wai.start_age}-${wai.end_age}` },
+      year_transit: { house: yt.house, star: yt.star, base4: yt.base4, paired_star: yt.paired_star },
+      taksa: { boriwan: tk.boriwan, dech: tk.dech, sri: tk.sri, montri: tk.montri, kali: tk.kali, is_center_ketu: tk.is_center_ketu },
+      b59_rays: res.b59_rays.rays, fold_notable: res.yearly_fold.notable_shifts,
+      scorecard: { total: sc.total_score, zone: sc.zone, s1: sc.systems.s1_wai_and_year.score, s2: sc.systems.s2_taksa_transit.score, s3: sc.systems.s3_b59_rays.score, s4: sc.systems.s4_yearly_fold.score, s5: sc.systems.s5_natal_and_timing.score },
+      highlights: {
+        locks: hl.locks.map(l => `${l.level}:${l.house}(${l.star}/ฐาน${l.base4})`),
+        enemy_strong_base: hl.enemy_pairs_on_strong_base.map(e => `${e.pair[0]}-${e.pair[1]}/ฐาน${e.base4}`),
+        banks_ok: hl.bank_color_guide.recommended.map(b => `${b.color}(${b.star}/ฐาน${b.base4})`),
+        banks_avoid: hl.bank_color_guide.avoid.map(b => `${b.color}(${b.star}/${b.taksa_role})`),
+        golden_months: res.month_transits.filter(m => m.quality === "golden").map(m => m.thai_month),
+        avoid_months: res.month_transits.filter(m => m.quality === "avoid").map(m => m.thai_month),
+        golden_days: res.day_transits.filter(d => d.quality === "golden").map(d => d.day_name),
+        avoid_days: res.day_transits.filter(d => d.quality === "avoid").map(d => d.day_name)
+      }
+    });
+  }
+
+  function runAll(ch) {
+    const day = ch && ch.rows && ch.rows.day ? ch.rows.day[0] : 1;
+    const month = ch && ch.rows && ch.rows.month ? ch.rows.month[0] : 1;
+    const year = ch && ch.rows && ch.rows.year ? ch.rows.year[0] : 1;
+    const nowD = typeof appNow === "function" ? appNow() : new Date();
+    const iso = ch && ch.p ? ch.p.iso : null;
+    const btime = ch && ch.p ? ch.p.time : null;
+    const age = ageYingFromIso(iso, nowD);
+    const ty = transitYearFromNow(nowD);
+    const byDom = {};
+    DOMAINS.forEach(dom => {
+      const res = analyzeChart({ day, month, year, gregorian_date: iso, birth_time: btime, age_ying: age, transit_year_num: ty, domain: dom });
+      byDom[dom] = {
+        res,
+        systemPrompt: KB.prompts.core + "\n\n" + KB.prompts.domains[dom],
+        userPrompt: "ข้อมูลดวงชะตาจาก Engine (ห้ามคำนวณใหม่):\n" + buildCompactJson(res)
+      };
+    });
+    LAST = { code: `${day}-${month}-${year}`, age, ty, name: (ch && ch.p && ch.p.name) || "", byDom };
+    try { globalThis.__S7V6_LAST = LAST; } catch (_) {}
+    return LAST;
+  }
+
+  function renderNatalCard(bundle) {
+    const r = bundle.byDom["การงาน–ธุรกิจ"].res;
+    const cal = r.three_point_calibration, hl = r.auto_highlights, D = KB.dict;
+    const warns = (r.input_normalized.boundary_warnings || []).map(w => `<div class="kv"><span class="pill m">⚠ ${eH(w)}</span></div>`).join("");
+    const locks = hl.locks.length
+      ? hl.locks.map(l => `<div class="kv">• <span class="pill b">${eH(l.level)}</span> ภพ <b>${eH(l.house)}</b> (ดาว ${l.star} ฐาน ${l.base4}) — ${eH(l.triggers.join(", "))}</div>`).join("")
+      : `<div class="kv">• <span class="pill g">ปกติ</span> ไม่พบสัญญาณ Double/Triple Lock เชิงวิกฤตในปีจรนี้</div>`;
+    const banks = hl.bank_color_guide.recommended.map(b => `<span class="pill g">${eH(b.color)} (${b.star}/ฐาน${b.base4})</span>`).join(" ") + " " +
+                  hl.bank_color_guide.avoid.map(b => `<span class="pill b">เลี่ยง ${eH(b.color)}</span>`).join(" ");
+    return `<div class="card" id="s7v6-natal">
+      <h2>🧭 สอบทาน 3 จุด &amp; ภาพรวมพื้นดวง (ระบบใหม่ KB_01/KB_04)</h2>
+      ${warns}
+      <div class="kv"><b>1. ปาก (ปิตา · ดาว ${cal.pita_mouth.star} ฐาน ${cal.pita_mouth.base4}):</b> ${eH(D.three_point_calibration.pita_mouth[String(cal.pita_mouth.star)])}</div>
+      <div class="kv"><b>2. ใจ (พันธุ · ดาว ${cal.phanthu_heart.star} ฐาน ${cal.phanthu_heart.base4}):</b> ${eH(D.three_point_calibration.phanthu_heart[String(cal.phanthu_heart.star)])}</div>
+      <div class="kv"><b>3. วิถีชีวิต (ลาภะ · ดาว ${cal.lapha_seat.star} ฐาน ${cal.lapha_seat.base4}):</b> ${eH(D.three_point_calibration.lapha_seat[String(cal.lapha_seat.star)])}</div>
+      <div class="kv"><b>Auto-Highlighter:</b></div>${locks}
+      <div class="kv"><b>แนวทางสีธนาคาร:</b> ${banks}</div>
+      <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent("การงาน–ธุรกิจ")}&mode=natal">🔮 สรุปพื้นดวงด้วย AI (1 คลิก)</a>
+        <a class="pill" style="text-decoration:none;padding:7px 12px;" href="satta7://aiprompt?dom=${encodeURIComponent("การงาน–ธุรกิจ")}">📋 คัดลอก Prompt</a>
+      </div>
+    </div>`;
+  }
+
+  function renderDomainCard(bundle, prefix) {
+    const D = KB.dict;
+    const radios = DOMAINS.map((dom, i) => `<input type="radio" name="${prefix}d" id="${prefix}d-${i}" class="kn-r"${i===0?" checked":""}>`).join("");
+    const nav = `<div class="tp-fbar subnav" style="flex-wrap:wrap;gap:4px;">` +
+      DOMAINS.map((dom, i) => `<label for="${prefix}d-${i}" class="tp-fb">${DOM_IC[dom]} ${eH(dom.split("–")[0])}</label>`).join("") + `</div>`;
+    const css = `<style>${DOMAINS.map((_, i) => `#${prefix}d-${i}:checked ~ .${prefix}p-${i}{display:block!important}`).join("")}.${prefix}pane{display:none}</style>`;
+    const panes = DOMAINS.map((dom, i) => {
+      const r = bundle.byDom[dom].res, sc = r.scorecard, tpl = D.zones_by_domain[dom][sc.zone];
+      const zCls = sc.zone === "green" ? "g" : sc.zone === "yellow" ? "m" : "b";
+      const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join(", ") || "—";
+      const gd = r.day_transits.filter(d => d.quality === "golden").map(d => d.day_name).join(", ") || "—";
+      const am = r.month_transits.filter(m => m.quality === "avoid").map(m => "ด." + m.thai_month).join(", ") || "—";
+      return `<div class="${prefix}pane ${prefix}p-${i}">
+        <div class="kv"><span class="pill ${zCls}" style="font-weight:700;">${eH(sc.zone_label)} · คะแนน ${sc.total_score}/10</span> (อายุย่าง ${r.input_normalized.age_ying} · ปีจรเลข ${r.input_normalized.transit_year_num})</div>
+        <div class="kv"><b>สอบยัน 5 ระบบ:</b> 1.วัย+ปี (${sc.systems.s1_wai_and_year.score}/2) · 2.ทักษา (${sc.systems.s2_taksa_transit.score}/2) · 3.รังสี B59 [${r.b59_rays.rays.join("-")}] (${sc.systems.s3_b59_rays.score}/2) · 4.พับดวง (${sc.systems.s4_yearly_fold.score}/2) · 5.พื้นดวง+จังหวะ (${sc.systems.s5_natal_and_timing.score}/2)</div>
+        <div class="kv"><b>จังหวะที่ 2 (แกนเรื่อง ${eH(dom)}):</b> ${eH(tpl.beat2_core)}</div>
+        <div class="kv"><b>จังหวะที่ 3 (ฟันธง &amp; จังหวะเวลา):</b> ${eH(tpl.beat3_verdict.replace("{score}", String(sc.total_score)))}<br><b>เดือนทอง:</b> ${eH(gm)} · <b>วันทอง:</b> ${eH(gd)} · <b>เดือนเลี่ยง:</b> ${eH(am)}</div>
+        <div class="kv"><b>จังหวะที่ 4 (แผนปฏิบัติ 3 ข้อ):</b><br>${tpl.beat4_actions.map((a, idx) => `${idx+1}. ${eH(a)}`).join("<br>")}</div>
+        <div class="kv" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="pill g" style="text-decoration:none;padding:7px 12px;font-weight:700;" href="satta7://ai?dom=${encodeURIComponent(dom)}">🔮 ทำนายสรุปเรื่อง${eH(dom.split("–")[0])}ด้วย AI (1 คลิก)</a>
+          <a class="pill" style="text-decoration:none;padding:7px 12px;" href="satta7://aiprompt?dom=${encodeURIComponent(dom)}">📋 คัดลอก Prompt เรื่องนี้</a>
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="card" id="s7v6-${prefix}"><h2>🧭 สอบยัน 5 ระบบ &amp; คำพยากรณ์ 4 จังหวะ (เลือกสายโจทย์)</h2>${css}${radios}${nav}${panes}</div>`;
+  }
+
+  return { runAll, renderNatalCard, renderDomainCard, getLast: () => LAST };
+})();
+
 function mpBuild0(ch) {
   const { SECS, T, HL } = natalCards(ch);
   SECS.forEach(x => { x.cards = x.cards.map(foldSources); });
@@ -12309,6 +13698,12 @@ function mpBuild0(ch) {
   });
   const tpNode = {}; Object.keys(nodes).forEach(k => { const h = nodes[k].hl; if (h && /^tp\d+$/.test(h) && !tpNode[h]) tpNode[h] = k; });
   const tpLink = h => h.replace(/satta7:\/\/tp\?k=(tp\d+)/g, (m, k) => tpNode[k] ? `satta7://p?k=${tpNode[k]}` : `satta7://hl?k=${k}`);
+  try {
+    const _v6 = S7V6.runAll(ch);
+    if (tabs.s1) tabs.s1.html = S7V6.renderNatalCard(_v6) + tabs.s1.html;
+    if (tabs.s2) tabs.s2.html = S7V6.renderDomainCard(_v6, "v6s2") + tabs.s2.html;
+    if (tabs.s3) tabs.s3.html = S7V6.renderDomainCard(_v6, "v6s3") + tabs.s3.html;
+  } catch (_e6) {}
   Object.keys(tabs).forEach(k => { tabs[k].html = tpLink(tabs[k].html); }); Object.keys(nodes).forEach(k => { nodes[k].html = tpLink(nodes[k].html); });
   return { ch, T, HL, variants: variantCharts(ch), D: JSON.parse(chartPanes(ch, T)), chartH, tabs, order: SECS.map(x => x.id), nodes };
 }
