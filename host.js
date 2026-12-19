@@ -28,21 +28,23 @@
   // ลบข้อมูลแอปใน localStorage ทุกคีย์ ยกเว้น profiles.json (ดวงทั้งหมด) · state.json เหลือแค่ curId (ดวงที่เปิดอยู่)
   // แตะเฉพาะคีย์ s7fs:/s7dir: ของ Satta7 ไม่กระทบแอปอื่นที่อยู่โดเมนเดียวกัน (เช่น Yam7)
   function keepOnlyCharts(st) {
-    let cur = null, pinHash = null;
+    let cur = null, pinHash = null, mode = null;
     try {
       const sv = JSON.parse(st.getItem(KEY + F_ST) || "{}") || {};
       cur = sv.curId || null;
       pinHash = sv.pinHash || null;
+      mode = sv.mode || null;
     } catch (e) {}
     const F_AI = "/Documents/satta7/ai_cfg.json";
     const keepKeys = new Set([KEY + F_PROF, KEY + F_AI, "s7_ai_cfg_v1"]);
     const gone = keysOf(st).filter(k => k && (k.indexOf(KEY) === 0 || k.indexOf(DKEY) === 0) && !keepKeys.has(k));
     gone.forEach(k => st.removeItem(k));
     if (st.getItem(KEY + F_PROF) !== null || st.getItem(KEY + F_AI) !== null) st.setItem(DKEY + "/Documents/satta7", "1");
-    if (cur || pinHash) {
+    if (cur || pinHash || mode) {
       const nextSt = {};
       if (cur) nextSt.curId = cur;
       if (pinHash) nextSt.pinHash = pinHash;
+      if (mode) nextSt.mode = mode;
       st.setItem(KEY + F_ST, JSON.stringify(nextSt));
     }
     return gone.length;
@@ -181,8 +183,8 @@
         ? G.__S7V6_TR_OVER
         : (mode === "trtopic" && typeof G !== "undefined" && G.__S7V6_TR_TOPIC)
           ? G.__S7V6_TR_TOPIC
-          : (mode === "nattopic" && typeof G !== "undefined" && G.__S7V6_NAT_TOPIC)
-            ? G.__S7V6_NAT_TOPIC
+          : (mode === "nattopic" && typeof G !== "undefined" && ((G.__S7V6_NAT_TOPICS && G.__S7V6_NAT_TOPICS[dom]) || G.__S7V6_NAT_TOPIC))
+            ? ((G.__S7V6_NAT_TOPICS && G.__S7V6_NAT_TOPICS[dom]) || G.__S7V6_NAT_TOPIC)
             : (mode === "natal" && bundle && bundle.natalPrompt)
             ? bundle.natalPrompt
             : (bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null);
@@ -197,11 +199,62 @@
       const cacheKey = [pid, modeTag, dom, mode || "domain", cfg.provider, cfg.model || spec.model].join("|");
       return await A.callAi(cfg, spec, dom, entry.systemPrompt, entry.userPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: mode || "domain" });
     }
+    async function invokeWhyAi(boxId, force) {
+      const cfg = getAiCfg();
+      if (!cfg.apiKey) {
+        const ans = await A.dialog({
+          title: "⚠️ ไม่มี API Key — ไม่สามารถใช้งานโหมด AI ได้",
+          message: "คุณยังไม่ได้ตั้งค่า API Key จึงไม่สามารถเรียก AI อธิบายเหตุผลได้ในขณะนี้\n\n• กดปุ่มด้านล่างเพื่อใส่ API Key (รองรับ Groq ฟรี, OpenAI, Gemini, Claude และค่ายอื่นๆ)",
+          actions: ["⚙️ ไปตั้งค่าแอปพลิเคชัน"],
+          cancel: "ปิด"
+        });
+        if (ans === 0) nav("satta7://settings");
+        return { ok: false, reason: "no_api_key" };
+      }
+      if (!A.callAi) return { ok: false, reason: "no_adapter" };
+      let ctx = null;
+      try {
+        ctx = await A.evalPage(`(function(id){
+          var el = document.getElementById(id);
+          if (!el) return null;
+          var wrap = el.closest(".s7d.why");
+          var body = wrap ? wrap.querySelector(".s7b") : null;
+          var card = wrap ? wrap.closest(".hr,.tcard,.tans,.card") : null;
+          var hd = card ? card.querySelector(".hn2 .nm,.ut,h2") : null;
+          return { title: (hd ? hd.textContent : "").trim().slice(0, 120) || "เหตุผลที่ได้ผลรวมนี้", text: (body ? body.innerText : "").trim().slice(0, 3200) };
+        })(${JSON.stringify(String(boxId || ""))})`);
+      } catch (e) {}
+      if (!ctx || !ctx.text) {
+        await A.dialog({ title: "ไม่พบรายละเอียดเหตุผล", message: "กรุณาเปิดกล่องเหตุผลที่ได้ผลรวมนี้ก่อนกดปุ่มอธิบายด้วย AI", actions: ["ตกลง"], cancel: null });
+        return { ok: false, reason: "no_context" };
+      }
+      const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
+      const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
+      const pid = (bundle && (bundle.code || bundle.name)) || "cur";
+      const cacheKey = [pid, "WHY", boxId, cfg.provider, cfg.model || spec.model].join("|");
+      const sysPrompt = `คุณคือครูผู้สอนวิชา "เลข 7 ตัว 9 ฐาน มาตรฐาน" (สาย KB_01/KB_04) ทำหน้าที่อธิบายเหตุผลข้อ ①–⑦ ให้ "นักพยากรณ์มือใหม่" เข้าใจกลไกการชั่งน้ำหนักของผลรวมนี้ได้อย่างแจ่มแจ้ง
+กฎเหล็ก:
+- ยึดเฉพาะข้อมูลข้อ ①–⑦ และคะแนนที่ส่งให้ ห้ามคำนวณเลขใหม่เอง
+- Zero-Pali 100% และยึดกฎจรรยาบรรณ 4 ข้อห้าม (ห้ามทายวันตาย, ห้ามสาปแช่ง, ห้ามยุยงเลิกรา, ห้ามขายของขลัง/พิธีกรรม)
+- ใช้ภาษาไทยที่อ่านเข้าใจง่าย ไม่ใช้เครื่องหมายดอกจันหรือ Markdown
+
+ให้ตอบแบ่งเป็น 3 ย่อหน้าชัดเจน (เว้น 1 บรรทัดระหว่างย่อหน้า) โดยขึ้นต้นด้วยหัวข้อตามนี้:
+แกนตัดสินของจุดนี้: อธิบายว่าในข้อ ①–⑦ ข้อไหนมีน้ำหนักชี้ขาดที่สุดและทำไมจึงได้ผลรวมระดับนี้
+แรงปะทะและจุดสมดุล: อธิบายว่าปัจจัยหนุนกับปัจจัยถ่วง (หรือจุดสังเกตที่ไม่ได้หักคะแนน) หักล้างหรือประคองกันอย่างไร
+ตัวอย่างประโยคสื่อสารกับลูกดวง: เขียนตัวอย่างคำพูดภาษาคน 2–3 ประโยคที่นักพยากรณ์มือใหม่หยิบไปเล่าให้ลูกดวงฟังได้ทันทีอย่างสุภาพและตรงประเด็น`;
+      const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
+      return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why" });
+    }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
       if (u.indexOf("satta7://ai?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
         invokeAiSummary(qs.get("dom") || "การงาน–ธุรกิจ", qs.get("mode") || "domain", qs.get("box") || "", qs.get("force") === "1");
+        return true;
+      }
+      if (u.indexOf("satta7://aiwhy?") === 0) {
+        const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
+        invokeWhyAi(qs.get("box") || "", qs.get("force") === "1");
         return true;
       }
       if (u.indexOf("satta7://exportcsv") === 0) {
@@ -222,7 +275,7 @@
           const r = bundle.byDom[dom].res, sc = r.scorecard, norm = r.input_normalized, cal = r.three_point_calibration;
           const code3 = `${norm.day_num}-${norm.month_num}-${norm.year_num}`;
           const calStr = `${norm.day_shifted ? "ถอยวัน <06:00" : "ปกติ"} · ปาก=${cal.pita_mouth.star} ใจ=${cal.phanthu_heart.star} วิถี=${cal.lapha_seat.star}`;
-          const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "ด." + m.thai_month).join("/") || "-";
+          const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "เดือน " + m.thai_month).join(", ") || "-";
           return [
             `C-${String(idx + 1).padStart(2, "0")}`,
             today,
@@ -554,7 +607,7 @@
                 parts.push('<div class="v6-lead">' + escH(blk).replace(/\n/g, "<br>") + '</div>');
               } else if (m) {
                 var h = m[1].trim(), b2 = m[2].trim();
-                if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา)/.test(h)) {
+                if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา|ตัวอย่างประโยค|วิธีสื่อสาร)/.test(h)) {
                   parts.push('<div class="v6-rule"><div class="v6-pt-h">📌 ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
                 } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(h)) {
                   parts.push('<div class="v6-pt warn"><div class="v6-pt-h">⚠️ ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
@@ -573,7 +626,7 @@
           var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
           bCopy.onclick = function(){ try{ navigator.clipboard.writeText(d.plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(function(){ bCopy.textContent = "📋 คัดลอก"; }, 1800); }catch(e){} };
           var bRe = document.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
-          bRe.href = "satta7://ai?dom=" + encodeURIComponent(d.dom) + "&mode=" + encodeURIComponent(d.mode) + "&box=" + encodeURIComponent(d.boxId) + "&force=1";
+          bRe.href = d.mode === "why" ? ("satta7://aiwhy?box=" + encodeURIComponent(d.boxId) + "&force=1") : ("satta7://ai?dom=" + encodeURIComponent(d.dom) + "&mode=" + encodeURIComponent(d.mode) + "&box=" + encodeURIComponent(d.boxId) + "&force=1");
           var bHide = document.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
           bHide.onclick = function(){ el.classList.remove("show"); };
           act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
