@@ -181,7 +181,9 @@
         ? G.__S7V6_TR_OVER
         : (mode === "trtopic" && typeof G !== "undefined" && G.__S7V6_TR_TOPIC)
           ? G.__S7V6_TR_TOPIC
-          : (mode === "natal" && bundle && bundle.natalPrompt)
+          : (mode === "nattopic" && typeof G !== "undefined" && G.__S7V6_NAT_TOPIC)
+            ? G.__S7V6_NAT_TOPIC
+            : (mode === "natal" && bundle && bundle.natalPrompt)
             ? bundle.natalPrompt
             : (bundle && bundle.byDom ? (bundle.byDom[dom] || bundle.byDom["การงาน–ธุรกิจ"]) : null);
       if (!entry) {
@@ -541,12 +543,32 @@
           var b = document.createElement("span"); b.style.cssText = "font-size:.78em;opacity:.75;font-weight:500;"; b.textContent = d.statusBadge || "";
           hd.appendChild(t); hd.appendChild(b);
           var bd = document.createElement("div");
-          var fmt = String(d.text || "")
-            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-            .replace(/^#{1,3}\s*(.+)$/gm, "<div style=\"font-weight:700;margin:8px 0 3px;\">$1</div>")
-            .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-            .replace(/\*/g, "");
-          bd.innerHTML = fmt;
+          var escH = function(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
+          var rawClean = String(d.text || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s*/gm, "").replace(/\*/g, "").trim();
+          var blocks = rawClean.split(/\n\s*\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+          if (blocks.length >= 2) {
+            var parts = [];
+            blocks.forEach(function(blk, idx){
+              var m = /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
+              if (idx === 0 && !m) {
+                parts.push('<div class="v6-lead">' + escH(blk).replace(/\n/g, "<br>") + '</div>');
+              } else if (m) {
+                var h = m[1].trim(), b2 = m[2].trim();
+                if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา)/.test(h)) {
+                  parts.push('<div class="v6-rule"><div class="v6-pt-h">📌 ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
+                } else if (/(ระวัง|เสี่ยง|ข้อเสีย|ย้อนแย้ง|ติดขัด|จุดอ่อน|กดดัน|ปะทะ|รั่ว)/.test(h)) {
+                  parts.push('<div class="v6-pt warn"><div class="v6-pt-h">⚠️ ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
+                } else {
+                  parts.push('<div class="v6-pt good"><div class="v6-pt-h">✦ ' + escH(h) + '</div><div class="v6-pt-b">' + escH(b2).replace(/\n/g, "<br>") + '</div></div>');
+                }
+              } else {
+                parts.push('<div class="v6-pt"><div class="v6-pt-b">' + escH(blk).replace(/\n/g, "<br>") + '</div></div>');
+              }
+            });
+            bd.innerHTML = '<div class="v6-tpl">' + parts.join("") + '</div>';
+          } else {
+            bd.innerHTML = '<div class="v6-tpl"><div class="v6-lead">' + escH(rawClean).replace(/\n/g, "<br>") + '</div></div>';
+          }
           var act = document.createElement("div"); act.className = "v6-ai-act";
           var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
           bCopy.onclick = function(){ try{ navigator.clipboard.writeText(d.plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(function(){ bCopy.textContent = "📋 คัดลอก"; }, 1800); }catch(e){} };
@@ -597,13 +619,13 @@
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else if (spec.style === "anthropic") {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 900, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 1200, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.4, max_tokens: 900, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.4, max_tokens: 1200, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
