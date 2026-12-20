@@ -312,9 +312,26 @@
           return (n >= 1 && n <= 12) ? "เดือน" + gregNames[n] : m;
         });
       }
-      // 3.5 ล้างคำคีย์ JSON ภาษาอังกฤษที่โมเดลเผลอลอกมา (เช่น "seat", "mouth", "heart")
-      t = t.replace(/[“"']seat[”"']/gi, "ที่นั่ง (ลาภะ)").replace(/[“"']mouth[”"']/gi, "ปาก (ปิตา)").replace(/[“"']heart[”"']/gi, "ใจ (พันธุ)");
-      t = t.replace(/\bseat\b/gi, "ที่นั่ง").replace(/\bmouth\b/gi, "ปาก").replace(/\bheart\b/gi, "ใจ");
+      // 3.5 ล้างคำคีย์ JSON ภาษาอังกฤษทุกตัวที่โมเดลอาจเผลอลอกมา
+      const keyMap = [
+        [/[“"']?avoid_months(?:_pro)?[”"']?/gi, "เดือนที่ควรระวัง"],
+        [/[“"']?golden_months(?:_pro)?[”"']?/gi, "เดือนจังหวะดี"],
+        [/[“"']?next_3_months[”"']?/gi, "สามเดือนข้างหน้า"],
+        [/[“"']?top_highlights[”"']?/gi, "เรื่องเด่นที่สุด"],
+        [/[“"']?top_cautions[”"']?/gi, "เรื่องที่ต้องระวังที่สุด"],
+        [/[“"']?natal_3pt[”"']?/gi, "พื้นดวงสามจุด"],
+        [/[“"']?wai_year_3d[”"']?/gi, "วัยจรและปีจร"],
+        [/[“"']?b59_rays[”"']?/gi, "รังสีดาว"],
+        [/[“"']?relevant_domains[”"']?/gi, "เรื่องที่เกี่ยวข้อง"],
+        [/[“"']?domains_plain[”"']?/gi, "รายละเอียดรายด้าน"],
+        [/[“"']seat[”"']/gi, "ที่นั่ง (ลาภะ)"],
+        [/[“"']mouth[”"']/gi, "ปาก (ปิตา)"],
+        [/[“"']heart[”"']/gi, "ใจ (พันธุ)"],
+        [/\bseat\b/gi, "ที่นั่ง"],
+        [/\bmouth\b/gi, "ปาก"],
+        [/\bheart\b/gi, "ใจ"]
+      ];
+      keyMap.forEach(([rx, rep]) => { t = t.replace(rx, rep); });
       // 4. กรองจรรยาบรรณ 4 ข้อห้ามระดับวิกฤต (ห้ามทายวันตาย/สาปแช่ง/ยุยงหย่า/ขายของขลัง)
       t = t.replace(/(?:จะเสียชีวิต|ถึงแก่ความตาย|จะตาย|หมดอายุขัย|ถึงฆาต)/g, "ควรดูแลสุขภาพและป้องกันความเสี่ยงเชิงรุกอย่างใกล้ชิด");
       t = t.replace(/(?:ควรหย่าเลย|เลิกกันเถอะ|ไปหย่าซะ)/g, "ควรทบทวนและสื่อสารกันอย่างมีสติ");
@@ -359,36 +376,58 @@
         ? "โหมดภาษาคนล้วน 100%: ห้ามใส่ชื่อดาว ตัวเลขดาว ฐาน ชื่อภพ ทักษา รังสี วัยจร หรือวงเล็บโหราศาสตร์ใดๆ ทั้งสิ้น และห้ามใช้คำภาษาอังกฤษหรือชื่อคีย์ข้อมูล (เช่น seat, mouth, heart, golden, avoid) เล่าเป็นภาษาไทยธรรมชาติที่อบอุ่น ชัดเจน และนำไปใช้ได้ทันที"
         : "โหมดนักพยากรณ์: ใช้ภาษาคนเล่าเรื่องเป็นหลัก แล้วแทรกวงเล็บ (...) ต่อท้ายประเด็นสำคัญเพื่ออธิบายกลไกภพ–ดาว–ฐาน 4–วัยจร×ปีจร–รังสีให้เห็นภาพชัด (ห้ามใช้คะแนน โซนสี หรือลอกคำภาษาอังกฤษจากชื่อคีย์ข้อมูล เช่น seat, mouth, heart — ให้ใช้คำไทยว่า ที่นั่ง/ลาภะ, ปาก/ปิตา, ใจ/พันธุ)";
 
+      const thaiDomItem = (v) => {
+        if (!v || typeof v !== "object") return v;
+        const out = {};
+        if (v.headline) out["หัวข้อหลัก"] = v.headline;
+        if (v.summary) out["สรุป"] = v.summary;
+        if (v.verdict) out["ทิศทาง"] = v.verdict;
+        if (v.core) out["แก่นเรื่อง"] = v.core;
+        if (v.actions) out["แนวทางปฏิบัติ"] = v.actions;
+        if (v.golden_months) out["เดือนจังหวะดี"] = v.golden_months;
+        if (v.avoid_months) out["เดือนที่ควรระวัง"] = v.avoid_months;
+        if (outPro && v.evidence) out["หลักฐานทางโหราศาสตร์"] = v.evidence;
+        if (outPro && v.note) out["หมายเหตุนักพยากรณ์"] = v.note;
+        return Object.keys(out).length ? out : v;
+      };
       const pickDomainMap = (keys) => {
         const src = outPro ? (ctx.domains || {}) : (ctx.domains_plain || ctx.domains || {});
         const res = {};
-        keys.forEach(dm => { if (src[dm]) res[dm] = src[dm]; });
+        keys.forEach(dm => { if (src[dm]) res[dm] = thaiDomItem(src[dm]); });
         return res;
       };
       const buildSlim = (domObj, extra) => {
+        const td = ctx.today || {};
         const m3 = (ctx.next_3_months || []).map(m => ({
-          order: m.order,
-          month: outPro ? m.label_pro : m.label,
-          status: m.status
+          "ลำดับ": m.order,
+          "เดือน": outPro ? m.label_pro : m.label,
+          "จังหวะ": m.status
         }));
+        const hi = (ctx.top_highlights || []).map(x => ({ "ด้าน": x.domain, "ทิศทาง": x.verdict }));
+        const ca = (ctx.top_cautions || []).map(x => ({ "ด้าน": x.domain, "ทิศทาง": x.verdict }));
         const baseObj = {
-          name: ctx.name,
-          age: ctx.age,
-          today: ctx.today || {},
-          next_3_months: m3,
-          top_highlights: ctx.top_highlights || [],
-          top_cautions: ctx.top_cautions || [],
-          natal_3pt: ctx.natal_3pt,
-          golden_months: outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months,
-          avoid_months: outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months
+          "ชื่อเจ้าชะตา": ctx.name,
+          "อายุย่าง": ctx.age,
+          "วันทำนาย": { "วันที่": td.date_th || td.iso || "", "เดือน": td.month_name || "", "ปีพศ": td.be_year || "", "ไตรมาส": td.quarter || "" },
+          "สามเดือนข้างหน้า": m3,
+          "เรื่องเด่นที่สุด": hi,
+          "เรื่องที่ต้องระวังที่สุด": ca,
+          "พื้นดวงสามจุด": ctx.natal_3pt,
+          "เดือนจังหวะดี": outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months,
+          "เดือนที่ควรระวัง": outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months
         };
         if (outPro) {
-          baseObj.wai_year_3d = ctx.wai_year_3d;
-          baseObj.year = ctx.year;
-          baseObj.taksa = ctx.taksa;
-          baseObj.b59_rays = ctx.b59_rays;
+          baseObj["วัยจรและปีจร"] = ctx.wai_year_3d;
+          baseObj["ปีจร"] = ctx.year ? { "ภพ": ctx.year.house, "ดาว": ctx.year.star, "ฐาน๔": ctx.year.base4, "คู่ดาว": ctx.year.pair || "" } : {};
+          baseObj["ทักษาจร"] = ctx.taksa ? { "ศรี": ctx.taksa.sri, "เดช": ctx.taksa.dech, "มนตรี": ctx.taksa.montri, "กาลี": ctx.taksa.kali } : {};
+          baseObj["รังสีดาว"] = ctx.b59_rays;
         }
-        return Object.assign(baseObj, extra || {}, domObj);
+        const merged = Object.assign(baseObj, extra || {});
+        if (domObj) {
+          if (domObj.relevant_domains) merged["รายละเอียดเรื่องที่ถาม"] = domObj.relevant_domains;
+          else if (domObj.domains) merged["รายละเอียดทุกด้าน"] = domObj.domains;
+        }
+        return merged;
       };
 
       let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "";
@@ -419,9 +458,7 @@
         ];
         matchMap.forEach(([dm, rx]) => { if (rx.test(q)) matchedKeys.push(dm); });
         const keys = matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
-        const slim = buildSlim(isDeep
-          ? { relevant_domains: pickDomainMap(keys), next_3_months: ctx.next_3_months || [], top_highlights: ctx.top_highlights || [], top_cautions: ctx.top_cautions || [] }
-          : { relevant_domains: pickDomainMap(keys) });
+        const slim = buildSlim({ relevant_domains: pickDomainMap(keys) });
         const qaClarityOrSens = sens ? buildSensitivePolicy(sens, outPro) : clarityRule;
         sysPrompt = isDeep
           ? `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ในโหมด "ขยายความเจาะลึกเชิงกลยุทธ์"
@@ -466,7 +503,7 @@ ${timeRule}
 ${clarityRule}
 ${modeRule}
 กติกาโหมดเจาะลึก: ผู้ใช้อ่านสรุปแบบสั้นไปแล้ว ห้ามเขียนย่อแบบ 2 ประโยค จงวางแผนปฏิบัติการเชิงลึกสำหรับ 3 เดือนข้างหน้า (${m1}, ${m2}, ${m3}) ให้ครบทั้งเบื้องหลัง สถานการณ์จริง และทางเลือกตาม 5 หัวข้อนี้:
-วิเคราะห์รากจังหวะ ๙๐ วันนี้: อธิบาย 4–5 ประโยคว่าทำไม 3 เดือนนี้จึงมีจุดเด่นจาก top_highlights และแรงเสียดทานจาก top_cautions เชื่อมโยงกับนิสัยพื้นดวงของเจ้าชะตา
+วิเคราะห์รากจังหวะ ๙๐ วันนี้: อธิบาย 4–5 ประโยคว่าทำไม 3 เดือนนี้จึงมีจุดเด่นจากเรื่องเด่นที่สุดและแรงเสียดทานจากเรื่องที่ต้องระวังที่สุด เชื่อมโยงกับนิสัยพื้นดวงของเจ้าชะตา
 แผนเจาะลึกเดือน ${m1}: อธิบาย 4–5 ประโยค ครอบคลุมจังหวะงาน เงิน ความรัก สุขภาพ สิ่งที่ต้องเร่งทำ โอกาสที่อาจเข้ามา และสัญญาณเตือนที่ต้องระวัง
 แผนเจาะลึกเดือน ${m2}: อธิบาย 4–5 ประโยค ครอบคลุมจังหวะงาน เงิน ความรัก สุขภาพ สิ่งที่ต้องเร่งทำ และจุดเปราะบางที่ต้องป้องกัน
 แผนเจาะลึกเดือน ${m3}: อธิบาย 4–5 ประโยค ครอบคลุมจังหวะงาน เงิน ความรัก สุขภาพ สิ่งที่ต้องปิดจบหรือวางรากฐาน และข้อควรระวัง
@@ -476,7 +513,7 @@ ${ethics}
 ${timeRule}
 ${clarityRule}
 ${modeRule}
-โจทย์เฉพาะรอบนี้: วางแผนเจาะลึกเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมทุกมิติ (งาน เงิน ความรัก สุขภาพ) โดยเน้นย้ำ "เรื่องเด่นที่สุด" จาก top_highlights และ "เรื่องที่ต้องระวังที่สุด" จาก top_cautions ให้ชัดเจนตามโครงสร้างนี้:
+โจทย์เฉพาะรอบนี้: วางแผนเจาะลึกเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมทุกมิติ (งาน เงิน ความรัก สุขภาพ) โดยเน้นย้ำ "เรื่องเด่นที่สุด" จากเรื่องเด่นที่สุดและ "เรื่องที่ต้องระวังที่สุด" ให้ชัดเจนตามโครงสร้างนี้:
 ฟันธงภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกฟันธงสั้นชัดว่าเป็นช่วงเร่งเครื่อง คัดจังหวะ หรือตั้งรับ พร้อมชี้เรื่องเด่นสุดและเรื่องเสี่ยงสุด (2–3 ประโยคกระชับ)
 เรื่องเด่นที่สุดที่ต้องคว้า: เจาะลึกด้านที่เปิดทางมากที่สุดใน 90 วันนี้ บอกชัดว่าควรลงมือทำอะไรให้เห็นผลจริง (2–3 ประโยคกระชับ)
 เรื่องที่ต้องระวังที่สุด: เจาะลึกด้านที่มีแรงเสียดทานมากที่สุด บอกชัดว่าห้ามทำอะไรและป้องกันอย่างไร (2–3 ประโยคกระชับ)
@@ -490,7 +527,7 @@ ${JSON.stringify(slim)}`;
         const tp = String(topic || "ภาพรวมปีนี้");
         title = "สคริปต์ส่งลูกดวง · " + tp;
         const keys = tp === "ภาพรวมปีนี้" ? Object.keys(ctx.domains_plain || ctx.domains || {}) : [tp];
-        const slim = buildSlim({ domains: pickDomainMap(keys) }, { topic: tp });
+        const slim = buildSlim({ domains: pickDomainMap(keys) }, { "หัวข้อที่ร่าง": tp });
         sysPrompt = `คุณคือผู้ช่วยนักพยากรณ์ ช่วยร่างข้อความสรุปคำทำนายสำหรับส่งให้ลูกดวงทาง LINE
 ${ethics}
 ${timeRule}
@@ -503,7 +540,7 @@ ${JSON.stringify(slim)}`;
       }
       const depthTag = (k === "qa" || k === "quarter") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub195|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub196|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter")
         ? (isDeep
