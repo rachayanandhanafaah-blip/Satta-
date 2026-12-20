@@ -245,6 +245,37 @@
       const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
       return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why", isPro: true });
     }
+    // ===== รอบ 186: ชั้นที่ 3 — ตัวกรองคำตอบหลัง AI ตอบกลับมา (Post-Response Guardrail) =====
+    function sanitizeAiOutput(rawText, opts) {
+      let t = String(rawText || "").replace(/\r\n/g, "\n");
+      const isPro = !!(opts && opts.isPro);
+      // 1. ล้าง Markdown ที่หลุดมา (** __ ` ###)
+      t = t.replace(/```[\s\S]*?```/g, s => s.replace(/```/g, ""));
+      t = t.replace(/\*\*(.*?)\*\*/g, "$1").replace(/__(.*?)__/g, "$1").replace(/`([^`]+)`/g, "$1");
+      t = t.replace(/^\s{0,3}#{1,6}\s+/gm, "");
+      // 2. ล้างโซนสีและคะแนน (ห้ามแสดงทั้ง 2 โหมด)
+      t = t.replace(/(?:โซน)?ไฟ(?:เขียว|เหลือง|แดง)/g, "จังหวะนี้");
+      t = t.replace(/\(\s*\d+(?:\.\d+)?\s*\/\s*10\s*\)/g, "");
+      t = t.replace(/คะแนน\s*\d+(?:\.\d+)?\s*\/\s*10/g, "");
+      // 3. ล้างวงเล็บศัพท์โหรและตัวเลขเดือนลอยๆ ในโหมดผู้ใช้ทั่วไป / สคริปต์ส่งลูกดวง
+      if (!isPro) {
+        const jargonRx = /\([^)]*(?:ภพ|ดาว|ฐาน|วัยจร|ปีจร|ทักษา|กาลี|กาลกิณี|ศรีจร|เดชจร|มนตรีจร|รังสี|B59|พับดวง|อัตตะ|ตนุ|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|ปุตตะ|โภคา|พันธุ|เคหัง)[^)]*\)/g;
+        t = t.replace(jargonRx, "");
+        // แปลง "เดือน 1".."เดือน 12" (ทั้งอารบิกและเลขไทย) ให้เป็นชื่อเดือนสากลไทยเพื่อกันสับสน
+        const th2ar = s => String(s).replace(/[๐-๙]/g, d => String("๐๑๒๓๔๕๖๗๘๙".indexOf(d)));
+        const gregNames = ["", "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+        t = t.replace(/เดือน\s*([0-9๐-๙]{1,2})(?!\s*(?:ขึ้น|แรม|ค่ำ|ปี|ครั้ง))/g, (m, num) => {
+          const n = parseInt(th2ar(num), 10);
+          return (n >= 1 && n <= 12) ? "เดือน" + gregNames[n] : m;
+        });
+      }
+      // 4. กรองจรรยาบรรณ 4 ข้อห้ามระดับวิกฤต (ห้ามทายวันตาย/สาปแช่ง/ยุยงหย่า/ขายของขลัง)
+      t = t.replace(/(?:จะเสียชีวิต|ถึงแก่ความตาย|จะตาย|หมดอายุขัย|ถึงฆาต)/g, "ควรดูแลสุขภาพและป้องกันความเสี่ยงเชิงรุกอย่างใกล้ชิด");
+      t = t.replace(/(?:ควรหย่าเลย|เลิกกันเถอะ|ไปหย่าซะ)/g, "ควรทบทวนและสื่อสารกันอย่างมีสติ");
+      t = t.replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+      return t;
+    }
+
     async function invokeAiHub(kind, topic, qText, boxId, force) {
       const cfg = getAiCfg();
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
@@ -266,16 +297,46 @@
       }
       const k = String(kind || "qa");
       const pro = !!ctx.isPro;
-      const ethics = "กฎจรรยาบรรณเด็ดขาด: ห้ามทายวันตาย/อายุขัย, ห้ามสาปแช่ง, ห้ามยุยงให้เลิกราหย่าร้าง, ห้ามขายของขลังหรือใช้คำบาลี (Zero-Pali 100%) ห้ามคำนวณเลขใหม่เอง ห้ามแสดงคะแนนตัวเลขหรือโซนสี (เขียว/เหลือง/แดง) ใช้ย่อหน้าสั้นอ่านง่าย ไม่ใช้ Markdown ** หรือ #";
-      const modeRule = (k === "script" || !pro)
+      // ล็อกสิทธิ์เมนูสคริปต์ส่งลูกดวงเฉพาะโหมดนักพยากรณ์เท่านั้น
+      if (k === "script" && !pro) {
+        return { ok: false, reason: "pro_only" };
+      }
+      const outPro = pro && k !== "script";
+      const ethics = "กฎจรรยาบรรณเด็ดขาด: ห้ามทายวันตาย/อายุขัย, ห้ามสาปแช่ง, ห้ามยุยงให้เลิกราหย่าร้าง, ห้ามขายของขลังหรือใช้คำบาลี (Zero-Pali 100%) หากคำถามพาดพิงความตาย การหย่าร้าง หรือของขลัง ให้เปลี่ยนกรอบเป็นคำแนะนำดูแลสุขภาพเชิงป้องกัน การสื่อสารอย่างมีสติ หรือการวางแผนชีวิตตามเหตุผลแทน ห้ามคำนวณเลขใหม่เอง ห้ามแสดงคะแนนตัวเลขหรือโซนสี (เขียว/เหลือง/แดง) ไม่ใช้ Markdown ** หรือ #";
+      const timeRule = "กฎเดือนและเวลา (บังคับ): ระบบแปลงเดือนเด่น/เดือนต้องเลี่ยงเป็นเดือนสากลไทย (มกราคม–ธันวาคม พร้อมไตรมาส Q1–Q4) มาให้แล้ว จงระบุเป็นชื่อเดือนสากลไทยเท่านั้น ห้ามเขียนตัวเลขเดือนลอยๆ เช่น 'เดือน 2', 'เดือน 4' เด็ดขาด และใช้ข้อมูล today เพื่อแยกช่วงที่ผ่านไปแล้วกับช่วงที่กำลังจะมาถึง ห้ามเดาข้อมูลที่ไม่มีใน JSON (หากถามนอกขอบเขต เช่น ปีหน้าหรือดวงคนอื่น ให้บอกขอบเขตอย่างสุภาพและแนะนำแท็บ 'ดวงจร' หรือ 'เทียบดวงคู่')";
+      const modeRule = !outPro
         ? "โหมดภาษาคนล้วน 100%: ห้ามใส่ชื่อดาว ตัวเลขดาว ฐาน ชื่อภพ ทักษา รังสี วัยจร หรือวงเล็บโหราศาสตร์ใดๆ ทั้งสิ้น เล่าเป็นภาษาคนจริงที่อบอุ่น ชัดเจน และนำไปใช้ได้ทันที"
         : "โหมดนักพยากรณ์: ใช้ภาษาคนเล่าเรื่องเป็นหลัก แล้วแทรกวงเล็บ (...) ต่อท้ายประเด็นสำคัญเพื่ออธิบายกลไกภพ–ดาว–ฐาน 4–วัยจร×ปีจร–รังสีให้เห็นภาพชัด (ห้ามใช้คะแนนหรือโซนสี)";
 
-      let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "", outPro = pro && k !== "script";
+      const pickDomainMap = (keys) => {
+        const src = outPro ? (ctx.domains || {}) : (ctx.domains_plain || ctx.domains || {});
+        const res = {};
+        keys.forEach(dm => { if (src[dm]) res[dm] = src[dm]; });
+        return res;
+      };
+      const buildSlim = (domObj, extra) => {
+        const baseObj = {
+          name: ctx.name,
+          age: ctx.age,
+          today: ctx.today || {},
+          natal_3pt: ctx.natal_3pt,
+          golden_months: outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months,
+          avoid_months: outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months
+        };
+        if (outPro) {
+          baseObj.wai_year_3d = ctx.wai_year_3d;
+          baseObj.year = ctx.year;
+          baseObj.taksa = ctx.taksa;
+          baseObj.b59_rays = ctx.b59_rays;
+        }
+        return Object.assign(baseObj, extra || {}, domObj);
+      };
+
+      let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "";
       if (k === "qa") {
         const q = String(qText || "").trim().slice(0, 200);
         title = "ตอบคำถามเจาะโจทย์";
-        const picked = {};
+        const matchedKeys = [];
         const matchMap = [
           ["การงาน–ธุรกิจ", /(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์|หุ้นส่วน|หัวหน้า|ลูกน้อง|ฟรีแลนซ์|ตำแหน่ง|สายงาน)/],
           ["การเงิน–สินเชื่อ", /(เงิน|ลงทุน|สินเชื่อ|กู้|หนี้|หุ้น|บ้าน|รถ|รายได้|โชค|ลาภ|หวย|เสี่ยง|ลอตเตอรี่|รวย|อสังหา|ทรัพย์|มรดก|ปิดดีล|ค้ำประกัน)/],
@@ -284,20 +345,19 @@
           ["สุขภาพ", /(สุขภาพ|ป่วย|โรค|หมอ|อุบัติเหตุ|พักผ่อน|เครียด|เดินทาง|ขับรถ|ตรวจสุขภาพ|พลัง)/],
           ["วิกฤต–คดีความ", /(คดี|ฟ้อง|กฎหมาย|ขัดแย้ง|ศัตรู|วิกฤต|สัญญา|เอกสาร|มรสุม|ทางตัน|ข้อพิพาท)/]
         ];
-        matchMap.forEach(([dm, rx]) => { if (rx.test(q) && ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
-        if (!Object.keys(picked).length) {
-          ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"].forEach(dm => { if (ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
-        }
-        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, year: ctx.year, taksa: ctx.taksa, b59_rays: ctx.b59_rays, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, relevant_domains: picked };
+        matchMap.forEach(([dm, rx]) => { if (rx.test(q)) matchedKeys.push(dm); });
+        const keys = matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
+        const slim = buildSlim({ relevant_domains: pickDomainMap(keys) });
         sysPrompt = `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่ให้คำแนะนำละเอียดลึกซึ้ง ตรงจุด และนำไปใช้ได้จริง
 ${ethics}
+${timeRule}
 ${modeRule}
-แนวทางความละเอียด: ห้ามตอบกว้างหรือสั้นเกินไป ให้เจาะจงบริบทตามคำถามจริง เชื่อมโยงพื้นดวง 3 จุด + วัยจร×ปีจร + ทักษาจร + รังสี + เดือนเด่น/เดือนต้องเลี่ยง อย่างเป็นเหตุเป็นผล
+แนวทางความละเอียด: ห้ามตอบกว้างหรือสั้นเกินไป ให้เจาะจงบริบทตามคำถามจริง เชื่อมโยงพื้นดวง 3 จุดกับจังหวะปีนี้และเดือนเด่น/เดือนต้องเลี่ยงอย่างเป็นเหตุเป็นผล
 โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
 ย่อหน้าเปิด (สรุปแก่นคำตอบ): ฟันธงทิศทางตรงคำถาม 3–4 ประโยค ให้เห็นภาพรวมว่าควรเดินเกมรุกหรือประคองตัวเพราะอะไร
 แรงหนุนและโอกาสหลัก: อธิบายจุดแข็งและช่องทางเปิดที่หยิบมาใช้ได้จริง 3–4 ประโยค
 จุดเสี่ยงและเงื่อนไขที่ต้องระวัง: ชี้จุดรั่ว แรงเสียดทาน หรือข้อผิดพลาดที่ต้องกันไว้ล่วงหน้า 3–4 ประโยค
-จังหวะเวลาและเดือนสำคัญ: ระบุเดือนเด่นที่ควรลงมือลุย และเดือนต้องเลี่ยงที่ควรชะลอหรือตรวจสอบซ้ำ 2–3 ประโยค
+จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทย (มกราคม–ธันวาคม) ที่ควรลงมือลุย และเดือนที่ควรชะลอหรือตรวจสอบซ้ำ 2–3 ประโยค
 แนวทางปฏิบัติลงมือทำได้จริง: สรุปแผน 3 ขั้นตอนสั้นๆ ที่เริ่มทำได้ทันทีให้เหมาะกับตัวตนของเจ้าชะตา`;
         usrPrompt = `คำถามของเจ้าชะตา: ${q}
 
@@ -305,37 +365,40 @@ ${modeRule}
 ${JSON.stringify(slim)}`;
       } else if (k === "quarter") {
         title = "แผนกลยุทธ์รายไตรมาส (Q1–Q4)";
-        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, year: ctx.year, taksa: ctx.taksa, b59_rays: ctx.b59_rays, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, domains: ctx.domains };
+        const allKeys = Object.keys(ctx.domains || {});
+        const slim = buildSlim({ domains: pickDomainMap(allKeys) });
         sysPrompt = `คุณคือนักวางแผนกลยุทธ์ชีวิตด้วยเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
 ${ethics}
+${timeRule}
 ${modeRule}
-จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + วัยจร 3 มิติ + เดือนเด่น/เดือนต้องเลี่ยง) ให้ละเอียดและนำไปปฏิบัติได้จริง ในแต่ละไตรมาสให้อธิบายครบ 3–4 ประโยค (สิ่งที่ควรลุย + สิ่งที่ต้องระวัง + จังหวะเดือนเด่น/เดือนเลี่ยง) ตามโครงสร้างนี้:
+จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + เดือนเด่น/เดือนต้องเลี่ยงตามเดือนสากล) ให้ละเอียดและนำไปปฏิบัติได้จริง ในแต่ละไตรมาสให้อธิบายครบ 3–4 ประโยค (สิ่งที่ควรลุย + สิ่งที่ต้องระวัง + ชื่อเดือนสากลที่เด่น/ควรเลี่ยงในไตรมาสนั้น) ตามโครงสร้างนี้:
 1. ย่อหน้าเปิดสรุปภาพรวมยุทธศาสตร์ปีนี้ (3–4 ประโยค)
-2. ไตรมาสที่ ๑ (ม.ค.–มี.ค.): ...
-3. ไตรมาสที่ ๒ (เม.ย.–มิ.ย.): ...
-4. ไตรมาสที่ ๓ (ก.ค.–ก.ย.): ...
-5. ไตรมาสที่ ๔ (ต.ค.–ธ.ค.): ...
+2. ไตรมาสที่ ๑ (มกราคม–มีนาคม): ...
+3. ไตรมาสที่ ๒ (เมษายน–มิถุนายน): ...
+4. ไตรมาสที่ ๓ (กรกฎาคม–กันยายน): ...
+5. ไตรมาสที่ ๔ (ตุลาคม–ธันวาคม): ...
 6. กติกาประจำปี ๓ ข้อ (ระบุเป็นข้อ 1–3 ที่ลงมือทำได้ทันที): ...`;
         usrPrompt = `ข้อมูลดวงสำหรับวางแผนรายไตรมาส (Compact JSON):
 ${JSON.stringify(slim)}`;
       } else {
         const tp = String(topic || "ภาพรวมปีนี้");
         title = "สคริปต์ส่งลูกดวง · " + tp;
-        const picked = tp === "ภาพรวมปีนี้" ? ctx.domains : { [tp]: ctx.domains[tp] || {} };
-        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, topic: tp, domains: picked };
+        const keys = tp === "ภาพรวมปีนี้" ? Object.keys(ctx.domains_plain || ctx.domains || {}) : [tp];
+        const slim = buildSlim({ domains: pickDomainMap(keys) }, { topic: tp });
         sysPrompt = `คุณคือผู้ช่วยนักพยากรณ์ ช่วยร่างข้อความสรุปคำทำนายสำหรับส่งให้ลูกดวงทาง LINE
 ${ethics}
+${timeRule}
 ${modeRule}
-โทนภาษา: อบอุ่น จริงใจ สุภาพ อ่านจบใน 30 วินาที แบ่งเป็น 3 ย่อหน้าสั้น (ภาพรวม + จุดเด่นที่ควรลุย + จุดระวังและคำแนะนำ) พร้อมส่งต่อได้ทันทีโดยไม่ต้องแก้`;
+โทนภาษา: อบอุ่น จริงใจ สุภาพ อ่านจบใน 30 วินาที แบ่งเป็น 3 ย่อหน้าสั้น (ภาพรวม + จุดเด่นที่ควรลุยพร้อมชื่อเดือนสากล + จุดระวังและคำแนะนำ) พร้อมส่งต่อได้ทันทีโดยไม่ต้องแก้`;
         usrPrompt = `หัวข้อที่ต้องการส่งให้ลูกดวง: ${tp}
 
 ข้อมูลดวง (Compact JSON):
 ${JSON.stringify(slim)}`;
       }
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub186|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
       const retryUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}&force=1`;
       const maxTokens = (k === "script") ? 1500 : 2400;
-      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, maxTokens });
+      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, maxTokens, sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro }) });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
@@ -797,6 +860,7 @@ ${JSON.stringify(slim)}`;
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.choices?.[0]?.message?.content || JSON.stringify(data).slice(0, 300);
       }
+      if (opts && typeof opts.sanitize === "function") text = opts.sanitize(text);
       if (cacheKey) cache[cacheKey] = text;
       await showResult(text, `${spec.label.split(" ")[0]} · ${model}`);
       return { ok: true };
