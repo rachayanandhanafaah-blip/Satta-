@@ -245,6 +245,91 @@
       const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
       return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why", isPro: true });
     }
+    async function invokeAiHub(kind, topic, qText, boxId, force) {
+      const cfg = getAiCfg();
+      const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
+      if (!cfg.apiKey) {
+        const goSet = await A.dialog({
+          title: "ยังไม่ได้ตั้งค่า AI API Key",
+          message: "กรุณาใส่ API Key ของคุณ (เก็บเฉพาะในเครื่อง) ในหน้าตั้งค่าก่อนใช้งานผู้ช่วย AI",
+          actions: ["⚙️ เปิดหน้าตั้งค่า AI API"],
+          cancel: "ปิด"
+        });
+        if (goSet === 0) nav("satta7://settings");
+        return { ok: false, reason: "no_key" };
+      }
+      if (!A.callAi) return { ok: false, reason: "no_adapter" };
+      const ctx = (typeof G !== "undefined" && G.__S7_AIHUB_CTX) ? G.__S7_AIHUB_CTX : null;
+      if (!ctx) {
+        await A.dialog({ title: "ไม่พบข้อมูลดวง", message: "กรุณาเปิดผังดวงก่อนเรียกใช้ผู้ช่วย AI", actions: ["ตกลง"], cancel: null });
+        return { ok: false, reason: "no_ctx" };
+      }
+      const k = String(kind || "qa");
+      const pro = !!ctx.isPro;
+      const ethics = "กฎจรรยาบรรณเด็ดขาด: ห้ามทายวันตาย/อายุขัย, ห้ามสาปแช่ง, ห้ามยุยงให้เลิกราหย่าร้าง, ห้ามขายของขลังหรือใช้คำบาลี (Zero-Pali 100%) ห้ามคำนวณเลขใหม่เอง ห้ามแสดงคะแนนตัวเลขหรือโซนสี (เขียว/เหลือง/แดง) ใช้ย่อหน้าสั้นอ่านง่าย ไม่ใช้ Markdown ** หรือ #";
+      const modeRule = (k === "script" || !pro)
+        ? "โหมดภาษาคนล้วน 100%: ห้ามใส่ชื่อดาว ตัวเลขดาว ฐาน ชื่อภพ ทักษา รังสี วัยจร หรือวงเล็บโหราศาสตร์ใดๆ ทั้งสิ้น เล่าเป็นภาษาคนจริงที่อบอุ่น ชัดเจน และนำไปใช้ได้ทันที"
+        : "โหมดนักพยากรณ์: ใช้ภาษาคนเล่าเรื่องเป็นหลัก แล้วแทรกวงเล็บ (...) ต่อท้ายประเด็นสำคัญเพื่ออธิบายกลไกภพ–ดาว–ฐาน 4–วัยจร×ปีจร–รังสีให้เห็นภาพชัด (ห้ามใช้คะแนนหรือโซนสี)";
+
+      let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "", outPro = pro && k !== "script";
+      if (k === "qa") {
+        const q = String(qText || "").trim().slice(0, 200);
+        title = "ตอบคำถามเจาะโจทย์";
+        const picked = {};
+        const matchMap = [
+          ["การงาน–ธุรกิจ", /(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์)/],
+          ["การเงิน–สินเชื่อ", /(เงิน|ลงทุน|สินเชื่อ|กู้|หนี้|หุ้น|บ้าน|รถ|รายได้|โชค|รวย)/],
+          ["ความรัก–แต่งงาน", /(รัก|คู่|แฟน|แต่ง|ครอบครัว|สามี|ภรรยา|โสด|เลิก)/],
+          ["การศึกษา–การสอบ", /(เรียน|สอบ|มหาลัย|ทุน|ศึกษา)/],
+          ["สุขภาพ", /(สุขภาพ|ป่วย|โรค|หมอ|อุบัติเหตุ|พักผ่อน)/],
+          ["วิกฤต–คดีความ", /(คดี|ฟ้อง|กฎหมาย|ขัดแย้ง|ศัตรู|วิกฤต)/]
+        ];
+        matchMap.forEach(([dm, rx]) => { if (rx.test(q) && ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
+        if (!Object.keys(picked).length) {
+          ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"].forEach(dm => { if (ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
+        }
+        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, year: ctx.year, taksa: ctx.taksa, b59_rays: ctx.b59_rays, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, relevant_domains: picked };
+        sysPrompt = `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
+${ethics}
+${modeRule}
+โครงสร้างคำตอบ: ย่อหน้าเปิดฟันธงทิศทางตรงคำถาม → ประเด็นสำคัญ 2–3 ข้อ (ขึ้นต้นด้วย หัวข้อสั้น: เนื้อหา) → กติกาสั้นๆ ลงมือทำได้จริง 1 ย่อหน้า`;
+        usrPrompt = `คำถามของเจ้าชะตา: ${q}
+
+ข้อมูลดวง (Compact JSON):
+${JSON.stringify(slim)}`;
+      } else if (k === "quarter") {
+        title = "แผนกลยุทธ์รายไตรมาส (Q1–Q4)";
+        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, year: ctx.year, taksa: ctx.taksa, b59_rays: ctx.b59_rays, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, domains: ctx.domains };
+        sysPrompt = `คุณคือนักวางแผนกลยุทธ์ชีวิตด้วยเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
+${ethics}
+${modeRule}
+จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + วัยจร 3 มิติ + เดือนเด่น/เดือนต้องเลี่ยง) ออกเป็นโครงสร้างนี้:
+1. ย่อหน้าเปิดสรุปภาพรวมยุทธศาสตร์ปีนี้ 1 ย่อหน้า
+2. ไตรมาสที่ ๑ (ม.ค.–มี.ค.): ...
+3. ไตรมาสที่ ๒ (เม.ย.–มิ.ย.): ...
+4. ไตรมาสที่ ๓ (ก.ค.–ก.ย.): ...
+5. ไตรมาสที่ ๔ (ต.ค.–ธ.ค.): ...
+6. กติกาประจำปี ๓ ข้อ: ...`;
+        usrPrompt = `ข้อมูลดวงสำหรับวางแผนรายไตรมาส (Compact JSON):
+${JSON.stringify(slim)}`;
+      } else {
+        const tp = String(topic || "ภาพรวมปีนี้");
+        title = "สคริปต์ส่งลูกดวง · " + tp;
+        const picked = tp === "ภาพรวมปีนี้" ? ctx.domains : { [tp]: ctx.domains[tp] || {} };
+        const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, topic: tp, domains: picked };
+        sysPrompt = `คุณคือผู้ช่วยนักพยากรณ์ ช่วยร่างข้อความสรุปคำทำนายสำหรับส่งให้ลูกดวงทาง LINE
+${ethics}
+${modeRule}
+โทนภาษา: อบอุ่น จริงใจ สุภาพ อ่านจบใน 30 วินาที แบ่งเป็น 3 ย่อหน้าสั้น (ภาพรวม + จุดเด่นที่ควรลุย + จุดระวังและคำแนะนำ) พร้อมส่งต่อได้ทันทีโดยไม่ต้องแก้`;
+        usrPrompt = `หัวข้อที่ต้องการส่งให้ลูกดวง: ${tp}
+
+ข้อมูลดวง (Compact JSON):
+${JSON.stringify(slim)}`;
+      }
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const retryUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}&force=1`;
+      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl });
+    }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
       if (u.indexOf("satta7://ai?") === 0) {
@@ -255,6 +340,11 @@
       if (u.indexOf("satta7://aiwhy?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
         invokeWhyAi(qs.get("box") || "", qs.get("force") === "1");
+        return true;
+      }
+      if (u.indexOf("satta7://aihubrun?") === 0) {
+        const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
+        invokeAiHub(qs.get("kind") || "qa", qs.get("topic") || "", qs.get("q") || "", qs.get("box") || "", qs.get("force") === "1");
         return true;
       }
       if (u.indexOf("satta7://exportcsv") === 0) {
@@ -347,7 +437,7 @@
           keepOnlyCharts(st);
           if (A.refresh) await A.refresh(); else A.reload(); } },
     ];
-    return { globals: { FileManager, Timer, Script, Alert, WebView, ShareSheet }, nav, back, waitNext, html: () => HTML, exportData, importData, getAiCfg, setAiCfg, clearAiCfg, invokeAiSummary, _menu: HOST_MENU };
+    return { globals: { FileManager, Timer, Script, Alert, WebView, ShareSheet }, nav, back, waitNext, html: () => HTML, exportData, importData, getAiCfg, setAiCfg, clearAiCfg, invokeAiSummary, invokeAiHub, _menu: HOST_MENU };
   }
 
   const API = { withInsets, createHost, backTarget, rewritePage, keepOnlyCharts, parseVer, buildNewer, checkUpdate };
@@ -603,12 +693,11 @@
           if (!isPro) return safe;
           const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
           const evIc = tone === "pos" ? "✦" : tone === "neg" ? "⚡" : "🔎";
-          return safe.replace(/\(([^()]{4,280})\)/g, (m, inner) => {
+          return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
             if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร)/.test(inner)) return m;
             const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว)/.test(inner) ? "neg"
               : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน)/.test(inner) ? "pos" : tone;
-            const cIc = cTone === "pos" ? "✦" : cTone === "neg" ? "⚡" : evIc;
-            return `<span class="v6-ev ${cTone}" data-pro="1">${cIc} ${inner}</span>`;
+            return `<span class="v6-ev ${cTone}" data-pro="1">(${inner})</span>`;
           });
         };
 
@@ -643,9 +732,9 @@
         const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
         bCopy.onclick = () => { try { navigator.clipboard.writeText(plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { bCopy.textContent = "📋 คัดลอก"; }, 1800); } catch (e) {} };
         const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
-        bRe.href = mode === "why"
+        bRe.href = opts.retryUrl || (mode === "why"
           ? ("satta7://aiwhy?box=" + encodeURIComponent(boxId) + "&force=1")
-          : ("satta7://ai?dom=" + encodeURIComponent(dom) + "&mode=" + encodeURIComponent(mode) + "&box=" + encodeURIComponent(boxId) + "&force=1");
+          : ("satta7://ai?dom=" + encodeURIComponent(dom) + "&mode=" + encodeURIComponent(mode) + "&box=" + encodeURIComponent(boxId) + "&force=1"));
         const bHide = doc.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
         bHide.onclick = () => { targetEl.classList.remove("show"); };
         act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
