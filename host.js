@@ -277,22 +277,28 @@
         title = "ตอบคำถามเจาะโจทย์";
         const picked = {};
         const matchMap = [
-          ["การงาน–ธุรกิจ", /(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์)/],
-          ["การเงิน–สินเชื่อ", /(เงิน|ลงทุน|สินเชื่อ|กู้|หนี้|หุ้น|บ้าน|รถ|รายได้|โชค|รวย)/],
-          ["ความรัก–แต่งงาน", /(รัก|คู่|แฟน|แต่ง|ครอบครัว|สามี|ภรรยา|โสด|เลิก)/],
-          ["การศึกษา–การสอบ", /(เรียน|สอบ|มหาลัย|ทุน|ศึกษา)/],
-          ["สุขภาพ", /(สุขภาพ|ป่วย|โรค|หมอ|อุบัติเหตุ|พักผ่อน)/],
-          ["วิกฤต–คดีความ", /(คดี|ฟ้อง|กฎหมาย|ขัดแย้ง|ศัตรู|วิกฤต)/]
+          ["การงาน–ธุรกิจ", /(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์|หุ้นส่วน|หัวหน้า|ลูกน้อง|ฟรีแลนซ์|ตำแหน่ง|สายงาน)/],
+          ["การเงิน–สินเชื่อ", /(เงิน|ลงทุน|สินเชื่อ|กู้|หนี้|หุ้น|บ้าน|รถ|รายได้|โชค|ลาภ|หวย|เสี่ยง|ลอตเตอรี่|รวย|อสังหา|ทรัพย์|มรดก|ปิดดีล|ค้ำประกัน)/],
+          ["ความรัก–แต่งงาน", /(รัก|คู่|แฟน|แต่ง|ครอบครัว|สามี|ภรรยา|โสด|เลิก|คนคุย|ญาติ|ผู้ใหญ่|ต่างวัย|จริงใจ)/],
+          ["การศึกษา–การสอบ", /(เรียน|สอบ|มหาลัย|ทุน|ศึกษา|บรรจุ|พอร์ต|สัมภาษณ์|ทักษะ)/],
+          ["สุขภาพ", /(สุขภาพ|ป่วย|โรค|หมอ|อุบัติเหตุ|พักผ่อน|เครียด|เดินทาง|ขับรถ|ตรวจสุขภาพ|พลัง)/],
+          ["วิกฤต–คดีความ", /(คดี|ฟ้อง|กฎหมาย|ขัดแย้ง|ศัตรู|วิกฤต|สัญญา|เอกสาร|มรสุม|ทางตัน|ข้อพิพาท)/]
         ];
         matchMap.forEach(([dm, rx]) => { if (rx.test(q) && ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
         if (!Object.keys(picked).length) {
           ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"].forEach(dm => { if (ctx.domains[dm]) picked[dm] = ctx.domains[dm]; });
         }
         const slim = { name: ctx.name, age: ctx.age, natal_3pt: ctx.natal_3pt, wai_year_3d: ctx.wai_year_3d, year: ctx.year, taksa: ctx.taksa, b59_rays: ctx.b59_rays, golden_months: ctx.golden_months, avoid_months: ctx.avoid_months, relevant_domains: picked };
-        sysPrompt = `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
+        sysPrompt = `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่ให้คำแนะนำละเอียดลึกซึ้ง ตรงจุด และนำไปใช้ได้จริง
 ${ethics}
 ${modeRule}
-โครงสร้างคำตอบ: ย่อหน้าเปิดฟันธงทิศทางตรงคำถาม → ประเด็นสำคัญ 2–3 ข้อ (ขึ้นต้นด้วย หัวข้อสั้น: เนื้อหา) → กติกาสั้นๆ ลงมือทำได้จริง 1 ย่อหน้า`;
+แนวทางความละเอียด: ห้ามตอบกว้างหรือสั้นเกินไป ให้เจาะจงบริบทตามคำถามจริง เชื่อมโยงพื้นดวง 3 จุด + วัยจร×ปีจร + ทักษาจร + รังสี + เดือนเด่น/เดือนต้องเลี่ยง อย่างเป็นเหตุเป็นผล
+โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
+ย่อหน้าเปิด (สรุปแก่นคำตอบ): ฟันธงทิศทางตรงคำถาม 3–4 ประโยค ให้เห็นภาพรวมว่าควรเดินเกมรุกหรือประคองตัวเพราะอะไร
+แรงหนุนและโอกาสหลัก: อธิบายจุดแข็งและช่องทางเปิดที่หยิบมาใช้ได้จริง 3–4 ประโยค
+จุดเสี่ยงและเงื่อนไขที่ต้องระวัง: ชี้จุดรั่ว แรงเสียดทาน หรือข้อผิดพลาดที่ต้องกันไว้ล่วงหน้า 3–4 ประโยค
+จังหวะเวลาและเดือนสำคัญ: ระบุเดือนเด่นที่ควรลงมือลุย และเดือนต้องเลี่ยงที่ควรชะลอหรือตรวจสอบซ้ำ 2–3 ประโยค
+แนวทางปฏิบัติลงมือทำได้จริง: สรุปแผน 3 ขั้นตอนสั้นๆ ที่เริ่มทำได้ทันทีให้เหมาะกับตัวตนของเจ้าชะตา`;
         usrPrompt = `คำถามของเจ้าชะตา: ${q}
 
 ข้อมูลดวง (Compact JSON):
@@ -303,13 +309,13 @@ ${JSON.stringify(slim)}`;
         sysPrompt = `คุณคือนักวางแผนกลยุทธ์ชีวิตด้วยเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
 ${ethics}
 ${modeRule}
-จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + วัยจร 3 มิติ + เดือนเด่น/เดือนต้องเลี่ยง) ออกเป็นโครงสร้างนี้:
-1. ย่อหน้าเปิดสรุปภาพรวมยุทธศาสตร์ปีนี้ 1 ย่อหน้า
+จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + วัยจร 3 มิติ + เดือนเด่น/เดือนต้องเลี่ยง) ให้ละเอียดและนำไปปฏิบัติได้จริง ในแต่ละไตรมาสให้อธิบายครบ 3–4 ประโยค (สิ่งที่ควรลุย + สิ่งที่ต้องระวัง + จังหวะเดือนเด่น/เดือนเลี่ยง) ตามโครงสร้างนี้:
+1. ย่อหน้าเปิดสรุปภาพรวมยุทธศาสตร์ปีนี้ (3–4 ประโยค)
 2. ไตรมาสที่ ๑ (ม.ค.–มี.ค.): ...
 3. ไตรมาสที่ ๒ (เม.ย.–มิ.ย.): ...
 4. ไตรมาสที่ ๓ (ก.ค.–ก.ย.): ...
 5. ไตรมาสที่ ๔ (ต.ค.–ธ.ค.): ...
-6. กติกาประจำปี ๓ ข้อ: ...`;
+6. กติกาประจำปี ๓ ข้อ (ระบุเป็นข้อ 1–3 ที่ลงมือทำได้ทันที): ...`;
         usrPrompt = `ข้อมูลดวงสำหรับวางแผนรายไตรมาส (Compact JSON):
 ${JSON.stringify(slim)}`;
       } else {
@@ -328,7 +334,8 @@ ${JSON.stringify(slim)}`;
       }
       const cacheKey = `${cfg.provider}|${cfg.model}|aihub|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
       const retryUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}&force=1`;
-      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl });
+      const maxTokens = (k === "script") ? 1500 : 2400;
+      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, maxTokens });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
@@ -772,19 +779,19 @@ ${JSON.stringify(slim)}`;
       let resp, text = "";
       if (spec.style === "gemini") {
         const url = rawUrl.replace("{model}", encodeURIComponent(model)) + `?key=${encodeURIComponent(cleanKey)}`;
-        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }] }) });
+        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.45 } }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านบนได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else if (spec.style === "anthropic") {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: 1200, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: (opts && opts.maxTokens) || 1800, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.4, max_tokens: 1200, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.45, max_tokens: (opts && opts.maxTokens) || 1800, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);

@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-20T21:00:00+07:00";
+const BUILD_AT = "2026-12-20T23:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1666,7 +1666,7 @@ a.tr-tlc:active{background:var(--tile2)}
 .tp-fb{flex:0 0 auto;font-size:var(--fs6);font-weight:600;padding:5px 10px;border-radius:99px;background:var(--tile);color:var(--sub);border:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
 /* ---- รอบ 84: แถบกรองโซน s2 และหมวดวิชา s4 + หัวคั่นหมวด ---- */
 .sec-div{font-size:var(--fs6);font-weight:700;color:var(--sub);letter-spacing:.03em;margin:14px 2px 4px;padding:6px 10px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 8px 8px 0}
-.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--card));line-height:1.68;white-space:normal;font-size:var(--fs5)}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--acc) 30%,var(--line));font-weight:700;font-size:var(--fs5);color:var(--tx)}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.v6-ai-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs6);font-weight:600;cursor:pointer}.v6-tpl{display:flex;flex-direction:column;gap:9px;margin:8px 0;white-space:normal}.v6-lead{padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));line-height:1.75;font-size:var(--fs4);color:var(--tx)}.v6-lead-tag{display:inline-flex;align-items:center;gap:4px;margin-bottom:5px;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.v6-pt{padding:11px 13px;border-radius:12px;border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--card);line-height:1.7;font-size:var(--fs5);color:var(--tx)}.v6-pt.good{border-color:color-mix(in srgb,var(--good) 28%,var(--line));border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.v6-pt.warn{border-color:color-mix(in srgb,var(--bad) 28%,var(--line));border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.v6-pt-h{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px;font-size:var(--fs4);color:var(--tx);line-height:1.35}.v6-pt.good .v6-pt-h{color:var(--good)}.v6-pt.warn .v6-pt-h{color:var(--bad)}.v6-pt-b{color:var(--tx);line-height:1.72}.v6-rule{padding:12px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 42%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card));line-height:1.72;font-size:var(--fs5);color:var(--tx)}.v6-rule .v6-pt-h{color:var(--acc)}.v6-ev{display:inline;font-size:.92em;font-weight:500;color:var(--sub)}.v6-ev.pos{color:var(--good)}.v6-ev.neg{color:var(--bad)}.v6-ev.neu{color:var(--acc)}.aih-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.aih-hd b{font-size:var(--fs2);font-weight:700;color:var(--tx);letter-spacing:.01em}.aih-hd a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;text-decoration:none;white-space:nowrap}.aih-ctx{padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--acc);margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.aih-ctx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.aih-ctx-who{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}.aih-ctx-who b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.aih-age{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:var(--fs6);font-weight:700}.aih-st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:var(--fs6);font-weight:700;text-decoration:none;white-space:nowrap}.aih-st.ok{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 32%,var(--line))}.aih-st.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 32%,var(--line))}.aih-ctx-sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:var(--fs6);color:var(--sub);line-height:1.5}.aih-r{display:none!important;position:absolute!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}.aih-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin-bottom:12px}body.pro .aih-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.aih-tb{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:44px;padding:8px 6px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--sub);font-size:var(--fs6);font-weight:700;cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}#aih-m0:checked~.aih-tabs label[for="aih-m0"],#aih-m1:checked~.aih-tabs label[for="aih-m1"],#aih-m2:checked~.aih-tabs label[for="aih-m2"]{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.18)}.aih-p{display:none}#aih-m0:checked~.aih-p0,#aih-m1:checked~.aih-p1,#aih-m2:checked~.aih-p2{display:block}.aih-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.aih-card h2{margin:0 0 4px;font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.aih-note{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin:0 0 12px}.aih-lbl{font-size:var(--fs6);font-weight:700;color:var(--tx3);margin:0 0 7px}.aih-chips{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}.aih-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs5);font-weight:500;line-height:1.45;cursor:pointer;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.aih-ch:active{background:var(--acc2);border-color:var(--acc)}.aih-ch span{flex:1;min-width:0}.aih-ch em{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:var(--fs4)}.aih-inp{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;line-height:1.55;resize:vertical;-webkit-appearance:none;appearance:none}.aih-inp::placeholder{color:var(--tx3)}.aih-inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.aih-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;padding:11px 16px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box;-webkit-appearance:none;appearance:none;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 26%,transparent)}.aih-go:active{opacity:.88;transform:scale(.99)}.aih-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.aih-qit{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-qit b{display:block;font-size:var(--fs5);font-weight:700;color:var(--acc)}.aih-qit small{display:block;font-size:var(--fs6);color:var(--sub);margin-top:2px}.aih-sel{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;margin:0 0 4px}.aih-meta{margin-top:9px;text-align:center;font-size:var(--fs6);color:var(--tx3)}
+.v6-row{padding:6px 0;border-bottom:1px dashed color-mix(in srgb,var(--bd) 65%,transparent)}.v6-row:last-child{border-bottom:0}.v6-timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.v6-actlist{margin:6px 0 0;padding-left:18px;line-height:1.65}.v6-ev-wrap{overflow-x:auto;margin-top:6px}.v6-ev-tbl{width:100%;border-collapse:collapse;font-size:.84em}.v6-ev-tbl th,.v6-ev-tbl td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.v6-ev-tbl th{font-weight:700;opacity:.85}.v6pane{display:none}#v6s2d-0:checked~.v6s2p-0,#v6s2d-1:checked~.v6s2p-1,#v6s2d-2:checked~.v6s2p-2,#v6s2d-3:checked~.v6s2p-3,#v6s2d-4:checked~.v6s2p-4,#v6s2d-5:checked~.v6s2p-5,#v6s3d-0:checked~.v6s3p-0,#v6s3d-1:checked~.v6s3p-1,#v6s3d-2:checked~.v6s3p-2,#v6s3d-3:checked~.v6s3p-3,#v6s3d-4:checked~.v6s3p-4,#v6s3d-5:checked~.v6s3p-5{display:block}#v6s2d-0:checked~.v6bar label[for="v6s2d-0"],#v6s2d-1:checked~.v6bar label[for="v6s2d-1"],#v6s2d-2:checked~.v6bar label[for="v6s2d-2"],#v6s2d-3:checked~.v6bar label[for="v6s2d-3"],#v6s2d-4:checked~.v6bar label[for="v6s2d-4"],#v6s2d-5:checked~.v6bar label[for="v6s2d-5"],#v6s3d-0:checked~.v6bar label[for="v6s3d-0"],#v6s3d-1:checked~.v6bar label[for="v6s3d-1"],#v6s3d-2:checked~.v6bar label[for="v6s3d-2"],#v6s3d-3:checked~.v6bar label[for="v6s3d-3"],#v6s3d-4:checked~.v6bar label[for="v6s3d-4"],#v6s3d-5:checked~.v6bar label[for="v6s3d-5"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.v6-ai-box{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--card));line-height:1.68;white-space:normal;font-size:var(--fs5)}.v6-ai-box.show{display:block}.v6-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--acc) 30%,var(--line));font-weight:700;font-size:var(--fs5);color:var(--tx)}.v6-ai-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.v6-ai-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:var(--fs6);font-weight:600;cursor:pointer}.v6-tpl{display:flex;flex-direction:column;gap:9px;margin:8px 0;white-space:normal}.v6-lead{padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));line-height:1.75;font-size:var(--fs4);color:var(--tx)}.v6-lead-tag{display:inline-flex;align-items:center;gap:4px;margin-bottom:5px;padding:2px 8px;border-radius:99px;font-size:var(--fs6);font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.v6-pt{padding:11px 13px;border-radius:12px;border:1px solid var(--line);border-left:4px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--card);line-height:1.7;font-size:var(--fs5);color:var(--tx)}.v6-pt.good{border-color:color-mix(in srgb,var(--good) 28%,var(--line));border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 6%,var(--card))}.v6-pt.warn{border-color:color-mix(in srgb,var(--bad) 28%,var(--line));border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--card))}.v6-pt-h{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px;font-size:var(--fs4);color:var(--tx);line-height:1.35}.v6-pt.good .v6-pt-h{color:var(--good)}.v6-pt.warn .v6-pt-h{color:var(--bad)}.v6-pt-b{color:var(--tx);line-height:1.72}.v6-rule{padding:12px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 42%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card));line-height:1.72;font-size:var(--fs5);color:var(--tx)}.v6-rule .v6-pt-h{color:var(--acc)}.v6-ev{display:inline;font-size:.92em;font-weight:500;color:var(--sub)}.v6-ev.pos{color:var(--good)}.v6-ev.neg{color:var(--bad)}.v6-ev.neu{color:var(--acc)}.aih-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}.aih-hd b{font-size:var(--fs2);font-weight:700;color:var(--tx);letter-spacing:.01em}.aih-hd a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs6);font-weight:600;text-decoration:none;white-space:nowrap}.aih-ctx{padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--acc);margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.aih-ctx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.aih-ctx-who{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}.aih-ctx-who b{font-size:var(--fs3);font-weight:700;color:var(--tx)}.aih-age{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:var(--fs6);font-weight:700}.aih-st{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:var(--fs6);font-weight:700;text-decoration:none;white-space:nowrap}.aih-st.ok{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good);border:1px solid color-mix(in srgb,var(--good) 32%,var(--line))}.aih-st.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 32%,var(--line))}.aih-ctx-sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:var(--fs6);color:var(--sub);line-height:1.5}.aih-r{display:none!important;position:absolute!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}.aih-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--tile);border:1px solid var(--line);margin-bottom:12px}body.pro .aih-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.aih-tb{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:44px;padding:8px 6px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--sub);font-size:var(--fs6);font-weight:700;cursor:pointer;line-height:1.25;user-select:none;-webkit-user-select:none}#aih-m0:checked~.aih-tabs label[for="aih-m0"],#aih-m1:checked~.aih-tabs label[for="aih-m1"],#aih-m2:checked~.aih-tabs label[for="aih-m2"]{background:var(--acc);color:var(--onacc);box-shadow:0 2px 8px rgba(0,0,0,.18)}.aih-p{display:none}#aih-m0:checked~.aih-p0,#aih-m1:checked~.aih-p1,#aih-m2:checked~.aih-p2{display:block}.aih-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 14px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.aih-card h2{margin:0 0 4px;font-size:var(--fs3);font-weight:700;color:var(--tx);line-height:1.35}.aih-note{font-size:var(--fs6);color:var(--sub);line-height:1.55;margin:0 0 12px}.aih-lbl{font-size:var(--fs6);font-weight:700;color:var(--tx3);margin:0 0 7px}.aih-chips{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}.aih-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);color:var(--tx);font-size:var(--fs5);font-weight:500;line-height:1.45;cursor:pointer;font-family:inherit;text-align:left;-webkit-appearance:none;appearance:none}.aih-ch:active{background:var(--acc2);border-color:var(--acc)}.aih-ch span{flex:1;min-width:0}.aih-ch em{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:var(--fs4)}.aih-qhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}.aih-qhd .aih-lbl{margin:0}.aih-rot{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;background:var(--tile);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc);font-size:var(--fs6);font-weight:700;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.aih-rot:active{background:var(--acc2)}.aih-cats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.aih-cats::-webkit-scrollbar{display:none}.aih-cat{flex:none;padding:6px 11px;border-radius:99px;background:var(--tile);border:1px solid var(--line);color:var(--sub);font-size:var(--fs6);font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none}.aih-cat.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}.aih-hint{font-size:var(--fs6);color:var(--acc);margin:0 0 8px;line-height:1.45}.aih-tag{flex:none;display:inline-block;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:calc(var(--k)*10.5px);font-weight:700;white-space:nowrap}.aih-inp{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;line-height:1.55;resize:vertical;-webkit-appearance:none;appearance:none}.aih-inp::placeholder{color:var(--tx3)}.aih-inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}.aih-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:12px;padding:11px 16px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-size:var(--fs4);font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box;-webkit-appearance:none;appearance:none;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 26%,transparent)}.aih-go:active{opacity:.88;transform:scale(.99)}.aih-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.aih-qit{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line)}.aih-qit b{display:block;font-size:var(--fs5);font-weight:700;color:var(--acc)}.aih-qit small{display:block;font-size:var(--fs6);color:var(--sub);margin-top:2px}.aih-sel{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--tx);font-size:var(--fs4);font-family:inherit;margin:0 0 4px}.aih-meta{margin-top:9px;text-align:center;font-size:var(--fs6);color:var(--tx3)}.yy-hero{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--tile);margin:4px 0 10px}.yy-hero.g{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 10%,var(--card))}.yy-hero.ok{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 9%,var(--card))}.yy-hero.b{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 9%,var(--card))}.yy-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:var(--card);border:1px solid var(--line)}.yy-hero.g .yy-ic{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.yy-hero.ok .yy-ic{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.yy-hero.b .yy-ic{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.yy-ht{flex:1;min-width:0}.yy-ht small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.35}.yy-ht b{display:block;font-size:var(--fs2);font-weight:700;color:var(--tx);line-height:1.3;margin:1px 0 2px}.yy-hero.g .yy-ht b{color:var(--good)}.yy-hero.ok .yy-ht b{color:var(--acc)}.yy-hero.b .yy-ht b{color:var(--bad)}.yy-ht span{display:block;font-size:var(--fs5);color:var(--tx);line-height:1.5}.yy-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.yy-st{padding:9px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);min-width:0}.yy-st small{display:block;font-size:var(--fs6);color:var(--sub);line-height:1.3}.yy-st b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin:2px 0 1px;line-height:1.3}.yy-st b.g{color:var(--good)}.yy-st b.w{color:var(--mid)}.yy-st b.b{color:var(--bad)}.yy-st span{display:block;font-size:var(--fs6);color:var(--tx3);line-height:1.4}.yy-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px;padding-top:10px;border-top:1px dashed var(--line);font-size:var(--fs4);font-weight:700;color:var(--tx)}.yy-sh small{font-size:var(--fs6);font-weight:600;color:var(--sub)}.yy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}@media(max-width:360px){.yy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.yy-c{position:relative;padding:8px 5px 7px;border-radius:11px;background:var(--tile);border:1px solid var(--line);text-align:center;min-width:0}.yy-c.g{border-top:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--tile))}.yy-c.ok{border-top:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--tile))}.yy-c.b{border-top:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--tile))}.yy-c.on{box-shadow:0 0 0 2px var(--acc);transform:translateY(-1px)}.yy-c .yy-t{display:block;font-size:calc(var(--k)*10.5px);color:var(--sub);line-height:1.25;font-variant-numeric:tabular-nums}.yy-c b{display:block;font-size:var(--fs5);font-weight:700;color:var(--tx);margin:3px 0 1px;line-height:1.2}.yy-c.g b{color:var(--good)}.yy-c.ok b{color:var(--acc)}.yy-c.b b{color:var(--bad)}.yy-c em{display:block;font-style:normal;font-size:calc(var(--k)*10.5px);color:var(--tx3);line-height:1.2}.yy-nowb{display:inline-block;margin-top:3px;padding:1px 6px;border-radius:99px;background:var(--acc);color:var(--onacc);font-size:calc(var(--k)*9.5px);font-weight:700}.yy-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 2px;font-size:var(--fs6);color:var(--sub)}.yy-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}.yy-dot.g{background:var(--good)}.yy-dot.ok{background:var(--acc)}.yy-dot.b{background:var(--bad)}.yy-rk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 8px}.yy-rki{padding:10px 11px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:3.5px solid var(--good)}.yy-rki.on{background:color-mix(in srgb,var(--good) 12%,var(--card));border-color:color-mix(in srgb,var(--good) 50%,var(--line));box-shadow:0 0 0 1.5px var(--good)}.yy-rki small{display:block;font-size:var(--fs6);color:var(--sub);font-weight:600}.yy-rki b{display:block;font-size:var(--fs4);font-weight:700;color:var(--tx);margin-top:2px;font-variant-numeric:tabular-nums}.yy-rki .yy-live{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:99px;background:var(--good);color:var(--onacc);font-size:calc(var(--k)*10.5px);font-weight:700}.yy-warn{padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--mid) 13%,var(--card));border:1px solid color-mix(in srgb,var(--mid) 40%,var(--line));border-left:3.5px solid var(--mid);font-size:var(--fs6);color:var(--tx);line-height:1.5;margin:6px 0}.yy-tblw{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}.yy-tbl{width:100%;border-collapse:collapse;font-size:calc(var(--k)*11.5px);min-width:520px}.yy-tbl th,.yy-tbl td{padding:6px 5px;border:1px solid var(--line);text-align:center;line-height:1.3}.yy-tbl th{background:var(--tile);color:var(--sub);font-weight:700}.yy-tbl td:first-child{font-weight:700;background:var(--tile);color:var(--tx);white-space:nowrap}.yy-tbl tr.today td:first-child{background:var(--acc);color:var(--onacc)}.yy-tbl td.g{color:var(--good);font-weight:700;background:color-mix(in srgb,var(--good) 8%,var(--card))}.yy-tbl td.ok{color:var(--acc);font-weight:600}.yy-tbl td.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}
 #s2f-z1:checked~.tp-fbar label[for="s2f-z1"],#s2f-z2:checked~.tp-fbar label[for="s2f-z2"],#s2f-z3:checked~.tp-fbar label[for="s2f-z3"],#s4f-tk:checked~.tp-fbar label[for="s4f-tk"],#s4f-rk:checked~.tp-fbar label[for="s4f-rk"],#s4f-pd:checked~.tp-fbar label[for="s4f-pd"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #s2f-z1:checked~.s2-z:not(.s2-z1),#s2f-z2:checked~.s2-z:not(.s2-z2),#s2f-z3:checked~.s2-z:not(.s2-z3),#s4f-tk:checked~.s4-z:not(.s4-tk),#s4f-rk:checked~.s4-z:not(.s4-rk),#s4f-pd:checked~.s4-z:not(.s4-pd){display:none}
 
@@ -2962,6 +2962,225 @@ ${proNoteH}${nakNote}
 <details><summary>ที่มาและวิธีคิด</summary><div class="foot">
 บูรณาการชุดดิถีดี–ดิถีร้ายครบสูตร ยามอุบากอง (ข้างขึ้น–ข้างแรม) ทิศมงคล–ทิศต้องห้าม ทิศพระกาฬจร และมหากาลโยค ด้วยกติกาตัดสิน ๓ ชั้น (ชั้น ๑ เฉพาะตัวเจ้าชะตา &gt; ชั้น ๒ ดิถีหลักสากล+กาลโยค &gt; ชั้น ๓ เกณฑ์เดือน/เวลา/ทิศ) แสดงผล ๔ สถานะ ▲ ฤกษ์เด่น · ◐ ดีปนระวัง · ▼ ควรเลี่ยง · ○ วันกลาง
 </div></details></div>`;
+}
+
+// ===== รอบ 184: ยามยาตราประจำวัน (กลางวัน–กลางคืน) & ฤกษ์ดีงานมงคลประจำ ๗ วัน (ลาภ ยศ สรรเสริญ สุข) =====
+const YAM_YATRA_SLOTS = {
+  day: [
+    ["06.01–07.30", 361, 450], ["07.31–09.00", 451, 540], ["09.01–10.30", 541, 630], ["10.31–12.00", 631, 720],
+    ["12.01–13.30", 721, 810], ["13.31–15.00", 811, 900], ["15.01–16.30", 901, 990], ["16.31–18.00", 991, 1080]
+  ],
+  night: [
+    ["18.01–19.30", 1081, 1170], ["19.31–21.00", 1171, 1260], ["21.01–22.30", 1261, 1350], ["22.31–24.00", 1351, 1440],
+    ["00.01–01.30", 1, 90],      ["01.31–03.00", 91, 180],    ["03.01–04.30", 181, 270],    ["04.31–06.00", 271, 360]
+  ]
+};
+const YAM_YATRA = {
+  // 0=อาทิตย์ .. 6=เสาร์ (ครบทั้ง 8 ช่วงกลางวัน และ 8 ช่วงกลางคืน)
+  day: [
+    ["ปลอด", "ปลอด", "ปลอด", "เทพธิดา", "พิษนาค", "ฤาษี", "พิษครุฑ", "ปลอด"],
+    ["ปลอด", "พิษนาค", "ฤาษี", "พิษครุฑ", "ปลอด", "เทวา", "เทพธิดา", "ผีโขมด"],
+    ["พิษครุฑ", "ปลอด", "เทวา", "พิษสุนัข", "เทพธิดา", "พิษนาค", "ฤาษี", "พิษครุฑ"],
+    ["เทวา", "เทพธิดา", "พิษนาค", "ฤาษี", "พิษครุฑ", "ปลอด", "เทวา", "ผีโขมด"],
+    ["ฤาษี", "พระภูมิ", "ปลอด", "เทวา", "เทพธิดา", "ปลอด", "ผีโขมด", "ปลอด"],
+    ["เทวา", "ปลอด", "เทพธิดา", "พิษนาค", "ฤาษี", "พิษครุฑ", "ปลอด", "เทวา"],
+    ["ผีโขมด", "พระภูมิ", "พิษครุฑ", "ปลอด", "เทวา", "ปลอด", "เทพธิดา", "พิษนาค"]
+  ],
+  night: [
+    ["ปลอด", "ปลอด", "เทพธิดา", "เทวา", "พิษครุฑ", "ผีโขมด", "พิษสุนัข", "ปลอด"],
+    ["ปลอด", "เทวา", "พิษครุฑ", "พิษนาค", "ปลอด", "เทวา", "ฤาษี", "ผีโขมด"],
+    ["พิษครุฑ", "ผีโขมด", "ปลอด", "เทวา", "ฤาษี", "เทพธิดา", "เทวา", "พระภูมิ"],
+    ["เทพธิดา", "เทวา", "ฤาษี", "เทพธิดา", "เทวา", "พระภูมิ", "พิษนาค", "ฤาษี"],
+    ["ฤาษี", "เทพธิดา", "เทวา", "พิษครุฑ", "ผีโขมด", "ปลอด", "ปลอด", "พระภูมิ"],
+    ["เทวา", "ปลอด", "พิษนาค", "ปลอด", "ปลอด", "ฤาษี", "เทพธิดา", "พระภูมิ"],
+    ["พิษนาค", "ปลอด", "ปลอด", "พระภูมิ", "เทพธิดา", "เทวา", "พิษครุฑ", "ผีโขมด"]
+  ],
+  // กฎจรรยาบรรณ 4 ข้อห้าม: ห้ามทายวันตาย/สาปแช่ง — แปลเป็นคำแนะนำเชิงป้องกันที่สุภาพและใช้งานได้จริง
+  info: {
+    "เทพธิดา": { cls: "g",  ic: "✨", short: "สำเร็จสมหวัง",  desc: "ดีเยี่ยม — เหมาะเริ่มงานสำคัญ เดินทาง หรือเจรจา มีโอกาสสำเร็จสมประสงค์สูง" },
+    "เทวา":    { cls: "g",  ic: "🌟", short: "มีโชคลาภ",     desc: "ดีเยี่ยม — เด่นด้านโชคลาภ ข่าวดี และผลประโยชน์จากการติดต่อเดินทาง" },
+    "ฤาษี":    { cls: "g",  ic: "🙏", short: "ผู้ใหญ่หนุน",   desc: "ดีเยี่ยม — มีเกณฑ์พบผู้ใหญ่หรือผู้มีเมตตาคอยช่วยเหลือชี้แนะให้ราบรื่น" },
+    "ปลอด":    { cls: "ok", ic: "🟢", short: "ปลอดภัย",      desc: "ปลอดภัย — ไร้อุปสรรคใหญ่ เดินทางหรือทำธุระประจำวันได้สบายใจ" },
+    "ผีโขมด":  { cls: "b",  ic: "⚠️", short: "ระวังป่วยล้า",  desc: "ควรเลี่ยง — ระวังอ่อนเพลีย เจ็บป่วยเล็กน้อย หรือเหตุจุกจิกกวนใจระหว่างทาง" },
+    "พระภูมิ":  { cls: "b",  ic: "⚠️", short: "ระวังติดขัด",   desc: "ควรเลี่ยง — ระวังไม่สบายกาย ใจไม่สงบ หรือความขัดข้องเกี่ยวกับสถานที่" },
+    "พิษสุนัข": { cls: "b",  ic: "🛑", short: "ระวังปะทะ",    desc: "ควรเลี่ยง — ระวังการกระทบกระทั่ง คำพูดรุนแรง หรือเหตุเบียดเบียนจากคนรอบข้าง" },
+    "พิษครุฑ":  { cls: "b",  ic: "🛑", short: "ระวังอันตราย",  desc: "ควรเลี่ยง — ระวังเหตุฉุกเฉิน อุบัติเหตุเล็กน้อย หรือความเสียหายจากการเร่งรีบ" },
+    "พิษนาค":  { cls: "b",  ic: "⛔", short: "เลี่ยงสูงสุด",   desc: "ควรเลี่ยงสูงสุด — ชะลอการเดินทางและงดเริ่มเรื่องใหญ่ ระวังอุบัติเหตุและเหตุขัดข้องรุนแรงเป็นพิเศษ" }
+  }
+};
+
+const RERK_MONGKOL7 = [
+  // 0=อาทิตย์ .. 6=เสาร์
+  { day: "อาทิตย์",   pow: 6,  dir: "ใต้",                avoidMonths: [6],     up: ["06.00–08.24", "13.13–15.16", "18.00–20.24", "01.13–03.16"], down: ["08.25–10.48", "15.17–18.00", "20.25–22.48", "03.17–06.00"] },
+  { day: "จันทร์",    pow: 15, dir: "ตะวันตกเฉียงใต้",     avoidMonths: [7],     up: ["08.25–10.48", "15.17–18.00", "20.25–22.48", "03.17–06.00"], down: ["06.00–08.24", "13.13–15.16", "18.00–20.24", "01.13–03.16"] },
+  { day: "อังคาร",    pow: 8,  dir: "ตะวันตก",             avoidMonths: [3, 8],  up: ["06.00–08.24", "10.49–13.12", "18.00–20.24", "22.49–01.12"], down: ["10.49–13.12", "15.17–18.00", "22.49–01.12", "03.17–06.00"] },
+  { day: "พุธ",       pow: 17, dir: "ตะวันตกเฉียงเหนือ",   avoidMonths: [9],     up: ["08.25–10.48", "13.13–15.16", "20.25–22.48", "01.13–03.16"], down: ["08.25–10.48", "13.13–15.16", "20.25–22.48", "01.13–03.16"] },
+  { day: "พฤหัสบดี",  pow: 19, dir: "ตะวันออกเฉียงเหนือ",  avoidMonths: [5, 10], up: ["10.49–13.12", "15.17–18.00", "22.49–01.12", "03.17–06.00"], down: ["06.00–08.24", "10.49–13.12", "18.00–20.24", "22.49–01.12"] },
+  { day: "ศุกร์",     pow: 21, dir: "ตะวันออกเฉียงใต้",    avoidMonths: [11],    up: ["06.00–08.24", "13.13–15.16", "18.00–20.24", "01.13–03.16"], down: ["08.25–10.48", "15.17–18.00", "20.25–22.48", "03.17–06.00"] },
+  { day: "เสาร์",     pow: 10, dir: "เหนือ",               avoidMonths: [12],    up: ["08.25–10.48", "15.17–18.00", "20.25–22.48", "03.17–06.00"], down: ["06.00–08.24", "13.13–15.16", "18.00–20.24", "01.13–03.16"] }
+];
+
+function _yyInRange(minNow, rangeStr) {
+  const parts = String(rangeStr || "").split("–").map(s => {
+    const [hh, mm] = s.trim().split(".").map(Number);
+    return (hh === 24 ? 1440 : hh * 60) + (mm || 0);
+  });
+  if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return false;
+  const [a, b] = parts;
+  if (a <= b) return minNow >= a && minNow <= b;
+  return minNow >= a || minNow <= b; // ข้ามเที่ยงคืน เช่น 22.49–01.12
+}
+
+function yamYatraOf(dt) {
+  const now = dt instanceof Date ? dt : appNow();
+  const astro = new Date(now.getTime());
+  if (now.getHours() < 6) astro.setDate(astro.getDate() - 1);
+  const dayIdx = astro.getDay();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const isDay = mins >= 361 && mins <= 1080;
+  const mapHalf = (halfKey) => YAM_YATRA_SLOTS[halfKey].map(([t, a, b], idx) => {
+    const name = YAM_YATRA[halfKey][dayIdx][idx];
+    const inf = YAM_YATRA.info[name] || { cls: "ok", ic: "🟢", short: name, desc: "" };
+    const active = (halfKey === (isDay ? "day" : "night")) && (mins === 0 ? (a === 1) : (mins >= a && mins <= b));
+    return { idx, time: t, name, ...inf, active };
+  });
+  const daySlots = mapHalf("day");
+  const nightSlots = mapHalf("night");
+  const activeHalf = isDay ? daySlots : nightSlots;
+  const cur = activeHalf.find(s => s.active) || (mins === 360 ? nightSlots[7] : activeHalf[0]);
+  const all16 = [...daySlots, ...nightSlots];
+  const curPos = all16.findIndex(s => s === cur);
+  const nextGood = all16.slice(curPos + 1).find(s => s.cls === "g") || all16.slice(curPos + 1).find(s => s.cls === "ok") || null;
+  return { dayIdx, dayName: DAYS[dayIdx], isDay, halfTxt: isDay ? "กลางวัน" : "กลางคืน", cur, nextGood, daySlots, nightSlots };
+}
+
+function rerkMongkolOf(dt, lunarOverride) {
+  const now = dt instanceof Date ? dt : appNow();
+  const astro = new Date(now.getTime());
+  if (now.getHours() < 6) astro.setDate(astro.getDate() - 1);
+  const dayIdx = astro.getDay();
+  const L = lunarOverride || lunarTbl(astro);
+  const row = RERK_MONGKOL7[dayIdx];
+  const isUp = !L || L.phase === "ขึ้น";
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const labels = ["ภาคเช้า", "ภาคบ่าย", "ภาคค่ำ", "ภาคดึก"];
+  const rawSlots = isUp ? row.up : row.down;
+  const slots = rawSlots.map((t, i) => ({ label: labels[i], time: t, active: _yyInRange(mins, t) }));
+  const avoidMonthHit = !!(L && row.avoidMonths.includes(L.month));
+  return {
+    dayIdx,
+    dayName: row.day,
+    pow: row.pow,
+    dir: row.dir,
+    avoidMonths: row.avoidMonths,
+    avoidMonthHit,
+    lunar: L,
+    phase: isUp ? "ขึ้น" : "แรม",
+    slots,
+    activeSlot: slots.find(s => s.active) || null
+  };
+}
+
+function yamYatraRerkCard(ch) {
+  const now = appNow();
+  const Y = yamYatraOf(now);
+  const M = rerkMongkolOf(now);
+  const pro = proOn();
+  const lunarTxt = M.lunar ? lunarLabel(M.lunar) : `ข้าง${M.phase}`;
+
+  const renderGrid = (slots) => `<div class="yy-grid">${slots.map(s => {
+    const [t1, t2] = s.time.split("–");
+    return `<div class="yy-c ${s.cls}${s.active ? " on" : ""}" title="${esc(TH(s.time))} · ${esc(s.name)} — ${esc(s.desc)}">
+      <span class="yy-t">${esc(TH(t1))}–${esc(TH(t2 || ""))}</span>
+      <b>${esc(s.name)}</b>
+      <em>${esc(s.short)}</em>
+      ${s.active ? `<span class="yy-nowb">ตอนนี้</span>` : ""}
+    </div>`;
+  }).join("")}</div>`;
+
+  const rkCards = `<div class="yy-rk4">${M.slots.map(s => `
+    <div class="yy-rki${s.active ? " on" : ""}">
+      <small>${esc(s.label)}</small>
+      <b>${esc(TH(s.time))} น.</b>
+      ${s.active ? `<span class="yy-live">● อยู่ในฤกษ์ดีตอนนี้</span>` : ""}
+    </div>`).join("")}</div>`;
+
+  const avoidMonTxt = M.avoidMonths.map(x => `เดือน ${TH(x)}`).join(", ");
+  const avoidBanner = M.avoidMonthHit
+    ? `<div class="yy-warn">⚠️ วันนี้ตรงเดือนจันทรคติที่ตำราระบุให้เว้นงานมงคลใหญ่ (${esc(avoidMonTxt)}) — แนะนำเลื่อนพิธีสำคัญหรือใช้เฉพาะธุระทั่วไป</div>`
+    : "";
+
+  const fullYamTbl = (halfKey, title) => {
+    const hdr = YAM_YATRA_SLOTS[halfKey].map(([t]) => {
+      const [a, b] = t.split("–");
+      return `<th>${esc(TH(a))}<br>${esc(TH(b))}</th>`;
+    }).join("");
+    const rows = YAM_YATRA[halfKey].map((arr, di) => `<tr${di === Y.dayIdx ? ' class="today"' : ""}><td>${esc(DAYS[di])}</td>${arr.map(nm => {
+      const inf = YAM_YATRA.info[nm] || { cls: "ok" };
+      return `<td class="${inf.cls}">${esc(nm)}</td>`;
+    }).join("")}</tr>`).join("");
+    return `<div class="kv"><b>${esc(title)}</b></div><div class="yy-tblw"><table class="yy-tbl"><thead><tr><th>วัน / เวลา</th>${hdr}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+
+  const fullRerkRows = RERK_MONGKOL7.map((r, di) => {
+    const td = di === M.dayIdx ? ' class="today"' : "";
+    const av = r.avoidMonths.map(x => TH(x)).join(", ");
+    const powTxt = pro ? `<br><small>(กำลัง ${TH(r.pow)})</small>` : "";
+    return `<tr${td}><td rowspan="2">${esc(r.day)}${powTxt}</td><td rowspan="2">${esc(r.dir)}<br><small>เว้น ด.${esc(av)}</small></td><td>ขึ้น</td>${r.up.map(t => `<td class="g">${esc(TH(t))}</td>`).join("")}</tr>` +
+           `<tr${td}><td>แรม</td>${r.down.map(t => `<td class="ok">${esc(TH(t))}</td>`).join("")}</tr>`;
+  }).join("");
+
+  const proNote = pro
+    ? `<span class="v6-ev neu"> (กำลังวัน${esc(M.dayName)} ${TH(M.pow)} · นับเปลี่ยนวันเวลา ๐๖.๐๐ น. ตามปฏิทินจันทรคติ${M.lunar ? " " + esc(lunarTxt) : ""})</span>`
+    : "";
+
+  return `<div class="card" id="yy-rerk">
+    <h2>🧭 ยามยาตรา &amp; ฤกษ์งานมงคล ๗ วัน <span>วัน${esc(Y.dayName)} · ${esc(lunarTxt)}</span></h2>
+    <div class="yy-hero ${Y.cur.cls}">
+      <div class="yy-ic" aria-hidden="true">${Y.cur.ic}</div>
+      <div class="yy-ht">
+        <small>ยามยาตราตอนนี้ (${esc(Y.halfTxt)} · ${esc(TH(Y.cur.time))} น.)</small>
+        <b>ยาม${esc(Y.cur.name)} · ${esc(Y.cur.short)}</b>
+        <span>${esc(Y.cur.desc)}${proNote}</span>
+      </div>
+    </div>
+    <div class="yy-strip">
+      <div class="yy-st">
+        <small>✨ ยามดีถัดไปวันนี้</small>
+        <b class="${Y.nextGood ? Y.nextGood.cls : ""}">${Y.nextGood ? "ยาม" + esc(Y.nextGood.name) : "จบช่วงเด่นวันนี้"}</b>
+        <span>${Y.nextGood ? esc(TH(Y.nextGood.time)) + " น. · " + esc(Y.nextGood.short) : "ใช้ช่วงกลางอย่างรอบคอบ"}</span>
+      </div>
+      <div class="yy-st">
+        <small>🧭 ทิศมงคลงานสำคัญวันนี้</small>
+        <b class="${M.avoidMonthHit ? "w" : "g"}">ทิศ${esc(M.dir)}</b>
+        <span>เว้น${esc(avoidMonTxt)}${M.avoidMonthHit ? " (ตรงเดือนนี้)" : " (วันนี้ปลอดภัย)"}</span>
+      </div>
+    </div>
+
+    <div class="yy-sh"><span>☀️ ยามยาตรากลางวัน (๐๖.๐๑–๑๘.๐๐ น.)</span><small>วัน${esc(Y.dayName)}</small></div>
+    ${renderGrid(Y.daySlots)}
+    <div class="yy-sh"><span>🌙 ยามยาตรากลางคืน (๑๘.๐๑–๐๖.๐๐ น.)</span><small>วัน${esc(Y.dayName)}</small></div>
+    ${renderGrid(Y.nightSlots)}
+    <div class="yy-leg">
+      <span><i class="yy-dot g"></i>ดีเด่น: เทพธิดา · เทวา · ฤาษี</span>
+      <span><i class="yy-dot ok"></i>ปลอดภัย: ปลอด</span>
+      <span><i class="yy-dot b"></i>ควรเลี่ยง: ผีโขมด · พระภูมิ · พิษสุนัข · พิษครุฑ · พิษนาค</span>
+    </div>
+
+    <div class="yy-sh"><span>🎊 ฤกษ์ดีงานมงคลวันนี้ (ลาภ ยศ สรรเสริญ สุข)</span><small>ข้าง${esc(M.phase)}</small></div>
+    ${avoidBanner}
+    ${rkCards}
+
+    <details class="grp"><summary>📅 ดูตารางยามยาตรา &amp; ฤกษ์งานมงคลฉบับเต็มครบทั้ง ๗ วัน</summary><div class="gb">
+      ${fullYamTbl("day", "☀️ ตารางยามยาตรากลางวัน (ครบ ๗ วัน)")}
+      ${fullYamTbl("night", "🌙 ตารางยามยาตรากลางคืน (ครบ ๗ วัน)")}
+      <div class="kv"><b>🎊 ตารางฤกษ์ดีเหมาะแก่การทำงานมงคลประจำทั้ง ๗ วัน (ลาภ ยศ สรรเสริญ สุข)</b></div>
+      <div class="yy-tblw"><table class="yy-tbl"><thead><tr><th>วัน</th><th>ทิศมงคล / เว้น</th><th>ข้าง</th><th>ภาคเช้า</th><th>ภาคบ่าย</th><th>ภาคค่ำ</th><th>ภาคดึก</th></tr></thead><tbody>${fullRerkRows}</tbody></table></div>
+    </div></details>
+    <details><summary>ที่มาและวิธีใช้</summary><div class="foot">
+      รวมตารางยามยาตราประจำวัน (กลางวัน–กลางคืน ช่วงละ ๑ ชม. ๓๐ นาที) และตารางฤกษ์ดีเหมาะแก่การทำงานมงคลประจำทั้ง ๗ วัน (ข้างขึ้น–ข้างแรม พร้อมทิศมงคลและเดือนจันทรคติที่ควรเว้น) โดยคำนวณวันตามเกณฑ์โหราศาสตร์ไทยตัดวันเวลา ๐๖.๐๐ น. และปรับถ้อยคำเตือนเชิงป้องกันอย่างสุภาพตามหลักจรรยาบรรณ
+    </div></details>
+  </div>`;
 }
 
 function b15MonthCalOf(ch, year, month0) {
@@ -12081,7 +12300,7 @@ function natalCards0(ch) {
     { id: "s3", ic: "🕰", nav: "ดวงจร", n: "ดวงจรและช่วงอายุ", h: "ดวงจรปีนี้ · จรเจาะเรื่อง · ดาวจรกระทบฐานบวก", open: false,
       cards: [trCard(ch, null, T), vayajornCard(ch, null, T ? T.Y : null), inthaTransitShortCard(ch), tsCard(ch)] },
     { id: "s4", ic: "📜", nav: "ทักษา·ฤกษ์", n: "ทักษา ฤกษ์ และยามกำเนิด", h: "ตารางทักษา · ภูมิทักษา · มหาทักษา · ฤกษ์และทิศวันเกิด · ฤกษ์ออกรถใหม่ · ยามเกิด · ดิถีกำเนิด · พื้นดวงตำรับโบราณ", open: false,
-      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), b15TodayCard(ch), b15MonthCalCard(ch), carCard(ch), luckyPhoneCard(ch), s11MantraCard(ch), yamCard(ch), extrasCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [`<div class="pro-only">${extra3Card(ch)}</div>`, `<div class="pro-only">${stS4Card(ch)}</div>`] : [])] },
+      cards: [taksaGridCard(ch), tkCard(ch), taksa168Card(ch), mtCard(ch), b15TodayCard(ch), yamYatraRerkCard(ch), b15MonthCalCard(ch), carCard(ch), luckyPhoneCard(ch), s11MantraCard(ch), yamCard(ch), extrasCard(ch), dithiCard(ch), pdCard(ch), mahaphutiCard(ch), ...(CFG.extra3 ? [`<div class="pro-only">${extra3Card(ch)}</div>`, `<div class="pro-only">${stS4Card(ch)}</div>`] : [])] },
     { id: "s6", ic: "🌙", nav: "อินทภาส", n: "อินทภาสบาทจันทร์และโหราศาสตร์ไทย", h: "ผังจักรราศีวงกลม ๑๒ ราศี · Dual Score · ตนุเศษ–ตนุเกษตร · มาตรฐานดาว · กาลโยค · อินทภาสจร & ไทม์ไลน์ (โหมดนักพยากรณ์)", open: false,
       cards: [laknaInthaFullCard(ch), inthaTransitCard(ch)] },
     // v3.9.27 ข้อตัดสิน 45: ทุกอย่างของตำรารอง S6 อยู่แท็บนี้ (เดิมสัมพันธ์ภพและระดับ ๑ อยู่แท็บรายเรื่อง)
@@ -18538,6 +18757,82 @@ ${fb}
   return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
 }
 
+// ===== รอบ 185: คลังคำถามตัวอย่างครอบคลุม 8 หมวด (56 ข้อ) + Smart Rotate & Interest Inference =====
+const AI_Q_BANK = [
+  { id: "love", icon: "❤️", label: "ความรัก", rx: "(รัก|คู่|แฟน|แต่ง|ครอบครัว|สามี|ภรรยา|โสด|เลิก|คนคุย|ญาติ|ต่างวัย|จริงใจ)", qs: [
+    "คนโสดปีนี้มีเกณฑ์เจอคนที่ใช่ไหม และควรเปิดโอกาสจากช่องทางไหน?",
+    "ความรักและคนรอบข้างปีนี้ควรระวังหรือปรับตัวยังไงให้ราบรื่น?",
+    "คนคุยตอนนี้มีโอกาสพัฒนาเป็นความสัมพันธ์จริงจังได้แค่ไหน?",
+    "ปีนี้เหมาะกับการวางแผนแต่งงาน หมั้นหมาย หรือเปิดตัวกับผู้ใหญ่ไหม?",
+    "วิธีลดแรงปะทะและปรับการสื่อสารกับคู่ครองในปีนี้ควรเน้นเรื่องอะไร?",
+    "เรื่องครอบครัวและญาติผู้ใหญ่ปีนี้มีประเด็นไหนที่ต้องใส่ใจเป็นพิเศษ?",
+    "สเปกหรือรูปแบบคู่ครองที่เข้ากับพื้นดวงผม/ฉันจริงๆ เป็นแนวไหน?",
+    "ช่วงเดือนไหนที่ความรักโดดเด่นที่สุด และเดือนไหนควรประคองอารมณ์?"
+  ]},
+  { id: "work", icon: "💼", label: "การงาน", rx: "(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์|หุ้นส่วน|หัวหน้า|ลูกน้อง|ฟรีแลนซ์|ตำแหน่ง|สายงาน)", qs: [
+    "งานหรือการเปลี่ยนงานปีนี้ควรเดินยังไงดี ควรย้ายหรืออยู่ต่อ?",
+    "ปีนี้มีโอกาสได้เลื่อนตำแหน่ง ปรับเงินเดือน หรือรับโปรเจกต์ใหญ่ไหม?",
+    "อยากเปิดร้านหรือทำธุรกิจเสริมปีนี้ ควรเริ่มช่วงไหนและระวังอะไร?",
+    "การร่วมหุ้นกับเพื่อนหรือหาพันธมิตรทางธุรกิจปีนี้เหมาะไหม?",
+    "ความสัมพันธ์กับหัวหน้า ผู้ใหญ่ และเพื่อนร่วมงานปีนี้ควรวางตัวยังไง?",
+    "สายงานหรืออาชีพแบบไหนที่ดึงจุดแข็งตามพื้นดวงผม/ฉันได้เต็มที่ที่สุด?",
+    "ช่วงนี้รู้สึกเหนื่อยและกดดันกับงาน ควรปรับกลยุทธ์รับมือยังไงดี?",
+    "อยากย้ายสายงานหรือออกไปทำฟรีแลนซ์เต็มตัว ปีนี้จังหวะเปิดหรือยัง?"
+  ]},
+  { id: "money", icon: "💰", label: "การเงิน", rx: "(เงิน|ลงทุน|สินเชื่อ|กู้|หนี้|หุ้น|บ้าน|รถ|รายได้|รวย|อสังหา|ทรัพย์|ค้ำประกัน|กระแสเงินสด)", qs: [
+    "การเงิน การลงทุน หรือขอสินเชื่อปีนี้ช่วงไหนดีที่สุด?",
+    "ปีนี้มีจุดรั่วไหลทางการเงินตรงไหนที่ต้องอุด และควรเก็บเงินยังไง?",
+    "วางแผนซื้อบ้าน ซื้อรถ หรืออสังหาริมทรัพย์ปีนี้จังหวะเปิดไหม?",
+    "ถ้าต้องการกู้ธนาคารหรือขอสินเชื่อธุรกิจ ควรเตรียมตัวและยื่นเดือนไหน?",
+    "การลงทุนระยะกลาง–ยาวปีนี้ควรเน้นสายปลอดภัยหรือเปิดเกมรุก?",
+    "วิธีปลดหนี้และบริหารกระแสเงินสดให้คล่องตัวที่สุดในปีนี้ควรเริ่มยังไง?",
+    "ปีนี้มีเกณฑ์ต้องระวังเรื่องเอกสารการเงิน สัญญา หรือการค้ำประกันไหม?",
+    "ช่องทางเพิ่มรายได้เสริมที่เหมาะกับพื้นดวงและจังหวะปีนี้คืออะไร?"
+  ]},
+  { id: "luck", icon: "🍀", label: "โชคลาภ", rx: "(โชค|ลาภ|หวย|เสี่ยง|ลอตเตอรี่|มรดก|ข่าวดี|ของขวัญ|โอกาสทอง|ปิดดีล)", qs: [
+    "ปีนี้มีเกณฑ์ได้โชคลาภ เงินก้อนพิเศษ หรือข่าวดีแบบไม่คาดคิดช่วงเดือนไหน?",
+    "โชคลาภและโอกาสดีของผม/ฉันในปีนี้มักมาจากทางไหน (งาน คน เดินทาง หรือทรัพย์)?",
+    "เดือนเด่นที่สุดของปีนี้ที่ควรลุยเปิดเกมรุกหรือปิดดีลใหญ่คือช่วงไหน?",
+    "ถ้าอยากเสี่ยงโชคหรือลุ้นรางวัลเล็กๆ น้อยๆ ปีนี้ควรระวังเงื่อนไขอะไร?",
+    "มีโอกาสทองอะไรที่ซ่อนอยู่ในปีนี้ซึ่งผม/ฉันไม่ควรมองข้าม?",
+    "ผู้ใหญ่หรือกัลยาณมิตรลักษณะไหนที่จะนำโชคและโอกาสดีมาให้ในปีนี้?",
+    "จังหวะรับทรัพย์จากการขายทรัพย์สิน ปิดยอด หรือได้ส่วนแบ่งอยู่ช่วงไหน?",
+    "ช่วงเดือนไหนที่ควรงดเสี่ยงโชคและเก็บเงินสดไว้กับตัวให้มากที่สุด?"
+  ]},
+  { id: "health", icon: "🩺", label: "สุขภาพ", rx: "(สุขภาพ|ป่วย|โรค|หมอ|อุบัติเหตุ|พักผ่อน|เครียด|เดินทาง|ขับรถ|ตรวจสุขภาพ|พลัง)", qs: [
+    "จุดสุขภาพที่ควรดูแลเชิงป้องกันเป็นพิเศษในปีนี้คือเรื่องอะไร?",
+    "ช่วงเดือนไหนที่ควรระวังความเครียดสะสม นอนไม่พอ หรือเหนื่อยล้าหนัก?",
+    "การเดินทางไกลหรือขับขี่ยานพาหนะปีนี้ควรระมัดระวังช่วงไหนเป็นพิเศษ?",
+    "ควรนัดตรวจสุขภาพประจำปีหรือเริ่มโปรแกรมดูแลตัวเองช่วงเดือนไหนดี?",
+    "วิธีฟื้นฟูพลังใจและจัดสมดุลชีวิตงานกับเวลาพักผ่อนให้เหมาะกับดวงผม/ฉัน?",
+    "พฤติกรรมประจำวันแบบไหนที่พื้นดวงเตือนให้ลดเพื่อป้องกันอาการเรื้อรัง?"
+  ]},
+  { id: "study", icon: "🎓", label: "เรียน/สอบ", rx: "(เรียน|สอบ|มหาลัย|ทุน|ศึกษา|บรรจุ|พอร์ต|สัมภาษณ์|ทักษะ)", qs: [
+    "การสอบเข้า สอบบรรจุ หรือสอบใบประกอบวิชาชีพปีนี้มีลุ้นแค่ไหน?",
+    "ในการอ่านหนังสือและทำข้อสอบปีนี้ จุดอ่อนไหนที่ต้องระวังไม่ให้พลาด?",
+    "มีเกณฑ์ได้ทุนการศึกษาหรือไปเรียนต่อต่างประเทศในช่วงปีนี้ไหม?",
+    "ช่วงเดือนเด่นที่สุดสำหรับยื่นพอร์ต สมัครเรียน หรือสอบสัมภาษณ์คือเดือนไหน?",
+    "ควรอัปสกิลหรือเรียนเสริมด้านไหนในปีนี้ที่จะต่อยอดรายได้ได้เร็วที่สุด?",
+    "วิธีคุมสมาธิและจัดการความกดดันก่อนวันสอบให้ทำผลงานได้เต็มร้อย?"
+  ]},
+  { id: "timing", icon: "🗓", label: "จังหวะชีวิต", rx: "(จุดเปลี่ยน|ภาพรวม|เดือนไหน|ย้ายบ้าน|ที่อยู่|ต่างประเทศ|ออนไลน์|เป้าหมาย|เปิดเกมรุก|ตั้งรับ)", qs: [
+    "จุดเปลี่ยนสำคัญและเดือนที่ควรระวังมากที่สุดในปีนี้คืออะไร?",
+    "ภาพรวมปีนี้ผม/ฉันควร 'เปิดเกมรุก' หรือ 'ตั้งรับประคองตัว' มากกว่ากัน?",
+    "ปีนี้มีเกณฑ์ย้ายบ้าน ย้ายที่อยู่ หรือเดินทางไปต่างประเทศไหม?",
+    "โอกาสจากงานออนไลน์ เทคโนโลยี หรือตลาดต่างประเทศปีนี้เปิดกว้างแค่ไหน?",
+    "ถ้าเลือกทุ่มสุดตัวกับเป้าหมายใหญ่ 1 เรื่องในปีนี้ ควรโฟกัสเรื่องไหนที่สุด?",
+    "ครึ่งปีแรกกับครึ่งปีหลังปีนี้ จังหวะชีวิตต่างกันยังไงและควรวางแผนสลับเกมแบบไหน?"
+  ]},
+  { id: "crisis", icon: "🛡", label: "แก้ปัญหา", rx: "(คดี|ฟ้อง|กฎหมาย|ขัดแย้ง|ศัตรู|วิกฤต|สัญญา|เอกสาร|มรสุม|ทางตัน|ข้อพิพาท)", qs: [
+    "ถ้ามีข้อขัดแย้งเรื่องงาน เอกสาร หรือสัญญากับคนรอบข้างควรรับมือยังไงดี?",
+    "วิธีลดแรงปะทะและหลีกเลี่ยงดราม่าหรือศัตรูในปีนี้ควรวางตัวยังไง?",
+    "ปีนี้มีจุดเสี่ยงด้านกฎหมาย คำพูด หรือข้อตกลงที่ต้องตรวจสอบเป็นพิเศษไหม?",
+    "ช่วงที่รู้สึกงาน–เงินตึงตัวหรือทางตัน ควรถอยตั้งหลักและแก้อย่างไรเป็นขั้นแรก?",
+    "คนใกล้ตัวหรือคู่ค้าลักษณะไหนที่ปีนี้ควรรักษาระยะห่างและตรวจสอบให้รอบคอบ?",
+    "ถ้าต้องเจรจาไกล่เกลี่ยหรือเคลียร์ปัญหาค้างคา ควรเลือกคุยในช่วงเดือนไหน?"
+  ]}
+];
+
 function aiHubHTML(ch) {
   const ctx = S7V6.aiHubContext(ch);
   const pro = proOn();
@@ -18554,13 +18849,17 @@ function aiHubHTML(ch) {
     ? `<span class="aih-st ok">● พร้อมใช้ · ${esc(provName)}</span>`
     : `<a class="aih-st no" href="satta7://settings">○ ตั้งค่า API Key</a>`;
 
-  const quickQs = [
-    "งานหรือการเปลี่ยนงานปีนี้ควรเดินยังไงดี?",
-    "การเงิน การลงทุน หรือขอสินเชื่อช่วงไหนดีที่สุด?",
-    "ความรักและคนรอบข้างปีนี้ควรระวังหรือปรับตัวยังไง?",
-    "จุดเปลี่ยนสำคัญและเดือนที่ควรระวังมากที่สุดในปีนี้คืออะไร?"
-  ];
-  const chipsHtml = quickQs.map(q => `<button type="button" class="aih-ch" onclick="var i=document.getElementById('s7-aiq-inp');if(i){i.value=this.getAttribute('data-q');i.focus();}" data-q="${esc(q)}"><span>${esc(q)}</span><em>↗</em></button>`).join("");
+  // Fallback SSR chips (default 8 diverse questions: love 2, work 2, money 2, luck 2)
+  const defOrder = ["love", "work", "money", "luck"];
+  const defItems = [];
+  defOrder.forEach(cid => {
+    const c = AI_Q_BANK.find(x => x.id === cid);
+    if (c) c.qs.slice(0, 2).forEach(q => defItems.push({ cat: c.id, tag: c.icon + " " + c.label, q }));
+  });
+  const chipsHtml = defItems.map(it => `<button type="button" class="aih-ch" data-cat="${esc(it.cat)}" data-q="${esc(it.q)}"><span class="aih-tag">${esc(it.tag)}</span><span>${esc(it.q)}</span><em>↗</em></button>`).join("");
+
+  const catBtns = `<button type="button" class="aih-cat on" data-cat="auto">✨ แนะนำเฉพาะคุณ</button>` +
+    AI_Q_BANK.map(c => `<button type="button" class="aih-cat" data-cat="${esc(c.id)}">${c.icon} ${esc(c.label)}</button>`).join("");
 
   const proTab = pro ? `<label for="aih-m2" class="aih-tb">✉️ ส่งลูกดวง</label>` : "";
   const proPane = pro ? `
@@ -18606,12 +18905,17 @@ function aiHubHTML(ch) {
     <div class="aih-p aih-p0">
       <div class="aih-card">
         <h2>💬 ถาม AI เจาะโจทย์ชีวิตจริง</h2>
-        <div class="aih-note">แตะคำถามลัดหรือพิมพ์โจทย์ของคุณเอง ตอบจบในครั้งเดียว ประหยัด Token</div>
-        <div class="aih-lbl">คำถามยอดนิยม (แตะเพื่อใส่ลงช่อง)</div>
-        <div class="aih-chips">${chipsHtml}</div>
+        <div class="aih-note">เลือกแนวคำถามจากคลัง ${TH(AI_Q_BANK.reduce((a, c) => a + c.qs.length, 0))} โจทย์ หรือพิมพ์คำถามของคุณเอง ตอบเจาะลึกจบในครั้งเดียว</div>
+        <div class="aih-cats" id="s7-aiq-cats">${catBtns}</div>
+        <div class="aih-qhd">
+          <div class="aih-lbl">ตัวอย่างคำถาม (แตะเพื่อใส่ลงช่อง)</div>
+          <button type="button" class="aih-rot" id="s7-aiq-rot">🔄 สุ่มชุดใหม่</button>
+        </div>
+        <div class="aih-hint" id="s7-aiq-hint">✨ คัดครบ ๔ ด้านหลัก (ความรัก ๒ · การงาน ๒ · การเงิน ๒ · โชคลาภ ๒)</div>
+        <div class="aih-chips" id="s7-aiq-chips">${chipsHtml}</div>
         <div class="aih-lbl">คำถามของคุณ (สูงสุด 200 ตัวอักษร)</div>
         <textarea id="s7-aiq-inp" class="aih-inp" maxlength="200" placeholder="เช่น ปีนี้อยากเปลี่ยนงานหรือเปิดร้านใหม่ ควรเริ่มช่วงไหนและระวังอะไร?"></textarea>
-        <button type="button" class="aih-go" onclick="var i=document.getElementById('s7-aiq-inp'),q=(i?i.value:'').trim();if(!q){if(i)i.focus();return;}location.href='satta7://aihubrun?kind=qa&box=s7-aihub-qa-box&q='+encodeURIComponent(q)">🔮 ถาม AI ตอนนี้</button>
+        <button type="button" class="aih-go" id="s7-aiq-go">🔮 ถาม AI ตอนนี้</button>
         <div class="v6-ai-box" id="s7-aihub-qa-box"></div>
       </div>
     </div>
@@ -18626,13 +18930,120 @@ function aiHubHTML(ch) {
           <div class="aih-qit"><b>ไตรมาส 4</b><small>ต.ค. – ธ.ค.</small></div>
         </div>
         <a class="aih-go" href="satta7://aihubrun?kind=quarter&box=s7-aihub-q-box">🗓 สร้างแผนกลยุทธ์รายไตรมาส (Q1–Q4)</a>
-        <div class="aih-meta">~2,200–2,500 Token · กดซ้ำดึงจากแคช 0 Token</div>
+        <div class="aih-meta">~2,500–3,200 Token · กดซ้ำดึงจากแคช 0 Token</div>
         <div class="v6-ai-box" id="s7-aihub-q-box"></div>
       </div>
     </div>
     ${proPane}
   `;
-  return page("🔮 ผู้ช่วย AI · " + ((ch.p && ch.p.name) || APP), body, "", BAR_BACK);
+
+  const bankJson = JSON.stringify(AI_Q_BANK);
+  const js = `(function(){
+    var BANK = ${bankJson};
+    var KEY_INT = "s7_ai_interest_v1", KEY_ROT = "s7_ai_rot_v1";
+    var curCat = "auto", rot = 0;
+    try { rot = (parseInt(localStorage.getItem(KEY_ROT) || "0", 10) || 0) + 1; localStorage.setItem(KEY_ROT, String(rot)); } catch (e) {}
+    function getInt() { try { return JSON.parse(localStorage.getItem(KEY_INT) || "{}") || {}; } catch (e) { return {}; } }
+    function saveInt(o) { try { localStorage.setItem(KEY_INT, JSON.stringify(o)); } catch (e) {} }
+    function bumpInt(cid, w) {
+      if (!cid || cid === "auto") return;
+      var o = getInt();
+      Object.keys(o).forEach(function(k){ o[k] = Math.max(0, +(o[k] * 0.92).toFixed(2)); if (o[k] < 0.1) delete o[k]; });
+      o[cid] = Math.min(20, +((o[cid] || 0) + (w || 1)).toFixed(2));
+      saveInt(o);
+    }
+    function detectCat(txt) {
+      var s = String(txt || "");
+      for (var i = 0; i < BANK.length; i++) {
+        try { if (new RegExp(BANK[i].rx).test(s)) return BANK[i].id; } catch (e) {}
+      }
+      return "";
+    }
+    function pickFrom(cat, count, shift) {
+      var qs = cat.qs || [], out = [], n = qs.length;
+      if (!n) return out;
+      var start = ((shift % n) + n) % n;
+      for (var i = 0; i < Math.min(count, n); i++) {
+        out.push({ cat: cat.id, tag: cat.icon + " " + cat.label, q: qs[(start + i) % n] });
+      }
+      return out;
+    }
+    function escH(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function renderChips() {
+      var box = document.getElementById("s7-aiq-chips");
+      var hint = document.getElementById("s7-aiq-hint");
+      if (!box) return;
+      var items = [], byId = {};
+      BANK.forEach(function(c){ byId[c.id] = c; });
+      if (curCat === "auto") {
+        var sc = getInt();
+        var ranked = Object.keys(sc).filter(function(k){ return byId[k] && sc[k] >= 0.8; }).sort(function(a,b){ return sc[b] - sc[a]; });
+        if (!ranked.length) {
+          ["love","work","money","luck"].forEach(function(cid, idx){
+            items = items.concat(pickFrom(byId[cid], 2, rot * 2 + idx));
+          });
+          if (hint) hint.textContent = "✨ คัดครบ 4 ด้านหลัก (ความรัก 2 · การงาน 2 · การเงิน 2 · โชคลาภ 2)";
+        } else {
+          var top1 = ranked[0], top2 = ranked[1] || "";
+          var plan = [];
+          if (top2) {
+            plan.push([top1, 3], [top2, 2]);
+            var rest = ["love","work","money","luck","health","study","timing","crisis"].filter(function(k){ return k !== top1 && k !== top2; });
+            for (var i = 0; i < 3; i++) plan.push([rest[(rot + i) % rest.length], 1]);
+            if (hint) hint.textContent = "🎯 ปรับตามความสนใจของคุณ: " + byId[top1].icon + " " + byId[top1].label + " · " + byId[top2].icon + " " + byId[top2].label + " (พร้อมหมวดอื่นให้ครบ)";
+          } else {
+            plan.push([top1, 3]);
+            var rest1 = ["love","work","money","luck","health","study","timing","crisis"].filter(function(k){ return k !== top1; });
+            for (var j = 0; j < 5; j++) plan.push([rest1[(rot + j) % rest1.length], 1]);
+            if (hint) hint.textContent = "🎯 ปรับตามความสนใจของคุณ: " + byId[top1].icon + " " + byId[top1].label + " (เน้นพิเศษ + สุ่มหมวดอื่นเสริม)";
+          }
+          plan.forEach(function(p, idx){ items = items.concat(pickFrom(byId[p[0]], p[1], rot * 2 + idx)); });
+        }
+      } else if (byId[curCat]) {
+        var c = byId[curCat];
+        items = pickFrom(c, Math.min(6, c.qs.length), rot * 2);
+        if (hint) hint.textContent = c.icon + " หมวด" + c.label + " (ทั้งหมด " + c.qs.length + " โจทย์ในคลัง · กดสุ่มเพื่อดูข้ออื่น)";
+      }
+      box.innerHTML = items.map(function(it){
+        return '<button type="button" class="aih-ch" data-cat="'+escH(it.cat)+'" data-q="'+escH(it.q)+'"><span class="aih-tag">'+escH(it.tag)+'</span><span>'+escH(it.q)+'</span><em>↗</em></button>';
+      }).join("");
+    }
+    var chipsEl = document.getElementById("s7-aiq-chips");
+    if (chipsEl) chipsEl.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest(".aih-ch") : null;
+      if (!btn) return;
+      var q = btn.getAttribute("data-q") || "", cid = btn.getAttribute("data-cat") || "";
+      var inp = document.getElementById("s7-aiq-inp");
+      if (inp) { inp.value = q; inp.focus(); }
+      bumpInt(cid, 1);
+    });
+    var catsEl = document.getElementById("s7-aiq-cats");
+    if (catsEl) catsEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest(".aih-cat") : null;
+      if (!b) return;
+      curCat = b.getAttribute("data-cat") || "auto";
+      catsEl.querySelectorAll(".aih-cat").forEach(function(x){ x.classList.toggle("on", x === b); });
+      if (curCat !== "auto") bumpInt(curCat, 0.5);
+      renderChips();
+    });
+    var rotBtn = document.getElementById("s7-aiq-rot");
+    if (rotBtn) rotBtn.addEventListener("click", function(){
+      rot++;
+      try { localStorage.setItem(KEY_ROT, String(rot)); } catch (e) {}
+      renderChips();
+    });
+    var goBtn = document.getElementById("s7-aiq-go");
+    if (goBtn) goBtn.addEventListener("click", function(){
+      var inp = document.getElementById("s7-aiq-inp"), q = (inp ? inp.value : "").trim();
+      if (!q) { if (inp) inp.focus(); return; }
+      var dc = detectCat(q);
+      if (dc) bumpInt(dc, 1.5);
+      location.href = "satta7://aihubrun?kind=qa&box=s7-aihub-qa-box&q=" + encodeURIComponent(q);
+    });
+    renderChips();
+  })();`;
+
+  return page("🔮 ผู้ช่วย AI · " + ((ch.p && ch.p.name) || APP), body, js, BAR_BACK);
 }
 
 function settingsHTML(o) {
@@ -18855,7 +19266,7 @@ async function openApp() {
 }
 
 if (NODE) {
-  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, modeSet, S7V6, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, aiHubHTML };
+  module.exports = { mcCheck, dupCheck, dupCssDead, dupCssRules, gbCheck, mpBuild, mpRender, scoringOverlay, topicSupplement, scoreTransit, scoringHTML, r43Check, trNow, s6DsRead, s6Bh8, s6SnJt, s6G, S6_HS, s6Cls, s6BaseCard, s6ChartH, s6BhH, s6nCheck, s6Tub, s6W3, s6AgeOf, s6YuIns, s6K9Read, s6X9, s6xCheck, S6K9, s6NxH, nxCheck, s6KjCard, CHON_PLAIN, tpPlainOf, tpFacH, twinCheck, tpWordCheck, tpFactors, TR_MIX_LV, SIM_MODES, SIM_G16, simDay, simParse, simRound, simNext, simPrev, LV_MK, mkS, mkW, mkCheck, mechLine, mechParts, mechCheck, GLOSS, glossAll, glossFind, glossCard, glossMine, termHTML, glossCheck, appNow, withSim, simCheck, TERM_STD, termCheck, s7N, S6L4, S6Q_ON, s6YuCalc, s6DyCalc, s6Yu, s6Dy, s6Ask, s6AskCard, s6dCheck, s6SupaS6, s6SupaM, s6SupaDiff, s6Supa, s6SxLine, S6C, S6C_ON, s6PsStar, s6Ps, s6SnCalc, s6Sn, s6PsCard, s6SnCard, s6RefCard, s6cCheck, S6B, S6B_ON, s6Bhumi, s6Seq9, s6Pairs, s6Dr, s6DrKind, s6Ds, s6Kj, s6PairCard, s6DsCard, s6bCheck, profOf, S6, S6APP_ON, s6Vibak, s6Jati, s6Of, s6Card, s6Check, calExtraOf, csOf, buddhaDayOf, wanTypeOf, dayNoteOf, rerkTxt, RERK_SYM, LUN, RL3, RL3_ON, rl3Keys, rl3Card, rl3Check, satRule, satRowH, tkYearAdj, s7Hits, s7Card, s7Badges, S7E, S7BG, S7_TRIG, TR_12OK, TR_12BAD, mpSplit, mpXPage, mpChart, mpExplode, mpHLLinks, sexRead, selfSexH, SELF_SEX, starX, PSTRONG_X, patniSex, patniRow, PATNI_SEX, starsOf, starOf, starRow, starCheck, STAR_GOOD, hlTopic, hlRule, hlSeer, hlSeerItem, hlTr, hlBB, hlPl, hlCell, hlNum, hlJoin, RULE_HL, topicDetail, tpSlots, NTOPICS, natTopics, seer6, SEER6, ruleHits, NAT_RULE, tsCard, starBaseCard, mtCard, tkCard, bbHealthCard, bbHealth, seerCard, topicsCard, VERSION, BUILD_AT, UPDATE, updParse, updNewer, updBanner, updTH, APP, CFG, REF_BOOKS, refTag, refIndexBox, secSummaryOf, secTopicsCard, aboutHTML, natalCards, srcSplit, CHK, CHK_RES, natalChart, supNatal, base59, lunarTbl, lunarTblInfo, lunarLabel, naksatFor, taksaOf, goldenCheck, scoreCheck, houseScore, houseRead, natalRead, pakRead, SC_LV, VW5, extrasOf, extrasCard, dithOff, KALA30, RERK7x30, DSTAT7x30, RERK_GOOD, GOLDEN, formHTML, listHTML, pairNaksatOf, pairLaknaOf, pairRoofOf, pairSynastryOf, pairAnalyze, pairHTML, s5EasyView, proOn, modeSet, S7V6, pinHash, pinVerify, pinValid, pinNorm, DEFAULT_PIN_HASH, chartTable, chartPanes, numPane, sumPane, chRowVals, oldBE, beOfAD, dateTH, dateOfProfile, validProfile, HOUSES, H8, H9, SUMGRP, sumName, chonOf, chonTxt, linksOf, TH, NAKSAT, trYear, trMonth, trDay, trYam, trEval, trCard, trScore, ageYang, ageYMD, ageYMDText, trCheck, TR_GOOD, TR_MIDG, TR_SUM, TR_MIX, TR_LV, pdRead, pdCard, yamRead, yamCard, dithiRead, dithiCard, pdCheck, PD_YAM, PD_YM, PD_YD, PD_DAY, PD_MON, PD_YR, DG_DAY, DG_MASUN, LMON_TH, pdPair, BB_BADH, BB_ROWS, bbOcc, bbLevel, bbLevelCard, BB_ELEM, BB_DIS, BB_MIN, bbCheck, BB_GOLD, TW_PREV, twElder, namChart, twNumOf, twCell, twDiff, twAltMon, twAltNak, twCard, TW_GOLD, TSUM, TSUM_X, TSUM_MOD, tsMod, tsRead, tsCheck, PSUM, mtRows, mtAt, mtSpan, mtYMD, mtDur, ageExactY, dateAtAge, tkTransit, tkCheck, carOf, carCard, carCheck, CAR_BADSUM, MT_PWR, MT_HRY, MT_EV, MT_GOLD, TK_NAT, TK_NAT_ROLE, TK_TR, TK_DEF, TAKSA_ORDER, TAKSA_ROLE, TAKSA_GRP, chartOf, trTopics, soonSibOf, specRulesOf, yamWisetCalc, saiThianCalc, yamDecideCalc, extra3HTML, tqNatal, tqCheck, TQ, TQ_GOLD, NTOPIC_GRP, NAT_TXT, NAT_BB, NAT_BB_WIDE, BB_RULE_GOLD, seerVerdict, SEER_GOLD, seerCheck, SEER_W, chingCheck, CHING_GOLD, cellPane, cell89Pane, trPane, chingGroups, chingSay, trSay, tbFlat, topicScore, TCAL, TLV, distCheck, ruleCheck, numHTML, isTypeC, planetBen, cellBen, trRoute, trNavBar, trTq, trsOf, TK_TOPIC, tkApply, tkTopicDir, occEval, occForTopic, kb00RelOf, kb00ForTopic, kb00TrOf, kb00InlineHTML, MASTER_CANON_META, kb00DimSummary, masterDim7HTML, masterDim7Card, masterProfileOf, masterProfileHTML, masterDedupSec, masterCanonAboutCard, masterTopicSynth, masterBridgeLine, masterTopicBox, masterTrBox, masterTrOverviewHTML, S11_REMEDY, s11RulesOf, s11RulesCard, s11PairProfileCard, vayajornOf, s11TransitSignalsOf, vayajornCard, s11MantraCard, mahaphutiOf, mahaphutiCard, S11_PH147_DATA, s11Ph147Of, s11Ph147ItemsForHouses, S11_CAREER_COMBO, s11CareerComboOf, S11_TONG, s11TongOf, S11_RERK9, s11Yam9RerkOf, S11_RULE_TOPICS, s11RulesForTopic, S11_B3B4, s11B4GradeOf, S11_SURROUND, s11YearDeepOf, S11_PAIR28, s11Pair28Of, s11Phase3ProfileOf, B15_ST, B15_UBAKONG, B15_FORBID_MON, B15_TRADE_DAY, B15_PILLOW, b15EvalDay, b15UbakongAt, b15DirOf, b15DailyColorOf, b15TodayCard, b15MonthCalOf, b15MonthCalCard, b15PersonalCard, suriyaYat, lakna12Of, lakna7Of, inthaBatjanFromSY, inthaBatjanOf, inthaTransitAt, inthaTimelineOf, inthaLaknaNawangAt, inthaSpecial6Of, inthaChokKhat7Of, tanuSesKasetOf, laknaConjunctOf, inthaHitNatalStarsOf, starDignityOf, specialYogasOf, kalayokLaknaOf, natalAspectsOf, majorTransitsOf, navamsaOf, luckyNumsOf, phoneAnalyze, luckyPhoneCard, phoneHTML, parseSimCode, simChartHTML, zodiacInthaScoreOf, zodiacWheelHTML, laknaSummaryCard, laknaInthaFullCard, inthaTransitCard, KB_LAKNA, KB_INTHA, KB_DELTA7, taksa168Of, taksa168Card, delta7Of, delta7InsightCard, INTHA_TOPIC_MAP, inthaTopicModOf, inthaCrossFlag, inthaScoreModOf, inthaCompositeStripHTML, karmaAnalyze, karmaTabCards, aiHubHTML, YAM_YATRA, RERK_MONGKOL7, yamYatraOf, rerkMongkolOf, yamYatraRerkCard, AI_Q_BANK };
 } else {
   // v1.0.1: ถ้าพลาดตอนเปิด ให้ขึ้นกล่องข้อความ ไม่ปล่อยให้จบเงียบ ๆ
   openApp().then(() => Script.complete()).catch(async e => {
