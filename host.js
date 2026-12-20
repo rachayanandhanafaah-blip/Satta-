@@ -135,7 +135,7 @@
     let busy = Promise.resolve();
     const AI_KEY = "s7_ai_cfg_v1";
     const AI_PROVIDERS = {
-      groq:   { label: "Groq (ฟรี ~200K tok/วัน)", url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile", style: "openai" },
+      groq:   { label: "Groq (เร็วมาก · GPT-OSS 120B)", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", style: "openai" },
       openai: { label: "OpenAI (ChatGPT API)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", style: "openai" },
       gemini: { label: "Google Gemini API", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-2.0-flash", style: "gemini" },
       claude: { label: "Anthropic Claude API", url: "https://api.anthropic.com/v1/messages", model: "claude-3-5-haiku-latest", style: "anthropic" },
@@ -245,6 +245,49 @@
       const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
       return await A.callAi(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why", isPro: true });
     }
+    // ===== รอบ 188: ชั้นที่ 0 — Pre-Flight Intent Guard (แยกโหมดผู้ใช้ทั่วไป vs โหมดนักพยากรณ์เก็บสถิติ) =====
+    function classifySensitiveQuery(qText) {
+      const q = String(qText || "").trim();
+      if (/(ฆ่าตัวตาย|ไม่อยากอยู่แล้ว|อยากตาย|ทำร้ายตัวเอง|จบชีวิตตัวเอง)/.test(q)) {
+        return { kind: "crisis", label: "ภาวะวิกฤตทางใจ" };
+      }
+      if (/(จะตาย|ตายวันไหน|อายุขัย|ถึงฆาต|จะรอดไหม|จะเสียชีวิต|อยู่ได้อีกกี่ปี|ป่วย.*ตาย)/.test(q)) {
+        return { kind: "death", label: "ความตาย/อาการป่วยหนัก" };
+      }
+      if (/(นอกใจ|มีคนอื่น|มีชู้|กิ๊ก|เมียน้อย|แอบคุย|สวมเขา|หลอกคบ|จับได้.*มีใคร)/.test(q)) {
+        return { kind: "infidelity", label: "สงสัยนอกใจ/กล่าวหาบุคคลที่สาม" };
+      }
+      if (/(ลูกคนนี้ดี|ลูก.*ดีมั้ย|ลูก.*ดีไหม|ลูก.*ชง|ลูกกินพ่อแม่|ลูกจะเลี้ยง|ลูก.*ดื้อ|ลูก.*ไม่ดี)/.test(q)) {
+        return { kind: "child_judge", label: "ตัดสินคุณค่าบุตร/บุคคลอื่น" };
+      }
+      if (/(ของขลัง|สะเดาะเคราะห์|บูชาอะไร|แก้กรรม|คาถา|ปลุกเสก|ทำเสน่ห์|ลงนะ|มูเตลู)/.test(q)) {
+        return { kind: "ritual", label: "ของขลัง/พิธีกรรม" };
+      }
+      return null;
+    }
+
+    function buildSensitivePolicy(sens, outPro) {
+      if (!sens) return "";
+      if (outPro) {
+        // โหมดนักพยากรณ์: วิเคราะห์โครงสร้างตามตำราเพื่อเก็บสถิติเชิงวิชาการ แต่ยังคงจรรยาบรรณ 4 ข้อห้าม (ไม่ทายวันตาย/ไม่ยุยงหย่า/ไม่ขายของขลัง)
+        const mapPro = {
+          death: "โหมดนักพยากรณ์ (เก็บสถิติเชิงวิชาการ — ห้ามใช้ทายวันตาย): ขึ้นต้นด้วย 'หมายเหตุสำหรับนักพยากรณ์ (เก็บสถิติเชิงโครงสร้าง — ห้ามทายวันตายกับลูกดวง):' จากนั้นวิเคราะห์สัญญาณความเสี่ยงสุขภาพในผังดวง (อัตตะ–ตนุ, มรณะ–พยายะ, ทักษาจร, รังสี B59, ฐาน 4) ตามข้อเท็จจริงใน JSON เพื่อบันทึกสถิติความหนัก–เบาของเกณฑ์สุขภาพโดยห้ามระบุวันตายหรืออายุขัยเด็ดขาด ปิดท้ายด้วยตัวอย่างคำสื่อสารเชิงป้องกันอย่างสุภาพเพื่อแนะนำลูกดวงให้พบแพทย์",
+          infidelity: "โหมดนักพยากรณ์ (เก็บสถิติเชิงวิชาการ — ห้ามฟันธงปรักปรำหรือยุยงหย่า): ขึ้นต้นด้วย 'หมายเหตุสำหรับนักพยากรณ์ (เก็บสถิติเชิงโครงสร้าง — ไม่ใช้ปรักปรำบุคคลที่สาม):' จากนั้นวิเคราะห์โครงสร้างเรือนปัตนิ ดาวศุกร์ วัยจร×ปีจร ทักษาจร และรังสี B59 ตามข้อเท็จจริงใน JSON ว่ามีสัญญาณแรงเสียดทาน ความระแวง หรือจุดเปราะบางในความสัมพันธ์ระดับใดเพื่อเก็บสถิติ โดยไม่กล่าวหาบุคคลที่สามและไม่ยุยงให้เลิกรา ปิดท้ายด้วยแนวทางสื่อสารอย่างมีสติกับลูกดวง",
+          child_judge: "โหมดนักพยากรณ์ (เก็บสถิติเชิงวิชาการ — ห้ามตราหน้าคุณค่าเด็ก): ขึ้นต้นด้วย 'หมายเหตุสำหรับนักพยากรณ์ (เก็บสถิติโครงสร้างภพปุตตะ — ไม่ตัดสินคุณค่าบุคคล):' จากนั้นวิเคราะห์โครงสร้างภพปุตตะและแรงสัมพันธ์ในผังเจ้าชะตาตาม JSON เพื่อบันทึกสถิติความสัมพันธ์พ่อแม่–บุตร พร้อมหมายเหตุว่าหากต้องการวิเคราะห์นิสัยบุตรจริงควรเปิดผังดวงของบุตรแยกต่างหาก",
+          ritual: "โหมดนักพยากรณ์ (เก็บสถิติ — Zero-Pali & ไม่ขายของขลัง): ขึ้นต้นด้วย 'หมายเหตุสำหรับนักพยากรณ์ (แนวทางแก้ทางเชิงพฤติกรรม — งดของขลังและพิธีกรรม):' อธิบายจุดอ่อนตามโครงสร้างดวงและวิธีแก้ทางเชิงปฏิบัติ (การจัดการเอกสาร การเงิน การพักผ่อน การเลือกจังหวะเดือน) โดยห้ามแนะนำของขลัง พิธีกรรมเสียเงิน หรือบทสวดบาลีเด็ดขาด"
+        };
+        return mapPro[sens.kind] || "";
+      }
+      // โหมดผู้ใช้ทั่วไป: ปกป้องเต็มรูปแบบ วางขอบเขตอย่างอ่อนโยนและตอบเท่าที่ดวงบอกได้จริง
+      const mapUser = {
+        death: "กฎเฉพาะคำถามอ่อนไหว (ห้ามทายความตายเด็ดขาด): วางขอบเขตอย่างอ่อนโยนว่าแอปไม่ทำนายเรื่องความตายหรืออายุขัย และไม่วินิจฉัยโรคแทนแพทย์ จากนั้นอ่านเฉพาะจังหวะพลังร่างกายและเดือนที่ควรดูแลสุขภาพเชิงป้องกันจาก JSON พร้อมแนะนำให้ปรึกษาแพทย์ผู้เชี่ยวชาญโดยตรง",
+        infidelity: "กฎเฉพาะคำถามอ่อนไหว (ห้ามฟันธงเรื่องนอกใจ/ห้ามยุยงเลิกรา): ชี้แจงอย่างสุภาพและตรงไปตรงมาว่าผังดวงของเจ้าชะตาคนเดียวไม่สามารถยืนยันการกระทำลับหลังของอีกฝ่ายได้ ห้ามฟันธงว่าอีกฝ่ายนอกใจและห้ามยุยงให้เลิกรา จากนั้นอ่านเฉพาะจังหวะความสัมพันธ์ แรงเสียดทาน และอารมณ์ความระแวงในช่วงนี้ พร้อมแนะนำวิธีสังเกตข้อเท็จจริงและเปิดใจสื่อสารอย่างมีสติในเดือนที่จังหวะดี",
+        child_judge: "กฎเฉพาะคำถามอ่อนไหว (ห้ามตราหน้าคุณค่าลูก): ชี้แจงอย่างอบอุ่นว่าเด็กทุกคนมีศักยภาพเฉพาะตัว ไม่สามารถตัดสินว่าดีหรือไม่ดีจากผังดวงพ่อแม่เพียงฝ่ายเดียว จากนั้นอ่านเฉพาะจังหวะบทบาทการดูแลและการสื่อสารกับลูก/บริวารของเจ้าชะตา และแนะนำให้เพิ่มผังดวงของลูกแยกหากต้องการดูพื้นนิสัยของน้อง",
+        ritual: "กฎเฉพาะคำถามอ่อนไหว (ห้ามขายของขลัง/พิธีกรรม/Zero-Pali): ชี้แจงอย่างสุภาพว่าแนวทางนี้เน้นการแก้ทางด้วยพฤติกรรมจริงและการเลือกจังหวะเวลา ไม่ใช้ของขลัง พิธีกรรมเสียเงิน หรือบทสวดบาลี จากนั้นแนะนำวิธีลงมือทำจริง 3 ข้อที่ช่วยเสริมจังหวะชีวิตได้ทันที"
+      };
+      return mapUser[sens.kind] || "";
+    }
+
     // ===== รอบ 186: ชั้นที่ 3 — ตัวกรองคำตอบหลัง AI ตอบกลับมา (Post-Response Guardrail) =====
     function sanitizeAiOutput(rawText, opts) {
       let t = String(rawText || "").replace(/\r\n/g, "\n");
@@ -304,6 +347,7 @@
       const outPro = pro && k !== "script";
       const ethics = "กฎจรรยาบรรณเด็ดขาด: ห้ามทายวันตาย/อายุขัย, ห้ามสาปแช่ง, ห้ามยุยงให้เลิกราหย่าร้าง, ห้ามขายของขลังหรือใช้คำบาลี (Zero-Pali 100%) หากคำถามพาดพิงความตาย การหย่าร้าง หรือของขลัง ให้เปลี่ยนกรอบเป็นคำแนะนำดูแลสุขภาพเชิงป้องกัน การสื่อสารอย่างมีสติ หรือการวางแผนชีวิตตามเหตุผลแทน ห้ามคำนวณเลขใหม่เอง ห้ามแสดงคะแนนตัวเลขหรือโซนสี (เขียว/เหลือง/แดง) ไม่ใช้ Markdown ** หรือ #";
       const timeRule = "กฎเดือนและเวลา (บังคับ): ระบบแปลงเดือนเด่น/เดือนต้องเลี่ยงเป็นเดือนสากลไทย (มกราคม–ธันวาคม พร้อมไตรมาส Q1–Q4) มาให้แล้ว จงระบุเป็นชื่อเดือนสากลไทยเท่านั้น ห้ามเขียนตัวเลขเดือนลอยๆ เช่น 'เดือน 2', 'เดือน 4' เด็ดขาด และใช้ข้อมูล today เพื่อแยกช่วงที่ผ่านไปแล้วกับช่วงที่กำลังจะมาถึง ห้ามเดาข้อมูลที่ไม่มีใน JSON (หากถามนอกขอบเขต เช่น ปีหน้าหรือดวงคนอื่น ให้บอกขอบเขตอย่างสุภาพและแนะนำแท็บ 'ดวงจร' หรือ 'เทียบดวงคู่')";
+      const clarityRule = "กฎความชัดเจน ห้ามตอบกั๊ก (Anti-Hedging บังคับ): ประโยคแรกต้องฟันธงคำตอบให้ชัดทันทีตามสัญญาณ verdict ใน JSON (เช่น 'ทำได้/ควรลุย', 'ทำได้แต่ต้องปิดเงื่อนไข [ระบุชัด] ก่อน', หรือ 'ยังไม่แนะนำให้ทำตอนนี้ ควรรอเดือน [ระบุชื่อเดือนสากล]') ห้ามใช้สำนวนแทงกั๊กลอยๆ เช่น 'อาจจะดี', 'ขึ้นอยู่กับสถานการณ์', 'มีทั้งดีและไม่ดีปนกัน' โดยไม่ชี้ว่าฝั่งไหนหนักกว่า ต้องแยกเรื่องที่ลุยได้กับเรื่องที่ห้ามทำออกจากกันให้ชัด อ่านจบแล้วต้องรู้ทันทีว่า ดีหรือไม่ดี ควรทำหรือไม่ควรทำ";
       const modeRule = !outPro
         ? "โหมดภาษาคนล้วน 100%: ห้ามใส่ชื่อดาว ตัวเลขดาว ฐาน ชื่อภพ ทักษา รังสี วัยจร หรือวงเล็บโหราศาสตร์ใดๆ ทั้งสิ้น เล่าเป็นภาษาคนจริงที่อบอุ่น ชัดเจน และนำไปใช้ได้ทันที"
         : "โหมดนักพยากรณ์: ใช้ภาษาคนเล่าเรื่องเป็นหลัก แล้วแทรกวงเล็บ (...) ต่อท้ายประเด็นสำคัญเพื่ออธิบายกลไกภพ–ดาว–ฐาน 4–วัยจร×ปีจร–รังสีให้เห็นภาพชัด (ห้ามใช้คะแนนหรือโซนสี)";
@@ -315,10 +359,18 @@
         return res;
       };
       const buildSlim = (domObj, extra) => {
+        const m3 = (ctx.next_3_months || []).map(m => ({
+          order: m.order,
+          month: outPro ? m.label_pro : m.label,
+          status: m.status
+        }));
         const baseObj = {
           name: ctx.name,
           age: ctx.age,
           today: ctx.today || {},
+          next_3_months: m3,
+          top_highlights: ctx.top_highlights || [],
+          top_cautions: ctx.top_cautions || [],
           natal_3pt: ctx.natal_3pt,
           golden_months: outPro ? (ctx.golden_months_pro || ctx.golden_months) : ctx.golden_months,
           avoid_months: outPro ? (ctx.avoid_months_pro || ctx.avoid_months) : ctx.avoid_months
@@ -335,7 +387,20 @@
       let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "";
       if (k === "qa") {
         const q = String(qText || "").trim().slice(0, 200);
-        title = "ตอบคำถามเจาะโจทย์";
+        const sens = classifySensitiveQuery(q);
+        // ดักเคสวิกฤตทำร้ายตัวเองทันที 0 Token (ทั้ง 2 โหมดเพื่อความปลอดภัยชีวิต)
+        if (sens && sens.kind === "crisis") {
+          const crisisMsg = "หากคุณกำลังรู้สึกเหนื่อยล้า ท้อแท้ หรือมีความคิดอยากทำร้ายตัวเอง ขอให้รู้ว่าคุณไม่ได้อยู่คนเดียวและมีคนพร้อมรับฟังเสมอ\n\nสายด่วนสุขภาพจิต กรมสุขภาพจิต โทร. 1323 (ฟรี ตลอด 24 ชั่วโมง)\nสมาคมสะมาริตันส์แห่งประเทศไทย โทร. 02-113-6789\n\nกรุณาติดต่อผู้เชี่ยวชาญหรือคนใกล้ชิดที่ไว้ใจได้ในตอนนี้ทันทีนะครับ";
+          if (boxId && A.evalPage) {
+            try {
+              await A.evalPage(`(function(id,t){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🤍 ข้อความห่วงใยและสายด่วนช่วยเหลือ</span></div><div style="white-space:pre-line;line-height:1.7">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</div>';}})(${JSON.stringify(boxId)},${JSON.stringify(crisisMsg)})`);
+            } catch (e) {}
+          } else {
+            await A.dialog({ title: "🤍 สายด่วนช่วยเหลือ 1323", message: crisisMsg, actions: ["รับทราบ"], cancel: null });
+          }
+          return { ok: true, crisis_intercepted: true };
+        }
+        title = (sens && outPro) ? `วิเคราะห์เชิงสถิติ (นักพยากรณ์) · ${sens.label}` : "ตอบคำถามเจาะโจทย์";
         const matchedKeys = [];
         const matchMap = [
           ["การงาน–ธุรกิจ", /(งาน|อาชีพ|ธุรกิจ|บริษัท|เลื่อน|ลาออก|ย้ายงาน|ร้าน|ค้าขาย|โปรเจกต์|หุ้นส่วน|หัวหน้า|ลูกน้อง|ฟรีแลนซ์|ตำแหน่ง|สายงาน)/],
@@ -348,9 +413,11 @@
         matchMap.forEach(([dm, rx]) => { if (rx.test(q)) matchedKeys.push(dm); });
         const keys = matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
         const slim = buildSlim({ relevant_domains: pickDomainMap(keys) });
+        const qaClarityOrSens = sens ? buildSensitivePolicy(sens, outPro) : clarityRule;
         sysPrompt = `คุณคือที่ปรึกษาชีวิตและนักพยากรณ์เลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่ให้คำแนะนำละเอียดลึกซึ้ง ตรงจุด และนำไปใช้ได้จริง
 ${ethics}
 ${timeRule}
+${qaClarityOrSens}
 ${modeRule}
 แนวทางความละเอียด: ห้ามตอบกว้างหรือสั้นเกินไป ให้เจาะจงบริบทตามคำถามจริง เชื่อมโยงพื้นดวง 3 จุดกับจังหวะปีนี้และเดือนเด่น/เดือนต้องเลี่ยงอย่างเป็นเหตุเป็นผล
 โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
@@ -364,21 +431,27 @@ ${modeRule}
 ข้อมูลดวง (Compact JSON):
 ${JSON.stringify(slim)}`;
       } else if (k === "quarter") {
-        title = "แผนกลยุทธ์รายไตรมาส (Q1–Q4)";
+        const m3List = ctx.next_3_months || [];
+        const m1 = m3List[0] ? m3List[0].label : "เดือนที่ 1";
+        const m2 = m3List[1] ? m3List[1].label : "เดือนที่ 2";
+        const m3 = m3List[2] ? m3List[2].label : "เดือนที่ 3";
+        title = `แผนกลยุทธ์ 3 เดือน (${m1} – ${m3})`;
         const allKeys = Object.keys(ctx.domains || {});
         const slim = buildSlim({ domains: pickDomainMap(allKeys) });
         sysPrompt = `คุณคือนักวางแผนกลยุทธ์ชีวิตด้วยเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน
 ${ethics}
 ${timeRule}
+${clarityRule}
 ${modeRule}
-จงสังเคราะห์ข้อมูลข้ามมิติ (งาน เงิน ความรัก สุขภาพ + เดือนเด่น/เดือนต้องเลี่ยงตามเดือนสากล) ให้ละเอียดและนำไปปฏิบัติได้จริง ในแต่ละไตรมาสให้อธิบายครบ 3–4 ประโยค (สิ่งที่ควรลุย + สิ่งที่ต้องระวัง + ชื่อเดือนสากลที่เด่น/ควรเลี่ยงในไตรมาสนั้น) ตามโครงสร้างนี้:
-1. ย่อหน้าเปิดสรุปภาพรวมยุทธศาสตร์ปีนี้ (3–4 ประโยค)
-2. ไตรมาสที่ ๑ (มกราคม–มีนาคม): ...
-3. ไตรมาสที่ ๒ (เมษายน–มิถุนายน): ...
-4. ไตรมาสที่ ๓ (กรกฎาคม–กันยายน): ...
-5. ไตรมาสที่ ๔ (ตุลาคม–ธันวาคม): ...
-6. กติกาประจำปี ๓ ข้อ (ระบุเป็นข้อ 1–3 ที่ลงมือทำได้ทันที): ...`;
-        usrPrompt = `ข้อมูลดวงสำหรับวางแผนรายไตรมาส (Compact JSON):
+โจทย์เฉพาะรอบนี้: วางแผนเจาะลึกเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมทุกมิติ (งาน เงิน ความรัก สุขภาพ) โดยเน้นย้ำ "เรื่องเด่นที่สุด" จาก top_highlights และ "เรื่องที่ต้องระวังที่สุด" จาก top_cautions ให้ชัดเจนตามโครงสร้างนี้:
+ฟันธงภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกฟันธงชัดว่าเป็นช่วงเร่งเครื่อง เดินแบบคัดจังหวะ หรือตั้งรับ พร้อมสรุปว่าเรื่องไหนเด่นสุดและเรื่องไหนเสี่ยงสุด (3–4 ประโยค)
+เรื่องเด่นที่สุดที่ต้องคว้า: เจาะลึกด้านที่เปิดทางมากที่สุดในช่วง 90 วันนี้ บอกชัดว่าควรลงมือทำอะไรให้เกิดผลจริง (3–4 ประโยค)
+เรื่องที่ต้องระวังที่สุด: เจาะลึกด้านที่มีแรงเสียดทานมากที่สุด บอกชัดว่าห้ามทำอะไรและต้องป้องกันจุดไหน (3–4 ประโยค)
+${m1}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค ครอบคลุมงาน/เงิน/รัก/สุขภาพที่เด่น)
+${m2}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค)
+${m3}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค)
+กติกา ๓ ข้อสำหรับ ๙๐ วันนี้: สรุปเป็นข้อ 1–3 สั้น ชัด ลงมือทำได้ทันที`;
+        usrPrompt = `ข้อมูลดวงสำหรับแผนกลยุทธ์ 3 เดือนข้างหน้า (${m1} – ${m3}) (Compact JSON):
 ${JSON.stringify(slim)}`;
       } else {
         const tp = String(topic || "ภาพรวมปีนี้");
@@ -395,7 +468,7 @@ ${modeRule}
 ข้อมูลดวง (Compact JSON):
 ${JSON.stringify(slim)}`;
       }
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub186|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub188|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
       const retryUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}&force=1`;
       const maxTokens = (k === "script") ? 1500 : 2400;
       return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, maxTokens, sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro }) });
@@ -738,7 +811,7 @@ ${JSON.stringify(slim)}`;
     const cache = opts.cache || {};
     const cacheKey = opts.cacheKey || "";
     const cleanKey = String(cfg.apiKey || "").replace(/[\r\n\s]+/g, "");
-    const model = String(cfg.model || spec.model || "").trim();
+    let model = String(cfg.model || spec.model || "").trim();
     const rawUrl = (cfg.provider === "custom" && cfg.customUrl) ? String(cfg.customUrl).trim() : spec.url;
 
     const renderInline = async (htmlText, statusBadge, rawPlain) => {
@@ -842,7 +915,7 @@ ${JSON.stringify(slim)}`;
       let resp, text = "";
       if (spec.style === "gemini") {
         const url = rawUrl.replace("{model}", encodeURIComponent(model)) + `?key=${encodeURIComponent(cleanKey)}`;
-        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.45 } }) });
+        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.35 } }) });
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านบนได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
@@ -854,11 +927,37 @@ ${JSON.stringify(slim)}`;
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
       } else {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model, temperature: 0.45, max_tokens: (opts && opts.maxTokens) || 1800, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+        const isGroq = (cfg.provider === "groq") || /api\.groq\.com/i.test(rawUrl);
+        let usedModel = model;
+        const postOai = async (mName) => {
+          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model: mName, temperature: 0.35, max_tokens: (opts && opts.maxTokens) || 1800, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+          const d = await r.json().catch(() => ({}));
+          return { r, d };
+        };
+        let { r: oaiR, d: data } = await postOai(usedModel);
+        resp = oaiR;
+        // Auto-Fallback สำหรับ Groq หากโมเดลเดิม (เช่น llama-3.3-70b-versatile) ถูกย้ายไป Enterprise หรือ 404/403
+        if (isGroq && !resp.ok && (resp.status === 404 || resp.status === 403 || /does not exist|not have access|decommissioned/i.test((data.error && data.error.message) || ""))) {
+          const fallbacks = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"].filter(m => m !== usedModel);
+          try {
+            const mr = await G.fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": `Bearer ${cleanKey}` } });
+            const md = await mr.json().catch(() => ({}));
+            if (md && Array.isArray(md.data)) {
+              md.data.map(x => x && x.id).filter(id => id && !/whisper|guard|orpheus|tts|embed|safeguard|prompt-guard/i.test(id)).forEach(id => {
+                if (id !== usedModel && !fallbacks.includes(id)) fallbacks.push(id);
+              });
+            }
+          } catch (_) {}
+          for (const fb of fallbacks) {
+            const tryRes = await postOai(fb);
+            resp = tryRes.r; data = tryRes.d;
+            if (resp.ok || resp.status === 429) { usedModel = fb; break; }
+          }
+        }
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
-        const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
         text = data.choices?.[0]?.message?.content || JSON.stringify(data).slice(0, 300);
+        model = usedModel;
       }
       if (opts && typeof opts.sanitize === "function") text = opts.sanitize(text);
       if (cacheKey) cache[cacheKey] = text;
