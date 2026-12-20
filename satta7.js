@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-21T22:00:00+07:00";
+const BUILD_AT = "2026-12-21T23:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15218,37 +15218,37 @@ ${TONE_ANCHOR_USER}`;
     const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
     const modeLabel = md === "work" ? "หุ้นส่วนและการทำงานร่วมกัน" : md === "fam" ? "ความสัมพันธ์ในครอบครัว" : "คู่รักและชีวิตคู่";
     const attRel = R.starPairs && R.starPairs.att ? (R.starPairs.att.p28 ? R.starPairs.att.p28.n : R.starPairs.att.rel) : "";
-    const evMain = [R.naksat && R.naksat.cat, attRel, R.roof ? `หลังคารวม ${R.roof.combRoof}/2` : ""].filter(Boolean).join(" · ");
+    const evMain = [R.naksat && R.naksat.cat, attRel, R.roof ? `หลังคารวม ${TH(R.roof.combRoof)}/๒` : ""].filter(Boolean).join(" · ");
 
-    const lead = `ภาพรวม${modeLabel}ระหว่าง ${R.nameA} กับ ${R.nameB} — ${cleanPlainThai(R.verdict) || "ทั้งสองฝ่ายมีทั้งมุมที่เสริมกันได้ดีและมุมที่ต้องปรับจูนวิธีสื่อสาร"} นี่เป็นการเทียบพื้นฐานนิสัยและจังหวะชีวิตของคนสองคนเข้าด้วยกัน ไม่ใช่คำตัดสินตายตัวว่าดีหรือแย่ แต่ช่วยให้เห็นชัดว่าเรื่องไหนไปกันได้ไวและเรื่องไหนควรตั้งกติกาคุยกันไว้ก่อน${ev(evMain)}`;
+    const lead = `ภาพรวม${modeLabel}ระหว่าง ${R.nameA} กับ ${R.nameB} — ${R.verdict || "ทั้งสองฝ่ายมีทั้งมุมที่เสริมกันได้ดีและมุมที่ต้องปรับจูนวิธีสื่อสาร"} นี่เป็นการเทียบพื้นฐานนิสัยและจังหวะชีวิตของคนสองคนเข้าด้วยกัน ไม่ใช่คำตัดสินตายตัวว่าดีหรือแย่ แต่ช่วยให้เห็นชัดว่าเรื่องไหนไปกันได้ไวและเรื่องไหนควรตกลงกันไว้ก่อน${ev(evMain)}`;
 
-    const attList = (R.attractions || []).slice(0, 3).map(cleanPlainThai).filter(Boolean);
-    const watList = (R.watchouts || []).slice(0, 3).map(cleanPlainThai).filter(Boolean);
-    const tipsList = (R.tips || []).slice(0, 3).map(cleanPlainThai).filter(Boolean);
+    const attList = (R.attractions || []).slice(0, 3).filter(Boolean);
+    const watList = (R.watchouts || []).slice(0, 3).filter(Boolean);
+    const tipsList = (R.tips || []).slice(0, 3).filter(Boolean);
 
     const points = [
       {
         kind: "good",
-        title: "จุดที่เข้าขากันง่ายและเสริมกันได้ดี",
-        body: (attList.length ? attList.join(" · ") : "ทั้งสองฝ่ายมีจังหวะที่พอรับฟังและสนับสนุนกันได้เมื่อวางเป้าหมายตรงกัน") + ev(R.naksat ? `นักษัตร: ${R.naksat.cat}` : "")
+        title: "จุดที่เข้าขากันง่ายและช่วยเสริมกัน",
+        body: (attList.length ? attList.map(x => `• ${x}`).join("\n") : "• ทั้งสองฝ่ายมีจังหวะที่รับฟังและสนับสนุนกันได้ดีเมื่อวางเป้าหมายตรงกัน") + ev(R.naksat ? `นักษัตร: ${R.naksat.cat}` : "")
       },
       {
         kind: "warn",
-        title: "จุดที่มักเข้าใจคลาดเคลื่อนหรือชนกันง่าย",
-        body: (watList.length ? watList.join(" · ") : "จังหวะอารมณ์และวิธีตัดสินใจบางเรื่องต่างกัน จึงไม่ควรด่วนสรุปตอนต่างฝ่ายต่างเหนื่อย") + ev(attRel ? `คู่ดาวอัตตะ: ${attRel}` : "")
+        title: "จุดที่มักชนกัน — ใครมีผลต่อใครและควรปรับตรงไหน",
+        body: (watList.length ? watList.map(x => `• ${x}`).join("\n") : "• จังหวะอารมณ์บางเรื่องต่างกัน จึงไม่ควรด่วนสรุปตอนต่างฝ่ายต่างเหนื่อย") + ev(attRel ? `คู่ดาวอัตตะ: ${attRel}` : "")
       },
       {
         kind: "neutral",
         title: "มุมดีกับมุมที่ต้องตกลงกันให้ชัด",
         body: md === "work"
           ? "จุดแข็งของการทำงานคู่กันคือต่างคนต่างเติมมุมมองที่อีกฝ่ายไม่มี แต่จุดที่ต้องกันไว้ตั้งแต่ต้นคือการแบ่งขอบเขตอำนาจ หน้าที่ และเงื่อนไขการเงินเป็นลายลักษณ์อักษรให้ชัดเจน"
-          : "ความต่างของนิสัยไม่ใช่ข้อเสียเสมอไปหากรู้จังหวะกัน การเว้นพื้นที่ส่วนตัวและพูดความต้องการตรงๆ แบบไม่ประชดจะช่วยลดแรงเสียดทานได้มากกว่าการเก็บเงียบไว้คนเดียว"
+          : "ความต่างของนิสัยไม่ใช่ข้อเสียเสมอไปหากรู้จังหวะกัน การเว้นพื้นที่ส่วนตัวและพูดความต้องการตรงๆ แบบไม่ประชดจะช่วยลดความเข้าใจผิดได้มากกว่าการเก็บเงียบไว้คนเดียว"
       }
     ];
 
     const rule = {
       title: "กติกาสั้นๆ สำหรับคู่นี้",
-      body: tipsList.length ? tipsList.join(" · ") : "สื่อสารกันตรงไปตรงมาตอนใจเย็น แบ่งบทบาทความรับผิดชอบให้ชัด และเคารพพื้นที่ส่วนตัวของกันและกันเสมอ"
+      body: tipsList.length ? tipsList.map((x, i) => `${TH(i + 1)}. ${x}`).join("\n") : "๑. สื่อสารกันตรงไปตรงมาตอนใจเย็น\n๒. แบ่งบทบาทความรับผิดชอบให้ชัด\n๓. เคารพพื้นที่ส่วนตัวของกันและกันเสมอ"
     };
 
     const doc = { lead, points, rule };
@@ -16400,7 +16400,8 @@ function pairLaknaOf(chA, chB, mode) {
   };
 }
 
-function pairRoofOf(chA, chB) {
+function pairRoofOf(chA, chB, nameA, nameB) {
+  const nA = nameA || "ฝ่ายแรก", nB = nameB || "ฝ่ายที่สอง";
   const bA = (chA && chA.rows && chA.rows.sum) || [];
   const bB = (chB && chB.rows && chB.rows.sum) || [];
   if (bA.length < 7 || bB.length < 7) {
@@ -16419,7 +16420,7 @@ function pairRoofOf(chA, chB) {
   if ((roofA < 2 || roofB < 2) && combRoof === 2) {
     tone = "g"; pts = 6;
     title = "หลังคาบ้านเสริมเติมเต็มกันครบ ๒/๒ ช่อง";
-    desc = `ฝ่ายหนึ่งมีช่องหลังคาแข็งแรงช่วยคุ้มกันแรงกดดันให้ฝ่ายที่หลังคาเปิด (ก ${TH(roofA)}/๒ · ข ${TH(roofB)}/๒ → รวมเต็ม ๒/๒) และเสาผนังรวม ${TH(combBody)}/๕ ช่อง ช่วยอุดช่องว่างให้กัน ${TH(filledRoof + filledBody)} จุด`;
+    desc = `${roofA > roofB ? nA : nB} มีฐานอดทนแข็งแรงช่วยประคองและลดแรงกดดันให้ ${roofA > roofB ? nB : nA} ได้ดี (${nA} ${TH(roofA)}/๒ · ${nB} ${TH(roofB)}/๒ · รวมเต็ม ๒/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง)`;
   } else if (roofA === 2 && roofB === 2) {
     tone = "g"; pts = 5;
     title = "หลังคาบ้านแข็งแรงทั้งคู่ (๒/๒ × ๒/๒)";
@@ -16427,11 +16428,11 @@ function pairRoofOf(chA, chB) {
   } else if (combRoof === 1) {
     tone = "m"; pts = 0;
     title = "หลังคาบ้านมี ๑/๒ ช่อง (เปิดบางส่วน)";
-    desc = `ช่วยกันประคองได้ระดับหนึ่ง (ก ${TH(roofA)}/๒ · ข ${TH(roofB)}/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดจังหวะพักผ่อนและแผนสำรองเพื่อลดความล้าสะสม`;
+    desc = `${roofA > roofB ? nA : nB} เป็นฝ่ายช่วยประคองจังหวะตอนเหนื่อยล้าได้ดีกว่า (${nA} ${TH(roofA)}/๒ · ${nB} ${TH(roofB)}/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดเวลาพักผ่อนและแผนสำรองร่วมกัน`;
   } else {
     tone = "b"; pts = -5;
     title = "หลังคาบ้านเปิดทั้งคู่ (๐/๒)";
-    desc = `ทั้งคู่ไม่ชอบสภาพแวดล้อมที่กดดันหรือซ้ำซาก (ก ๐/๒ · ข ๐/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดบรรยากาศบ้านและงานให้ยืดหยุ่น มีเวลาพักใจ และตั้งเป้าระยะสั้นที่เห็นผลไว`;
+    desc = `ทั้ง ${nA} และ ${nB} ไม่ชอบบรรยากาศที่กดดันหรือซ้ำซาก (${nA} ๐/๒ · ${nB} ๐/๒ · เสาผนังรวม ${TH(combBody)}/๕ ช่อง) ควรจัดจังหวะชีวิตให้ยืดหยุ่น มีเวลาพักใจ และตั้งเป้าระยะสั้นที่เห็นผลไว`;
   }
   return { roofA, roofB, bodyA, bodyB, combRoof, combBody, filledRoof, filledBody, tone, pts, title, desc };
 }
@@ -16541,7 +16542,7 @@ function pairAnalyze(chA, chB, mode) {
   // มิติใหม่รอบ 121: นักษัตร ๓๑ คู่ · ลัคนา ๑๒ ราศี · หลังคาบ้าน ๔ ฐานเสริมกัน
   const naksat = pairNaksatOf(chA.naksat, chB.naksat);
   const lakna = pairLaknaOf(chA, chB, md);
-  const roof = pairRoofOf(chA, chB);
+  const roof = pairRoofOf(chA, chB, nameA, nameB);
   const synastry = pairSynastryOf(chA, chB);
   const nakA = naksat.nakA ? `ปี${naksat.nakA}` : "", nakB = naksat.nakB ? `ปี${naksat.nakB}` : "";
 
@@ -16715,41 +16716,51 @@ function pairAnalyze(chA, chB, mode) {
     ];
   }
 
-  // ตารางจุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่ (ดึงจากเอกลักษณ์จริงของคู่นี้)
+  // ตารางจุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่ (ภาษาคนชัด 100% ระบุชัดว่าใครมีผลต่อใคร และใครควรปรับตรงไหน)
+  const ROLE_GOOD_DESC = {
+    "ศรี": "ช่วยเสริมโชค ความสบายใจ และความเอ็นดูให้",
+    "มนตรี": "ช่วยเป็นคู่คิดและคอยสนับสนุนให้คำปรึกษาแก่",
+    "เดช": "ช่วยเสริมความมั่นใจและแรงผลักดันให้",
+    "มูละ": "ช่วยเสริมความมั่นคงและฐานะให้"
+  };
   const attractions = [], watchouts = [];
-  if (naksat.tone === "g") attractions.push(`สมพงษ์ปีนักษัตร ${nakA}–${nakB}: ${naksat.cat} (${naksat.desc.split(" ")[0]} · เสริมชะตากันโดยตรง)`);
-  if (rel1 === "คู่มิตร" || rel1 === "คู่ธาตุ" || rel1 === "คู่สมพล") attractions.push(`คู่ดาวตัวตน ${P[a1].n}×${P[b1].n} เป็น${rel1}${p28 ? ` («${p28.n}»)` : ""} — เคมีและแรงดึงดูดเข้าขากัน`);
-  if (patA === b1) attractions.push(`${nameB} (อัตตะดาว${P[b1].n}) ตรงกับดาวปัตนิของ${nameA} — ตรงสเปกคู่ครองโดยตรง`);
-  else if (relPatA_B1 === "คู่มิตร" || relPatA_B1 === "คู่ธาตุ") attractions.push(`ปัตนิ${nameA} (${P[patA].n}) × อัตตะ${nameB} (${P[b1].n}) เป็น${relPatA_B1} — ดึงดูดใจกันง่าย`);
-  if (patB === a1) attractions.push(`${nameA} (อัตตะดาว${P[a1].n}) ตรงกับดาวปัตนิของ${nameB} — เปิดใจผูกพันกันไว`);
-  else if (relPatB_A1 === "คู่มิตร" || relPatB_A1 === "คู่ธาตุ") attractions.push(`ปัตนิ${nameB} (${P[patB].n}) × อัตตะ${nameA} (${P[a1].n}) เป็น${relPatB_A1} — เกื้อหนุนความรู้สึกกันดี`);
-  if (lakna.avail && lakna.tone === "g") attractions.push(`ลัคนา${lakna.rasiA} × ลัคนา${lakna.rasiB} (${lakna.aspect}) — พลังชีวิตและมุมมองส่งเสริมกัน`);
-  if (roof.tone === "g") attractions.push(`${roof.title} — ${roof.filledRoof + roof.filledBody > 0 ? `ช่วยอุดช่องว่างฐาน ๔ ให้กัน ${TH(roof.filledRoof + roof.filledBody)} จุด` : "ฐานรากอดทนมั่นคงทั้งคู่"}`);
-  if (roleAB === "ศรี" || roleAB === "มนตรี" || roleAB === "เดช" || roleAB === "มูละ") attractions.push(`ทักษา ${nameB}→${nameA} ตกภูมิ${roleAB}${bInAW ? " และตรงช่องทรัพย์" : ""}`);
-  if (roleBA === "ศรี" || roleBA === "มนตรี" || roleBA === "เดช" || roleBA === "มูละ") attractions.push(`ทักษา ${nameA}→${nameB} ตกภูมิ${roleBA}${aInBW ? " และตรงช่องทรัพย์" : ""}`);
+  if (naksat.tone === "g") attractions.push(`ปีเกิดของ ${nameA} กับ ${nameB} เข้าคู่เกื้อหนุนกันโดยธรรมชาติ (${nakA}–${nakB} · ${naksat.cat}) ทำให้คุยกันเข้าใจและช่วยเสริมดวงกันได้ดี`);
+  if (rel1 === "คู่มิตร" || rel1 === "คู่ธาตุ" || rel1 === "คู่สมพล") attractions.push(`พื้นฐานนิสัยของ ${nameA} กับ ${nameB} เข้าขากันได้ดี เป็นคู่ที่อยู่ด้วยแล้วมีแรงดึงดูดและคุยกันลงตัว`);
+  if (patA === b1) attractions.push(`${nameB} ตรงสเปกคู่ครองของ ${nameA} โดยตรง ทำให้ ${nameA} รู้สึกถูกใจและเปิดใจให้ ${nameB} ได้ง่าย`);
+  else if (relPatA_B1 === "คู่มิตร" || relPatA_B1 === "คู่ธาตุ") attractions.push(`บุคลิกของ ${nameB} ดึงดูดใจและเข้ากับความคาดหวังด้านคู่ครองของ ${nameA} ได้ดี`);
+  if (patB === a1) attractions.push(`${nameA} ตรงสเปกคู่ครองของ ${nameB} โดยตรง ทำให้ ${nameB} เปิดใจและผูกพันกับ ${nameA} ได้ไว`);
+  else if (relPatB_A1 === "คู่มิตร" || relPatB_A1 === "คู่ธาตุ") attractions.push(`บุคลิกของ ${nameA} ช่วยเติมเต็มความรู้สึกและเกื้อหนุนใจของ ${nameB} ได้ดี`);
+  if (lakna.avail && lakna.tone === "g") attractions.push(`มุมมองชีวิตและไลฟ์สไตล์ของ ${nameA} กับ ${nameB} ไปในทิศทางเดียวกัน ช่วยส่งเสริมกันได้ดี`);
+  if (roof.tone === "g") attractions.push(`${roof.roofA > roof.roofB ? nameA : roof.roofB > roof.roofA ? nameB : "ทั้งคู่"} มีความอดทนช่วยประคองเวลาเจอแรงกดดัน ทำให้ความสัมพันธ์มั่นคงขึ้น`);
+  if (ROLE_GOOD_DESC[roleAB]) attractions.push(`ฝั่ง ${nameB} เสริม ${nameA}: ${nameB} ${ROLE_GOOD_DESC[roleAB]} ${nameA}${bInAW ? " และยังช่วยหนุนเรื่องการเงินด้วย" : ""}`);
+  if (ROLE_GOOD_DESC[roleBA]) attractions.push(`ฝั่ง ${nameA} เสริม ${nameB}: ${nameA} ${ROLE_GOOD_DESC[roleBA]} ${nameB}${aInBW ? " และยังช่วยหนุนเรื่องการเงินด้วย" : ""}`);
   if (attractions.length < 2) {
-    attractions.push(`คู่ดาวตัวตน ${P[a1].n} (${TH(a1)}) × ${P[b1].n} (${TH(b1)})${p28 ? ` («${p28.n}»)` : ""} — ${p28 ? p28.t : "ค่อย ๆ เรียนรู้และปรับจังหวะเข้าหากันได้"}`);
-  }
-  if (attractions.length < 2) {
-    attractions.push(`ปีนักษัตร ${nakA} × ${nakB} (${naksat.cat}) และทักษา ${roleAB}/${roleBA} — สร้างความคุ้นเคยได้จากการลงมือทำร่วมกันสม่ำเสมอ`);
+    attractions.push(`พื้นฐานนิสัยของ ${nameA} กับ ${nameB} สามารถค่อยๆ เรียนรู้และปรับจังหวะเข้าหากันได้ดีเมื่อให้เวลาซึ่งกันและกัน`);
   }
 
-  if (naksat.tone === "b") watchouts.push(`ปีนักษัตร ${nakA}–${nakB} เป็น${naksat.cat} — ต้องถนอมคำพูดและเคารพจังหวะของอีกฝ่าย`);
-  else if (naksat.key === "same") watchouts.push(`ปีนักษัตรเดียวกัน (${nakA}–${nakB}) — เข้าใจกันไวแต่เวลาดื้อหรือเครียดมักชนกันตรง ๆ`);
-  if (rel1 === "คู่ศัตรู") watchouts.push(`คู่ดาวตัวตน ${P[a1].n}×${P[b1].n} เป็นคู่ศัตรู${p28 ? ` («${p28.n}»)` : ""} — อารมณ์และสไตล์ตัดสินใจต่างขั้ว`);
-  else if (rel1 === "ดาวเดียวกัน") watchouts.push(`อัตตะดาว${P[a1].n} เหมือนกันทั้งคู่ — เวลาโกรธหรือเงียบมักต่างฝ่ายต่างไม่ยอมเริ่มง้อก่อน`);
-  if (relPatA_B1 === "คู่ศัตรู") watchouts.push(`ปัตนิ${nameA} (${P[patA].n}) × อัตตะ${nameB} (${P[b1].n}) เป็นคู่ศัตรู — ความคาดหวังเรื่องคู่ครองต่างมุมกัน`);
-  if (relPatB_A1 === "คู่ศัตรู") watchouts.push(`ปัตนิ${nameB} (${P[patB].n}) × อัตตะ${nameA} (${P[a1].n}) เป็นคู่ศัตรู — ต้องคุยเรื่องขอบเขตและการดูแลใจให้ชัด`);
-  if (roleAB === "กาลกิณี" || bInAB) watchouts.push(`${nameB}→${nameA}: ${roleAB === "กาลกิณี" ? "ตกภพกาลกิณี" : "ตรงช่องเสีย"} — ระวังความคาดหวังจุกจิกหรือสื่อสารคลาดเคลื่อน`);
-  if (roleBA === "กาลกิณี" || aInBB) watchouts.push(`${nameA}→${nameB}: ${roleBA === "กาลกิณี" ? "ตกภพกาลกิณี" : "ตรงช่องเสีย"} — ควรสื่อสารตรง ๆ แทนการเก็บไปคิดเอง`);
-  if (lakna.avail && lakna.tone === "b") watchouts.push(`ลัคนา${lakna.rasiA} × ลัคนา${lakna.rasiB} (${lakna.aspect}) — ต้องตั้งกติการ่วมกันลดแรงเสียดทาน`);
-  if (roof.tone === "b") watchouts.push(`หลังคาบ้าน ๔ ฐานเปิดทั้งคู่ (๐/๒) — ไม่ชอบแรงกดดันซ้ำซาก ควรมีเวลาพักใจและแผนยืดหยุ่น`);
-  if (scA < 45 || scB < 45) watchouts.push(`ปีจรปีนี้มีฝ่ายที่ภาระหนัก (${scA < 45 ? nameA : nameB}) — เลี่ยงการเร่งรัดหรือถกเถียงตอนเหนื่อยล้า`);
-  if (watchouts.length < 2) {
-    watchouts.push(`คู่ดาวหลักโหมดนี้ (${starPairs.focus.title}: ${P[starPairs.focus.a].n}×${P[starPairs.focus.b].n} · ${starPairs.focus.rel}) — ควรตกลงบทบาทและจังหวะเวลาให้ตรงกันสม่ำเสมอ`);
+  if (naksat.tone === "b") watchouts.push(`จังหวะอารมณ์ของ ${nameA} กับ ${nameB} ต่างขั้วกันง่าย (${nakA}–${nakB}) — วิธีปรับ: ทั้งคู่ควรถนอมคำพูดและไม่เถียงกันตอนอารมณ์ร้อน`);
+  else if (naksat.key === "same") watchouts.push(`ทั้ง ${nameA} และ ${nameB} มีความดื้อและทิฐิคล้ายกัน — วิธีปรับ: เวลาเห็นต่างให้สลับกันรับฟังก่อน อย่ายึดคำตอบของตัวเองฝ่ายเดียว`);
+  if (rel1 === "คู่ศัตรู") watchouts.push(`สไตล์การตัดสินใจของ ${nameA} กับ ${nameB} มักสวนทางกัน — วิธีปรับ: ตกลงขอบเขตและวิธีตัดสินใจร่วมกันตอนใจเย็น`);
+  else if (rel1 === "ดาวเดียวกัน") watchouts.push(`${nameA} กับ ${nameB} มีนิสัยคล้ายกันมาก เวลาโกรธมักเงียบใส่กันทั้งคู่ — วิธีปรับ: ตกลงกันไว้เลยว่าใครใจเย็นก่อนให้เป็นฝ่ายทักก่อน`);
+  if (relPatA_B1 === "คู่ศัตรู") watchouts.push(`มุมมองเรื่องคู่ของ ${nameA} กับนิสัยจริงของ ${nameB} ต่างกันบางจุด — วิธีปรับ: ${nameA} ควรบอกความต้องการตรงๆ แทนการคาดหวังให้ ${nameB} เดาเอาเอง`);
+  if (relPatB_A1 === "คู่ศัตรู") watchouts.push(`มุมมองเรื่องคู่ของ ${nameB} กับนิสัยจริงของ ${nameA} ต่างกันบางจุด — วิธีปรับ: ${nameB} ควรสื่อสารขอบเขตและเรื่องที่ต้องการให้ ${nameA} รู้ชัดๆ`);
+  if (roleAB === "กาลกิณี" || bInAB) {
+    watchouts.push(`ฝั่ง ${nameB} มีผลต่อ ${nameA}: ${nameB} อาจเผลอคาดหวังจุกจิกหรือพูดสวนใจ ${nameA} โดยไม่ตั้งใจ — วิธีปรับ: ${nameB} ควรลดการจับผิดและบอกสิ่งที่ต้องการตรงๆ แบบใจเย็น`);
+  }
+  if (roleBA === "กาลกิณี" || aInBB) {
+    watchouts.push(`ฝั่ง ${nameA} มีผลต่อ ${nameB}: ${nameA} อาจเก็บความไม่สบายใจไปคิดเองจน ${nameB} เดาใจไม่ถูก — วิธีปรับ: ${nameA} ควรเปิดใจพูดความรู้สึกตรงๆ แทนการเงียบหรือประชด`);
+  }
+  if (lakna.avail && lakna.tone === "b") {
+    watchouts.push(`ไลฟ์สไตล์และวิธีจัดการปัญหาของ ${nameA} กับ ${nameB} ต่างกันค่อนข้างมาก — วิธีปรับ: ทั้งคู่ควรตั้งกติกาเรื่องเวลา พื้นที่ส่วนตัว และหน้าที่ร่วมกันให้ชัดตั้งแต่แรก`);
+  }
+  if (roof.tone === "b") watchouts.push(`ทั้ง ${nameA} และ ${nameB} ไม่ชอบแรงกดดันซ้ำซาก — วิธีปรับ: จัดเวลาพักใจและลดการเร่งรัดกันในช่วงที่งานหนัก`);
+  if (scA < 45 || scB < 45) {
+    const heavy = scA < 45 ? nameA : nameB;
+    const other = scA < 45 ? nameB : nameA;
+    watchouts.push(`ปีนี้ ${heavy} มีภาระหนักและเหนื่อยง่ายกว่าปกติ — วิธีปรับ: ${other} ควรช่วยประคองใจและเลี่ยงการเร่งรัดหรือถกเถียงตอน ${heavy} กำลังเหนื่อยล้า`);
   }
   if (watchouts.length < 2) {
-    watchouts.push(`เสาผนังบ้าน ๔ ฐานรวม ${TH(roof.combBody)}/๕ ช่อง — ควรสำรองแผนการเงินและดูแลสุขภาพควบคู่กันไป`);
+    watchouts.push(`จังหวะการสื่อสารของ ${nameA} กับ ${nameB} อาจคลาดเคลื่อนได้เวลาต่างฝ่ายต่างยุ่ง — วิธีปรับ: นัดคุยสรุปเรื่องสำคัญกันสัปดาห์ละครั้งตอนอารมณ์สบายๆ`);
   }
 
   const chemTone = chemScore >= 72 ? "g" : chemScore < 50 ? "b" : "m";
@@ -16855,7 +16866,7 @@ function pairHTML(q) {
     const deepCard = `<div class="card">
       <div class="mc-top"><b>🧩 มิติเสริมเฉพาะคู่ (นักษัตร · คู่ดาว · ลัคนา · บ้าน ๔ ฐาน)</b></div>
       <div class="pr-kv"><b>🐾 สมพงษ์ปีนักษัตร (${esc(R.nakA)} × ${esc(R.nakB)}):</b> ${esc(R.naksat.name)} — ${esc(R.naksat.desc)}</div>
-      <div class="pr-kv"><b>★ คู่ดาวเฉพาะคู่:</b><br>• อัตตะ ก×ข: ${esc(sp.att.label)} → ${esc(sp.att.rel)}${sp.att.p28 ? ` («${esc(sp.att.p28.n)}»)` : ""}<br>• ปัตนิ ก×อัตตะ ข: ${esc(sp.patA_attB.label)} → ${sp.patA_attB.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patA_attB.rel)}${sp.patA_attB.p28 ? ` («${esc(sp.patA_attB.p28.n)}»)` : ""}<br>• ปัตนิ ข×อัตตะ ก: ${esc(sp.patB_attA.label)} → ${sp.patB_attA.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patB_attA.rel)}${sp.patB_attA.p28 ? ` («${esc(sp.patB_attA.p28.n)}»)` : ""}</div>
+      <div class="pr-kv"><b>★ คู่ดาวเฉพาะคู่ (${esc(R.nameA)} × ${esc(R.nameB)}):</b><br>• <b>พื้นฐานนิสัยของ ${esc(R.nameA)} กับ ${esc(R.nameB)}:</b> ${esc(sp.att.label)} — ${esc(sp.att.rel)}${sp.att.p28 ? ` («${esc(sp.att.p28.n)}»)` : ""}<br>• <b>${esc(R.nameB)} ตรงสเปกคู่ของ ${esc(R.nameA)} แค่ไหน:</b> ${esc(sp.patA_attB.label)} — ${sp.patA_attB.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patA_attB.rel)}${sp.patA_attB.p28 ? ` («${esc(sp.patA_attB.p28.n)}»)` : ""}<br>• <b>${esc(R.nameA)} ตรงสเปกคู่ของ ${esc(R.nameB)} แค่ไหน:</b> ${esc(sp.patB_attA.label)} — ${sp.patB_attA.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patB_attA.rel)}${sp.patB_attA.p28 ? ` («${esc(sp.patB_attA.p28.n)}»)` : ""}</div>
       <div class="pr-kv"><b>♈ ความเข้ากันของลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `${esc(R.lakna.aspect)} (${esc(R.lakna.deg)}) — ${esc(R.lakna.desc)}` : esc(R.lakna.desc)}</div>
       <div class="pr-kv"><b>🏠 หลังคาบ้าน ๔ ฐานเสริมกัน:</b> ${esc(R.roof.title)} — ${esc(R.roof.desc)}</div>
     </div>` + (R.synastry && R.synastry.avail ? `<div class="card pr-syn">
@@ -16891,13 +16902,13 @@ function pairHTML(q) {
       : `คู่ดาวคู่ครอง (ปัตนิ): ${esc(P[T.patA].n)} (${TH(T.patA)}) × ${esc(P[T.patB].n)} (${TH(T.patB)}) → ${esc(T.relPat)}`;
     const tech = `<details class="grp pro-only"><summary>📐 ดูหลักการตามผังและทักษา (สำหรับผู้ศึกษา)</summary><div class="gb">
       <div class="kv">• <b>คู่ดาวตัวตน (อัตตะ):</b> ${esc(P[T.a1].n)} (${TH(T.a1)}) × ${esc(P[T.b1].n)} (${TH(T.b1)}) → ${esc(T.rel1)} (${esc(T.p28Name)})</div>
-      <div class="kv">• <b>คู่ดาวไขว้ปัตนิ×อัตตะ:</b> ปัตนิ ก (${TH(T.patA)}) × อัตตะ ข (${TH(T.b1)}) → ${esc(T.relPatA_B1)} · ปัตนิ ข (${TH(T.patB)}) × อัตตะ ก (${TH(T.a1)}) → ${esc(T.relPatB_A1)}</div>
+      <div class="kv">• <b>คู่ดาวไขว้ปัตนิ×อัตตะ:</b> ปัตนิ ${esc(R.nameA)} (${TH(T.patA)}) × อัตตะ ${esc(R.nameB)} (${TH(T.b1)}) = ${esc(T.relPatA_B1)} · ปัตนิ ${esc(R.nameB)} (${TH(T.patB)}) × อัตตะ ${esc(R.nameA)} (${TH(T.a1)}) = ${esc(T.relPatB_A1)}</div>
       <div class="kv">• <b>แกนหลักของโหมดนี้:</b> ${focusTech}</div>
       <div class="kv">• <b>สมพงษ์ปีนักษัตร:</b> ${esc(R.nakA)} × ${esc(R.nakB)} → ${esc(R.naksat.cat)} (${R.naksat.pts >= 0 ? "+" : ""}${TH(R.naksat.pts)})</div>
       <div class="kv">• <b>ลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `ลัคนา${esc(R.lakna.rasiA)} × ลัคนา${esc(R.lakna.rasiB)} → ${esc(R.lakna.aspect)} (${esc(R.lakna.deg)})` : "ยังไม่มีเวลาเกิดครบทั้ง ๒ ฝ่าย"}</div>
-      <div class="kv">• <b>โครงสร้างบ้าน ๔ ฐาน:</b> หลังคา ก ${TH(R.roof.roofA)}/๒ · ข ${TH(R.roof.roofB)}/๒ (รวม ${TH(R.roof.combRoof)}/๒) · เสาผนังรวม ${TH(R.roof.combBody)}/๕ ช่อง</div>
+      <div class="kv">• <b>โครงสร้างบ้าน ๔ ฐาน:</b> หลังคา ${esc(R.nameA)} ${TH(R.roof.roofA)}/๒ · ${esc(R.nameB)} ${TH(R.roof.roofB)}/๒ (รวม ${TH(R.roof.combRoof)}/๒) · เสาผนังรวม ${TH(R.roof.combBody)}/๕ ช่อง</div>
       <div class="kv">• <b>ทักษา ๒ ทาง:</b> วันเกิด${esc(R.nameB)} ตกภูมิ <b>${esc(T.roleAB)}</b> ของ${esc(R.nameA)} · วันเกิด${esc(R.nameA)} ตกภูมิ <b>${esc(T.roleBA)}</b> ของ${esc(R.nameB)}</div>
-      <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ${esc(R.nameB)}→${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ${esc(R.nameA)}→${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
+      <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ฝั่ง ${esc(R.nameB)} ต่อ ${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ฝั่ง ${esc(R.nameA)} ต่อ ${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
     </div></details>`;
     body = modes + hero + diffCard + deepCard + cards + tech;
