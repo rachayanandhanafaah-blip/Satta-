@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-21T14:00:00+07:00";
+const BUILD_AT = "2026-12-21T16:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -14325,12 +14325,79 @@ const analyze_chart = analyzeChart;
   }
 
   // Dual-Mode Editorial Natal Narrative (Strictly Identity, 3-Point Calibration & Life Foundation — ZERO yearly transit, ZERO scores/zones)
+  function analyzeNatalClassical(res) {
+    const ch = res.chart;
+    const sh = ch.star_houses || {};
+    const BAD_H = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+    const GOOD_EXT = new Set(["สิทธิโชค", "มหาอุปถัมภ์", "ศุภะ", "ลาภะ", "ธนัง", "โภคา", "สักกะ"]);
+    const MONEY_H = new Set(["ธนัง", "กดุมภะ", "กระดุมภะ", "ลาภะ", "โภคา"]);
+    const starInfo = (st) => {
+      const o = sh[st] || sh[String(st)] || { top_houses: [], extended_houses: [], all_houses: [] };
+      const top = o.top_houses || [], ext = o.extended_houses || [], all = o.all_houses || [];
+      const badTop = top.filter(h => BAD_H.has(h));
+      const badAll = all.filter(h => BAD_H.has(h));
+      const goodExt = ext.filter(h => GOOD_EXT.has(h));
+      return { top, ext, all, badTop, badAll, goodExt, clean: badTop.length === 0 };
+    };
+
+    const b1 = (ch.bases && ch.bases.base1) || [];
+    const b2 = (ch.bases && ch.bases.base2) || [];
+    const b3 = (ch.bases && ch.bases.base3) || [];
+    const b4 = ch.base4 || [];
+    const pairKey = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+    const ENEMY_P = new Set(["1-3", "2-5", "4-8", "6-7", "3-7"]);
+    const SOMPOL_P = new Set(["1-6", "2-8", "3-5", "4-7"]);
+    const FRIEND_P = new Set(["1-5", "2-4", "3-6"]);
+    const SEP_P = new Set(["2-7"]);
+
+    const enemyStrong = [], sompol = [], friend = [], sep = [];
+    const seenP = new Set();
+    for (let i = 0; i < 7; i++) {
+      const cands = [[b1[i], b2[i]], [b2[i], b3[i]], [b1[i], b3[i]]];
+      const v4 = b4[i] || 0;
+      for (const [x, y] of cands) {
+        if (!x || !y || x === y) continue;
+        const pk = pairKey(x, y);
+        const tag = `${pk}@${v4}`;
+        if (seenP.has(tag)) continue;
+        seenP.add(tag);
+        if (ENEMY_P.has(pk) && (v4 === 14 || v4 === 16 || v4 === 18)) enemyStrong.push({ pair: pk, base4: v4 });
+        if (SOMPOL_P.has(pk)) sompol.push({ pair: pk, base4: v4 });
+        if (FRIEND_P.has(pk)) friend.push({ pair: pk, base4: v4 });
+        if (SEP_P.has(pk)) sep.push({ pair: pk, base4: v4 });
+      }
+    }
+
+    // ธนโชค: ดาวเดียวกันปรากฏในเรือนเงิน >= 2 เรือน
+    const thanachok = [];
+    for (let s = 1; s <= 7; s++) {
+      const mh = starInfo(s).top.filter(h => MONEY_H.has(h));
+      if (mh.length >= 2) thanachok.push({ star: s, houses: mh });
+    }
+
+    // ดาวทักษะ 3-4-5 ปลอดเสียกี่ดวง & ดาวพฤหัส 5 คุ้มโทษคุ้มภัย
+    const skillClean = [3, 4, 5].filter(s => starInfo(s).clean);
+    const jup = starInfo(5);
+    const mer = starInfo(4);
+    const ven = starInfo(6);
+
+    // ฐานพิเศษจริงในผัง
+    const has12 = b4.includes(12);
+    const has20 = b4.includes(20);
+    const leaderBases = b4.filter(v => v === 13 || v === 14 || v === 16 || v === 18 || v === 19);
+
+    return { starInfo, enemyStrong, sompol, friend, sep, thanachok, skillClean, jup, mer, ven, has12, has20, leaderBases };
+  }
+
   function buildNatalNarrative(res, isPro) {
     const ch = res.chart, cal = res.three_point_calibration, ns = computeNatalScore100(res);
     const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
+    const cl = analyzeNatalClassical(res);
     const pStar = cal.pita_mouth.star, hStar = cal.phanthu_heart.star, lStar = cal.lapha_seat.star;
     const att = houseBase4Info(ch, "อัตตะ"), tan = houseBase4Info(ch, "ตนุ"), mor = houseBase4Info(ch, "มรณะ");
     const kam = houseBase4Info(ch, "กัมมะ"), tha = houseBase4Info(ch, "ธนัง"), pat = houseBase4Info(ch, "ปัตนิ");
+    const attInfo = cl.starInfo(att.star), tanInfo = cl.starInfo(tan.star);
+    const kamInfo = cl.starInfo(kam.star), thaInfo = cl.starInfo(tha.star);
 
     const matchTxt = cal.mouth_matches_heart
       ? "คำพูดกับความรู้สึกข้างในไปทางเดียวกัน เป็นคนปากตรงกับใจชัดเจน ไม่ค่อยเสแสร้ง"
@@ -14339,38 +14406,149 @@ const analyze_chart = analyzeChart;
     const strongCols = ch.base4.map((v, i) => ({ v, g: ch.base4_grades[i] })).filter(x => x.g === "good").map(x => String(x.v));
     const weakCols = ch.base4.map((v, i) => ({ v, g: ch.base4_grades[i] })).filter(x => x.g === "weak").map(x => String(x.v));
     const dayShiftTxt = res.input_normalized.day_shifted ? " นอกจากนี้เวลาเกิดก่อน 06:00 น. ทำให้บุคลิกผสานลักษณะของทั้งสองวันเข้าด้วยกัน" : "";
+    const wedNightTxt = res.input_normalized.is_wednesday_night ? " และเพราะเกิดพุธกลางคืน จังหวะการตัดสินใจจึงมักมีมุมลึกซึ้งและพลิกแพลงกว่าภาพลักษณ์ภายนอก" : "";
+
+    // 1. Lead: ตัวตน + สอบทาน 3 จุด + โครงสร้างแกนชีวิตจริง (อัตตะ-ตนุ ชนเสียหรือไม่ + พฤหัสคุ้มโทษ)
+    const bodyFriction = (!attInfo.clean || !tanInfo.clean);
+    const leadCore = bodyFriction
+      ? (cl.jup.clean
+          ? "แม้โครงสร้างชีวิตช่วงต้นมักต้องเจอแรงเสียดทานและบททดสอบด้วยตัวเองมากกว่าคนอื่น แต่มีแกนปัญญาและผู้รู้คอยประคองให้พลิกวิกฤตเป็นประสบการณ์ที่แข็งแกร่งได้เสมอ"
+          : "โครงสร้างชีวิตมีบททดสอบที่ต้องฝ่าฟันด้วยตัวเองค่อนข้างชัด จึงโตได้อย่างมั่นคงเมื่อจัดระบบชีวิตให้รอบคอบและไม่แบกภาระเกินกำลัง")
+      : (strongCols.length >= 3
+          ? "โครงสร้างแกนชีวิตค่อนข้างโปร่งและมีแรงส่งหลายด้าน จึงขยับขยายเป้าหมายใหญ่ได้ไวเมื่อกล้าลงมือทำอย่างต่อเนื่อง"
+          : "โครงสร้างแกนชีวิตมีความสมดุลดี ไม่หวือหวาแต่ค่อยๆ สร้างความน่าเชื่อถือและฐานะให้มั่นคงได้ทีละขั้น");
 
     const lead =
-      `พื้นดวงและตัวตนของคุณเป็นคน${NATAL_PLAIN.mouth[pStar]} ขณะที่${NATAL_PLAIN.heart[hStar]} โดย${matchTxt}${ev(`ดาว ${TH_NUM[pStar]} ในตำแหน่งปิตา · ดาว ${TH_NUM[hStar]} ในตำแหน่งพันธุ · ฐานรองรับ ${cal.pita_mouth.base4}`)} ` +
-      `ในภาพรวมพื้นฐานชีวิตคุณ${NATAL_PLAIN.seat[lStar]}${ev(`ดาว ${TH_NUM[lStar]} ในตำแหน่งลาภะ · แกนอัตตะ ${TH_NUM[att.star]}–ตนุ ${TH_NUM[tan.star]}–มรณะ ${TH_NUM[mor.star]}`)}${dayShiftTxt} ` +
-      `จุดสำคัญคือพื้นฐานชีวิตคุณไม่ได้โตจากการรอโชคช่วย แต่โตจากการรู้จังหวะใช้จุดแข็งให้ถูกที่และอุดจุดอ่อนเรื่องอารมณ์หรือขอบเขตให้ทัน`;
+      `พื้นดวงและตัวตนของคุณเป็นคน${NATAL_PLAIN.mouth[pStar]} ขณะที่${NATAL_PLAIN.heart[hStar]} โดย${matchTxt}${ev(`ปิตา ดาว ${TH_NUM[pStar]} · พันธุ ดาว ${TH_NUM[hStar]} · ฐาน ${cal.pita_mouth.base4}`)} ` +
+      `ในภาพรวมวิถีชีวิตคุณ${NATAL_PLAIN.seat[lStar]}${ev(`ลาภะ ดาว ${TH_NUM[lStar]} · แกนอัตตะ ${TH_NUM[att.star]}(ฐาน ${att.base4})–ตนุ ${TH_NUM[tan.star]}(ฐาน ${tan.base4})–มรณะ ${TH_NUM[mor.star]}`)}${dayShiftTxt}${wedNightTxt} ` +
+      `${leadCore}${ev(bodyFriction ? `แกนกายชนเรือนทดสอบ ${(attInfo.badTop.concat(tanInfo.badTop)).join("·")}` : `แกนกายปลอดเสีย${cl.jup.clean ? " · พฤหัส ๕ คุ้มโทษ" : ""}`)}`;
+
+    // 2. กล่องที่ 1: จุดเด่น & คู่พลังเกื้อหนุนจริงบนผัง
+    let pairHighlight = "";
+    let pairEv = "";
+    if (cl.enemyStrong.length) {
+      pairHighlight = "ที่สำคัญพื้นดวงมีแรงฮึดแบบยิ่งเจอโจทย์ยากยิ่งชนะได้ แม้ช่วงเริ่มต้นต้องเหนื่อยและฝ่าแรงต้านหนักกว่าคนอื่น แต่มีกำลังมากพอจะพลิกเกมและปิดงานใหญ่ให้สำเร็จ";
+      pairEv = `คู่ศัตรูบนฐานแข็ง ${cl.enemyStrong.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")}`;
+    } else if (cl.sompol.length) {
+      pairHighlight = "จุดเสริมที่เด่นชัดคือพลังด้านการเจรจา การสร้างเครดิต และความร่วมมือ หากใช้การสื่อสารและพันธมิตรนำหน้าจะเปิดประตูโอกาสได้ไวกว่าการลุยเดี่ยว";
+      pairEv = `คู่สมพล ๒๗ (${cl.sompol.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")})`;
+    } else if (cl.friend.length) {
+      pairHighlight = "พื้นดวงมีแรงเกื้อหนุนจากคนรอบข้างและผู้ร่วมงานที่เข้าขากันได้ดี ยิ่งทำงานเป็นทีมหรือสร้างเครือข่ายคุณภาพยิ่งต่อยอดได้ไกล";
+      pairEv = `คู่มิตร (${cl.friend.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")})`;
+    } else if (cl.sep.length) {
+      pairHighlight = "พื้นดวงมีแรงขับเคลื่อนจากการเปลี่ยนสภาพแวดล้อม การเดินทาง หรือการเติบโตต่างถิ่น ยิ่งกล้าเปิดพื้นที่ใหม่นอกกรอบเดิมยิ่งเห็นโอกาสชัด";
+      pairEv = `คู่พลัดพราก ๒–๗ (ฐาน ${cl.sep[0].base4})`;
+    } else {
+      pairHighlight = `เมื่ออยู่ในบทบาทที่ตรงทางจะสร้างความน่าเชื่อถือและผลลัพธ์ได้ต่อเนื่องกว่าการฝืนทำตามแบบคนอื่น`;
+    }
+
+    // 3. กล่องที่ 2: จุดอ่อนที่ตรวจพบจริงในผัง (ไม่ใช่คำลอยๆ)
+    const weakDiag = [];
+    const weakEv = [];
+    if (cl.has20) {
+      weakDiag.push("มักแบกภาระความรับผิดชอบสะสมไว้กับตัวนานจนเกิดความตึงเครียดลึกๆ โดยไม่ค่อยระบายออก");
+      weakEv.push("ฐาน ๒๐ เสาร์กำลังสอง");
+    }
+    if (cl.has12) {
+      weakDiag.push("ต้องระวังจังหวะอารมณ์แกว่ง ความใจร้อน หรือการถูกชักจูงเข้าสู่เรื่องที่เงื่อนไขไม่โปร่งใส");
+      weakEv.push("ฐาน ๑๒ กำลังราหู");
+    }
+    if (!cl.mer.clean) {
+      weakDiag.push("เรื่องเอกสาร สัญญา ตัวเลข หรือคำพูดที่รีบตกลงปากเปล่ามักกลายเป็นจุดรั่วให้ต้องตามแก้ทีหลัง");
+      weakEv.push(`ดาวพุธ ๔ ชน${cl.mer.badTop.join("·")}`);
+    }
+    if (!cl.ven.clean && weakDiag.length < 2) {
+      weakDiag.push("ความคาดหวังด้านความรู้สึกหรือรายจ่ายเพื่อความสบายใจชั่วคราวอาจทำให้เสียสมดุลการเงินและอารมณ์");
+      weakEv.push(`ดาวศุกร์ ๖ ชน${cl.ven.badTop.join("·")}`);
+    }
+    if (bodyFriction && weakDiag.length < 2) {
+      weakDiag.push("มักทุ่มแรงแก้ปัญหาให้คนอื่นหรือเก็บแรงกดดันจากสิ่งแวดล้อมเดิมไว้จนร่างกายและใจล้าโดยไม่รู้ตัว");
+      weakEv.push(`อัตตะ/ตนุชน${attInfo.badTop.concat(tanInfo.badTop).join("·")}`);
+    }
+    const weakExtraTxt = weakDiag.length ? " นอกจากนี้อีกจุดที่ต้องระวังเป็นพิเศษคือ" + weakDiag.slice(0, 2).join(" และ") : "";
+
+    // 4. กล่องที่ 3: การงานและการเงินเชิงลึก (กัมมะชนเสีย/ปลอดเสีย + ดาวทักษะ 3-4-5 + ธนโชค + ธนัง)
+    const KAM_STYLE = {
+      1: "งานบริหาร การนำทีม หรือบทบาทที่ต้องตัดสินใจและสร้างชื่อเสียง",
+      2: "งานบริการ การดูแลผู้คน ประสานงาน หรือธุรกิจที่อาศัยความนุ่มนวลและเสน่ห์",
+      3: "งานลุยภาคสนาม แก้ปัญหาเฉพาะหน้า หรือสายงานที่วัดผลไวและลงมือจริง",
+      4: "งานสื่อสาร การขาย การเจรจา เอกสาร ตัวเลข หรือเครือข่ายคู่ค้า",
+      5: "งานวิชาการ ที่ปรึกษา การวางระบบบริหาร หรือสายงานที่อาศัยความน่าเชื่อถือสูง",
+      6: "งานการเงิน ศิลปะ ความสวยงาม อาหาร หรือธุรกิจที่สร้างประสบการณ์ดีๆ ให้ลูกค้า",
+      7: "งานโครงสร้างใหญ่ อสังหาริมทรัพย์ โครงการระยะยาว หรือสายงานที่ต้องใช้ความอึดสูง"
+    };
+    const kamStatus = !kamInfo.clean
+      ? (kam.grade === "good"
+          ? "แม้เนื้องานมักเต็มไปด้วยโจทย์ยากและแรงกดดัน แต่มีพลังรับมือสูง ยิ่งจับงานแก้ปัญหาหรือรื้อระบบยิ่งสร้างผลงานเด่น"
+          : "งานซ้ำเดิมหรือการทำตามกรอบที่คลุมเครือมักกินแรงและเจอปัญหาจุกจิก จึงต้องตั้งขอบเขตงานและหลักฐานให้ชัดเสมอ")
+      : (kam.grade === "good"
+          ? "ฐานงานโปร่งและมีแรงส่งดี มีโอกาสเติบโตและสร้างเครดิตได้ต่อเนื่อง"
+          : "ฐานงานค่อยเป็นค่อยไปและมั่นคงได้จริงเมื่อคุมวินัยและเลือกทีมที่ช่วยเสริมจุดอ่อน");
+    const skillTxt = cl.skillClean.length === 3
+      ? "พร้อมทักษะรอบด้านทั้งการลงมือทำ การสื่อสาร และการวางแผน"
+      : cl.skillClean.length >= 2
+        ? "โดยมีทักษะหลักรองรับดีพอจะต่อยอดเป็นความเชี่ยวชาญเฉพาะทาง"
+        : "จึงควรเลือกเจาะลึกความถนัดเฉพาะทาง ๑–๒ เรื่องแทนการกระจายแรงหลายอย่างพร้อมกัน";
+
+    const THA_STYLE = {
+      1: "รายได้มักโตตามเครดิตและตำแหน่ง แต่ต้องคุมรายจ่ายเรื่องภาพลักษณ์",
+      2: "เงินหมุนเข้ามาจากคนเอ็นดูและงานบริการ แต่ต้องระวังใจอ่อนช่วยคนอื่นจนเงินเก็บพร่อง",
+      3: "หาเงินไวจากความขยัน แต่เงินเข้าเร็วออกเร็วหากไม่กันเงินออมก่อนใช้",
+      4: "สร้างรายได้ได้หลายช่องทางจากการค้าและเจรจา แต่ต้องคุมสัญญาและตัวเลขให้เป๊ะ",
+      5: "การเงินโตอย่างเป็นระบบจากการวางแผนและวิชาชีพ ยิ่งแยกพอร์ตระยะยาวยิ่งมั่นคง",
+      6: "มีเสน่ห์ดึงดูดช่องทางเงินและโอกาสดี แต่ต้องกำหนดเพดานรายจ่ายตามใจตัวเอง",
+      7: "เงินก้อนใหญ่มักมาจากความอดทนและสินทรัพย์ระยะยาว ช่วงต้นอาจหมุนตึงแต่ปลายทางมั่นคง"
+    };
+    const moneyStruct = cl.thanachok.length
+      ? "อีกจุดเด่นคือมีโครงสร้างดึงดูดและหมุนเวียนทรัพย์ได้ดีในพื้นดวง หากเก็บแปลงเป็นสินทรัพย์ถาวรจะต่อยอดได้ไว"
+      : !thaInfo.clean
+        ? "แต่มีจุดรั่วหรือภาระแฝงด้านการเงินได้ง่าย จึงไม่ควรค้ำประกัน ให้ยืม หรือตัดสินใจลงทุนจากคำชวนปากเปล่า"
+        : (tha.grade === "good"
+            ? "ฐานการเงินรองรับแข็งแรง เหมาะสะสมและต่อยอดเป็นสินทรัพย์ระยะยาว"
+            : "กระแสเงินสดจะนิ่งขึ้นมากเมื่อแยกบัญชีเงินเก็บออกจากเงินหมุนเวียนตั้งแต่ต้นเดือน");
+
+    // 5. กล่องที่ 4: แก่นความมั่นคงระยะยาวตามตำรา (พฤหัส ๕ คุ้มโทษ + ฐานกำลังเด่น + แก้ทางจุดอ่อนจริง)
+    const jupTxt = cl.jup.clean
+      ? "ดวงคุณมีแกนสติปัญญาและหลักเหตุผลคอยคุ้มภัย ยิ่งวางระบบงานและชีวิตอย่างโปร่งใสและรับฟังผู้เชี่ยวชาญยิ่งผ่านทุกจุดเปลี่ยนได้อย่างปลอดภัย"
+      : "เพราะบางจังหวะอาจตัดสินใจเร็วจากความเชื่อมั่นส่วนตัวหรืออารมณ์ชั่ววูบ การมีระบบตรวจสอบซ้ำและที่ปรึกษาที่กล้าทักท้วงตรงๆ คือเกราะสำคัญที่จะพาชีวิตนิ่งได้ระยะยาว";
+    const baseAnchor = cl.leaderBases.length
+      ? "เมื่อผสานกับพลังความมุ่งมั่นที่มีอยู่ในพื้นดวง หากปักหมุดเป้าหมายใหญ่ระยะยาวทีละเรื่องและคุมวินัยให้สม่ำเสมอจะสร้างฐานะและบารมีได้มั่นคงมาก"
+      : (weakCols.length >= 3
+          ? "หัวใจความมั่นคงของคุณอยู่ที่การตัดเรื่องบั่นทอนพลังออกก่อน แบ่งภาระให้ทีมแทนการแบกคนเดียว และเก็บออมเป็นสินทรัพย์ที่จับต้องได้"
+          : "หัวใจความมั่นคงของคุณอยู่ที่การรักษาสมดุลระหว่างการรุกและการพักฟื้น พร้อมสะสมความเชี่ยวชาญเฉพาะตัวให้กลายเป็นจุดขายที่ใครก็แทนได้ยาก");
+
+    // 6. กติกาสั้นๆ เฉพาะดวง (แก้ทางจุดอ่อนจริงอันดับ 1)
+    let customRule = NATAL_PLAIN.rule[att.star] || NATAL_PLAIN.rule[1];
+    if (!cl.mer.clean) customRule += " และทุกข้อตกลงเรื่องงานกับเงินต้องลงลายลักษณ์อักษรพร้อมตรวจทาน ๒ รอบเสมอ";
+    else if (cl.has12) customRule += " และเลี่ยงการตัดสินใจลงทุนหรือรับปากเรื่องใหญ่ในจังหวะที่อารมณ์ไม่นิ่ง";
+    else if (cl.has20) customRule += " และรู้จักแบ่งภาระหรือปฏิเสธงานส่วนเกินก่อนความเครียดจะสะสมจนเกินรับไหว";
 
     const points = [
       {
         kind: "good",
-        title: "จุดเด่นของตัวตนและวิถีชีวิตที่ต่อยอดได้จริง",
-        body: `คุณมีธรรมชาติที่${NATAL_PLAIN.seat[lStar]} และเวลาสื่อสารคุณ${NATAL_PLAIN.mouth[pStar]}${ev(`ปิตา ดาว ${TH_NUM[pStar]} · ลาภะ ดาว ${TH_NUM[lStar]} ฐาน ${cal.pita_mouth.base4}`)} เมื่ออยู่ในบทบาทที่ตรงทางจะสร้างความน่าเชื่อถือและผลลัพธ์ได้ต่อเนื่องกว่าการฝืนทำตามแบบคนอื่น`
+        title: "จุดเด่นของตัวตนและพลังหนุนในพื้นดวง",
+        body: `คุณมีธรรมชาติที่${NATAL_PLAIN.seat[lStar]} และเวลาสื่อสารคุณ${NATAL_PLAIN.mouth[pStar]}${ev(`ปิตา ดาว ${TH_NUM[pStar]} · ลาภะ ดาว ${TH_NUM[lStar]}`)} ${pairHighlight}${ev(pairEv)}`
       },
       {
         kind: "warn",
-        title: "จุดอ่อนที่มักทำให้เหนื่อยฟรีหรือเสียจังหวะ",
-        body: `สิ่งที่ดึงพลังคุณลงบ่อยที่สุดคือ${NATAL_PLAIN.blindspot[hStar]}${ev(`พันธุ ดาว ${TH_NUM[hStar]}` + (weakCols.length ? ` · ฐานกดดัน ${weakCols.slice(0, 3).join("·")}` : ""))} ทำให้หลายครั้งปัญหาไม่ได้เกิดจากความสามารถไม่พอ แต่เกิดจากการจัดการความรู้สึกหรือขอบเขตของตัวเองไม่ขาด`
+        title: "จุดอ่อนที่ตรวจพบจริงและมักทำให้เสียจังหวะ",
+        body: `สิ่งที่ดึงพลังคุณลงบ่อยที่สุดคือ${NATAL_PLAIN.blindspot[hStar]}${ev(`พันธุ ดาว ${TH_NUM[hStar]}`)}${weakExtraTxt}${ev(weakEv.join(" · "))}`
       },
       {
         kind: "neutral",
-        title: "มุมดีกับมุมที่ต้องคุมควบคู่กันในเรื่องงานและเงินพื้นดวง",
-        body: `พื้นฐานด้านการงานและการสร้างรายได้มีแรงส่งให้พึ่งพาตัวเองได้จริง${ev(`กัมมะ ดาว ${TH_NUM[kam.star]} ฐาน ${kam.base4} · ธนัง ดาว ${TH_NUM[tha.star]} ฐาน ${tha.base4}`)} แต่ก็มักพ่วงมาด้วยภาระรับผิดชอบที่ต้องคุมรายละเอียดเองและไม่ควรฝากความหวังไว้กับคำพูดปากเปล่าของคนอื่น${ev(strongCols.length ? `ฐานแข็ง ${strongCols.slice(0, 3).join("·")}` : `ปัตนิ ฐาน ${pat.base4}`)}`
+        title: "โครงสร้างการงานและการเงินในพื้นดวง",
+        body: `ด้านการงานเหมาะกับ${KAM_STYLE[kam.star] || KAM_STYLE[1]} โดย${kamStatus} ${skillTxt}${ev(`กัมมะ ดาว ${TH_NUM[kam.star]} ฐาน ${kam.base4}${kamInfo.badTop.length ? " ชน" + kamInfo.badTop.join("·") : " ปลอดเสีย"} · ทักษะ ๓–๔–๕ ปลอดเสีย ${TH_NUM[cl.skillClean.length] || cl.skillClean.length}/๓`)} ส่วนเรื่องการเงิน${THA_STYLE[tha.star] || THA_STYLE[1]} ${moneyStruct}${ev(`ธนัง ดาว ${TH_NUM[tha.star]} ฐาน ${tha.base4}${cl.thanachok.length ? " · ธนโชค ดาว " + TH_NUM[cl.thanachok[0].star] : (thaInfo.badTop.length ? " ชน" + thaInfo.badTop.join("·") : "")}`)}`
       },
       {
         kind: "good",
         title: "แก่นที่ทำให้พื้นฐานชีวิตมั่นคงระยะยาว",
-        body: `ชีวิตคุณจะนิ่งและไปได้ไกลที่สุดเมื่อจัดระบบงาน เงิน และเวลาส่วนตัวให้แยกออกจากความเกรงใจ พร้อมใช้ความเชี่ยวชาญเฉพาะตัวเป็นจุดขายแทนการวิ่งตามกระแสระยะสั้น${ev(`อัตตะ ฐาน ${att.base4} · ตนุ ฐาน ${tan.base4}`)}`
+        body: `${jupTxt}${ev(cl.jup.clean ? "พฤหัส ๕ ปลอดเสีย คุ้มโทษคุ้มภัย" : `พฤหัส ๕ ชน${cl.jup.badTop.join("·")}`)} ${baseAnchor}${ev(`อัตตะ ฐาน ${att.base4} · ตนุ ฐาน ${tan.base4}${cl.leaderBases.length ? " · ฐานเด่น " + [...new Set(cl.leaderBases)].join("·") : ""}`)}`
       }
     ];
 
     const rule = {
-      title: "กติกาสั้นๆ สำหรับการใช้จุดแข็งของตัวเอง",
-      body: NATAL_PLAIN.rule[att.star] || NATAL_PLAIN.rule[1]
+      title: "กติกาสั้นๆ สำหรับแก้ทางและใช้จุดแข็งของดวงนี้",
+      body: customRule
     };
 
     const doc = { lead, points, rule };
