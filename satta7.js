@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-21T17:00:00+07:00";
+const BUILD_AT = "2026-12-21T20:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -12928,16 +12928,17 @@ function buildNineBaseChart(day, month, year) {
 function computeThreePointCalibration(chart) {
   const { bases } = chart;
   const col = 3;
-  const b4Val = bases.base4[col];
-  const b4Grade = chart.base4_grades[col];
 
   const makePoint = (rowKey) => {
     const star = bases[rowKey][col];
+    // หลักตำราเลข ๗ ตัว ๙ ฐาน (supNatal): ฐานกำลังของดาวคือฐาน ๔ ใต้เลขดาวนั้นในแถวที่ ๓ (ฐานปี)
+    const supIdx = bases.base3.indexOf(star);
+    const b4Idx = supIdx !== -1 ? supIdx : col;
     return {
       house: HOUSE_NAMES[rowKey][col],
       star,
-      base4: b4Val,
-      base4_grade: b4Grade,
+      base4: bases.base4[b4Idx],
+      base4_grade: chart.base4_grades[b4Idx],
       linked_houses: [...chart.star_houses[String(star)].all_houses],
     };
   };
@@ -13736,7 +13737,10 @@ function computeUniversalScorecard(
     for (const rKey of ["base1", "base2", "base3"]) {
       const cIdx = HOUSE_NAMES[rKey].indexOf(h);
       if (cIdx !== -1) {
-        if (chart.base4_grades[cIdx] === "good" || chart.base4_grades[cIdx] === "medium") {
+        const st = chart.bases[rKey][cIdx];
+        const supIdx = chart.bases.base3.indexOf(st);
+        const b4Idx = supIdx !== -1 ? supIdx : cIdx;
+        if (chart.base4_grades[b4Idx] === "good" || chart.base4_grades[b4Idx] === "medium") {
           targetGoodBaseCount += 1;
         }
         break;
@@ -14210,10 +14214,16 @@ const analyze_chart = analyzeChart;
     for (const rKey of ["base1", "base2", "base3"]) {
       const idx = HOUSE_NAMES[rKey].indexOf(houseName);
       if (idx !== -1) {
-        return { row: rKey, col: idx + 1, star: chart.bases[rKey][idx], base4: chart.base4[idx], grade: chart.base4_grades[idx] };
+        const star = chart.bases[rKey][idx];
+        const supIdx = chart.bases.base3.indexOf(star);
+        const b4Idx = supIdx !== -1 ? supIdx : idx;
+        return { row: rKey, col: idx + 1, sup_col: b4Idx + 1, star, base4: chart.base4[b4Idx], grade: chart.base4_grades[b4Idx] };
       }
     }
-    return { row: "base1", col: 1, star: chart.bases.base1[0], base4: chart.base4[0], grade: chart.base4_grades[0] };
+    const star0 = chart.bases.base1[0];
+    const sup0 = chart.bases.base3.indexOf(star0);
+    const b40 = sup0 !== -1 ? sup0 : 0;
+    return { row: "base1", col: 1, sup_col: b40 + 1, star: star0, base4: chart.base4[b40], grade: chart.base4_grades[b40] };
   }
 
   // Internal 0–100 Transit Score (under-the-hood nuance selector only — NOT shown in reading template)
@@ -14293,15 +14303,21 @@ const analyze_chart = analyzeChart;
 
   function formatEditorialBody(text, kind) {
     const pro = isProMode();
-    const safe = eH(text || "");
-    if (!pro) return safe;
-    const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
-    return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
-      if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร)/.test(inner)) return m;
-      const chipTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว)/.test(inner) ? "neg"
-        : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน)/.test(inner) ? "pos" : tone;
-      return `<span class="v6-ev ${chipTone}" data-pro="1">(${inner})</span>`;
-    });
+    const paras = String(text || "").split(/\n\n+/).filter(Boolean);
+    const fmtOne = (raw) => {
+      const safe = eH(raw);
+      if (!pro) return safe;
+      const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
+      return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
+        if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|แกนกาย|พฤหัส|ทักษะ|ธนโชค)/.test(inner)) return m;
+        const chipTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว|ทดสอบ|ชน)/.test(inner) ? "neg"
+          : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน|คุ้มโทษ|ธนโชค|ปลอดเสีย)/.test(inner) ? "pos" : tone;
+        return `<span class="v6-ev ${chipTone}" data-pro="1">(${inner})</span>`;
+      });
+    };
+    return paras.length > 1
+      ? paras.map((p, i) => `<div${i ? ' style="margin-top:8px"' : ""}>${fmtOne(p)}</div>`).join("")
+      : fmtOne(text || "");
   }
 
   function renderTemplateHTML(doc, boxId) {
@@ -14419,27 +14435,30 @@ const analyze_chart = analyzeChart;
           : "โครงสร้างแกนชีวิตมีความสมดุลดี ไม่หวือหวาแต่ค่อยๆ สร้างความน่าเชื่อถือและฐานะให้มั่นคงได้ทีละขั้น");
 
     const lead =
-      `พื้นดวงและตัวตนของคุณเป็นคน${NATAL_PLAIN.mouth[pStar]} ขณะที่${NATAL_PLAIN.heart[hStar]} โดย${matchTxt}${ev(`ปิตา ดาว ${TH_NUM[pStar]} · พันธุ ดาว ${TH_NUM[hStar]} · ฐาน ${cal.pita_mouth.base4}`)} ` +
-      `ในภาพรวมวิถีชีวิตคุณ${NATAL_PLAIN.seat[lStar]}${ev(`ลาภะ ดาว ${TH_NUM[lStar]} · แกนอัตตะ ${TH_NUM[att.star]}(ฐาน ${att.base4})–ตนุ ${TH_NUM[tan.star]}(ฐาน ${tan.base4})–มรณะ ${TH_NUM[mor.star]}`)}${dayShiftTxt}${wedNightTxt} ` +
+      `พื้นดวงและตัวตนของคุณเป็นคน${NATAL_PLAIN.mouth[pStar]} ขณะที่${NATAL_PLAIN.heart[hStar]} โดย${matchTxt}${ev(`ปิตา ดาว ${TH_NUM[pStar]} ฐาน ${TH(cal.pita_mouth.base4)} · พันธุ ดาว ${TH_NUM[hStar]} ฐาน ${TH(cal.phanthu_heart.base4)}`)}
+
+` +
+      `ในภาพรวมวิถีชีวิตคุณ${NATAL_PLAIN.seat[lStar]}${ev(`ลาภะ ดาว ${TH_NUM[lStar]} ฐาน ${TH(cal.lapha_seat.base4)} · อัตตะ ${TH_NUM[att.star]} ฐาน ${TH(att.base4)} · ตนุ ${TH_NUM[tan.star]} ฐาน ${TH(tan.base4)} · มรณะ ${TH_NUM[mor.star]}`)}${dayShiftTxt}${wedNightTxt} ` +
       `${leadCore}${ev(bodyFriction ? `แกนกายชนเรือนทดสอบ ${(attInfo.badTop.concat(tanInfo.badTop)).join("·")}` : `แกนกายปลอดเสีย${cl.jup.clean ? " · พฤหัส ๕ คุ้มโทษ" : ""}`)}`;
 
-    // 2. กล่องที่ 1: จุดเด่น & คู่พลังเกื้อหนุนจริงบนผัง
+    // 2. กล่องที่ 1: จุดเด่น & คู่พลังเกื้อหนุนจริงบนผัง (ไม่พูดซ้ำกับสรุปแก่นสำคัญด้านบน)
     let pairHighlight = "";
     let pairEv = "";
     if (cl.enemyStrong.length) {
-      pairHighlight = "ที่สำคัญพื้นดวงมีแรงฮึดแบบยิ่งเจอโจทย์ยากยิ่งชนะได้ แม้ช่วงเริ่มต้นต้องเหนื่อยและฝ่าแรงต้านหนักกว่าคนอื่น แต่มีกำลังมากพอจะพลิกเกมและปิดงานใหญ่ให้สำเร็จ";
-      pairEv = `คู่ศัตรูบนฐานแข็ง ${cl.enemyStrong.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")}`;
+      pairHighlight = "พื้นดวงมีแรงฮึดแบบยิ่งเจอโจทย์ยากยิ่งชนะได้ แม้ช่วงเริ่มต้นต้องเหนื่อยและฝ่าแรงต้านหนักกว่าคนอื่น แต่มีกำลังมากพอจะพลิกเกมและปิดงานใหญ่ให้สำเร็จ เมื่อเลือกจับงานที่ท้าทายและไม่ถอดใจกลางทางจะสร้างความน่าเชื่อถือได้โดดเด่นมาก";
+      pairEv = `คู่ศัตรูบนฐานแข็ง ${cl.enemyStrong.slice(0, 2).map(x => `${TH(x.pair)} ฐาน ${TH(x.base4)}`).join(" · ")}`;
     } else if (cl.sompol.length) {
-      pairHighlight = "จุดเสริมที่เด่นชัดคือพลังด้านการเจรจา การสร้างเครดิต และความร่วมมือ หากใช้การสื่อสารและพันธมิตรนำหน้าจะเปิดประตูโอกาสได้ไวกว่าการลุยเดี่ยว";
-      pairEv = `คู่สมพล ๒๗ (${cl.sompol.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")})`;
+      pairHighlight = "จุดเสริมที่เด่นชัดในผังคือพลังด้านการเจรจา การสร้างเครดิต และความร่วมมือ หากใช้การสื่อสารและพันธมิตรนำหน้าจะเปิดประตูโอกาสได้ไวกว่าการลุยเดี่ยว และต่อยอดผลลัพธ์ได้ต่อเนื่อง";
+      pairEv = `คู่สมพล ๒๗ · ${cl.sompol.slice(0, 2).map(x => `${TH(x.pair)} ฐาน ${TH(x.base4)}`).join(" · ")}`;
     } else if (cl.friend.length) {
-      pairHighlight = "พื้นดวงมีแรงเกื้อหนุนจากคนรอบข้างและผู้ร่วมงานที่เข้าขากันได้ดี ยิ่งทำงานเป็นทีมหรือสร้างเครือข่ายคุณภาพยิ่งต่อยอดได้ไกล";
-      pairEv = `คู่มิตร (${cl.friend.slice(0, 2).map(x => `${x.pair}/ฐาน ${x.base4}`).join(", ")})`;
+      pairHighlight = "พื้นดวงมีแรงเกื้อหนุนจากคนรอบข้างและผู้ร่วมงานที่เข้าขากันได้ดี ยิ่งทำงานเป็นทีม แลกเปลี่ยนมุมมอง และสร้างเครือข่ายคุณภาพยิ่งต่อยอดความสำเร็จได้ไกลกว่าทำคนเดียว";
+      pairEv = `คู่มิตร · ${cl.friend.slice(0, 2).map(x => `${TH(x.pair)} ฐาน ${TH(x.base4)}`).join(" · ")}`;
     } else if (cl.sep.length) {
-      pairHighlight = "พื้นดวงมีแรงขับเคลื่อนจากการเปลี่ยนสภาพแวดล้อม การเดินทาง หรือการเติบโตต่างถิ่น ยิ่งกล้าเปิดพื้นที่ใหม่นอกกรอบเดิมยิ่งเห็นโอกาสชัด";
-      pairEv = `คู่พลัดพราก ๒–๗ (ฐาน ${cl.sep[0].base4})`;
+      pairHighlight = "พื้นดวงมีแรงขับเคลื่อนจากการเปลี่ยนสภาพแวดล้อม การเดินทาง หรือการเติบโตต่างถิ่น ยิ่งกล้าเปิดพื้นที่ใหม่นอกกรอบเดิมและปรับตัวตามโลกสมัยใหม่ยิ่งเห็นโอกาสชัด";
+      pairEv = `คู่พลัดพราก ๒–๗ · ฐาน ${TH(cl.sep[0].base4)}`;
     } else {
-      pairHighlight = `เมื่ออยู่ในบทบาทที่ตรงทางจะสร้างความน่าเชื่อถือและผลลัพธ์ได้ต่อเนื่องกว่าการฝืนทำตามแบบคนอื่น`;
+      pairHighlight = "จุดแข็งสำคัญคือความสามารถในการยืนระยะด้วยมาตรฐานของตัวเอง เมื่ออยู่ในบทบาทที่ตรงทางและไม่ฝืนเลียนแบบคนอื่นจะสร้างผลงานและความน่าเชื่อถือได้ต่อเนื่อง";
+      pairEv = `ลาภะ ดาว ${TH_NUM[lStar]} ฐาน ${TH(cal.lapha_seat.base4)}`;
     }
 
     // 3. กล่องที่ 2: จุดอ่อนที่ตรวจพบจริงในผัง (ไม่ใช่คำลอยๆ)
@@ -14526,8 +14545,8 @@ const analyze_chart = analyzeChart;
     const points = [
       {
         kind: "good",
-        title: "จุดเด่นของตัวตนและพลังหนุนในพื้นดวง",
-        body: `คุณมีธรรมชาติที่${NATAL_PLAIN.seat[lStar]} และเวลาสื่อสารคุณ${NATAL_PLAIN.mouth[pStar]}${ev(`ปิตา ดาว ${TH_NUM[pStar]} · ลาภะ ดาว ${TH_NUM[lStar]}`)} ${pairHighlight}${ev(pairEv)}`
+        title: "จุดเด่นและพลังหนุนที่ต่อยอดได้จริงในผัง",
+        body: `${pairHighlight}${ev(pairEv)}`
       },
       {
         kind: "warn",
@@ -14660,11 +14679,26 @@ const analyze_chart = analyzeChart;
     const lockEv = locks.length ? ` · เตือนซ้อน ${locks.slice(0, 2).map(l => `${l.level}:${l.house}`).join(", ")}` : "";
     const ketuEv = tk && tk.is_center_ketu ? " · ตากลางพระเกตุ" : "";
 
+    const DOM_GOOD_PHRASE = {
+      "การงาน": "ด้านการงานยังมีช่องทางเปิดให้สร้างผลงานได้ชัด",
+      "การเงิน": "ด้านการเงินยังมีจังหวะเปิดให้สร้างรายรับและต่อยอดได้",
+      "ความรัก": "ด้านความรักและความสัมพันธ์มีความราบรื่นและเข้าใจกันดี",
+      "การศึกษา": "ด้านการศึกษาและการสอบมีสมาธิและจังหวะดี",
+      "สุขภาพ": "ด้านสุขภาพโดยรวมแข็งแรงและฟื้นตัวได้ดี",
+      "วิกฤต": "ด้านการจัดการปัญหาและข้อตกลงยังควบคุมสถานการณ์ได้ดี"
+    };
+    const bestGoodTxt = DOM_GOOD_PHRASE[best.short] || `ด้าน${best.short}ยังมีจังหวะเปิดและเดินหน้าได้`;
     const lead = zone === "green"
-      ? `ภาพรวม${tfPlain}ถือว่าเปิดทางและขยับตัวได้คล่อง โดยเฉพาะด้าน${best.short}และ${second.short}ที่ลงมือแล้วเห็นผลชัด${ketuNote}${lockNote} จุดที่ยังต้องกันไว้ไม่ให้รั่วคือด้าน${watch.short}ที่อาจมีรายละเอียดจุกจิกหรือเงื่อนไขแทรกเข้ามาได้${ev(wy3dOv.short + ketuEv + lockEv)}`
+      ? `ภาพรวม${tfPlain}ถือว่าเปิดทางและขยับตัวได้คล่อง โดยเฉพาะ${bestGoodTxt} และด้าน${second.short}ก็เดินหน้าได้ดี${ketuNote}${lockNote}
+
+จุดที่ยังต้องกันไว้ไม่ให้รั่วคือด้าน${watch.short}ที่อาจมีรายละเอียดจุกจิกหรือเงื่อนไขแทรกเข้ามาได้${ev(wy3dOv.short + ketuEv + lockEv)}`
       : zone === "yellow"
-        ? `ภาพรวม${tfPlain}เดินหน้าได้จริงแต่เป็นจังหวะผสม คือด้าน${best.short}ยังมีช่องทางเปิดให้สร้างผลงานได้ ส่วนด้าน${watch.short}มีแรงเสียดทานและเงื่อนไขซ่อนที่ต้องคุมใกล้ชิด${ketuNote}${lockNote} อย่าเพิ่งทุ่มแรงกระจายไปทุกเรื่องพร้อมกันเพราะจะเหนื่อยฟรีกับเรื่องที่ยังไม่ใช่จังหวะเปิด${ev(wy3dOv.short + ketuEv + lockEv)}`
-        : `ภาพรวม${tfPlain}มีแรงกดดันและเงื่อนไขซ้อนหลายด้านกว่าปกติ จึงไม่ใช่จังหวะเสี่ยงใหญ่หรือเปลี่ยนแผนแบบหักดิบ${ketuNote}${lockNote} ด้านที่ต้องคุมเข้มที่สุดคือ${watch.short} ขณะที่ด้าน${best.short}ยังพอช่วยประคองและเป็นจุดตั้งหลักได้${ev(wy3dOv.short + ketuEv + lockEv)}`;
+        ? `ภาพรวม${tfPlain}เดินหน้าได้จริงแต่เป็นจังหวะผสม คือ${bestGoodTxt} ส่วนด้าน${watch.short}มีแรงเสียดทานและเงื่อนไขซ่อนที่ต้องคุมใกล้ชิด${ketuNote}${lockNote}
+
+อย่าเพิ่งทุ่มแรงกระจายไปทุกเรื่องพร้อมกันเพราะจะเหนื่อยฟรีกับเรื่องที่ยังไม่ใช่จังหวะเปิด${ev(wy3dOv.short + ketuEv + lockEv)}`
+        : `ภาพรวม${tfPlain}มีแรงกดดันและเงื่อนไขซ้อนหลายด้านกว่าปกติ จึงไม่ใช่จังหวะเสี่ยงใหญ่หรือเปลี่ยนแผนแบบหักดิบ${ketuNote}${lockNote}
+
+ด้านที่ต้องคุมเข้มที่สุดคือ${watch.short} ขณะที่ด้าน${best.short}ยังพอช่วยประคองและเป็นจุดตั้งหลักได้${ev(wy3dOv.short + ketuEv + lockEv)}`;
 
     const sriTxt = SRI_MEAN[tk && tk.sri] || "การต่อยอดผลงานและเปิดช่องทางใหม่";
     const kaliTxt = KALI_WARN[tk && tk.kali] || "รายละเอียดปลีกย่อยและเงื่อนไขที่คลุมเครือ";
