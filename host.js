@@ -136,10 +136,10 @@
     const AI_KEY = "s7_ai_cfg_v1";
     const AI_PROVIDERS = {
       groq:   { label: "Groq (เร็วมาก · GPT-OSS 120B)", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", style: "openai" },
-      openai: { label: "OpenAI (ChatGPT API)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", style: "openai" },
-      gemini: { label: "Google Gemini API", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-2.0-flash", style: "gemini" },
-      claude: { label: "Anthropic Claude API", url: "https://api.anthropic.com/v1/messages", model: "claude-3-5-haiku-latest", style: "anthropic" },
-      custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-4o-mini", style: "openai" }
+      openai: { label: "OpenAI (ChatGPT API · GPT-5.4 mini)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5.4-mini", style: "openai" },
+      gemini: { label: "Google Gemini API (Gemini 3.6 Flash)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.6-flash", style: "gemini" },
+      claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
+      custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-5.4-mini", style: "openai" }
     };
     function getAiCfg() {
       try {
@@ -319,13 +319,17 @@
       return t;
     }
 
-    async function invokeAiHub(kind, topic, qText, boxId, force) {
+    async function invokeAiHub(kind, topic, qText, boxId, force, deep) {
       const cfg = getAiCfg();
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
+      const isDeep = !!deep;
+      const proHint = !!(typeof G !== "undefined" && G.__S7_AIHUB_CTX && G.__S7_AIHUB_CTX.isPro);
       if (!cfg.apiKey) {
         const goSet = await A.dialog({
-          title: "ยังไม่ได้ตั้งค่า AI API Key",
-          message: "กรุณาใส่ API Key ของคุณ (เก็บเฉพาะในเครื่อง) ในหน้าตั้งค่าก่อนใช้งานผู้ช่วย AI",
+          title: proHint ? "ยังไม่ได้ตั้งค่า AI API Key" : "ยังไม่ได้เชื่อมต่อผู้ช่วย AI",
+          message: proHint
+            ? "กรุณาใส่ API Key ของคุณ (เก็บเฉพาะในเครื่อง) ในหน้าตั้งค่าก่อนใช้งานผู้ช่วย AI"
+            : "กรุณาใส่รหัสเชื่อมต่อผู้ช่วย AI ในหน้าตั้งค่าก่อนเริ่มใช้งาน (เก็บเฉพาะในเครื่องของคุณเท่านั้น)",
           actions: ["⚙️ เปิดหน้าตั้งค่า AI API"],
           cancel: "ปิด"
         });
@@ -419,13 +423,18 @@ ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
 ${modeRule}
-แนวทางความละเอียด: ห้ามตอบกว้างหรือสั้นเกินไป ให้เจาะจงบริบทตามคำถามจริง เชื่อมโยงพื้นดวง 3 จุดกับจังหวะปีนี้และเดือนเด่น/เดือนต้องเลี่ยงอย่างเป็นเหตุเป็นผล
+แนวทางความกระชับสำหรับอ่านบนมือถือ: ตัดคำเกริ่นและน้ำทิ้งทั้งหมด เหลือเฉพาะเนื้อหาที่ตรงคำถาม เดือนสากล และสิ่งที่ทำได้จริง อ่านจบได้ภายใน 45–60 วินาที
 โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
-ย่อหน้าเปิด (สรุปแก่นคำตอบ): ฟันธงทิศทางตรงคำถาม 3–4 ประโยค ให้เห็นภาพรวมว่าควรเดินเกมรุกหรือประคองตัวเพราะอะไร
-แรงหนุนและโอกาสหลัก: อธิบายจุดแข็งและช่องทางเปิดที่หยิบมาใช้ได้จริง 3–4 ประโยค
-จุดเสี่ยงและเงื่อนไขที่ต้องระวัง: ชี้จุดรั่ว แรงเสียดทาน หรือข้อผิดพลาดที่ต้องกันไว้ล่วงหน้า 3–4 ประโยค
-จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทย (มกราคม–ธันวาคม) ที่ควรลงมือลุย และเดือนที่ควรชะลอหรือตรวจสอบซ้ำ 2–3 ประโยค
-แนวทางปฏิบัติลงมือทำได้จริง: สรุปแผน 3 ขั้นตอนสั้นๆ ที่เริ่มทำได้ทันทีให้เหมาะกับตัวตนของเจ้าชะตา`;
+ย่อหน้าเปิด (ฟันธงคำตอบ): ตอบตรงคำถามทันทีใน 1–2 ประโยคสั้นชัด ว่าควรเดินเกมรุก คัดจังหวะ หรือตั้งรับเพราะอะไร
+แรงหนุนและโอกาสหลัก: อธิบายจุดแข็งและช่องทางเปิดที่หยิบมาใช้ได้จริง 2–3 ประโยคกระชับ
+จุดเสี่ยงและเงื่อนไขที่ต้องระวัง: ชี้จุดรั่ว แรงเสียดทาน หรือข้อผิดพลาดที่ต้องกันไว้ล่วงหน้า 2–3 ประโยคกระชับ
+จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทย (มกราคม–ธันวาคม) ที่ควรลงมือลุย และเดือนที่ควรชะลอ 2 ประโยคสั้นชัด
+แนวทางปฏิบัติลงมือทำได้จริง: สรุปแผน 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่เริ่มทำได้ทันที` + (isDeep ? `
+
+[โหมดขยายความเจาะลึก — เพิ่มเติมจากด้านบนอย่างละเอียด]:
+รากเหง้าและเหตุผลเบื้องหลัง: อธิบายเชื่อมโยงพื้นดวงกับจังหวะปีนี้ 4–5 ประโยค ว่าทำไมโจทย์นี้จึงเกิดขึ้นและมีแรงขับจากจุดใดในตัวตนของเจ้าชะตา
+เปรียบเทียบทางเลือก (ทาง A vs ทาง B): เทียบให้เห็นชัดระหว่าง "เดินหน้าลุยเลย" กับ "รอจังหวะ/ปรับแผนก่อน" ว่าผลลัพธ์และต้นทุนต่างกันอย่างไร 4–5 ประโยค
+เช็กลิสต์ป้องกันจุดพลาดในสถานการณ์จริง: ระบุสัญญาณเตือนที่ต้องสังเกตและวิธีรับมือเฉพาะหน้า 3–4 ข้ออย่างเป็นรูปธรรม` : ``);
         usrPrompt = `คำถามของเจ้าชะตา: ${q}
 
 ข้อมูลดวง (Compact JSON):
@@ -444,13 +453,18 @@ ${timeRule}
 ${clarityRule}
 ${modeRule}
 โจทย์เฉพาะรอบนี้: วางแผนเจาะลึกเฉพาะ 3 เดือนข้างหน้านับจากวันทำนาย (${m1}, ${m2}, ${m3}) เท่านั้น ห้ามพูดกว้างทั้งปี จงครอบคลุมทุกมิติ (งาน เงิน ความรัก สุขภาพ) โดยเน้นย้ำ "เรื่องเด่นที่สุด" จาก top_highlights และ "เรื่องที่ต้องระวังที่สุด" จาก top_cautions ให้ชัดเจนตามโครงสร้างนี้:
-ฟันธงภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกฟันธงชัดว่าเป็นช่วงเร่งเครื่อง เดินแบบคัดจังหวะ หรือตั้งรับ พร้อมสรุปว่าเรื่องไหนเด่นสุดและเรื่องไหนเสี่ยงสุด (3–4 ประโยค)
-เรื่องเด่นที่สุดที่ต้องคว้า: เจาะลึกด้านที่เปิดทางมากที่สุดในช่วง 90 วันนี้ บอกชัดว่าควรลงมือทำอะไรให้เกิดผลจริง (3–4 ประโยค)
-เรื่องที่ต้องระวังที่สุด: เจาะลึกด้านที่มีแรงเสียดทานมากที่สุด บอกชัดว่าห้ามทำอะไรและต้องป้องกันจุดไหน (3–4 ประโยค)
-${m1}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค ครอบคลุมงาน/เงิน/รัก/สุขภาพที่เด่น)
-${m2}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค)
-${m3}: ระบุชัดว่าเดือนนี้ควรลุยอะไร ควรเลี่ยงอะไร (3 ประโยค)
-กติกา ๓ ข้อสำหรับ ๙๐ วันนี้: สรุปเป็นข้อ 1–3 สั้น ชัด ลงมือทำได้ทันที`;
+ฟันธงภาพรวม ๓ เดือนข้างหน้า: ประโยคแรกฟันธงสั้นชัดว่าเป็นช่วงเร่งเครื่อง คัดจังหวะ หรือตั้งรับ พร้อมชี้เรื่องเด่นสุดและเรื่องเสี่ยงสุด (2–3 ประโยคกระชับ)
+เรื่องเด่นที่สุดที่ต้องคว้า: เจาะลึกด้านที่เปิดทางมากที่สุดใน 90 วันนี้ บอกชัดว่าควรลงมือทำอะไรให้เห็นผลจริง (2–3 ประโยคกระชับ)
+เรื่องที่ต้องระวังที่สุด: เจาะลึกด้านที่มีแรงเสียดทานมากที่สุด บอกชัดว่าห้ามทำอะไรและป้องกันอย่างไร (2–3 ประโยคกระชับ)
+${m1}: สรุปสั้น 2 ประโยค รูปแบบ "ลุย: ... เลี่ยง: ..."
+${m2}: สรุปสั้น 2 ประโยค รูปแบบ "ลุย: ... เลี่ยง: ..."
+${m3}: สรุปสั้น 2 ประโยค รูปแบบ "ลุย: ... เลี่ยง: ..."
+กติกา ๓ ข้อสำหรับ ๙๐ วันนี้: สรุปเป็นข้อ 1–3 (ข้อละ 1 ประโยคสั้น) ลงมือทำได้ทันที` + (isDeep ? `
+
+[โหมดขยายความเจาะลึก — เพิ่มเติมจากด้านบนอย่างละเอียด]:
+เจาะลึกเบื้องหลังจังหวะ ๙๐ วันนี้: อธิบายว่าทำไม 3 เดือนนี้จึงเปิดเด่นและมีจุดเสียดทานในด้านดังกล่าว เชื่อมโยงกับนิสัยพื้นดวงของเจ้าชะตา 4–5 ประโยค
+เปรียบเทียบกลยุทธ์ (เดินเกมรุก vs ประคองตั้งรับ): ชี้ให้ชัดว่าด้านไหนควรเร่งเต็มกำลังและด้านไหนควรชะลอ พร้อมผลลัพธ์ที่คาดว่าจะเกิด 4–5 ประโยค
+แผนรับมือจุดเสี่ยงและเช็กลิสต์รายเดือน: ขยายแนวทางป้องกันความผิดพลาดและสัญญาณเตือนล่วงหน้าสำหรับทั้ง ${m1}, ${m2}, ${m3} อย่างเป็นรูปธรรม` : ``);
         usrPrompt = `ข้อมูลดวงสำหรับแผนกลยุทธ์ 3 เดือนข้างหน้า (${m1} – ${m3}) (Compact JSON):
 ${JSON.stringify(slim)}`;
       } else {
@@ -468,10 +482,18 @@ ${modeRule}
 ข้อมูลดวง (Compact JSON):
 ${JSON.stringify(slim)}`;
       }
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub188|${k}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
-      const retryUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}&force=1`;
-      const maxTokens = (k === "script") ? 1500 : 2400;
-      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, maxTokens, sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro }) });
+      const depthTag = (k === "qa" || k === "quarter") ? (isDeep ? "deep" : "concise") : "std";
+      const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub192|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
+      const expandBtn = (k === "qa" || k === "quarter")
+        ? (isDeep
+            ? { label: "⚡ กลับแบบกระชับ", href: `${baseRunUrl}&deep=0`, pri: false }
+            : { label: "📖 ขยายความเจาะลึก", href: `${baseRunUrl}&deep=1`, pri: true })
+        : null;
+      const maxTokens = (k === "script") ? 1500 : (isDeep ? 3200 : 2400);
+      if (isDeep && (k === "qa" || k === "quarter")) title += " (ขยายความเจาะลึก)";
+      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, expandBtn, maxTokens, sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro }) });
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
@@ -487,7 +509,7 @@ ${JSON.stringify(slim)}`;
       }
       if (u.indexOf("satta7://aihubrun?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
-        invokeAiHub(qs.get("kind") || "qa", qs.get("topic") || "", qs.get("q") || "", qs.get("box") || "", qs.get("force") === "1");
+        invokeAiHub(qs.get("kind") || "qa", qs.get("topic") || "", qs.get("q") || "", qs.get("box") || "", qs.get("force") === "1", qs.get("deep") === "1");
         return true;
       }
       if (u.indexOf("satta7://exportcsv") === 0) {
@@ -880,6 +902,13 @@ ${JSON.stringify(slim)}`;
           : ("satta7://ai?dom=" + encodeURIComponent(dom) + "&mode=" + encodeURIComponent(mode) + "&box=" + encodeURIComponent(boxId) + "&force=1"));
         const bHide = doc.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
         bHide.onclick = () => { targetEl.classList.remove("show"); };
+        if (opts && opts.expandBtn && opts.expandBtn.href) {
+          const bExp = doc.createElement("a");
+          bExp.className = "v6-ai-btn" + (opts.expandBtn.pri ? " pri" : "");
+          bExp.textContent = opts.expandBtn.label;
+          bExp.href = opts.expandBtn.href;
+          act.appendChild(bExp);
+        }
         act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
         targetEl.appendChild(hd); targetEl.appendChild(bd); targetEl.appendChild(act);
         try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
@@ -888,12 +917,12 @@ ${JSON.stringify(slim)}`;
     };
 
     if (!opts.force && cacheKey && cache[cacheKey]) {
-      const inlined = await renderInline(cache[cacheKey], "⚡ แคชในเครื่อง (0 Token)", cache[cacheKey]);
+      const inlined = await renderInline(cache[cacheKey], (opts && opts.isPro) ? "⚡ แคชในเครื่อง (0 Token)" : "⚡ อ่านจากที่บันทึกไว้ในเครื่อง", cache[cacheKey]);
       if (inlined) return { ok: true, cached: true };
     }
 
     let modalBody = null, ov = null;
-    const inlinedLoading = await renderInline(`กำลังเรียก AI (${spec.label} · ${model}) สรุปคำทำนายเรื่อง ${dom}...`, "⏳ กำลังวิเคราะห์", "");
+    const inlinedLoading = await renderInline((opts && opts.isPro) ? `กำลังเรียก AI (${spec.label} · ${model}) สรุปคำทำนายเรื่อง ${dom}...` : `กำลังวิเคราะห์คำทำนายเรื่อง ${dom} ให้คุณ...`, "⏳ กำลังวิเคราะห์", "");
     if (!inlinedLoading) {
       ov = el("div", { style: "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;" });
       const box = el("div", { style: "background:#fff;color:#111;max-width:600px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);" });
@@ -913,43 +942,93 @@ ${JSON.stringify(slim)}`;
       if (!/^https?:\/\//i.test(rawUrl)) throw new Error("URL ไม่ถูกต้อง (ต้องขึ้นต้นด้วย https://)");
       if (/[^\x21-\x7E]/.test(cleanKey)) throw new Error("API Key มีอักขระที่ไม่รองรับหรือช่องว่าง กรุณาวางคีย์ใหม่อีกครั้ง");
       let resp, text = "";
+      const isModelErr = (st, msg) => st === 404 || st === 403 || /does not exist|not have access|not found|decommissioned|deprecated|shut down|invalid.*model/i.test(String(msg || ""));
       if (spec.style === "gemini") {
-        const url = rawUrl.replace("{model}", encodeURIComponent(model)) + `?key=${encodeURIComponent(cleanKey)}`;
-        resp = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.35 } }) });
-        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านบนได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
-        text = data.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data).slice(0, 300);
-      } else if (spec.style === "anthropic") {
-        resp = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model, max_tokens: (opts && opts.maxTokens) || 1800, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
-        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่", "HTTP 429"); return { ok: false, status: 429 }; }
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
-        text = data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
-      } else {
-        const isGroq = (cfg.provider === "groq") || /api\.groq\.com/i.test(rawUrl);
         let usedModel = model;
-        const postOai = async (mName) => {
-          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify({ model: mName, temperature: 0.35, max_tokens: (opts && opts.maxTokens) || 1800, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] }) });
+        const postGem = async (mName) => {
+          const url = rawUrl.replace("{model}", encodeURIComponent(mName)) + `?key=${encodeURIComponent(cleanKey)}`;
+          const r = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.35 } }) });
           const d = await r.json().catch(() => ({}));
           return { r, d };
         };
-        let { r: oaiR, d: data } = await postOai(usedModel);
-        resp = oaiR;
-        // Auto-Fallback สำหรับ Groq หากโมเดลเดิม (เช่น llama-3.3-70b-versatile) ถูกย้ายไป Enterprise หรือ 404/403
-        if (isGroq && !resp.ok && (resp.status === 404 || resp.status === 403 || /does not exist|not have access|decommissioned/i.test((data.error && data.error.message) || ""))) {
-          const fallbacks = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"].filter(m => m !== usedModel);
-          try {
-            const mr = await G.fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": `Bearer ${cleanKey}` } });
-            const md = await mr.json().catch(() => ({}));
-            if (md && Array.isArray(md.data)) {
-              md.data.map(x => x && x.id).filter(id => id && !/whisper|guard|orpheus|tts|embed|safeguard|prompt-guard/i.test(id)).forEach(id => {
-                if (id !== usedModel && !fallbacks.includes(id)) fallbacks.push(id);
-              });
-            }
-          } catch (_) {}
+        let { r: gemR, d: data } = await postGem(usedModel);
+        resp = gemR;
+        if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
+          const fallbacks = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"].filter(m => m !== usedModel);
           for (const fb of fallbacks) {
-            const tryRes = await postOai(fb);
+            const tryRes = await postGem(fb);
+            resp = tryRes.r; data = tryRes.d;
+            if (resp.ok || resp.status === 429) { usedModel = fb; break; }
+          }
+        }
+        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ด้านบนได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
+        text = data.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data).slice(0, 300);
+        model = usedModel;
+      } else if (spec.style === "anthropic") {
+        let usedModel = model;
+        const postAnt = async (mName) => {
+          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: mName, max_tokens: (opts && opts.maxTokens) || 1800, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
+          const d = await r.json().catch(() => ({}));
+          return { r, d };
+        };
+        let { r: antR, d: data } = await postAnt(usedModel);
+        resp = antR;
+        if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
+          const fallbacks = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-haiku-4-5"].filter(m => m !== usedModel);
+          for (const fb of fallbacks) {
+            const tryRes = await postAnt(fb);
+            resp = tryRes.r; data = tryRes.d;
+            if (resp.ok || resp.status === 429) { usedModel = fb; break; }
+          }
+        }
+        if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอสักครู่แล้วลองใหม่", "HTTP 429"); return { ok: false, status: 429 }; }
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
+        text = (data.content && data.content.find(c => c && c.type === "text")?.text) || data.content?.[0]?.text || JSON.stringify(data).slice(0, 300);
+        model = usedModel;
+      } else {
+        const isGroq = (cfg.provider === "groq") || /api\.groq\.com/i.test(rawUrl);
+        const isOpenAi = (cfg.provider === "openai") || /api\.openai\.com/i.test(rawUrl);
+        const maxTok = (opts && opts.maxTokens) || 1800;
+        let usedModel = model;
+        const postOai = async (mName, useMaxCompletion, omitTemp) => {
+          const payload = { model: mName, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] };
+          if (!omitTemp) payload.temperature = 0.35;
+          if (useMaxCompletion) payload.max_completion_tokens = maxTok; else payload.max_tokens = maxTok;
+          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify(payload) });
+          const d = await r.json().catch(() => ({}));
+          return { r, d };
+        };
+        const callWithCompat = async (mName) => {
+          const preferMaxComp = isOpenAi && /^gpt-5|^o[1-9]/i.test(mName);
+          let res = await postOai(mName, preferMaxComp, false);
+          const errMsg = (res.d && res.d.error && res.d.error.message) || "";
+          if (!res.r.ok && res.r.status === 400 && /max_tokens|max_completion_tokens|temperature/i.test(errMsg)) {
+            const needMaxComp = /max_completion_tokens/i.test(errMsg) ? true : (/max_tokens/i.test(errMsg) ? !preferMaxComp : preferMaxComp);
+            res = await postOai(mName, needMaxComp, /temperature/i.test(errMsg));
+          }
+          return res;
+        };
+        let { r: oaiR, d: data } = await callWithCompat(usedModel);
+        resp = oaiR;
+        if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
+          let fallbacks = [];
+          if (isGroq) {
+            fallbacks = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"].filter(m => m !== usedModel);
+            try {
+              const mr = await G.fetch("https://api.groq.com/openai/v1/models", { headers: { "Authorization": `Bearer ${cleanKey}` } });
+              const md = await mr.json().catch(() => ({}));
+              if (md && Array.isArray(md.data)) {
+                md.data.map(x => x && x.id).filter(id => id && !/whisper|guard|orpheus|tts|embed|safeguard|prompt-guard/i.test(id)).forEach(id => {
+                  if (id !== usedModel && !fallbacks.includes(id)) fallbacks.push(id);
+                });
+              }
+            } catch (_) {}
+          } else if (isOpenAi) {
+            fallbacks = ["gpt-5.4-mini", "gpt-5.4-nano", "gpt-4o-mini"].filter(m => m !== usedModel);
+          }
+          for (const fb of fallbacks) {
+            const tryRes = await callWithCompat(fb);
             resp = tryRes.r; data = tryRes.d;
             if (resp.ok || resp.status === 429) { usedModel = fb; break; }
           }
