@@ -1032,7 +1032,17 @@
           ...(natProfs ? { "พื้นดวงเฉพาะเรื่องที่ถาม": natProfs } : {}),
           ...(() => {
             const dmAll = ctx.domain_months || {};
-            const mk = (o.matchedKeys && o.matchedKeys[0]) || "";
+            const qLow = String(qText || "");
+            const specDom =
+              /(โชคลาภ|เสี่ยงโชค|ถูกหวย|ลาภลอย|เงินก้อน|โบนัส)/.test(qLow) ? "โชคลาภ–เงินก้อน"
+              : /(ต่างประเทศ|วีซ่า|ย้ายประเทศ|เมืองนอก|ทำงานต่างแดน|เรียนต่อนอก)/.test(qLow) ? "ต่างประเทศ–วีซ่า"
+              : /(เดินทาง|ซื้อรถ|ออกรถ|ยานพาหนะ|ขับรถ|ทริป)/.test(qLow) ? "เดินทาง–ยานพาหนะ"
+              : /(มีลูก|ตั้งครรภ์|บุตร|ลูกน้อง|บริวาร|ทีมงาน)/.test(qLow) ? "บุตร–บริวาร"
+              : /(ผู้ใหญ่|พ่อแม่|หัวหน้า|เจ้านาย|ผู้มีอำนาจ|ขอความช่วยเหลือ)/.test(qLow) ? "ผู้ใหญ่–พ่อแม่"
+              : /(หุ้นส่วน|คู่สัญญา|ร่วมหุ้น|พาร์ทเนอร์|เพื่อนร่วมงาน)/.test(qLow) ? "หุ้นส่วน–คู่สัญญา"
+              : /(เลื่อนขั้น|เลื่อนตำแหน่ง|โปรโมต|ชื่อเสียง|ออกสื่อ|ประกวด)/.test(qLow) ? "ชื่อเสียง–เลื่อนขั้น"
+              : "";
+            const mk = specDom || ((o.matchedKeys && o.matchedKeys[0]) || "");
             const dmHit = mk && dmAll[mk] ? dmAll[mk] : null;
             if (dmHit && (dmHit["เดือนจังหวะดีเฉพาะเรื่อง"].length || dmHit["เดือนที่ควรระวังเฉพาะเรื่อง"].length)) {
               return {
@@ -1212,7 +1222,7 @@ ${JSON.stringify(slim)}`;
       const depthTag = (k === "qa" || k === "quarter" || k === "pair") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563b|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r5|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
