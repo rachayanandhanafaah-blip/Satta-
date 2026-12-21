@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T00:35:00+07:00";
+const BUILD_AT = "2026-12-22T01:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15538,6 +15538,27 @@ ${TONE_ANCHOR_USER}`;
       },
       taksa: { sri: STAR_TH8[base.taksa.sri] || base.taksa.sri, dech: STAR_TH8[base.taksa.dech] || base.taksa.dech, montri: STAR_TH8[base.taksa.montri] || base.taksa.montri, kali: STAR_TH8[base.taksa.kali] || base.taksa.kali },
       b59_rays: rays.short,
+      karma_pro: (() => {
+        if (!isPro || typeof karmaAnalyze !== "function") return null;
+        try {
+          const ka = karmaAnalyze(ch);
+          if (!ka) return null;
+          const b4a = Array.isArray(ka.base4All) ? ka.base4All : [];
+          const sym = [];
+          if (b4a.includes(9)) sym.push("มีฐาน ๙ (พระเกตุ — ลางสังหรณ์/สิ่งศักดิ์สิทธิ์)");
+          if (b4a.includes(12)) sym.push("มีฐาน ๑๒ (ราหู — ความลุ่มหลง/เรื่องซ่อนเร้น)");
+          if (ka.paya) sym.push(`พยายะ ดาว ${TH_NUM[ka.paya.star]} ฐาน ${TH(ka.paya.base)}`);
+          if (ka.ubat) sym.push(`มหาอุบาทว์ ดาว ${TH_NUM[ka.ubat.star]} ฐาน ${TH(ka.ubat.base)}`);
+          return {
+            "ตำราอ้างอิง": (ka.meta && ka.meta.title) || "วิชา ๗ ตัว พรหมลิขิตกรรม (PK)",
+            "กรรมมัชฌิมา": ka.mach ? `ดาว ${TH_NUM[ka.mach.star]} ฐาน ${TH(ka.mach.base)} — ${ka.machTxt || ""}` : "",
+            "กรรมอริ": ka.ari ? `ดาว ${TH_NUM[ka.ari.star]} ฐาน ${TH(ka.ari.base)} — ${ka.ariTxt || ""}` : "",
+            "จุดหินะ": ka.hina ? `ดาว ${TH_NUM[ka.hina.star]} ฐาน ${TH(ka.hina.base)}` : "",
+            "สัญลักษณ์ลางสังหรณ์ในผัง": sym.join(" · ") || "ไม่มีเกณฑ์เด่นเป็นพิเศษ",
+            "แนวทางแก้ทางเชิงพฤติกรรมและศีล": [ka.lakSila, Array.isArray(ka.boon4) ? ka.boon4.slice(0, 2).join(" · ") : ""].filter(Boolean).join(" | ")
+          };
+        } catch (e) { return null; }
+      })(),
       golden_months: gmGreg,
       avoid_months: amGreg,
       golden_months_pro: gmPro,
