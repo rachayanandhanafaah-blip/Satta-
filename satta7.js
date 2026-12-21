@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T22:00:00+07:00";
+const BUILD_AT = "2026-12-22T23:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -16736,7 +16736,10 @@ function lifeStageBanner(ch, tabId) {
     title = `วัยผู้ใหญ่–เกษียณ (อายุย่าง ${TH(age)} ปี)`;
     desc = "จัดลำดับความสำคัญที่ สุขภาพ ความสบายใจ และครอบครัว ขึ้นเป็นอันดับแรก โดยยังเปิดดูหมวดการงาน การเงิน และทุกหมวดอื่นได้ครบตามปกติ";
   }
-  return `<div class="s5wk-now" id="ls-banner" style="margin:6px 0 10px;"><div class="s5wk-now-hd"><b>${ic} ${esc(title)}</b><span class="s5wk-now-dt">ช่วงวัย</span></div><p>${esc(desc)}</p></div>`;
+  if (age < 12) {
+    return `<div class="s5wk-now" id="ls-banner" style="margin:6px 0 8px;padding:8px 11px;"><div class="s5wk-now-hd"><b>${ic} ${esc(title)}</b><span class="s5wk-now-dt">ช่วงวัย</span></div><p style="margin:4px 0 0;font-size:.86em;">${esc(desc)}</p></div>`;
+  }
+  return `<div class="s5wk-now" id="ls-banner" style="margin:4px 0 6px;padding:5px 10px;border-radius:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.82em;line-height:1.35;"><b>${ic} ${esc(title)}</b><span style="color:var(--sub);">${esc(desc)}</span></div>`;
 }
 
 function mpRender(M, e, tab) { return withSim(M.at, () => mpRender0(M, e, tab)); }   // v3.9.37 หน้าที่สร้างใช้เวลาเดียวกับตอน mpBuild
@@ -20495,7 +20498,8 @@ function aiCfgGet() {
   return { provider: o.provider || "groq", apiKey: String(o.apiKey || "").trim(), model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
 }
 function aiCfgSet(o) {
-  const clean = { provider: o.provider || "groq", apiKey: String(o.apiKey || "").trim(), model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
+  const cleanKey = String(o.apiKey || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
+  const clean = { provider: o.provider || "groq", apiKey: cleanKey, model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
   writeJSON(F_AI_CFG, clean);
   try { if (typeof localStorage !== "undefined") localStorage.setItem("s7_ai_cfg_v1", JSON.stringify(clean)); } catch (_) {}
 }
@@ -20859,7 +20863,23 @@ ${aiFb}
 <label style="font-size:.82rem;font-weight:700;">เลือกค่าย AI</label>
 <select id="ai-prov" class="pm-in" style="width:100%;padding:8px;">${optsHtml}</select>
 <label style="font-size:.82rem;font-weight:700;">API Key</label>
-<input id="ai-key" class="pm-in" type="password" value="${esc(cfg.apiKey)}" placeholder="วาง API Key เช่น gsk_..., AIza..., sk-..., sk-ant-..." autocomplete="off">
+<div style="display:flex;gap:6px;align-items:center;">
+<input id="ai-key" class="pm-in" style="flex:1;" type="password" value="${esc(cfg.apiKey)}" placeholder="วาง API Key เช่น gsk_..., AIza..., sk-..., sk-ant-..." autocomplete="new-password" spellcheck="false">
+<button type="button" class="btn" id="ai-eye" style="padding:8px 10px;white-space:nowrap;">👁️ แสดง</button>
+</div>
+${(() => {
+  const k = cfg.apiKey || "";
+  if (!k) return "";
+  const mask = k.length > 10 ? `${k.slice(0, 6)}••••${k.slice(-4)}` : `${k.slice(0, 3)}••••`;
+  const pv = cfg.provider || "groq";
+  let warn = "";
+  if (pv === "groq" && !k.startsWith("gsk_")) warn = " ⚠️ คีย์ Groq ต้องขึ้นต้นด้วย gsk_ (คีย์นี้ดูเหมือนของค่ายอื่น)";
+  else if (pv === "groq" && k.length > 70) warn = ` ⚠️ คีย์ Groq ปกติยาว 56 ตัวอักษร (ของคุณยาว ${k.length} ตัว — อาจวางซ้อนกัน)`;
+  else if (pv === "openai" && !k.startsWith("sk-")) warn = " ⚠️ คีย์ OpenAI ต้องขึ้นต้นด้วย sk-";
+  else if (pv === "gemini" && !k.startsWith("AIza")) warn = " ⚠️ คีย์ Gemini ต้องขึ้นต้นด้วย AIza";
+  else if (pv === "claude" && !k.startsWith("sk-ant-")) warn = " ⚠️ คีย์ Claude ต้องขึ้นต้นด้วย sk-ant-";
+  return `<div style="font-size:.78rem;color:${warn ? "var(--red,#b91c1c)" : "var(--sub)"};">คีย์ที่บันทึกไว้: <code>${esc(mask)}</code> (${k.length} ตัวอักษร)${esc(warn)}</div>`;
+})()}
 <label style="font-size:.82rem;font-weight:700;">ชื่อ Model (ปรับเปลี่ยนได้)</label>
 <input id="ai-mod" class="pm-in" type="text" value="${esc(cfg.model || curSpec[2])}" placeholder="ชื่อ Model">
 <label style="font-size:.82rem;font-weight:700;">Custom Endpoint URL (เฉพาะเมื่อเลือก Custom)</label>
@@ -20882,7 +20902,8 @@ ${o.fontMsg ? `<div class="pm-msg">✓ ${esc(o.fontMsg)}</div>` : ""}
     if(u&&i){var goU=function(){try{i.blur();}catch(e){}location.href="satta7://mode?a=unlock&p="+encodeURIComponent(i.value||"");};u.addEventListener("click",goU);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goU();}});}
     if(sv){sv.addEventListener("click",function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");});}
     var DEF={groq:"openai/gpt-oss-120b",openai:"gpt-5.4-mini",gemini:"gemini-3.6-flash",claude:"claude-haiku-5-5",custom:"openai/gpt-5.4-mini"};
-    var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save");
+    var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save"),aey=document.getElementById("ai-eye");
+    if(aey&&ak){aey.addEventListener("click",function(){var sh=ak.type==="password";ak.type=sh?"text":"password";aey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
     if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
     if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"");});}
   })();`;
