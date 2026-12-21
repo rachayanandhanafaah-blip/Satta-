@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T01:20:00+07:00";
+const BUILD_AT = "2026-12-22T01:45:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15563,6 +15563,47 @@ ${TONE_ANCHOR_USER}`;
       avoid_months: amGreg,
       golden_months_pro: gmPro,
       avoid_months_pro: amPro,
+      outlook_3y: (() => {
+        try {
+          const curAge = (base.input_normalized && base.input_normalized.age_ying) || base.age || 1;
+          const curBE = nowD.getFullYear() + 543;
+          const domNames = ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน", "การศึกษา–การสอบ", "สุขภาพ", "วิกฤต–คดีความ"];
+          return [0, 1, 2].map(off => {
+            const b = (off === 0) ? bundle : runAll(ch, curAge + off);
+            const r0 = b && b.byDom && b.byDom["การงาน–ธุรกิจ"] && b.byDom["การงาน–ธุรกิจ"].res;
+            if (!r0) return null;
+            const scs = domNames.map(dn => {
+              const dr = b.byDom[dn] && b.byDom[dn].res;
+              const sc = dr ? computeScore100(dr).score : 50;
+              return { dn, sc };
+            }).sort((a, z) => z.sc - a.sc);
+            const avg = Math.round(scs.reduce((s, x) => s + x.sc, 0) / scs.length);
+            const pace = avg >= 68 ? "จังหวะเปิดเด่น เหมาะขยับขยายและลงมือทำเรื่องสำคัญ"
+              : avg <= 48 ? "ปีแห่งการประคองตัวและวางรากฐาน เน้นรอบคอบไม่เร่งเสี่ยง"
+              : "จังหวะกลางๆ ค่อยๆ เติบโตได้ดีในเรื่องที่ถนัดและคุมความเสี่ยงได้";
+            const item = {
+              "ปีพศ": `พ.ศ. ${TH(curBE + off)}${off === 0 ? " (ปีนี้)" : off === 1 ? " (ปีหน้า)" : " (อีก ๒ ปี)"}`,
+              "อายุย่าง": `${TH(curAge + off)} ปี`,
+              "ภาพรวมจังหวะปี": pace,
+              "ด้านที่เปิดเด่น": scs.slice(0, 2).map(x => x.dn),
+              "ด้านที่ควรระวัง": scs.slice(-2).reverse().map(x => x.dn)
+            };
+            if (isPro) {
+              const yt = r0.year_transit || {};
+              const tk = r0.taksa || {};
+              item["หลักฐานปีจร"] = `ปีจรภพ${yt.house || ""} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(yt.base4 || 0)} · ทักษาจร ศรี=${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี=${STAR_TH8[tk.kali] || tk.kali || ""}`;
+            }
+            return item;
+          }).filter(Boolean);
+        } catch (e) { return []; }
+      })(),
+      year_boundary: (() => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((ch.p && ch.p.iso) || ""));
+        const bTxt = m ? `${TH(parseInt(m[3], 10))} ${TH_MON[parseInt(m[2], 10) - 1] || ""}` : "วันคล้ายวันเกิด";
+        return isPro
+          ? `เส้นแบ่งเวลาเปลี่ยนปีตามตำรา: ทักษาอายุย่างเปลี่ยนที่วันคล้ายวันเกิด (${bTxt}) · ปีจรเลข ๗ ตัวมาตรฐานเปลี่ยนที่ขึ้น ๑ ค่ำ เดือน ๕ (ราว มี.ค.–เม.ย.) · มหากาลโยคเปลี่ยนช่วงสงกรานต์ (๑๕–๑๗ เม.ย.)`
+          : `ช่วงรอยต่อเปลี่ยนจังหวะปีของดวงนี้จะเริ่มขยับเต็มที่หลังช่วงเดือนมีนาคม–เมษายน และหลังวันคล้ายวันเกิด (${bTxt})`;
+      })(),
       domains,
       domains_plain
     };
