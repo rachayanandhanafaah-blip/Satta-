@@ -28,12 +28,14 @@
   // ลบข้อมูลแอปใน localStorage ทุกคีย์ ยกเว้น profiles.json (ดวงทั้งหมด) · state.json เหลือแค่ curId (ดวงที่เปิดอยู่)
   // แตะเฉพาะคีย์ s7fs:/s7dir: ของ Satta7 ไม่กระทบแอปอื่นที่อยู่โดเมนเดียวกัน (เช่น Yam7)
   function keepOnlyCharts(st) {
-    let cur = null, pinHash = null, mode = null;
+    let cur = null, pinHash = null, mode = null, font = null, big = null;
     try {
       const sv = JSON.parse(st.getItem(KEY + F_ST) || "{}") || {};
       cur = sv.curId || null;
       pinHash = sv.pinHash || null;
       mode = sv.mode || null;
+      font = sv.font || null;
+      big = sv.big || null;
     } catch (e) {}
     const F_AI = "/Documents/satta7/ai_cfg.json";
     const keepKeys = new Set([KEY + F_PROF, KEY + F_AI, "s7_ai_cfg_v1"]);
@@ -45,6 +47,8 @@
       if (cur) nextSt.curId = cur;
       if (pinHash) nextSt.pinHash = pinHash;
       if (mode) nextSt.mode = mode;
+      if (font) nextSt.font = font;
+      if (big) nextSt.big = big;
       st.setItem(KEY + F_ST, JSON.stringify(nextSt));
     }
     return gone.length;
@@ -1289,12 +1293,74 @@ ${JSON.stringify(slim)}`;
     } catch (e) {}
     try { G.sessionStorage && G.sessionStorage.clear(); } catch (e) {}
   }
+  // ตู้เซฟสำรองอัตโนมัติใน IndexedDB (ล็อกโหมดผู้ใช้ · PIN · API Key · รายชื่อดวง ไม่ให้หายเวลาอัปเดตแอปหรือเคลียร์แคช)
+  const VAULT_KEYS = ["s7fs:/Documents/satta7/state.json", "s7fs:/Documents/satta7/ai_cfg.json", "s7fs:/Documents/satta7/profiles.json", "s7_ai_cfg_v1"];
+  function vaultOpen() {
+    return new Promise((res, rej) => {
+      try {
+        if (!G.indexedDB) return res(null);
+        const rq = G.indexedDB.open("satta7_vault_v1", 1);
+        rq.onupgradeneeded = () => { try { rq.result.createObjectStore("kv"); } catch (e) {} };
+        rq.onsuccess = () => res(rq.result);
+        rq.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  async function vaultBackup() {
+    try {
+      const db = await vaultOpen(); if (!db) return;
+      const snap = {};
+      VAULT_KEYS.forEach(k => { try { const v = store.getItem(k); if (v !== null && v !== undefined) snap[k] = v; } catch (e) {} });
+      if (!Object.keys(snap).length) return;
+      await new Promise(res => {
+        try {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(snap, "backup");
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
+        } catch (e) { res(false); }
+      });
+    } catch (e) {}
+  }
+  async function vaultRestoreIfNeeded() {
+    try {
+      const db = await vaultOpen(); if (!db) return;
+      const snap = await new Promise(res => {
+        try {
+          const tx = db.transaction("kv", "readonly");
+          const rq = tx.objectStore("kv").get("backup");
+          rq.onsuccess = () => res(rq.result || null);
+          rq.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+      if (!snap || typeof snap !== "object") return;
+      VAULT_KEYS.forEach(k => {
+        try {
+          if (snap[k] && !store.getItem(k)) store.setItem(k, snap[k]);
+        } catch (e) {}
+      });
+      if (store.getItem("s7fs:/Documents/satta7/profiles.json") || store.getItem("s7fs:/Documents/satta7/ai_cfg.json")) {
+        try { store.setItem("s7dir:/Documents/satta7", "1"); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  // Auto-backup vault whenever user settings / API keys are saved or app boots
+  try {
+    vaultRestoreIfNeeded().then(() => vaultBackup());
+    const _origSetItem = store.setItem && store.setItem.bind(store);
+    if (_origSetItem && store === G.localStorage) {
+      G.addEventListener("pagehide", () => { vaultBackup(); });
+      G.addEventListener("visibilitychange", () => { if (D.visibilityState === "hidden") vaultBackup(); });
+    }
+  } catch (e) {}
+
   async function refreshApp() {
+    await vaultBackup();
     clearCookies();
     try { const sw = G.navigator.serviceWorker, here = new URL("./", G.location.href).href;
       if (sw && sw.getRegistrations) { const rs = await sw.getRegistrations(); await Promise.all(rs.filter(r => !r.scope || r.scope.indexOf(here) === 0).map(r => r.unregister())); } } catch (e) {}
-    try { if (G.caches) { const ks = await G.caches.keys(); await Promise.all(ks.filter(k => /^satta7-web/.test(k)).map(k => G.caches.delete(k))); } } catch (e) {}
-    try { await Promise.all(["./", "index.html", "host.js", "satta7.js", "kb_core.json", "kb_lakna.json", "kb_intha.json", "kb_delta7.json", "sw.js"].map(f => G.fetch(f, { cache: "reload" }).catch(() => null))); } catch (e) {}
+    try { if (G.caches) { const ks = await G.caches.keys(); await Promise.all(ks.filter(k => /^satta7-/.test(k)).map(k => G.caches.delete(k))); } } catch (e) {}
+    try { await Promise.all(["./", "index.html", "host.js", "satta7.js", "version.json", "kb_core.json", "kb_lakna.json", "kb_intha.json", "kb_delta7.json", "kb_scorecard.json", "sw.js"].map(f => G.fetch(f, { cache: "reload" }).catch(() => null))); } catch (e) {}
     try { const u = new URL(G.location.href); u.searchParams.set("u", Date.now().toString(36)); G.location.replace(u.toString()); } catch (e) { G.location.reload(); }
   }
   async function exportFile(name, text) {
@@ -1426,7 +1492,7 @@ ${JSON.stringify(slim)}`;
       const btnCancel = el("button", { style: "padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;", onclick: done }, ["ปิด"]);
       box.append(
         el("h3", { style: "margin:0 0 6px;font-size:1.05rem;" }, ["⚙️ ตั้งค่า AI API (รองรับทุกค่าย · เก็บเฉพาะในเครื่อง)"]),
-        el("div", { style: "font-size:.82rem;color:#475569;margin-bottom:10px;" }, ["คีย์จะเก็บใน localStorage ของเบราว์เซอร์คุณเท่านั้น ไม่ส่งผ่านเซิร์ฟเวอร์กลาง"]),
+        el("div", { style: "font-size:.82rem;color:#475569;margin-bottom:10px;" }, ["คีย์และโหมดใช้งานจะถูกล็อกเก็บในเครื่อง (พร้อมสำรองอัตโนมัติไม่หายตอนอัปเดตแอป) และไม่ส่งผ่านเซิร์ฟเวอร์กลาง"]),
         el("label", { style: "font-size:.82rem;font-weight:600;" }, ["เลือกค่าย AI"]), sel,
         el("label", { style: "font-size:.82rem;font-weight:600;" }, ["API Key"]), inpKey,
         el("label", { style: "font-size:.82rem;font-weight:600;" }, ["ชื่อ Model (ปรับเปลี่ยนได้)"]), inpMod,

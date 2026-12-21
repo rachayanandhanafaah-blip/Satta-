@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T00:15:00+07:00";
+const BUILD_AT = "2026-12-22T00:35:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15218,34 +15218,20 @@ ${TONE_ANCHOR_USER}`;
     const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
     const modeLabel = md === "work" ? "หุ้นส่วนและการทำงานร่วมกัน" : md === "fam" ? "ความสัมพันธ์ในครอบครัว" : "คู่รักและชีวิตคู่";
     const attRel = R.starPairs && R.starPairs.att ? (R.starPairs.att.p28 ? R.starPairs.att.p28.n : R.starPairs.att.rel) : "";
-    const evMain = [R.naksat && R.naksat.cat, attRel, R.roof ? `หลังคารวม ${TH(R.roof.combRoof)}/๒` : ""].filter(Boolean).join(" · ");
+    const evMain = [R.naksat && R.naksat.cat, attRel].filter(Boolean).join(" · ");
 
-    const lead = `ภาพรวม${modeLabel}ระหว่าง ${R.nameA} กับ ${R.nameB} — ${R.verdict || "ทั้งสองฝ่ายมีทั้งมุมที่เสริมกันได้ดีและมุมที่ต้องปรับจูนวิธีสื่อสาร"} นี่เป็นการเทียบพื้นฐานนิสัยและจังหวะชีวิตของคนสองคนเข้าด้วยกัน ไม่ใช่คำตัดสินตายตัวว่าดีหรือแย่ แต่ช่วยให้เห็นชัดว่าเรื่องไหนไปกันได้ไวและเรื่องไหนควรตกลงกันไว้ก่อน${ev(evMain)}`;
+    const lead = `ภาพรวม${modeLabel}ระหว่าง ${R.nameA} กับ ${R.nameB} — ${R.verdict || "ทั้งสองฝ่ายมีทั้งมุมที่เสริมกันได้ดีและมุมที่ต้องปรับจูนวิธีสื่อสาร"} นี่คือแผนที่ความเข้าใจของคนสองคน เพื่อดูว่าเรื่องไหนไปกันได้ไวและเรื่องไหนควรตกลงกติการ่วมกันไว้ก่อน${ev(evMain)}`;
 
-    const attList = (R.attractions || []).slice(0, 3).filter(Boolean);
-    const watList = (R.watchouts || []).slice(0, 3).filter(Boolean);
     const tipsList = (R.tips || []).slice(0, 3).filter(Boolean);
-
     const points = [
       {
-        kind: "good",
-        title: "จุดที่เข้าขากันง่ายและช่วยเสริมกัน",
-        body: (attList.length ? attList.map(x => `• ${x}`).join("\n") : "• ทั้งสองฝ่ายมีจังหวะที่รับฟังและสนับสนุนกันได้ดีเมื่อวางเป้าหมายตรงกัน") + ev(R.naksat ? `นักษัตร: ${R.naksat.cat}` : "")
-      },
-      {
-        kind: "warn",
-        title: "จุดที่มักชนกัน — ใครมีผลต่อใครและควรปรับตรงไหน",
-        body: (watList.length ? watList.map(x => `• ${x}`).join("\n") : "• จังหวะอารมณ์บางเรื่องต่างกัน จึงไม่ควรด่วนสรุปตอนต่างฝ่ายต่างเหนื่อย") + ev(attRel ? `คู่ดาวอัตตะ: ${attRel}` : "")
-      },
-      {
         kind: "neutral",
-        title: "มุมดีกับมุมที่ต้องตกลงกันให้ชัด",
+        title: "หัวใจสำคัญในการอยู่ร่วมกันของคู่นี้",
         body: md === "work"
           ? "จุดแข็งของการทำงานคู่กันคือต่างคนต่างเติมมุมมองที่อีกฝ่ายไม่มี แต่จุดที่ต้องกันไว้ตั้งแต่ต้นคือการแบ่งขอบเขตอำนาจ หน้าที่ และเงื่อนไขการเงินเป็นลายลักษณ์อักษรให้ชัดเจน"
-          : "ความต่างของนิสัยไม่ใช่ข้อเสียเสมอไปหากรู้จังหวะกัน การเว้นพื้นที่ส่วนตัวและพูดความต้องการตรงๆ แบบไม่ประชดจะช่วยลดความเข้าใจผิดได้มากกว่าการเก็บเงียบไว้คนเดียว"
+          : "ความต่างของนิสัยไม่ใช่ข้อเสียเสมอไปหากรู้จังหวะกัน การเว้นพื้นที่ส่วนตัวและบอกความต้องการตรงๆ แบบไม่ประชดจะช่วยลดความเข้าใจผิดได้มากกว่าการเก็บเงียบไว้คนเดียว"
       }
     ];
-
     const rule = {
       title: "กติกาสั้นๆ สำหรับคู่นี้",
       body: tipsList.length ? tipsList.map((x, i) => `${TH(i + 1)}. ${x}`).join("\n") : "๑. สื่อสารกันตรงไปตรงมาตอนใจเย็น\n๒. แบ่งบทบาทความรับผิดชอบให้ชัด\n๓. เคารพพื้นที่ส่วนตัวของกันและกันเสมอ"
@@ -16853,13 +16839,14 @@ function pairHTML(q) {
     const subB = [R.dayB, R.nakB, R.lakna.rasiB ? `ลัคนา${R.lakna.rasiB}` : ""].filter(Boolean).join(" · ");
     const tagCls = t => t === "g" ? " g" : t === "b" ? " b" : "";
     const starAttTone = (R.starPairs.att.rel === "คู่มิตร" || R.starPairs.att.rel === "คู่ธาตุ" || R.starPairs.att.rel === "คู่สมพล") ? "g" : R.starPairs.att.rel === "คู่ศัตรู" ? "b" : "m";
-    const tags = `<div class="pr-tags">`
+    const tags = `<div class="pr-tags pro-only">`
       + `<span class="pr-tag${tagCls(R.naksat.tone)}">🐾 ${esc(R.naksat.cat)}</span>`
       + `<span class="pr-tag${tagCls(starAttTone)}">★ ${esc(R.starPairs.att.p28 ? R.starPairs.att.p28.n : R.starPairs.att.rel)}</span>`
       + (R.lakna.avail ? `<span class="pr-tag${tagCls(R.lakna.tone)}">♈ ${esc(R.lakna.aspect)}</span>` : "")
       + `<span class="pr-tag${tagCls(R.roof.tone)}">🏠 หลังคารวม ${TH(R.roof.combRoof)}/๒</span>`
       + (R.synastry && R.synastry.avail ? `<span class="pr-tag${tagCls(R.synastry.tone)}">🌌 จักรราศีคู่ ${TH(R.synastry.score)}/๑๐๐</span>` : "")
       + `</div>`;
+
     const hero = `<div class="card">
       <div class="pr-vs">
         <div class="pr-p"><b>${esc(R.nameA)}</b><span>${esc(subA)}</span></div>
@@ -16875,21 +16862,41 @@ function pairHTML(q) {
         <div><div class="pr-bh"><span>${esc(R.labels.c3)}</span><span>${TH(R.syncScore)}%</span></div><div class="pr-tr"><i class="pr-f ${R.syncTone} ${wCls(R.syncScore)}"></i></div></div>
       </div>
     </div>`;
+
+    const fmtPairBullet = (txt) => {
+      const s = esc(txt);
+      return s
+        .replace(/^(ฝั่ง [^:]+:)/, "<b>$1</b>")
+        .replace(/(— วิธีปรับ:)/g, "<br><span style=\"color:var(--acc);font-weight:700\">💡 วิธีปรับ:</span>");
+    };
+
     const diffCard = `<div class="card">
-      <div class="mc-top"><b>⚖️ จุดดึงดูด vs จุดต้องปรับตัวเฉพาะคู่</b><span class="pill m">เอกลักษณ์คู่นี้</span></div>
+      <div class="mc-top"><b>⚖️ ใครเสริมใคร · ใครควรปรับตรงไหน</b><span class="pill m">อ่านง่ายใน ๑ นาที</span></div>
       <div class="pr-grid">
-        <div class="pr-col g"><div class="pr-ct">✨ จุดดึงดูดและพลังเสริม</div>${R.attractions.map(x => `<div class="pr-li">• ${esc(x)}</div>`).join("")}</div>
-        <div class="pr-col b"><div class="pr-ct">🔧 จุดต้องปรับตัวและระวัง</div>${R.watchouts.map(x => `<div class="pr-li">• ${esc(x)}</div>`).join("")}</div>
+        <div class="pr-col g"><div class="pr-ct">💚 จุดที่เข้าขากันและช่วยเสริมกัน</div>${R.attractions.map(x => `<div class="pr-li">• ${fmtPairBullet(x)}</div>`).join("")}</div>
+        <div class="pr-col b"><div class="pr-ct">🧡 จุดที่มักชนกัน — ใครมีผลต่อใครและวิธีปรับ</div>${R.watchouts.map(x => `<div class="pr-li">• ${fmtPairBullet(x)}</div>`).join("")}</div>
       </div>
     </div>`;
+
+    const cards = `<div class="card">
+      <div class="mc-top"><b>🤝 การเกื้อหนุนกันของ ${esc(R.nameA)} และ ${esc(R.nameB)}</b><span class="pill ${R.supTone === "b" ? "r" : R.supTone}">${R.supTone === "g" ? "หนุนกันดี" : R.supTone === "b" ? "ควรใจเย็น" : "พอดีกัน"}</span></div>
+      <div class="pr-kv"><b>• บทบาทของ ${esc(R.nameB)} ที่มีต่อ ${esc(R.nameA)}:</b> ${esc(R.abLine)}</div>
+      <div class="pr-kv"><b>• บทบาทของ ${esc(R.nameA)} ที่มีต่อ ${esc(R.nameB)}:</b> ${esc(R.baLine)}</div>
+      <div class="pr-kv"><b>• ภาพรวมเป้าหมายร่วมกัน:</b> ${esc(R.goalLine)}</div>
+    </div>
+    <div class="card">
+      <div class="mc-top"><b>⏳ จังหวะชีวิตปีนี้ของทั้งสองคน: ${esc(R.syncHead)}</b><span class="pill ${R.syncTone === "b" ? "r" : R.syncTone}">${R.syncTone === "g" ? "จังหวะเปิด" : R.syncTone === "b" ? "ประคองใจ" : "ค่อยเป็นค่อยไป"}</span></div>
+      <div class="mc-t">${esc(R.syncText)}${R.yA && R.yB ? `<br><span class="mc-m pro-only">ปีจรปีนี้: ${esc(R.nameA)} ${esc(R.yA.word)} (${TH(R.yA.score)}) · ${esc(R.nameB)} ${esc(R.yB.word)} (${TH(R.yB.score)})</span>` : ""}</div>
+    </div>`;
+
     const sp = R.starPairs;
-    const deepCard = `<div class="card">
+    const deepCard = `<div class="card pro-only">
       <div class="mc-top"><b>🧩 มิติเสริมเฉพาะคู่ (นักษัตร · คู่ดาว · ลัคนา · บ้าน ๔ ฐาน)</b></div>
       <div class="pr-kv"><b>🐾 สมพงษ์ปีนักษัตร (${esc(R.nakA)} × ${esc(R.nakB)}):</b> ${esc(R.naksat.name)} — ${esc(R.naksat.desc)}</div>
       <div class="pr-kv"><b>★ คู่ดาวเฉพาะคู่ (${esc(R.nameA)} × ${esc(R.nameB)}):</b><br>• <b>พื้นฐานนิสัยของ ${esc(R.nameA)} กับ ${esc(R.nameB)}:</b> ${esc(sp.att.label)} — ${esc(sp.att.rel)}${sp.att.p28 ? ` («${esc(sp.att.p28.n)}»)` : ""}<br>• <b>${esc(R.nameB)} ตรงสเปกคู่ของ ${esc(R.nameA)} แค่ไหน:</b> ${esc(sp.patA_attB.label)} — ${sp.patA_attB.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patA_attB.rel)}${sp.patA_attB.p28 ? ` («${esc(sp.patA_attB.p28.n)}»)` : ""}<br>• <b>${esc(R.nameA)} ตรงสเปกคู่ของ ${esc(R.nameB)} แค่ไหน:</b> ${esc(sp.patB_attA.label)} — ${sp.patB_attA.exact ? "ตรงสเปกคู่ครองโดยตรง" : esc(sp.patB_attA.rel)}${sp.patB_attA.p28 ? ` («${esc(sp.patB_attA.p28.n)}»)` : ""}</div>
       <div class="pr-kv"><b>♈ ความเข้ากันของลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `${esc(R.lakna.aspect)} (${esc(R.lakna.deg)}) — ${esc(R.lakna.desc)}` : esc(R.lakna.desc)}</div>
       <div class="pr-kv"><b>🏠 หลังคาบ้าน ๔ ฐานเสริมกัน:</b> ${esc(R.roof.title)} — ${esc(R.roof.desc)}</div>
-    </div>` + (R.synastry && R.synastry.avail ? `<div class="card pr-syn">
+    </div>` + (R.synastry && R.synastry.avail ? `<div class="card pr-syn pro-only">
       <div class="mc-top"><b>🌌 มิติที่ ๖: เทียบดวงคู่ระดับจักรราศี (Synastry · ๑๐ ดาว)</b><span class="pill ${R.synastry.tone === "b" ? "r" : R.synastry.tone}">${TH(R.synastry.score)} / ๑๐๐</span></div>
       <div class="mc-t">${esc(R.synastry.summary)}</div>
       <div class="pr-srow">
@@ -16898,40 +16905,25 @@ function pairHTML(q) {
       </div>
       ${R.synastry.hits.length ? R.synastry.hits.map(h => `<div class="pr-kv"><span class="ib-tag${h.tone === "g" ? " g" : h.tone === "b" ? " b" : ""}">${h.tone === "g" ? "✨ เสริม" : h.tone === "b" ? "⚠️ ระวัง" : "◐ แรงดึงดูด"}</span> <b>${esc(h.pair)}</b> (${esc(h.rel)}): ${esc(h.desc)}</div>`).join("") : `<div class="pr-kv sub">ไม่มีมุมกุม/เล็ง/ตรีโกณ/ฉากเด่นระหว่างดาวหลักทั้งสองฝ่าย (ใช้ผล ๕ มิติหลักด้านบนเป็นแกน)</div>`}
     </div>` : "");
-    const cards = `<div class="card">
-      <div class="mc-top"><b>${esc(R.chemTitle)}</b><span class="pill ${R.chemTone === "b" ? "r" : R.chemTone}">${R.chemTone === "g" ? "เข้าขากันดี" : R.chemTone === "b" ? "ต้องปรับจูน" : "สมดุล"}</span></div>
-      <div class="mc-t">${esc(R.chemDetail)}</div>
-    </div>
-    <div class="card">
-      <div class="mc-top"><b>${esc(R.supTitle)}</b><span class="pill ${R.supTone === "b" ? "r" : R.supTone}">${R.supTone === "g" ? "หนุนกันดี" : R.supTone === "b" ? "ควรใจเย็น" : "พอดีกัน"}</span></div>
-      <div class="mc-t">• ${esc(R.abLine)}<br>• ${esc(R.baLine)}<br>• ${esc(R.goalLine)}</div>
-    </div>
-    <div class="card">
-      <div class="mc-top"><b>${esc(R.labels.c3)}: ${esc(R.syncHead)}</b><span class="pill ${R.syncTone === "b" ? "r" : R.syncTone}">${R.syncTone === "g" ? "จังหวะเปิด" : R.syncTone === "b" ? "ประคองใจ" : "ค่อยเป็นค่อยไป"}</span></div>
-      <div class="mc-t">${esc(R.syncText)}${R.yA && R.yB ? `<br><span class="mc-m">ปีจรปีนี้: ${esc(R.nameA)} ${esc(R.yA.word)} (${TH(R.yA.score)}) · ${esc(R.nameB)} ${esc(R.yB.word)} (${TH(R.yB.score)})</span>` : ""}</div>
-    </div>
-    <div class="card">
-      <div class="mc-top"><b>${esc(R.tipsTitle)}</b></div>
-      ${R.tips.map((t, i) => `<div class="pr-tip"><b>${TH(i + 1)}.</b> ${esc(t)}</div>`).join("")}
-    </div>`;
+
     const T = R.tech;
     const focusTech = md === "work"
-      ? `คู่ดาวการงาน (กัมมะ): ${esc(P[T.kamA].n)} (${TH(T.kamA)}) × ${esc(P[T.kamB].n)} (${TH(T.kamB)}) → ${esc(T.relKam)}`
+      ? `คู่ดาวการงาน (กัมมะ): ${esc(P[T.kamA].n)} (${TH(T.kamA)}) × ${esc(P[T.kamB].n)} (${TH(T.kamB)}) = ${esc(T.relKam)}`
       : md === "fam"
-      ? `คู่ดาวครอบครัว (พันธุ): ${esc(P[T.phA].n)} (${TH(T.phA)}) × ${esc(P[T.phB].n)} (${TH(T.phB)}) → ${esc(T.relPh)}`
-      : `คู่ดาวคู่ครอง (ปัตนิ): ${esc(P[T.patA].n)} (${TH(T.patA)}) × ${esc(P[T.patB].n)} (${TH(T.patB)}) → ${esc(T.relPat)}`;
+      ? `คู่ดาวครอบครัว (พันธุ): ${esc(P[T.phA].n)} (${TH(T.phA)}) × ${esc(P[T.phB].n)} (${TH(T.phB)}) = ${esc(T.relPh)}`
+      : `คู่ดาวคู่ครอง (ปัตนิ): ${esc(P[T.patA].n)} (${TH(T.patA)}) × ${esc(P[T.patB].n)} (${TH(T.patB)}) = ${esc(T.relPat)}`;
     const tech = `<details class="grp pro-only"><summary>📐 ดูหลักการตามผังและทักษา (สำหรับผู้ศึกษา)</summary><div class="gb">
-      <div class="kv">• <b>คู่ดาวตัวตน (อัตตะ):</b> ${esc(P[T.a1].n)} (${TH(T.a1)}) × ${esc(P[T.b1].n)} (${TH(T.b1)}) → ${esc(T.rel1)} (${esc(T.p28Name)})</div>
+      <div class="kv">• <b>คู่ดาวตัวตน (อัตตะ):</b> ${esc(P[T.a1].n)} (${TH(T.a1)}) × ${esc(P[T.b1].n)} (${TH(T.b1)}) = ${esc(T.rel1)} (${esc(T.p28Name)})</div>
       <div class="kv">• <b>คู่ดาวไขว้ปัตนิ×อัตตะ:</b> ปัตนิ ${esc(R.nameA)} (${TH(T.patA)}) × อัตตะ ${esc(R.nameB)} (${TH(T.b1)}) = ${esc(T.relPatA_B1)} · ปัตนิ ${esc(R.nameB)} (${TH(T.patB)}) × อัตตะ ${esc(R.nameA)} (${TH(T.a1)}) = ${esc(T.relPatB_A1)}</div>
       <div class="kv">• <b>แกนหลักของโหมดนี้:</b> ${focusTech}</div>
-      <div class="kv">• <b>สมพงษ์ปีนักษัตร:</b> ${esc(R.nakA)} × ${esc(R.nakB)} → ${esc(R.naksat.cat)} (${R.naksat.pts >= 0 ? "+" : ""}${TH(R.naksat.pts)})</div>
-      <div class="kv">• <b>ลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `ลัคนา${esc(R.lakna.rasiA)} × ลัคนา${esc(R.lakna.rasiB)} → ${esc(R.lakna.aspect)} (${esc(R.lakna.deg)})` : "ยังไม่มีเวลาเกิดครบทั้ง ๒ ฝ่าย"}</div>
+      <div class="kv">• <b>สมพงษ์ปีนักษัตร:</b> ${esc(R.nakA)} × ${esc(R.nakB)} = ${esc(R.naksat.cat)} (${R.naksat.pts >= 0 ? "+" : ""}${TH(R.naksat.pts)})</div>
+      <div class="kv">• <b>ลัคนา ๑๒ ราศี:</b> ${R.lakna.avail ? `ลัคนา${esc(R.lakna.rasiA)} × ลัคนา${esc(R.lakna.rasiB)} = ${esc(R.lakna.aspect)} (${esc(R.lakna.deg)})` : "ยังไม่มีเวลาเกิดครบทั้ง ๒ ฝ่าย"}</div>
       <div class="kv">• <b>โครงสร้างบ้าน ๔ ฐาน:</b> หลังคา ${esc(R.nameA)} ${TH(R.roof.roofA)}/๒ · ${esc(R.nameB)} ${TH(R.roof.roofB)}/๒ (รวม ${TH(R.roof.combRoof)}/๒) · เสาผนังรวม ${TH(R.roof.combBody)}/๕ ช่อง</div>
       <div class="kv">• <b>ทักษา ๒ ทาง:</b> วันเกิด${esc(R.nameB)} ตกภูมิ <b>${esc(T.roleAB)}</b> ของ${esc(R.nameA)} · วันเกิด${esc(R.nameA)} ตกภูมิ <b>${esc(T.roleBA)}</b> ของ${esc(R.nameB)}</div>
       <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ฝั่ง ${esc(R.nameB)} ต่อ ${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ฝั่ง ${esc(R.nameA)} ต่อ ${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
     </div></details>`;
-    body = modes + hero + diffCard + deepCard + cards + tech;
+    body = modes + hero + diffCard + cards + deepCard + tech;
   }
 
   const js = `(function(){var pb=document.getElementById("pb"),pt=document.getElementById("ptmp"),go=document.getElementById("pgo");if(!pb||!go)return;pb.onchange=function(){pt.className="pr-tmp"+(pb.value==="__tmp__"?" on":"");};go.onclick=function(){var a=document.getElementById("pa").value,b=pb.value,m="${md}";if(b==="__tmp__"){var d=document.getElementById("pd").value||"1992-05-15",n=document.getElementById("pn").value||"ดวงชั่วคราว",t=(document.getElementById("pt")&&document.getElementById("pt").value)||"";location.href="satta7://pair?a="+encodeURIComponent(a)+"&d="+encodeURIComponent(d)+"&n="+encodeURIComponent(n)+(t?"&t="+encodeURIComponent(t):"")+"&m="+m;}else{location.href="satta7://pair?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)+"&m="+m;}};})();`;
