@@ -170,6 +170,36 @@
       try { fmObj.writeString("/Documents/satta7/ai_cfg.json", "{}"); } catch (e) {}
     }
     const __AI_CACHE = {};
+    const __AI_HISTORY = {};
+    const AI_HIST_MAX_TURNS = 3;
+    function aiHistKey(ctx, pro) {
+      return `${(ctx && ctx.name) || "เจ้าชะตา"}|${(ctx && ctx.age) || 0}|${pro ? "pro" : "user"}`;
+    }
+    function aiHistMessages(key) {
+      const list = __AI_HISTORY[key];
+      if (!Array.isArray(list) || !list.length) return [];
+      const out = [];
+      list.slice(-AI_HIST_MAX_TURNS).forEach(turn => {
+        if (turn && turn.q) out.push({ role: "user", content: `คำถามก่อนหน้า: ${turn.q}` });
+        if (turn && turn.a) out.push({ role: "assistant", content: turn.a });
+      });
+      return out;
+    }
+    function aiHistPush(key, q, a) {
+      if (!key || !q || !a) return;
+      const cleanA = String(a).trim().slice(0, 900);
+      if (!cleanA) return;
+      const list = Array.isArray(__AI_HISTORY[key]) ? __AI_HISTORY[key] : [];
+      if (list.length && list[list.length - 1].q === q) {
+        list[list.length - 1].a = cleanA;
+      } else {
+        list.push({ q: String(q).trim().slice(0, 260), a: cleanA });
+      }
+      __AI_HISTORY[key] = list.slice(-AI_HIST_MAX_TURNS);
+    }
+    function aiHistClear(key) {
+      if (key && __AI_HISTORY[key]) delete __AI_HISTORY[key];
+    }
     async function invokeAiSummary(dom, mode, boxId, force) {
       const cfg = getAiCfg();
       if (!cfg.apiKey) {
@@ -1056,22 +1086,40 @@
         return Object.keys(out).length ? out : null;
       };
 
+      const pickDailyTiming = (qStr, ctxObj) => {
+        const q0 = String(qStr || "");
+        if (!ctxObj || !ctxObj.daily_timing) return null;
+        if (!/(วันนี้|พรุ่งนี้|มะรืน|ตอนนี้|กี่โมง|เวลาไหน|ช่วงเวลา|ยามดี|ยามยาตรา|ฤกษ์|ออกรถ|ขึ้นบ้านใหม่|เซ็นสัญญาวันนี้|สัมภาษณ์พรุ่งนี้|เดินทางวันนี้|ทิศมงคล)/.test(q0)) return null;
+        return ctxObj.daily_timing;
+      };
+      const pickPastCalibration = (qStr, ctxObj) => {
+        const q0 = String(qStr || "");
+        if (!ctxObj || !Array.isArray(ctxObj.past_2y_calibration) || !ctxObj.past_2y_calibration.length) return null;
+        if (!/(อดีต|ที่ผ่านมา|ปีก่อน|ปีที่แล้ว|๒\s*ปีก่อน|2\s*ปีก่อน|สอบทาน|ทักอดีต|ย้อนหลัง|เคยเกิดอะไร|ตรงไหม|แม่นไหม|พิสูจน์ดวง|เช็กดวงย้อนหลัง)/.test(q0)) return null;
+        return ctxObj.past_2y_calibration;
+      };
+
       const buildSlim = (domObj, extra, opts) => {
         const o = opts || {};
         const natalOnly = !!o.natalOnly;
         const td = ctx.today || {};
         const natProfs = pickNatalProfiles(o.matchedKeys);
         const ctxAttrs = o.ctxAttrs || null;
+        const dailyObj = o.dailyObj || null;
+        const pastList = o.pastList || null;
         if (natalOnly) {
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
             ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             "อายุย่าง": ctx.age,
+            ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
             ...(ctx.life_stage ? { "ช่วงวัยและบริบทอายุ": ctx.life_stage } : {}),
             "ขอบเขตการอ่าน": "พื้นดวงกำเนิดเฉพาะเรื่อง (ไม่ต้องกล่าวถึงดวงจรหรือเดือนจร)",
             "พื้นดวงสามจุด": ctx.natal_3pt,
             ...(ctxAttrs ? { "ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม": ctxAttrs } : (ctx.physical_traits ? { "ลักษณะกายภาพตามพื้นดวง": ctx.physical_traits } : {})),
+            ...(dailyObj ? { "จังหวะรายวันและยามยาตรา": dailyObj } : {}),
+            ...(pastList ? { "ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน": pastList } : {}),
             ...(natProfs ? { "พื้นดวงเฉพาะเรื่องที่ถาม": natProfs } : {}),
             ...(outPro && ctx.karma_pro ? { "ข้อมูลพยากรณ์กรรม_PK": ctx.karma_pro } : {})
           };
@@ -1089,6 +1137,7 @@
           ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
           "อายุย่าง": ctx.age,
+          ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
           ...(ctx.life_stage ? { "ช่วงวัยและบริบทอายุ": ctx.life_stage } : {}),
           "วันทำนาย": { "วันที่": td.date_th || td.iso || "", "เดือน": td.month_name || "", "ปีพศ": td.be_year || "", "ไตรมาส": td.quarter || "" },
           "สามเดือนข้างหน้า": m3,
@@ -1096,6 +1145,8 @@
           "เรื่องที่ต้องระวังที่สุด": ca,
           "พื้นดวงสามจุด": ctx.natal_3pt,
           ...(ctxAttrs ? { "ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม": ctxAttrs } : {}),
+          ...(dailyObj ? { "จังหวะรายวันและยามยาตรา": dailyObj } : {}),
+          ...(pastList ? { "ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน": pastList } : {}),
           ...(natProfs ? { "พื้นดวงเฉพาะเรื่องที่ถาม": natProfs } : {}),
           ...(() => {
             const dmAll = ctx.domain_months || {};
@@ -1159,6 +1210,14 @@
         }
         return "";
       })();
+      const genderRule = (() => {
+        const gp = ctx.gender_profile;
+        if (!gp || !gp["เพศเจ้าชะตา"] || gp["เพศเจ้าชะตา"] === "ไม่ได้ระบุ") return "";
+        return `\nกติกาบริบทเพศเจ้าชะตา: เจ้าชะตาเป็นเพศ${gp["เพศเจ้าชะตา"]} ให้เลือกใช้สรรพนาม มุมมองความรัก–คู่ครอง และคำอธิบายบุคลิกภาพให้สอดคล้องกับเพศและ 'เพศและบุคลิกตามพื้นดวง' ใน JSON อย่างเป็นธรรมชาติ สุภาพ และไม่เหมารวม`;
+      })();
+      const histKey = aiHistKey(ctx, outPro);
+      let priorHistory = [];
+      let qaQuestionForHist = "";
       let title = "ผู้ช่วย AI", sysPrompt = "", usrPrompt = "";
       if (k === "qa") {
         const q = String(qText || "").trim().slice(0, 200);
@@ -1191,19 +1250,28 @@
         const qScope = classifyQuestionScope(q);
         const isNatalQ = qScope === "natal";
         const isHybridQ = qScope === "hybrid";
+        qaQuestionForHist = q;
+        priorHistory = aiHistMessages(histKey);
+        const followUpRule = priorHistory.length
+          ? "\nกติกาการสนทนาต่อเนื่องและลดสำนวนซ้ำ (สำคัญ): ผู้ใช้กำลังถามต่อยอดจากคำตอบก่อนหน้าในประวัติแชท จงเชื่อมโยงกับคำตอบเดิมอย่างเป็นธรรมชาติ ไม่ต้องทวนพื้นดวงทั้งหมดซ้ำ และไม่ต้องฝืนขึ้นโครง 4 หัวข้อเดิมทุกครั้ง — ตอบเจาะจงคำถามใหม่นี้แบบกระชับ 1–3 ย่อหน้าให้ตรงจุดและเปลี่ยนจังหวะการเปิดประโยคให้เป็นธรรมชาติเหมือนหมอดูคุยตัวต่อตัว"
+          : "\nกติกาความเป็นธรรมชาติของภาษา: เลือกคำขึ้นต้นและสำนวนให้เข้ากับน้ำหนักฐานรองรับและเรื่องที่ถามจริง หลีกเลี่ยงการใช้โครงประโยคซ้ำซากแบบแม่พิมพ์";
         const ctxAttrs = pickContextualAttributes(q, keys, ctx, outPro);
+        const dailyObj = pickDailyTiming(q, ctx);
+        const pastList = pickPastCalibration(q, ctx);
+        const dailyRule = dailyObj ? "\nกติกาจังหวะรายวันและยามยาตรา: ระบบส่งช่วงเวลาดีเด่น ช่วงเวลาควรเลี่ยง ทิศมงคล และฤกษ์งานสำคัญของวันนี้และพรุ่งนี้ไว้ในคีย์ 'จังหวะรายวันและยามยาตรา' แล้ว ให้ตอบระบุช่วงเวลาและทิศให้ชัดเจนตามข้อมูลนั้นโดยตรง" : "";
+        const pastRule = pastList ? "\nกติกาการสอบทานเหตุการณ์อดีต (๒ ปีก่อน): ระบบคำนวณปีจรย้อนหลัง ๒ ปีไว้ในคีย์ 'ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน' แล้ว ให้ทักเหตุการณ์เด่นและบททดสอบของทั้ง ๒ ปีอย่างสุภาพและเปิดพื้นที่ให้เจ้าชะตาตรวจสอบว่าตรงกับชีวิตจริงไหม" : "";
         const physicalTraitRule = ctxAttrs ? "\nกติกาการตอบข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม (สำคัญมาก): ระบบคัดข้อมูลเฉพาะมิติที่ตรงคำถาม (เช่น รูปร่าง–สีผิว, สีสัน, สถานที่, อาชีพ, วรรณะ/ชาติ, ทิศ, อาหาร/อัญมณี) ส่งไว้ในคีย์ 'ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม' แล้ว ห้ามเลี่ยงหรือปฏิเสธการตอบ จงตอบตรงคำถามอย่างอบอุ่นและสุภาพโดยยึดเฉพาะมิติที่ส่งมาให้ครบถ้วน ไม่ต้องยัดมิติอื่นที่ไม่ได้ถาม พร้อมย้ำสั้นๆ อย่างเป็นธรรมชาติว่าเป็นแนวโน้มตามพื้นดวงที่ใช้ประกอบกับพันธุกรรมและสภาพแวดล้อมจริง" : "";
         const hybridRule = isHybridQ ? "\nกติกาคำถามผสม (พื้นดวง + เวลา): คำถามนี้ถามทั้งพื้นดวงและจังหวะเวลา ให้ตอบส่วนพื้นดวงให้ชัดจาก 'พื้นดวงเฉพาะเรื่องที่ถาม' ก่อน แล้วค่อยระบุเดือนจังหวะดี/เดือนระวังจากดวงจรให้ครบทั้งสองส่วน" : "";
         const isMindReadQ = /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
         const mindReadRule = isMindReadQ ? "\nกติกาเหล็กเรื่องขอบเขตผังดวง (สำคัญมาก): ผังดวงนี้เป็นผังของเจ้าชะตาคนเดียว ไม่สามารถชี้ขาดความคิดหรือความรู้สึกในใจของอีกคนหนึ่งได้ ห้ามฟันธงหรือแกล้งอ่านใจอีกฝ่ายเด็ดขาด (ห้ามพูดว่า 'เขาชอบคุณ', 'เขารู้สึกดีกับคุณ', 'เขากำลังคิดถึงคุณ') ต้องเปิดประโยคแรกด้วยการบอกอย่างอบอุ่นและตรงไปตรงมาว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงไม่ได้อ่านใจอีกฝ่ายโดยตรง แล้วค่อยวิเคราะห์เฉพาะสิ่งที่ผังเจ้าชะตาบอกได้จริง ได้แก่ ๑) กระแสเสน่ห์และจังหวะความรักฝั่งเจ้าชะตาในช่วงนี้ ๒) นิสัยการสื่อสารหรือจุดที่เจ้าชะตามักเผลอคิดไปเอง ๓) วิธีสังเกตจากพฤติกรรมจริงและจังหวะเดือนที่เหมาะชวนคุยให้ชัดเจน พร้อมแนะนำสั้นๆ ว่าหากมีวันเดือนปีเกิดของอีกฝ่าย สามารถเปิดหน้า 'เทียบดวงคู่' เพื่อดูความเข้ากันของทั้งสองคนได้ตรงจุดกว่า" : "";
-        const slim = buildSlim(isNatalQ ? null : { relevant_domains: pickDomainMap(keys) }, null, { natalOnly: isNatalQ, matchedKeys: keys, ctxAttrs });
+        const slim = buildSlim(isNatalQ ? null : { relevant_domains: pickDomainMap(keys) }, null, { natalOnly: isNatalQ, matchedKeys: keys, ctxAttrs, dailyObj, pastList });
         const qaClarityOrSens = sens ? buildSensitivePolicy(sens, outPro) : clarityRule;
         sysPrompt = isNatalQ
           ? (isDeep
               ? `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ในโหมด "เจาะลึกพื้นดวงเฉพาะเรื่อง"
 ${ethics}
 ${qaClarityOrSens}
-${modeRule}${ageStageRule}${physicalTraitRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${followUpRule}${mindReadRule}
 กติกาเฉพาะคำถามพื้นดวง: ผู้ใช้ถามเรื่องลักษณะพื้นฐาน/ตัวตน/สเปก/แนวทางที่เหมาะกับดวง ไม่ได้ถามเรื่องดวงจรหรือเดือนไหน ห้ามใส่หัวข้อเดือนจังหวะดี/เดือนระวังหรือพูดเรื่องปีนี้ จงวิเคราะห์เจาะลึกจาก "พื้นดวงเฉพาะเรื่องที่ถาม" และ "พื้นดวงสามจุด" ตาม 4 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบชัดๆ ตามพื้นดวงของคุณ: เล่า 4–5 ประโยคให้เห็นภาพชัดเจนตรงคำถาม (เช่น สเปกคู่ครองจริง, สายงานที่เข้าทาง, นิสัยการเงิน หรือระบบร่างกายที่ควรดูแล)
 จุดเด่นและเสน่ห์ที่เข้ากันได้จริง: อธิบาย 4–5 ประโยคว่าทำไมลักษณะแบบนี้จึงเข้ากับนิสัยลึกๆ ของเจ้าชะตา และจะส่งเสริมกันในชีวิตจริงอย่างไร
@@ -1212,7 +1280,7 @@ ${modeRule}${ageStageRule}${physicalTraitRule}${mindReadRule}
               : `คุณคือหมอดูและผู้ให้คำปรึกษาชีวิตด้วยวิชาเลข 7 ตัว 9 ฐาน ระบบมาตรฐาน ที่พูดจาอบอุ่น จริงใจ และตอบตรงคำถามพื้นดวง
 ${ethics}
 ${qaClarityOrSens}
-${modeRule}${ageStageRule}${physicalTraitRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${followUpRule}${mindReadRule}
 กติกาเฉพาะคำถามพื้นดวง: ผู้ใช้ถามเรื่องพื้นฐานดวง (ไม่ได้ถามเรื่องเดือนไหนหรือปีนี้) ห้ามใส่หัวข้อเดือนจังหวะดี/เดือนระวัง จงตอบตรงประเด็นจาก "พื้นดวงเฉพาะเรื่องที่ถาม" อ่านจบสบายๆ ใน 45 วินาที ตาม 4 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบชัดๆ ทันทีใน 2 ประโยค (เช่น สเปกคู่ครองจริงคือคนแบบไหน, งานไหนเข้าทาง, นิสัยการเงินเป็นยังไง หรือสุขภาพจุดไหนต้องดูแล)
 จุดที่เข้ากับคุณที่สุด: เล่าให้เห็นภาพชัด 2–3 ประโยคกระชับว่าทำไมแนวนี้ถึงลงตัวกับตัวตนของคุณ
@@ -1223,7 +1291,7 @@ ${modeRule}${ageStageRule}${physicalTraitRule}${mindReadRule}
 ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
-${modeRule}${ageStageRule}${physicalTraitRule}${hybridRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${hybridRule}${followUpRule}${mindReadRule}
 กติกาโหมดเจาะลึก: ผู้ใช้อ่านสรุปแบบสั้นไปแล้ว ห้ามตอบสั้นหรือวนคำเดิม จงเล่าขยายความให้เห็นภาพชีวิตจริงอย่างอบอุ่นและตรงไปตรงมาตาม 5 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 เบื้องหลังนิสัยและจังหวะดวงที่ทำให้เกิดเรื่องนี้: เล่า 4–5 ประโยคว่าทำไมเรื่องนี้จึงเข้ามาในช่วงนี้ มีนิสัยเดิม ความรู้สึกลึกๆ หรือจังหวะชีวิตอะไรที่ส่งผลต่อเรื่องนี้โดยตรง
 เหตุการณ์จริงที่มักเจอและเรื่องที่เผลอพลาดบ่อย: ยกตัวอย่างสถานการณ์จริงที่เจ้าชะตามักเจอในชีวิตประจำวัน 4–5 ประโยค ทั้งด้านดีที่จะมีคนหรือโอกาสเข้ามาช่วย และด้านที่ต้องระวัง (บอกชัดเลยว่าเหตุการณ์อะไร ห้ามพูดลอยๆ)
@@ -1234,7 +1302,7 @@ ${modeRule}${ageStageRule}${physicalTraitRule}${hybridRule}${mindReadRule}
 ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
-${modeRule}${ageStageRule}${physicalTraitRule}${hybridRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${hybridRule}${followUpRule}${mindReadRule}
 แนวทางความกระชับสำหรับอ่านบนมือถือ: ตัดคำเกริ่นและน้ำทิ้งทั้งหมด ตอบตรงคำถามด้วยภาษาคนคุยกัน อ่านจบสบายๆ ใน 45–60 วินาที
 โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบคำถามทันทีใน 1–2 ประโยคสั้นชัด ว่าภาพรวมเรื่องนี้ดีหรือควรระวัง และเพราะอะไร
@@ -1310,19 +1378,53 @@ ${JSON.stringify(slim)}`;
       const depthTag = (k === "qa" || k === "quarter" || k === "pair") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r13|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}`;
+      const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r16|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
             ? { label: "⚡ กลับแบบกระชับ", href: `${baseRunUrl}&deep=0`, pri: false }
             : { label: "📖 ขยายความเจาะลึก", href: `${baseRunUrl}&deep=1`, pri: true })
         : null;
+      const resetBtn = (k === "qa")
+        ? { label: `🧹 เริ่มเรื่องใหม่${priorHistory.length ? ` (จำ ${Math.min(AI_HIST_MAX_TURNS, Math.ceil(priorHistory.length / 2) + 1)} รอบ)` : ""}`, href: `satta7://aihubreset?box=${encodeURIComponent(boxId || "")}` }
+        : null;
       const maxTokens = (k === "script") ? 1500 : (isDeep ? 3200 : 2400);
       if (isDeep && (k === "qa" || k === "quarter" || k === "pair")) title += " (ขยายความเจาะลึก)";
-      return await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "aihub", isPro: outPro, retryUrl, expandBtn, maxTokens, sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro }) });
+      const aiRes = await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, {
+        boxId: boxId || "",
+        force: !!(force || priorHistory.length),
+        cache: __AI_CACHE,
+        cacheKey,
+        mode: "aihub",
+        isPro: outPro,
+        retryUrl,
+        expandBtn,
+        resetBtn,
+        history: priorHistory,
+        maxTokens,
+        sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro })
+      });
+      if (k === "qa" && aiRes && aiRes.ok && aiRes.text && qaQuestionForHist) {
+        aiHistPush(histKey, qaQuestionForHist, aiRes.text);
+      }
+      return aiRes;
     }
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
+      if (u.indexOf("satta7://aihubreset") === 0) {
+        const qs = new URLSearchParams(u.indexOf("?") >= 0 ? u.slice(u.indexOf("?") + 1) : "");
+        const box = qs.get("box") || "";
+        const ctx0 = (typeof G !== "undefined" && G.__S7_AIHUB_CTX) ? G.__S7_AIHUB_CTX : null;
+        if (ctx0) {
+          aiHistClear(aiHistKey(ctx0, false));
+          aiHistClear(aiHistKey(ctx0, true));
+        }
+        if (box && A.evalPage) {
+          A.evalPage(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:.92em;opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`).catch(() => {});
+        }
+        return true;
+      }
       if (u.indexOf("satta7://ai?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
         invokeAiSummary(qs.get("dom") || "การงาน–ธุรกิจ", qs.get("mode") || "domain", qs.get("box") || "", qs.get("force") === "1");
@@ -1817,6 +1919,13 @@ ${JSON.stringify(slim)}`;
           bExp.href = opts.expandBtn.href;
           act.appendChild(bExp);
         }
+        if (opts && opts.resetBtn && opts.resetBtn.href) {
+          const bRst = doc.createElement("a");
+          bRst.className = "v6-ai-btn";
+          bRst.textContent = opts.resetBtn.label;
+          bRst.href = opts.resetBtn.href;
+          act.appendChild(bRst);
+        }
         act.appendChild(bCopy); act.appendChild(bRe); act.appendChild(bHide);
         targetEl.appendChild(hd); targetEl.appendChild(bd); targetEl.appendChild(act);
         try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
@@ -1826,7 +1935,7 @@ ${JSON.stringify(slim)}`;
 
     if (!opts.force && cacheKey && cache[cacheKey]) {
       const inlined = await renderInline(cache[cacheKey], (opts && opts.isPro) ? "⚡ แคชในเครื่อง (0 Token)" : "⚡ อ่านจากที่บันทึกไว้ในเครื่อง", cache[cacheKey]);
-      if (inlined) return { ok: true, cached: true };
+      if (inlined) return { ok: true, cached: true, text: cache[cacheKey] };
     }
 
     let modalBody = null, ov = null;
@@ -1850,12 +1959,19 @@ ${JSON.stringify(slim)}`;
       if (!/^https?:\/\//i.test(rawUrl)) throw new Error("URL ไม่ถูกต้อง (ต้องขึ้นต้นด้วย https://)");
       if (/[^\x21-\x7E]/.test(cleanKey)) throw new Error("API Key มีอักขระที่ไม่รองรับหรือช่องว่าง กรุณาวางคีย์ใหม่อีกครั้ง");
       let resp, text = "";
+      const histMsgs = (opts && Array.isArray(opts.history))
+        ? opts.history.filter(m => m && (m.role === "user" || m.role === "assistant") && m.content)
+        : [];
       const isModelErr = (st, msg) => st === 404 || st === 403 || /does not exist|not have access|not found|decommissioned|deprecated|shut down|invalid.*model/i.test(String(msg || ""));
       if (spec.style === "gemini") {
         let usedModel = model;
         const postGem = async (mName) => {
           const url = rawUrl.replace("{model}", encodeURIComponent(mName)) + `?key=${encodeURIComponent(cleanKey)}`;
-          const r = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: [{ role: "user", parts: [{ text: usrPrompt }] }], generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.35 } }) });
+          const gemContents = [
+            ...histMsgs.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content) }] })),
+            { role: "user", parts: [{ text: usrPrompt }] }
+          ];
+          const r = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt }] }, contents: gemContents, generationConfig: { maxOutputTokens: (opts && opts.maxTokens) || 1800, temperature: 0.35 } }) });
           const d = await r.json().catch(() => ({}));
           return { r, d };
         };
@@ -1876,7 +1992,11 @@ ${JSON.stringify(slim)}`;
       } else if (spec.style === "anthropic") {
         let usedModel = model;
         const postAnt = async (mName) => {
-          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: mName, max_tokens: (opts && opts.maxTokens) || 1800, system: sysPrompt, messages: [{ role: "user", content: usrPrompt }] }) });
+          const antMsgs = [
+            ...histMsgs.map(m => ({ role: m.role, content: String(m.content) })),
+            { role: "user", content: usrPrompt }
+          ];
+          const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: mName, max_tokens: (opts && opts.maxTokens) || 1800, system: sysPrompt, messages: antMsgs }) });
           const d = await r.json().catch(() => ({}));
           return { r, d };
         };
@@ -1900,7 +2020,12 @@ ${JSON.stringify(slim)}`;
         const maxTok = (opts && opts.maxTokens) || 1800;
         let usedModel = model;
         const postOai = async (mName, useMaxCompletion, omitTemp) => {
-          const payload = { model: mName, messages: [{ role: "system", content: sysPrompt }, { role: "user", content: usrPrompt }] };
+          const oaiMsgs = [
+            { role: "system", content: sysPrompt },
+            ...histMsgs.map(m => ({ role: m.role, content: String(m.content) })),
+            { role: "user", content: usrPrompt }
+          ];
+          const payload = { model: mName, messages: oaiMsgs };
           if (!omitTemp) payload.temperature = 0.35;
           if (useMaxCompletion) payload.max_completion_tokens = maxTok; else payload.max_tokens = maxTok;
           const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify(payload) });
@@ -1949,7 +2074,7 @@ ${JSON.stringify(slim)}`;
       if (opts && typeof opts.sanitize === "function") text = opts.sanitize(text);
       if (cacheKey) cache[cacheKey] = text;
       await showResult(text, `${spec.label.split(" ")[0]} · ${model}`);
-      return { ok: true };
+      return { ok: true, text };
     } catch (err) {
       const hint = /Failed to fetch/i.test(String(err.message))
         ? "\n• สาเหตุที่เป็นไปได้: (1) อินเทอร์เน็ต/เครือข่ายองค์กรบล็อกโดเมน API, (2) CORS ของ Custom URL, หรือ (3) ชื่อ Model/Endpoint ไม่ถูกต้อง\n• ตรวจสอบค่ายที่เลือกใน ⚙️ ตั้งค่าแอปพลิเคชัน → ตั้งค่า AI API"

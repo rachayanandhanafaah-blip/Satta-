@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T17:15:00+07:00";
+const BUILD_AT = "2026-12-22T19:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -14797,7 +14797,9 @@ const analyze_chart = analyzeChart;
   // Dual-Mode Editorial Transit Overview Narrative (for trTq overview — ZERO scores, ZERO zones)
   function buildTransitOverviewNarrative(bundle, who, lab0, hitList, isPro) {
     const ev = (txt) => (isPro && txt ? ` (${txt})` : "");
-    const items = DOMAINS.map(dom => {
+    const ageNow = Number((bundle && bundle.age) || (bundle && bundle.byDom && bundle.byDom["การงาน–ธุรกิจ"] && bundle.byDom["การงาน–ธุรกิจ"].res && bundle.byDom["การงาน–ธุรกิจ"].res.input_normalized && bundle.byDom["การงาน–ธุรกิจ"].res.input_normalized.age_ying) || 30);
+    const activeDoms = (!isPro && ageNow < 12) ? ["การศึกษา–การสอบ", "สุขภาพ"] : DOMAINS;
+    const items = activeDoms.map(dom => {
       const res = bundle.byDom[dom].res;
       return { dom, short: dom.split("–")[0], res, s100: computeScore100(res, null) };
     });
@@ -15090,12 +15092,26 @@ ${TONE_ANCHOR_USER}`;
     </div></details></div>`;
   }
 
+  function orderDomainsByAge(age) {
+    const a = Number(age || 30);
+    if (a < 12) return ["การศึกษา–การสอบ", "สุขภาพ", "การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน", "วิกฤต–คดีความ"];
+    if (a <= 22) return ["การศึกษา–การสอบ", "การงาน–ธุรกิจ", "สุขภาพ", "ความรัก–แต่งงาน", "การเงิน–สินเชื่อ", "วิกฤต–คดีความ"];
+    if (a <= 34) return ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน", "สุขภาพ", "การศึกษา–การสอบ", "วิกฤต–คดีความ"];
+    if (a <= 59) return ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "สุขภาพ", "ความรัก–แต่งงาน", "วิกฤต–คดีความ", "การศึกษา–การสอบ"];
+    return ["สุขภาพ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน", "การงาน–ธุรกิจ", "วิกฤต–คดีความ", "การศึกษา–การสอบ"];
+  }
+
   function renderDomainCard(bundle, prefix) {
     const pro = isProMode();
-    const radios = DOMAINS.map((dom, i) => `<input type="radio" name="${prefix}d" id="${prefix}d-${i}" class="kn-r"${i===0?" checked":""}>`).join("");
-    const nav = `<div class="tp-fbar subnav v6bar" style="flex-wrap:wrap;gap:4px;">` +
-      DOMAINS.map((dom, i) => `<label for="${prefix}d-${i}" class="tp-fb">${DOM_IC[dom]} ${eH(dom.split("–")[0])}</label>`).join("") + `</div>`;
-    const panes = DOMAINS.map((dom, i) => {
+    const ageNow = Number((bundle && bundle.age) || (bundle && bundle.byDom && bundle.byDom["การงาน–ธุรกิจ"] && bundle.byDom["การงาน–ธุรกิจ"].res && bundle.byDom["การงาน–ธุรกิจ"].res.input_normalized && bundle.byDom["การงาน–ธุรกิจ"].res.input_normalized.age_ying) || 30);
+    const ordered = orderDomainsByAge(ageNow);
+    const isChildFold = !pro && ageNow < 12;
+    const radios = ordered.map((dom, i) => `<input type="radio" name="${prefix}d" id="${prefix}d-${i}" class="kn-r"${i===0?" checked":""}>`).join("");
+    const mkLbl = (dom, i) => `<label for="${prefix}d-${i}" class="tp-fb">${DOM_IC[dom]} ${eH(dom.split("–")[0])}</label>`;
+    const nav = isChildFold
+      ? `<div class="tp-fbar subnav v6bar" style="flex-wrap:wrap;gap:4px;">${ordered.slice(0, 2).map((d, i) => mkLbl(d, i)).join("")}<details class="s5wk-det" style="width:100%;margin:6px 0 0;"><summary style="font-size:var(--fs6);padding:7px 0;">🌱 ดูแนวโน้มระยะยาวเมื่อเติบโตเป็นผู้ใหญ่ (งาน · เงิน · คู่ครอง · ข้อควรระวัง)</summary><div style="display:flex;flex-wrap:wrap;gap:4px;padding-bottom:8px;">${ordered.slice(2).map((d, idx) => mkLbl(d, idx + 2)).join("")}</div></details></div>`
+      : `<div class="tp-fbar subnav v6bar" style="flex-wrap:wrap;gap:4px;">` + ordered.map((dom, i) => mkLbl(dom, i)).join("") + `</div>`;
+    const panes = ordered.map((dom, i) => {
       const r = bundle.byDom[dom].res;
       const narr = buildTransitTopicNarrative(r, dom.split("–")[0], "ปีนี้", null, pro);
       const gm = r.month_transits.filter(m => m.quality === "golden").map(m => fmtThaiMonth(m.thai_month)).join(", ") || "—";
@@ -15115,7 +15131,10 @@ ${TONE_ANCHOR_USER}`;
         <div class="v6-ai-box" id="${boxId}"></div>
       </div>`;
     }).join("");
-    return `<div class="card" id="s7v6-${prefix}"><h2>✨ สรุปคำทำนายดวงจรรายเรื่อง (เลือกหัวข้อ)</h2>${radios}${nav}${panes}</div>`;
+    const cardTitle = isChildFold
+      ? "🌱 สรุปคำทำนายรายเรื่องสำหรับวัยเด็ก (โหมดผู้ปกครอง)"
+      : (ageNow >= 60 ? "🌿 สรุปคำทำนายดวงจรรายเรื่อง (เรียงสุขภาพขึ้นก่อน)" : "✨ สรุปคำทำนายดวงจรรายเรื่อง (เลือกหัวข้อ)");
+    return `<div class="card" id="s7v6-${prefix}"><h2>${cardTitle}</h2>${radios}${nav}${panes}</div>`;
   }
 
   function renderTransitEvidence(bundle) {
@@ -15692,9 +15711,51 @@ ${TONE_ANCHOR_USER}`;
       };
     })();
 
+    const gender_profile = (() => {
+      const rawSex = String((ch.p && ch.p.sex) || (typeof sexOf === "function" ? sexOf(ch) : "") || "").trim().toLowerCase();
+      const sCode = (rawSex === "m" || rawSex === "male" || rawSex === "ชาย") ? "m"
+        : (rawSex === "f" || rawSex === "female" || rawSex === "หญิง") ? "f" : "";
+      const sexLabel = sCode === "m" ? "ชาย" : sCode === "f" ? "หญิง" : "ไม่ได้ระบุ";
+      const aStar = ch.rows && ch.rows.day ? ch.rows.day[0] : 1;
+      const tStar = ch.rows && ch.rows.month ? ch.rows.month[0] : 1;
+      const pStar = ch.rows && ch.rows.month ? ch.rows.month[6] : 1;
+      const ga = !!(P[aStar] && P[aStar].good);
+      const gt = !!(P[tStar] && P[tStar].good);
+      const gp = !!(P[pStar] && P[pStar].good);
+      let selfStyle = "";
+      if (ga !== gt) {
+        selfStyle = "บุคลิกผสมผสาน มีทั้งมุมอ่อนโยนละเมียดละไมและมุมเข้มแข็งเด็ดขาดในตัวเอง";
+      } else if (sCode && SELF_SEX[sCode]) {
+        selfStyle = SELF_SEX[sCode][ga][1];
+      } else {
+        selfStyle = ga
+          ? "บุคลิกพื้นฐานโน้มไปทางอ่อนโยน นุ่มนวล ละเอียดลออ"
+          : "บุคลิกพื้นฐานโน้มไปทางเข้มแข็ง เด็ดขาด กล้าแกร่ง";
+      }
+      let partnerStyle = "";
+      if (sCode && PATNI_SEX[sCode]) {
+        partnerStyle = PATNI_SEX[sCode][gp][1];
+      } else {
+        partnerStyle = gp
+          ? "คู่มักมีบุคลิกนุ่มนวล อ่อนโยน ใส่ใจรายละเอียด"
+          : "คู่มักมีบุคลิกเข้มแข็ง เด็ดขาด เป็นผู้นำและลุยๆ";
+      }
+      const out = {
+        "เพศเจ้าชะตา": sexLabel,
+        "บุคลิกภาพตามเพศ": selfStyle,
+        "สไตล์คู่ครองตามพื้นดวง": partnerStyle
+      };
+      if (isPro) {
+        const kLbl = g => g ? "ศุภเคราะห์ (เพศหญิง)" : "บาปเคราะห์ (เพศชาย)";
+        out["หลักฐานกฎเพศดาว"] = `อัตตะ ดาว ${TH_NUM[aStar]} ${kLbl(ga)} · ตนุ ดาว ${TH_NUM[tStar]} ${kLbl(gt)} · ปัตนิ ดาว ${TH_NUM[pStar]} ${kLbl(gp)} (ภาค ๑ น.๓๘–๔๐)`;
+      }
+      return out;
+    })();
+
     const ctx = {
       name: (ch.p && ch.p.name) || "เจ้าชะตา",
       age: ageYing,
+      gender_profile,
       life_stage,
       physical_traits,
       star_sign_bank,
@@ -15788,33 +15849,50 @@ ${TONE_ANCHOR_USER}`;
           ? "การสื่อสาร การเขียนตอบ และการจัดการเอกสารสอบค่อนข้างราบรื่น"
           : "ต้องระวังความสะเพร่าเรื่องการอ่านโจทย์ เอกสารสมัคร หรือการกรอกข้อมูล ควรตรวจทานซ้ำ ๒ รอบทุกครั้ง";
 
+        const basePowerVibe = (b4) => {
+          const n = Number(b4 || 0);
+          if (n === 19 || n === 16 || n === 18) return "แรงหนุนพื้นฐานสูง มักได้โอกาสใหญ่หรือมีผู้ใหญ่/คนรอบข้างเปิดทางให้ก้าวกระโดด";
+          if (n === 14 || n === 15 || n === 11) return "เติบโตด้วยฝีมือ ความน่าเชื่อถือ และเสน่ห์เฉพาะตัว ยิ่งสะสมประสบการณ์ยิ่งมั่นคง";
+          if (n === 13) return "มีจังหวะเด่นชัดและเป็นที่จดจำง่าย แต่ต้องคุมความใจร้อนและรับมือแรงจับตามองให้ดี";
+          if (n === 12 || n === 17 || n === 21) return "ต้องอาศัยการปรับตัวและความยืดหยุ่นสูง ช่วงแรกอาจลองผิดลองถูกก่อนจะจับทางที่ใช่ได้";
+          if (n === 7 || n === 10 || n === 20) return "เป็นแนวค่อยเป็นค่อยไป สำเร็จช้าแต่ยืนระยะได้นาน ต้องอาศัยความอดทนและวางแผนเผื่อแรงต้าน";
+          if (n === 9) return "มีแรงคุ้มครองและจังหวะพลิกฟื้นได้เมื่อตั้งสติและยึดความถูกต้อง";
+          return "เดินหน้าได้สม่ำเสมอเมื่อลงมือทำต่อเนื่องและไม่รีบเร่งเกินไป";
+        };
+
         return {
           "ความรัก–แต่งงาน": isPro ? {
             "บุคลิกคู่ครอง_ปัตนิ": PAT_VIBE[pat.star] || PAT_VIBE[5],
             "รูปแบบความสัมพันธ์": patStyle,
+            "น้ำหนักฐานรองรับ_ปัตนิ": `${basePowerVibe(pat.base4)} (ฐาน ${TH(pat.base4)} ${sumName(pat.base4)})`,
             "สไตล์ความรัก_ศุกร์": venStyle,
-            "หลักฐาน": `ปัตนิ ดาว ${TH_NUM[pat.star]} ฐาน ${TH(pat.base4)}${patInfo.badTop.length ? " ชน" + patInfo.badTop.join("·") : " ปลอดเสีย"} · ดาวศุกร์ ๖ ${cl.ven.clean ? "ปลอดเสีย" : "ชน" + cl.ven.badTop.join("·")}`
+            "หลักฐาน": `ปัตนิ ดาว ${TH_NUM[pat.star]} ฐาน ${TH(pat.base4)} (${sumName(pat.base4)})${patInfo.badTop.length ? " ชน" + patInfo.badTop.join("·") : " ปลอดเสีย"} · ดาวศุกร์ ๖ ${cl.ven.clean ? "ปลอดเสีย" : "ชน" + cl.ven.badTop.join("·")}`
           } : {
             "บุคลิกคู่ครองที่เข้ากัน": PAT_VIBE[pat.star] || PAT_VIBE[5],
             "รูปแบบความสัมพันธ์ที่ลงตัว": patStyle,
+            "จังหวะความมั่นคงของความรัก": basePowerVibe(pat.base4),
             "สไตล์ความรักที่ควรดูแล": venStyle
           },
           "การงาน–ธุรกิจ": isPro ? {
             "สายงานที่เหมาะ_กัมมะ": KAM_VIBE[kam.star] || KAM_VIBE[1],
             "ลักษณะการทำงาน": kamFlow,
+            "น้ำหนักฐานรองรับ_กัมมะ": `${basePowerVibe(kam.base4)} (ฐาน ${TH(kam.base4)} ${sumName(kam.base4)})`,
             "จุดเด่นทักษะ": skillNote,
-            "หลักฐาน": `กัมมะ ดาว ${TH_NUM[kam.star]} ฐาน ${TH(kam.base4)}${kamInfo.badTop.length ? " ชน" + kamInfo.badTop.join("·") : " ปลอดเสีย"} · ทักษะ ๓–๔–๕ ปลอดเสีย ${TH(cl.skillClean.length)}/๓`
+            "หลักฐาน": `กัมมะ ดาว ${TH_NUM[kam.star]} ฐาน ${TH(kam.base4)} (${sumName(kam.base4)})${kamInfo.badTop.length ? " ชน" + kamInfo.badTop.join("·") : " ปลอดเสีย"} · ทักษะ ๓–๔–๕ ปลอดเสีย ${TH(cl.skillClean.length)}/๓`
           } : {
             "สายงานและบทบาทที่เข้าทาง": KAM_VIBE[kam.star] || KAM_VIBE[1],
             "สไตล์การทำงานที่ไปได้ไกล": kamFlow,
+            "แนวโน้มการเติบโตของงาน": basePowerVibe(kam.base4),
             "ข้อได้เปรียบด้านทักษะ": skillNote
           },
           "การเงิน–สินเชื่อ": isPro ? {
             "สไตล์การเงิน_ธนัง": THA_VIBE[tha.star] || THA_VIBE[1],
             "โครงสร้างทรัพย์": moneyNote,
-            "หลักฐาน": `ธนัง ดาว ${TH_NUM[tha.star]} ฐาน ${TH(tha.base4)}${cl.thanachok.length ? " · ธนโชค ดาว " + TH_NUM[cl.thanachok[0].star] : (thaInfo.badTop.length ? " ชน" + thaInfo.badTop.join("·") : " ปลอดเสีย")}`
+            "น้ำหนักฐานรองรับ_ธนัง": `${basePowerVibe(tha.base4)} (ฐาน ${TH(tha.base4)} ${sumName(tha.base4)})`,
+            "หลักฐาน": `ธนัง ดาว ${TH_NUM[tha.star]} ฐาน ${TH(tha.base4)} (${sumName(tha.base4)})${cl.thanachok.length ? " · ธนโชค ดาว " + TH_NUM[cl.thanachok[0].star] : (thaInfo.badTop.length ? " ชน" + thaInfo.badTop.join("·") : " ปลอดเสีย")}`
           } : {
             "นิสัยการหาเงินและการใช้เงิน": THA_VIBE[tha.star] || THA_VIBE[1],
+            "แรงส่งด้านการสะสมทรัพย์": basePowerVibe(tha.base4),
             "วิธีเก็บเงินให้อยู่": moneyNote
           },
           "สุขภาพ": isPro ? {
@@ -16009,6 +16087,107 @@ ${TONE_ANCHOR_USER}`;
             return item;
           }).filter(Boolean);
         } catch (e) { return []; }
+      })(),
+      past_2y_calibration: (() => {
+        try {
+          const curAge = (base.input_normalized && base.input_normalized.age_ying) || base.age || 1;
+          if (curAge < 15) return [];
+          const curBE = nowD.getFullYear() + 543;
+          const GOOD_B4 = new Set([11, 13, 14, 16, 18, 19]);
+          const BAD_B4  = new Set([3, 4, 6, 7, 8, 10, 12, 20]);
+          const BAD_H   = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
+          const HOUSE_PAST = {
+            "อัตตะ": "มีการตัดสินใจเปลี่ยนบทบาทหรือเริ่มต้นเส้นทางใหม่ด้วยตัวเอง",
+            "ตนุ": "โฟกัสเรื่องดูแลตัวเอง ภาพลักษณ์ หรือตั้งหลักชีวิตใหม่",
+            "ธนัง": "มีเรื่องจัดการเงินก้อน เก็บออม หรือปรับโครงสร้างรายได้",
+            "กระดุมภะ": "กระแสเงินสดหมุนแรง มีทั้งรายรับและรายจ่ายที่ต้องคุมใกล้ชิด",
+            "สหัชชะ": "เดินทางบ่อย ติดต่อผู้คน หรือมีเรื่องกับเพื่อนร่วมงาน/คนใกล้ชิด",
+            "ปิตา": "มีบทบาทเกี่ยวกับผู้ใหญ่ หัวหน้างาน หรือเรื่องความรับผิดชอบสำคัญ",
+            "มาตา": "มีเรื่องดูแลครอบครัว ผู้ใหญ่ในบ้าน หรือความผูกพันทางใจ",
+            "พันธุ": "มีเหตุเกี่ยวข้องกับบ้าน ที่อยู่อาศัย รถ หรือการขยับขยายของครอบครัว",
+            "ปุตตะ": "ได้เริ่มโปรเจกต์ใหม่ งานเสริม หรือมีเรื่องเกี่ยวข้องกับบริวาร/บุตรหลาน",
+            "โภคา": "มีเรื่องจัดการทรัพย์สิน บ้าน ที่ดิน หรือภาระผ่อนระยะยาว",
+            "ศุภะ": "มีโอกาสก้าวหน้า ได้รับคำชื่นชม หรือมีผู้ใหญ่ช่วยเปิดทาง",
+            "กัมมะ": "งานหลักขยับเปลี่ยน ภาระงานหนักขึ้น หรือมีการเปลี่ยนบทบาทหน้าที่",
+            "ลาภะ": "มีโอกาสพิเศษ โชคจากการลงมือทำ หรือได้ผลตอบแทนที่น่าพอใจ",
+            "ปัตนิ": "มีจุดเปลี่ยนเรื่องความรัก คู่ครอง หรือการจับมือทำหุ้นส่วน",
+            "มัชฌิมา": "ต้องประสานงานกับคนหลายฝ่ายหรือปรับตัวในสังคมใหม่",
+            "หินะ": "เจอช่วงที่แผนเดิมสะดุด ต้องปรับวิธีคิดและยอมตัดสิ่งที่ไม่เวิร์กออก",
+            "อริ": "เจอโจทย์แก้ปัญหา ความเห็นต่าง หรือแรงกดดันที่ต้องใช้ความอดทนสูง",
+            "มรณะ": "มีการเปลี่ยนแปลงใหญ่ ย้ายที่/จบเรื่องเก่าเพื่อเริ่มบทใหม่ หรือดูแลสุขภาพจริงจัง",
+            "พยายะ": "มีเรื่องเบื้องหลังที่เหนื่อยใจ การเดินทางไกล หรือต้องพักฟื้นพลังชีวิต"
+          };
+          const SRI_PAST = {
+            1: "ชื่อเสียงและแรงหนุนจากผู้ใหญ่", 2: "เสน่ห์และการช่วยเหลือจากคนรอบข้าง",
+            3: "พลังลงมือทำและการปิดงานยาก", 4: "การเจรจา ค้าขาย และการสื่อสาร",
+            5: "ความรู้ การเรียน และความน่าเชื่อถือ", 6: "การเงินและความสุขในชีวิตส่วนตัว",
+            7: "ความมั่นคงระยะยาวและทรัพย์สิน", 8: "โอกาสใหม่จากต่างถิ่นหรือออนไลน์"
+          };
+          const KALI_PAST = {
+            1: "ความตึงเครียดเรื่องศักดิ์ศรีหรือผู้ใหญ่", 2: "อารมณ์อ่อนไหวหรือพักผ่อนไม่พอ",
+            3: "ความรีบร้อน คำพูดแรง หรืออุบัติเหตุเล็กน้อย", 4: "เอกสาร สัญญา หรือความเข้าใจผิดด้านคำพูด",
+            5: "ความดื้อในเหตุผลหรือรายละเอียดที่มองข้าม", 6: "รายจ่ายตามใจตัวเองหรือความน้อยใจ",
+            7: "ภาระสะสม ความเครียด หรืออาการปวดเมื่อย", 8: "ความเสี่ยงจากข้อมูลไม่ครบหรือการตัดสินใจไว"
+          };
+          return [-2, -1].map(off => {
+            const targetAge = curAge + off;
+            if (targetAge < 12) return null;
+            const b = runAll(ch, targetAge);
+            const r0 = b && b.byDom && b.byDom["การงาน–ธุรกิจ"] && b.byDom["การงาน–ธุรกิจ"].res;
+            if (!r0) return null;
+            const yt = r0.year_transit || {};
+            const tk = r0.taksa || {};
+            const b4 = Number(yt.base4 || 0);
+            const hName = yt.house || "ตนุ";
+            const isBadH = BAD_H.has(hName);
+            const tone = (!isBadH && GOOD_B4.has(b4)) ? "ปีที่จังหวะเปิดและขยับก้าวหน้าได้ชัด"
+              : (isBadH && BAD_B4.has(b4)) ? "ปีที่เหนื่อยและมีบททดสอบให้ต้องประคองตัว"
+              : "ปีที่มีทั้งโอกาสและโจทย์ให้ปรับแผนควบคู่กัน";
+            const item = {
+              "ปีพศ": `พ.ศ. ${TH(curBE + off)} (${off === -2 ? "๒ ปีก่อน" : "ปีที่แล้ว"})`,
+              "อายุย่าง": `${TH(targetAge)} ปี`,
+              "บรรยากาศปีนั้น": tone,
+              "เหตุการณ์เด่นที่มักเกิด": HOUSE_PAST[hName] || "การปรับตัวในเรื่องงานและชีวิต",
+              "ด้านที่เคยเปิดเด่น": SRI_PAST[tk.sri] || "โอกาสจากการลงมือทำ",
+              "บททดสอบที่เคยผ่าน": KALI_PAST[tk.kali] || "ความเหนื่อยล้าและการปรับแผน"
+            };
+            if (isPro) {
+              item["หลักฐานสอบทานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี=${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี=${STAR_TH8[tk.kali] || tk.kali || ""}`;
+            }
+            return item;
+          }).filter(Boolean);
+        } catch (e) { return []; }
+      })(),
+      daily_timing: (() => {
+        try {
+          if (typeof yamYatraOf !== "function" || typeof rerkMongkolOf !== "function") return null;
+          const fmtDay = (dObj, label, includeCur) => {
+            const Y = yamYatraOf(dObj);
+            const M = rerkMongkolOf(dObj);
+            const all = [...(Y.daySlots || []), ...(Y.nightSlots || [])];
+            const good = all.filter(s => s.cls === "g").map(s => `${TH(s.time)} น. (${s.name})`).slice(0, 5);
+            const avoid = all.filter(s => s.cls === "b").map(s => `${TH(s.time)} น. (${s.name})`).slice(0, 5);
+            const out = {
+              "วัน": `${label} — วัน${Y.dayName}`,
+              "ช่วงเวลาดีเด่น": good.length ? good.join(", ") : "ช่วงกลางวันปลอดภัยทั่วไป",
+              "ช่วงเวลาควรเลี่ยง": avoid.length ? avoid.join(", ") : "ไม่มีช่วงต้องเลี่ยงเป็นพิเศษ",
+              "ทิศมงคล": `ทิศ${M.dir}`,
+              "ฤกษ์งานสำคัญ": (M.slots || []).map(s => `${s.label} ${TH(s.time)} น.`).join(" · ")
+            };
+            if (includeCur && Y.cur) {
+              out["ช่วงเวลาตอนนี้"] = `${TH(Y.cur.time)} น. (${Y.cur.name} — ${Y.cur.short})`;
+            }
+            if (isPro) {
+              out["หลักฐานยามและฤกษ์"] = `ยามยาตราวัน${Y.dayName} · ข้าง${M.phase} · กำลังวัน ${TH(M.pow)}${M.avoidMonthHit ? " · ตรงเดือนเว้นงานมงคลใหญ่" : ""}`;
+            }
+            return out;
+          };
+          const tomD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + 1, 9, 0, 0);
+          return {
+            "วันนี้": fmtDay(nowD, "วันนี้", true),
+            "พรุ่งนี้": fmtDay(tomD, "พรุ่งนี้", false)
+          };
+        } catch (e) { return null; }
       })(),
       year_boundary: (() => {
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((ch.p && ch.p.iso) || ""));
@@ -16301,6 +16480,38 @@ function daySum(ch) {   // v3.9.5 แถบสรุปวัน: บรรท�
   return `<a class="dsum" href="satta7://day"><span class="dsl">${x.l1}<br>${x.l2}</span><span class="dsm">ดูเพิ่ม ›</span></a>`;
 }
 
+function lifeStageBanner(ch, tabId) {
+  if (!ch || ch.synth || !ch.born || !["s1", "s2", "s3", "s4"].includes(tabId)) return "";
+  const age = (typeof ageYingOf === "function") ? ageYingOf(ch.born, appNow()) : ((typeof ageExactY === "function") ? Math.floor(ageExactY(ch.born, appNow())) + 1 : 0);
+  if (!age || age <= 0) return "";
+  const pro = (typeof proOn === "function") && proOn();
+  let ic = "", title = "", desc = "";
+  if (age < 12) {
+    ic = "🌱";
+    title = pro ? `วัยเด็ก (อายุย่าง ${TH(age)} ปี) · คำเตือนจรรยาบรรณ` : `โหมดผู้ปกครอง · วัยเด็ก (อายุย่าง ${TH(age)} ปี)`;
+    desc = pro
+      ? "ตามจรรยาบรรณตำรา งดทายชะตาร้าย คู่ครอง หนี้สิน หรือคดีความกับเด็กโดยตรง ให้สื่อสารในมุมให้คำแนะนำผู้ปกครอง (โหมด Pro ยังแสดงข้อมูลครบทุกหมวดเพื่อการวิเคราะห์)"
+      : "เน้นดูพื้นนิสัย แววความถนัด การเรียน และการดูแลสุขภาพของน้องเป็นหลัก ส่วนหมวดผู้ใหญ่พับเก็บไว้ในกล่องด้านล่างอย่างอ่อนโยน สามารถกดคลี่ดูแนวโน้มระยะยาวได้ทุกเมื่อ";
+  } else if (age <= 22) {
+    ic = "🎓";
+    title = `วัยเรียน–วัยรุ่น (อายุย่าง ${TH(age)} ปี)`;
+    desc = "จัดลำดับความสำคัญที่ การเรียน–การสอบ ความถนัด และสุขภาพ ขึ้นก่อน โดยยังเปิดดูทุกหมวดได้ครบตามปกติ";
+  } else if (age <= 34) {
+    ic = "🚀";
+    title = `วัยเริ่มต้นสร้างตัว (อายุย่าง ${TH(age)} ปี)`;
+    desc = "เน้นการวางรากฐานอาชีพ การเก็บออม และความสัมพันธ์ระยะยาวให้มั่นคง";
+  } else if (age <= 59) {
+    ic = "🏛️";
+    title = `วัยสร้างเนื้อสร้างตัว (อายุย่าง ${TH(age)} ปี)`;
+    desc = "เน้นความมั่นคงของการงาน การเงิน ครอบครัว และบทบาทความรับผิดชอบหลัก";
+  } else {
+    ic = "🌿";
+    title = `วัยผู้ใหญ่–เกษียณ (อายุย่าง ${TH(age)} ปี)`;
+    desc = "จัดลำดับความสำคัญที่ สุขภาพ ความสบายใจ และครอบครัว ขึ้นเป็นอันดับแรก โดยยังเปิดดูหมวดการงาน การเงิน และทุกหมวดอื่นได้ครบตามปกติ";
+  }
+  return `<div class="s5wk-now" id="ls-banner" style="margin:6px 0 10px;"><div class="s5wk-now-hd"><b>${ic} ${esc(title)}</b><span class="s5wk-now-dt">ช่วงวัย</span></div><p>${esc(desc)}</p></div>`;
+}
+
 function mpRender(M, e, tab) { return withSim(M.at, () => mpRender0(M, e, tab)); }   // v3.9.37 หน้าที่สร้างใช้เวลาเดียวกับตอน mpBuild
 function mpRender0(M, e, tab) {
   const p = M.ch.p, name = esc(p.name || "ดวงกำเนิด");
@@ -16317,7 +16528,7 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       const ch = _isProS3
         ? mpChart(M, { mode: md, r, pane: r && !qSel ? r.h : "", cap: HL_CAP[t.id] || "", modeBar: bar, nav: trNavBar(M.ch, M.trs) })
         : `<div class="card">${bar}${trNavBar(M.ch, M.trs)}</div>`;
-      return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${ch}${foldSources(trTq(M.ch, M.trs))}${qSel ? "" : tmPick(t.html, md)}</div>`, BAR_MAIN); }
+      return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${lifeStageBanner(M.ch, t.id)}${ch}${foldSources(trTq(M.ch, M.trs))}${qSel ? "" : tmPick(t.html, md)}</div>`, BAR_MAIN); }
     let thtml = t.html;
     if (t.id === "s5") {
       if (proOn()) {
@@ -16332,7 +16543,7 @@ ${daySum(M.ch)}${M.ch.twinOrder ? `<div class="kv sub">ฝาแฝด · ลำ
       thtml = thtml.replace(/(<input type="radio" name="s[24]f"[^>]*?) checked>/g, "$1>").replace(`id="${e.sub}" class="kn-r">`, `id="${e.sub}" class="kn-r" checked>`);
     }
     const _showCht = (MP_CHT[t.id] && (typeof proOn === "function" && proOn())) || t.id === "s2";
-    return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${_showCht ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${thtml}</div>`, BAR_MAIN);
+    return mpPage(M, p.name || "", `${updBanner()}${head}${mpTabs(M, t.id)}<div class="tpane on" id="${t.id}"><div class="tph2">${esc(t.n)} · ${esc(t.h)}</div>${lifeStageBanner(M.ch, t.id)}${_showCht ? mpChart(M, { cap: HL_CAP[t.id] || "", controls: t.id === "s1" }) : ""}${thtml}</div>`, BAR_MAIN);
   }
   if (e.r === "p") {
     const nd = M.nodes[e.k]; if (!nd) return null;
