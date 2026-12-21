@@ -1111,7 +1111,7 @@ ${JSON.stringify(slim)}`;
       }
       const depthTag = (k === "qa" || k === "quarter") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub219|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub220|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${ctx.name}|${ctx.age}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter")
         ? (isDeep
