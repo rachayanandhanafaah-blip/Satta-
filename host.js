@@ -1694,8 +1694,27 @@ ${JSON.stringify(slim)}`;
         }
 
         const act = doc.createElement("div"); act.className = "v6-ai-act";
-        const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอก";
-        bCopy.onclick = () => { try { navigator.clipboard.writeText(plain); bCopy.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { bCopy.textContent = "📋 คัดลอก"; }, 1800); } catch (e) {} };
+        const copySafe = (txt, btn) => {
+          const done = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = "📋 คัดลอกคำตอบ"; }, 1800); };
+          const fb = () => {
+            try {
+              const ta = doc.createElement("textarea");
+              ta.value = txt; ta.setAttribute("readonly", "");
+              ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+              doc.body.appendChild(ta); ta.focus(); ta.select();
+              try { ta.setSelectionRange(0, txt.length); } catch (e) {}
+              doc.execCommand("copy"); ta.remove(); done();
+            } catch (e) {}
+          };
+          try {
+            const clip = (G.navigator && G.navigator.clipboard) || (navigator && navigator.clipboard);
+            if (clip && typeof clip.writeText === "function") {
+              clip.writeText(txt).then(done).catch(fb);
+            } else { fb(); }
+          } catch (e) { fb(); }
+        };
+        const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอกคำตอบ";
+        bCopy.onclick = () => copySafe(plain, bCopy);
         const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
         bRe.href = opts.retryUrl || (mode === "why"
           ? ("satta7://aiwhy?box=" + encodeURIComponent(boxId) + "&force=1")
