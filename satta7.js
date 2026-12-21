@@ -51,9 +51,9 @@
 // ที่มาข้อมูล: ตำรา "เลข ๗ ตัว ๙ ฐานประยุกต์" ภาค ๑ และ ภาค ๒ · ปฏิทินจันทรคติในตัวจาก yam7 v7.3+
 // 🔒 ล็อกเลขรุ่น: ผู้ใช้สั่งให้ปรับและคงที่ 5.6.2 ห้ามเปลี่ยนจนกว่าผู้ใช้จะสั่งเอง (ข้อตรวจ R115 จะไม่ผ่านถ้าเลขรุ่นไม่ตรง)
 const VERSION_LOCK = "5.6.2";
-const VERSION = "5.6.2";
+const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T04:10:00+07:00";
+const BUILD_AT = "2026-12-22T05:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15621,6 +15621,8 @@ ${TONE_ANCHOR_USER}`;
         try {
           const curAge = (base.input_normalized && base.input_normalized.age_ying) || base.age || 1;
           const curBE = nowD.getFullYear() + 543;
+          const ib3 = (ch && !ch.synth && ch.hasTime && typeof inthaBatjanOf === "function") ? inthaBatjanOf(ch) : null;
+          const exactAge0 = (ch && ch.born && typeof ageExactY === "function") ? ageExactY(ch.born, nowD) : curAge;
           const GOOD_B4 = new Set([11, 13, 14, 16, 18, 19]);
           const BAD_B4  = new Set([3, 4, 6, 7, 8, 10, 12, 20]);
           const BAD_H   = new Set(["หินะ", "อริ", "มรณะ", "พยายะ"]);
@@ -15689,6 +15691,17 @@ ${TONE_ANCHOR_USER}`;
               "ด้านที่เปิดเด่น": SRI_THEME[tk.sri] || "โอกาสจากความสม่ำเสมอ",
               "ด้านที่ควรระวัง": KALI_WARN[tk.kali] || "ความรีบร้อนและการพักผ่อน"
             };
+            const trIB = (ib3 && typeof inthaTransitAt === "function") ? inthaTransitAt(ib3, exactAge0 + off) : null;
+            if (trIB && trIB.intha && trIB.batjan) {
+              const bothW = trIB.intha.isWathana && trIB.batjan.isWathana;
+              const bothH = !trIB.intha.isWathana && !trIB.batjan.isWathana;
+              if (!isPro) {
+                if (bothW) item["ภาพรวมจังหวะปี"] += " (มีแรงหนุนเสริมจากจังหวะเวลาเกิดช่วยเปิดทางชัด)";
+                else if (bothH) item["ภาพรวมจังหวะปี"] += " (ควรเผื่อแผนสำรองเพราะจังหวะเวลาเกิดมีแรงต้านแฝง)";
+              } else {
+                item["อินทภาสจรปีนี้"] = `อินทภาสจร ${trIB.intha.isWathana ? "ภพวัฒนะ" : "ภพเสื่อม"} · บาทจันทร์จร ${trIB.batjan.isWathana ? "ภพวัฒนะ" : "ภพเสื่อม"}`;
+              }
+            }
             if (isPro) {
               item["หลักฐานปีจร"] = `ปีจรภพ${hName} ดาว ${TH_NUM[yt.star] || yt.star || ""} ฐาน ${TH(b4)} · ทักษาจร ศรี=${STAR_TH8[tk.sri] || tk.sri || ""} / กาลี=${STAR_TH8[tk.kali] || tk.kali || ""}`;
             }
@@ -19863,18 +19876,18 @@ function aiHubHTML(ch) {
     <div class="aih-p aih-p0">
       <div class="aih-card">
         <h2>💬 ถาม AI เจาะโจทย์ชีวิตจริง</h2>
-        <div class="aih-note">เลือกแนวคำถามจากคลัง ${TH(AI_Q_BANK.reduce((a, c) => a + c.qs.length, 0))} โจทย์ หรือพิมพ์คำถามของคุณเอง ตอบเจาะลึกจบในครั้งเดียว</div>
-        <div class="aih-cats" id="s7-aiq-cats">${catBtns}</div>
-        <div class="aih-qhd">
-          <div class="aih-lbl">ตัวอย่างคำถาม (แตะเพื่อใส่ลงช่อง)</div>
-          <button type="button" class="aih-rot" id="s7-aiq-rot">🔄 สุ่มชุดใหม่</button>
-        </div>
-        <div class="aih-hint" id="s7-aiq-hint">✨ คัดครบ ๔ ด้านหลัก (ความรัก ๒ · การงาน ๒ · การเงิน ๒ · โชคลาภ ๒)</div>
-        <div class="aih-chips" id="s7-aiq-chips">${chipsHtml}</div>
+        <div class="aih-note">พิมพ์ถามเรื่องที่อยากรู้ได้เลย หรือแตะไอเดียคำถามด้านล่างเพื่อใส่ลงช่อง</div>
         <div class="aih-lbl">คำถามของคุณ (สูงสุด 200 ตัวอักษร)</div>
         <textarea id="s7-aiq-inp" class="aih-inp" maxlength="200" placeholder="เช่น ปีนี้อยากเปลี่ยนงานหรือเปิดร้านใหม่ ควรเริ่มช่วงไหนและระวังอะไร?"></textarea>
         <button type="button" class="aih-go" id="s7-aiq-go">🔮 ถาม AI ตอนนี้</button>
         <div class="v6-ai-box" id="s7-aihub-qa-box"></div>
+        <div class="aih-qhd" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);">
+          <div class="aih-lbl">💡 ไอเดียคำถาม (แตะเพื่อใส่ลงช่อง · คลัง ${TH(AI_Q_BANK.reduce((a, c) => a + c.qs.length, 0))} โจทย์)</div>
+          <button type="button" class="aih-rot" id="s7-aiq-rot">🔄 สุ่มชุดใหม่</button>
+        </div>
+        <div class="aih-cats" id="s7-aiq-cats">${catBtns}</div>
+        <div class="aih-hint" id="s7-aiq-hint">✨ คัดครบ ๔ ด้านหลัก (ความรัก ๒ · การงาน ๒ · การเงิน ๒ · โชคลาภ ๒)</div>
+        <div class="aih-chips" id="s7-aiq-chips">${chipsHtml}</div>
       </div>
     </div>
     <div class="aih-p aih-p1">
