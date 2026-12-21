@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.2";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T02:35:00+07:00";
+const BUILD_AT = "2026-12-22T04:10:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -11586,7 +11586,7 @@ function inthaCompositeStripHTML(kind, basePct, modObj) {
   const title = isTr ? "คะแนนปีจรรวม ๒ วิชา" : isTp ? "คะแนนเรื่องนี้รวม ๒ วิชา" : "คะแนนพื้นดวงรวม ๒ วิชา";
   if (!modObj || !modObj.hasTime) {
     if (isTp) return "";
-    return `<div class="ic-bar m"><div class="ic-top"><span class="ic-sc">${title} · ใช้คะแนนสัตตเลข <em>${TH(basePct)}</em>/๑๐๐</span><span class="ic-flag">ยังไม่ระบุเวลาเกิด</span></div><div class="ic-note">กรอกเวลาเกิดในหน้าแก้ไขดวงเพื่อเปิดชั้นคะแนนเสริมอินทภาส</div></div>`;
+    return `<div class="ic-bar m pro-only"><div class="ic-top"><span class="ic-sc">${title} · ใช้คะแนนสัตตเลข <em>${TH(basePct)}</em>/๑๐๐</span><span class="ic-flag">ยังไม่ระบุเวลาเกิด</span></div><div class="ic-note">กรอกเวลาเกิดในหน้าแก้ไขดวงเพื่อเปิดชั้นคะแนนเสริมอินทภาส</div></div>`;
   }
   const mod = isTr ? modObj.transitMod : isTp ? modObj.mod : modObj.natalMod;
   const reasons = isTr ? modObj.transitReasons : isTp ? modObj.reasons : modObj.natalReasons;
@@ -11596,7 +11596,7 @@ function inthaCompositeStripHTML(kind, basePct, modObj) {
   const barCls = comp >= 65 ? "g" : comp < 45 ? "b" : "m";
   const fl = inthaCrossFlag(basePct, mod);
   const proLine = reasons.length ? reasons.map(esc).join(" · ") : "เกณฑ์อินทภาสอยู่ในช่วงกลาง สมดุล";
-  return `<div class="ic-bar ${barCls}">
+  return `<div class="ic-bar ${barCls} pro-only">
 <div class="ic-top"><span class="ic-sc">${title} <em>${TH(comp)}</em>/๑๐๐</span><span class="ic-flag ${fl.tone}">${esc(fl.label)}</span></div>
 <div class="ic-eq">สัตตเลข ${TH(basePct)} · เสริมอินทภาส ${signTxt} (เพดาน ±${TH(cap)})</div>
 <div class="ic-note">${esc(fl.note)}</div>
@@ -15703,6 +15703,107 @@ ${TONE_ANCHOR_USER}`;
           ? `เส้นแบ่งเวลาเปลี่ยนปีตามตำรา: ทักษาอายุย่างเปลี่ยนที่วันคล้ายวันเกิด (${bTxt}) · ปีจรเลข ๗ ตัวมาตรฐานเปลี่ยนที่ขึ้น ๑ ค่ำ เดือน ๕ (ราว มี.ค.–เม.ย.) · มหากาลโยคเปลี่ยนช่วงสงกรานต์ (๑๕–๑๗ เม.ย.)`
           : `ช่วงรอยต่อเปลี่ยนจังหวะปีของดวงนี้จะเริ่มขยับเต็มที่หลังช่วงเดือนมีนาคม–เมษายน และหลังวันคล้ายวันเกิด (${bTxt})`;
       })(),
+      intha_cross_check: (() => {
+        try {
+          if (!ch || ch.synth || !ch.hasTime || typeof inthaScoreModOf !== "function") return null;
+          const mod = inthaScoreModOf(ch, nowD);
+          if (!mod || !mod.hasTime) return null;
+          const L = (typeof lakna12Of === "function") ? lakna12Of(ch) : null;
+          const L7 = (typeof lakna7Of === "function") ? lakna7Of(ch) : null;
+          const ib = (typeof inthaBatjanOf === "function") ? inthaBatjanOf(ch) : null;
+          const dg = (typeof starDignityOf === "function") ? starDignityOf(ch) : null;
+          const yg = (typeof specialYogasOf === "function") ? specialYogasOf(ch) : null;
+          const age = ageExactY(ch.born, nowD);
+          const tr = (ib && typeof inthaTransitAt === "function") ? inthaTransitAt(ib, age) : null;
+          const hits = (ib && tr && typeof inthaHitNatalStarsOf === "function") ? inthaHitNatalStarsOf(ib, tr) : null;
+
+          const RASI_TH = ["เมษ","พฤษภ","เมถุน","กรกฎ","สิงห์","กันย์","ตุลย์","พิจิก","ธนู","มังกร","กุมภ์","มีน"];
+          const RASI_PLAIN = [
+            "กล้าคิดกล้าลุย ชอบริเริ่มและตัดสินใจไว",
+            "รักความมั่นคง อดทน ค่อยเป็นค่อยไปและละเอียดเรื่องทรัพย์",
+            "ช่างเจรจา ปรับตัวไว เรียนรู้เร็วและทำหลายอย่างพร้อมกันได้ดี",
+            "อ่อนโยน ใส่ใจคนใกล้ตัว มีสัญชาตญาณไวและห่วงใยครอบครัว",
+            "มีภาวะผู้นำ ชัดเจน รักศักดิ์ศรีและชอบสร้างผลงานให้เป็นที่ยอมรับ",
+            "ละเอียดรอบคอบ ช่างสังเกต วิเคราะห์เก่งและเน้นความเป๊ะในงาน",
+            "รักความยุติธรรม มีศิลปะในการเจรจา ประนีประนอมและสร้างเสน่ห์ได้ดี",
+            "มุ่งมั่นลึกซึ้ง เก็บความรู้สึกเก่ง อ่านคนขาดและใจเด็ดเมื่อตั้งใจแล้ว",
+            "มองการณ์ไกล รักอิสระ ใฝ่เรียนรู้และมีหลักเหตุผลนำทาง",
+            "สุขุม จริงจัง อึดอดทนและวางแผนสร้างฐานะระยะยาวได้ดี",
+            "คิดนอกกรอบ เป็นตัวของตัวเอง รักเพื่อนพ้องและมองเห็นโอกาสใหม่ไว",
+            "มีน้ำใจ ละเอียดอ่อน จินตนาการสูงและเข้าใจความรู้สึกคนอื่นได้ดี"
+          ];
+          const rIdx = (L && typeof L.r === "number") ? ((L.r % 12) + 12) % 12 : -1;
+          const rName = (r) => (typeof r === "number" && RASI_TH[(r % 12 + 12) % 12]) ? `ราศี${RASI_TH[(r % 12 + 12) % 12]}` : "";
+
+          const TOPIC_PAIRS = [
+            ["การงาน–ธุรกิจ", "งาน อาชีพ"],
+            ["การเงิน–สินเชื่อ", "เงิน ทรัพย์"],
+            ["ความรัก–แต่งงาน", "ความรัก คู่ครอง"],
+            ["สุขภาพ", "สุขภาพ เจ็บป่วย"],
+            ["บ้าน–ที่อยู่อาศัย", "บ้าน ที่อยู่"],
+            ["โชคลาภ–โอกาส", "โชคลาภ ผลกำไร"]
+          ];
+          const domPlain = {};
+          const domPro = {};
+          for (const [label, tkKey] of TOPIC_PAIRS) {
+            const tm = (typeof inthaTopicModOf === "function") ? inthaTopicModOf(ch, tkKey) : null;
+            if (!tm || !tm.hasTime) continue;
+            domPlain[label] = tm.mod >= 2 ? "มีแรงหนุนเสริมชัด ทำแล้วต่อยอดเห็นผลได้ง่ายกว่าปกติ"
+              : tm.mod <= -2 ? "มีแรงต้านแฝงอยู่บ้าง ต้องอาศัยความรอบคอบและไม่เร่งตัดสินใจ"
+              : "อยู่ในเกณฑ์สมดุล ผลลัพธ์ขึ้นกับการวางแผนและความสม่ำเสมอ";
+            domPro[label] = (tm.reasons && tm.reasons.length)
+              ? tm.reasons.join(" · ")
+              : `สมดุล (${tm.mod > 0 ? "+" : ""}${TH(tm.mod)})`;
+          }
+
+          const nTone = mod.natalMod >= 3 ? "จังหวะพื้นฐานจากเวลาเกิดหนุนส่งดีมาก ช่วยประคองให้ตั้งหลักและฟื้นตัวได้ไว"
+            : mod.natalMod <= -3 ? "พื้นฐานเวลาเกิดมีแรงต้านแฝงอยู่บ้าง ต้องอาศัยความสม่ำเสมอและการวางแผนมากกว่าหวังพึ่งดวงล้วนๆ"
+            : "พื้นฐานจากเวลาเกิดอยู่ในเกณฑ์สมดุล ผลลัพธ์ขึ้นกับการลงมือทำและความต่อเนื่อง";
+          const tTone = mod.transitMod >= 3 ? "แรงหนุนเสริมในปีนี้เปิดทางชัด สอดคล้องกับการขยับขยายและลงมือทำเรื่องสำคัญ"
+            : mod.transitMod <= -3 ? "ปีนี้มีแรงต้านแฝงจากจังหวะเวลาเกิด ควรเผื่อแผนสำรองและอย่ารีบเร่งเสี่ยงเกินตัว"
+            : "จังหวะเสริมปีนี้กลางๆ ค่อยๆ เดินตามแผนได้โดยไม่ประมาท";
+
+          const ygCnt = (yg && yg.active) ? yg.active.length : 0;
+          if (!isPro) {
+            return {
+              "บุคลิกและจังหวะเด่นจากเวลาเกิด": (rIdx >= 0 ? RASI_PLAIN[rIdx] : "มีความยืดหยุ่นปรับตัวได้ดี")
+                + (ygCnt >= 2 ? " พร้อมมีแรงส่งพิเศษติดตัวช่วยให้มักมีทางออกหรือคนยื่นมือช่วยในจังหวะสำคัญ" : ygCnt === 1 ? " พร้อมมีเสน่ห์และความน่าเชื่อถือเฉพาะตัวช่วยเปิดทางให้ได้ง่ายขึ้น" : ""),
+              "พื้นฐานจากเวลาเกิด": nTone,
+              "แรงเสริมปีนี้": tTone,
+              "มิติเสริมรายด้าน": domPlain
+            };
+          }
+
+          const digList = [];
+          if (dg && dg.all) {
+            for (const item of dg.all) {
+              if (!item.tags || !item.tags.length) continue;
+              const tNames = item.tags.map(t => t.label || t.name || t.key).join("/");
+              digList.push(`${item.name || STAR_TH8[item.p] || item.p} (${tNames})`);
+            }
+          }
+          return {
+            "ลัคนา๑๒ราศี": L ? `${rName(L.r)} (${TH(Math.floor(L.deg || 0))}°) — ${RASI_PLAIN[rIdx] || ""}` : "ไม่ระบุ",
+            "ลัคนา๗ตัว": (L7 && L7.house) ? `ภพ${L7.house}` : "ไม่ระบุ",
+            "มาตรฐานดาวเด่น": digList.length ? digList.slice(0, 6).join(" · ") : "ไม่มีตำแหน่งมาตรฐานดาวเด่น",
+            "โยคพิเศษ": (yg && yg.active && yg.active.length)
+              ? yg.active.slice(0, 4).map(x => `${x.name || x.title || x.key}${x.desc ? ` (${String(x.desc).slice(0, 60)})` : ""}`).join(" · ")
+              : "ไม่มีเกณฑ์โยคพิเศษ",
+            "อินทภาส_บาทจันทร์_พื้นดวง": (ib && ib.intha && ib.batjan)
+              ? `อินทภาส ${rName(ib.intha.footRasi)} ภพที่ ${TH(ib.intha.bhava)} (${ib.intha.isWathana ? "ภพวัฒนะ" : "ภพหายนะ/เสื่อม"}) · บาทจันทร์ ${rName(ib.batjan.footRasi)} ภพที่ ${TH(ib.batjan.bhava)} (${ib.batjan.isWathana ? "ภพวัฒนะ" : "ภพหายนะ/เสื่อม"})`
+              : "ไม่ระบุ",
+            "อินทภาส_บาทจันทร์_จรปีนี้": (tr && tr.intha && tr.batjan)
+              ? `อินทภาสจร ${rName(tr.intha.trRasi)} ภพที่ ${TH(tr.intha.bhava)} (${tr.intha.isWathana ? "วัฒนะ" : "เสื่อม"}) · บาทจันทร์จร ${rName(tr.batjan.trRasi)} ภพที่ ${TH(tr.batjan.bhava)} (${tr.batjan.isWathana ? "วัฒนะ" : "เสื่อม"})`
+              : "ไม่ระบุ",
+            "ดาวเดิมที่กระทบจร": (hits && hits.allHits && hits.allHits.length)
+              ? hits.allHits.slice(0, 4).map(h => h.label || `${h.source || ""} ทับดาว ${h.starName || h.p || ""}`).join(" · ")
+              : "ไม่มีดาวเดิมกระทบเด่น",
+            "อินทภาสรายด้าน": domPro,
+            "สรุปสอบยันพื้นดวง": (mod.natalReasons || []).join(" · ") || nTone,
+            "สรุปสอบยันดวงจร": (mod.transitReasons || []).join(" · ") || tTone
+          };
+        } catch (e) { return null; }
+      })(),
       domains,
       domains_plain
     };
@@ -16129,7 +16230,7 @@ function phoneHTML(ch, q) {
   const form = `<div class="card"><div class="kv"><b>กรอกเบอร์โทรหรือเลขที่ต้องการตรวจ</b> (ระบบไม่บันทึกเบอร์ลงเซิร์ฟเวอร์ · ทำงานออฟไลน์ในเครื่อง)</div>
 <div class="ph-form"><input class="ph-in" id="ph-in" type="tel" inputmode="numeric" value="${esc(raw)}" placeholder="เช่น 0812345678"><button class="ph-go" type="button" id="ph-go">🔍 วิเคราะห์</button></div>
 <div class="kv sub">เลขเด่นวัน${esc(lk.dayName)}: <b>${lk.goodNums.map(TH).join(" · ")}</b> · เลขกาลกิณีควรเลี่ยง: <b>${TH(lk.kali)}</b></div></div>`;
-  const js = `(function(){var inp=document.getElementById("ph-in"),btn=document.getElementById("ph-go");if(!inp||!btn)return;var go=function(){try{inp.blur();}catch(e){}location.href="satta7://phone?n="+encodeURIComponent(inp.value||"");};btn.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go();}};})();`;
+  const js = `(function(){var inp=document.getElementById("ph-in"),btn=document.getElementById("ph-go");if(!inp||!btn)return;var go=function(){try{inp.blur();}catch(e){}location.href="satta7://phone?n="+encodeURIComponent(inp.value||"");};btn.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go();}};var pq=document.getElementById("s7-pair-q"),pa=document.getElementById("s7-pair-ask");if(pa&&pq){var runP=function(){var v=(pq.value||"").trim();if(!v)v="สรุปเคมีและแนวทางการอยู่ร่วมกันของคู่นี้ให้หน่อย";location.href="satta7://aihubrun?kind=pair&box=s7-pair-ai-box&q="+encodeURIComponent(v);};pa.onclick=runP;pq.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();runP();}};}})();`;
   return page("ตรวจเบอร์โทร & เลขมงคล", `${updBanner()}<div class="top"><h1>📱 ตรวจเบอร์โทร &amp; เลขมงคล</h1><div class="ts">วิเคราะห์เฉพาะดวงของ ${esc(ch.p && ch.p.name ? ch.p.name : "เจ้าชะตา")} · ทักษาวัน${esc(lk.dayName)} × คู่เลข ๐๐–๙๙</div></div>${form}${body}`, js,
     `<div class="bar"><a class="bb pri" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://phone">🔄<span>ล้างค่า</span></a><a class="bb" href="satta7://list">☰<span>เลือกดวง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
@@ -17096,7 +17197,46 @@ function pairHTML(q) {
       <div class="kv">• <b>เทียบช่องทรัพย์/ช่องเสีย:</b> ฝั่ง ${esc(R.nameB)} ต่อ ${esc(R.nameA)} (${T.bInAW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.bInAB ? " · ตรงช่องเสีย" : ""}) · ฝั่ง ${esc(R.nameA)} ต่อ ${esc(R.nameB)} (${T.aInBW ? "ตรงช่องทรัพย์" : "ไม่ตรงช่องทรัพย์"}${T.aInBB ? " · ตรงช่องเสีย" : ""})</div>
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
     </div></details>`;
-    body = modes + hero + diffCard + cards + deepCard + tech;
+    const isProPair = proOn();
+    const pairCtx = {
+      "คู่ที่เทียบ": `${R.nameA} กับ ${R.nameB}`,
+      "โหมดความสัมพันธ์": md === "work" ? "หุ้นส่วน / การทำงานร่วมกัน" : md === "fam" ? "ครอบครัว / คนใกล้ชิด" : "ความรัก / คู่ครอง",
+      "ภาพรวมความเข้ากัน": R.verdict || "",
+      "สรุปเรื่องเล่า": (nar && nar.doc && nar.doc.lead) ? nar.doc.lead : "",
+      "หัวใจการอยู่ร่วมกัน": (nar && nar.doc && nar.doc.points && nar.doc.points[0]) ? nar.doc.points[0].body : "",
+      "จุดเด่นเสริมกัน": (R.highlights || []).slice(0, 4),
+      "จุดกระทบและวิธีปรับ": (R.frictions || []).slice(0, 4),
+      "โครงสร้างความอดทน": R.roof ? `${R.nameA} (${TH(R.roof.roofA)}/๒) · ${R.nameB} (${TH(R.roof.roofB)}/๒)` : "",
+      ...(isProPair ? {
+        "หลักฐานโหราศาสตร์คู่": {
+          "คู่ดาวตัวตน": `${P[T.a1].n} (${TH(T.a1)}) × ${P[T.b1].n} (${TH(T.b1)}) = ${T.rel1} (${T.p28Name})`,
+          "แกนหลักโหมดนี้": focusTech,
+          "ปีนักษัตร": `${R.nakA} × ${R.nakB} = ${R.naksat.cat}`,
+          "ลัคนาคู่": R.lakna && R.lakna.avail ? `ลัคนา${R.lakna.rasiA} × ลัคนา${R.lakna.rasiB} = ${R.lakna.aspect}` : "ยังไม่มีเวลาเกิดครบทั้ง ๒ ฝ่าย",
+          "ทักษาสองทาง": `${R.nameB} ตกภูมิ ${T.roleAB} ของ ${R.nameA} · ${R.nameA} ตกภูมิ ${T.roleBA} ของ ${R.nameB}`
+        }
+      } : {})
+    };
+    try { globalThis.__S7_PAIR_CTX = { isPro: isProPair, nameA: R.nameA, nameB: R.nameB, md, data: pairCtx }; } catch (e) {}
+    const q1 = "สรุปเคมีและจุดเข้าขากันของคู่นี้ให้หน่อย";
+    const q2 = md === "work" ? "ถ้าทำงานหรือทำธุรกิจด้วยกัน ควรแบ่งหน้าที่และระวังเรื่องอะไร?" : "คู่นี้มักงอนหรือเข้าใจผิดกันเรื่องอะไร และควรปรับตัวยังไง?";
+    const q3 = md === "work" ? "คู่นี้ร่วมงานระยะยาวจะไปรอดและต่อยอดกันได้ไหม?" : "คู่นี้คบกันระยะยาวเป็นยังไง และต้องดูแลความสัมพันธ์ยังไงให้ยั่งยืน?";
+    const pairAiCard = `<div class="pr-card" style="border-color:color-mix(in srgb,var(--ac,#b8860b) 35%,var(--bd));">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <b style="font-size:15px;">✨ ถาม AI วิเคราะห์คู่นี้ (${esc(R.nameA)} × ${esc(R.nameB)})</b>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <a class="pill g" style="text-decoration:none;padding:6px 10px;font-weight:600;" href="satta7://aihubrun?kind=pair&box=s7-pair-ai-box&q=${encodeURIComponent(q1)}">✨ สรุปเคมีคู่นี้</a>
+        <a class="pill m" style="text-decoration:none;padding:6px 10px;font-weight:600;" href="satta7://aihubrun?kind=pair&box=s7-pair-ai-box&q=${encodeURIComponent(q2)}">💬 จุดต้องปรับ</a>
+        <a class="pill" style="text-decoration:none;padding:6px 10px;font-weight:600;" href="satta7://aihubrun?kind=pair&box=s7-pair-ai-box&q=${encodeURIComponent(q3)}">🤝 แนวทางระยะยาว</a>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input id="s7-pair-q" type="text" placeholder="พิมพ์ถามเรื่องคู่นี้ได้เลย เช่น คู่นี้เหมาะเปิดร้านด้วยกันไหม?" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:14px;">
+        <button id="s7-pair-ask" type="button" class="btn" style="padding:8px 14px;white-space:nowrap;">ถาม AI</button>
+      </div>
+      <div class="v6-ai-box" id="s7-pair-ai-box" style="margin-top:8px;"></div>
+    </div>`;
+    body = modes + hero + pairAiCard + diffCard + cards + deepCard + tech;
   }
 
   const js = `(function(){var pb=document.getElementById("pb"),pt=document.getElementById("ptmp"),go=document.getElementById("pgo");if(!pb||!go)return;pb.onchange=function(){pt.className="pr-tmp"+(pb.value==="__tmp__"?" on":"");};go.onclick=function(){var a=document.getElementById("pa").value,b=pb.value,m="${md}";if(b==="__tmp__"){var d=document.getElementById("pd").value||"1992-05-15",n=document.getElementById("pn").value||"ดวงชั่วคราว",t=(document.getElementById("pt")&&document.getElementById("pt").value)||"";location.href="satta7://pair?a="+encodeURIComponent(a)+"&d="+encodeURIComponent(d)+"&n="+encodeURIComponent(n)+(t?"&t="+encodeURIComponent(t):"")+"&m="+m;}else{location.href="satta7://pair?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)+"&m="+m;}};})();`;
