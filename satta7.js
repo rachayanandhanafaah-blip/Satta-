@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T05:45:00+07:00";
+const BUILD_AT = "2026-12-22T06:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -16177,7 +16177,7 @@ function listHTML() {
   }).join("") : `<p class="sub">ยังไม่มีดวงที่บันทึกไว้ — กด “เพิ่มดวง” ด้านล่างเพื่อเริ่ม</p>`;
   return page("เลือกดวง", `${updBanner()}<div class="top"><h1>ดวงที่บันทึกไว้</h1>
 <div class="ts">${L.length ? `${TH(L.length)} ดวง · แตะชื่อเพื่อเปิดผัง · ✎ แก้ไข · 🗑 ลบ` : "ยังว่างอยู่"}</div></div>${items}`,
-    null, `<div class="bar"><a class="bb pri" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb" href="satta7://pair">💞<span>เทียบดวงคู่</span></a><a class="bb" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
+    null, `<div class="bar"><a class="bb pri" href="satta7://new">＋<span>เพิ่มดวง</span></a><a class="bb pro-only" href="satta7://pair">💞<span>เทียบดวงคู่</span></a><a class="bb" href="satta7://back">←<span>กลับผัง</span></a><a class="bb" href="satta7://menu">⚙︎<span>เมนู</span></a></div>`);
 }
 
 // ================= รอบ 134: เลขมงคลประจำตัว & วิเคราะห์เบอร์โทร (เปิดใช้ในโหมดผู้ใช้ทั่วไป) =================
@@ -17274,12 +17274,13 @@ function pairHTML(q) {
       <div class="kv">• หมายเหตุ: โหมดเทียบดวงคู่เป็นมุมมองเสริมเพื่อความเข้าใจและการสื่อสารร่วมกัน ไม่กระทบคะแนนพื้นชะตาหรือดวงจรหลัก</div>
     </div></details>`;
     const isProPair = proOn();
+    const pairNar = (typeof S7V6 !== "undefined" && S7V6.buildPairNarrative) ? S7V6.buildPairNarrative(R, md, isProPair) : null;
     const pairCtx = {
       "คู่ที่เทียบ": `${R.nameA} กับ ${R.nameB}`,
       "โหมดความสัมพันธ์": md === "work" ? "หุ้นส่วน / การทำงานร่วมกัน" : md === "fam" ? "ครอบครัว / คนใกล้ชิด" : "ความรัก / คู่ครอง",
       "ภาพรวมความเข้ากัน": R.verdict || "",
-      "สรุปเรื่องเล่า": (nar && nar.doc && nar.doc.lead) ? nar.doc.lead : "",
-      "หัวใจการอยู่ร่วมกัน": (nar && nar.doc && nar.doc.points && nar.doc.points[0]) ? nar.doc.points[0].body : "",
+      "สรุปเรื่องเล่า": (pairNar && pairNar.doc && pairNar.doc.lead) ? pairNar.doc.lead : "",
+      "หัวใจการอยู่ร่วมกัน": (pairNar && pairNar.doc && pairNar.doc.points && pairNar.doc.points[0]) ? pairNar.doc.points[0].body : "",
       "จุดเด่นเสริมกัน": (R.highlights || []).slice(0, 4),
       "จุดกระทบและวิธีปรับ": (R.frictions || []).slice(0, 4),
       "โครงสร้างความอดทน": R.roof ? `${R.nameA} (${TH(R.roof.roofA)}/๒) · ${R.nameB} (${TH(R.roof.roofB)}/๒)` : "",
@@ -20212,7 +20213,7 @@ async function openApp() {
             if ((await a.present()) === 0 && delProfile(p.id)) { MPC = null; navReset(); } }
           await load(listHTML()); }
         else if (path === "list") await load(listHTML());
-        else if (path === "pair") await load(pairHTML(q));
+        else if (path === "pair") await load(proOn() ? pairHTML(q) : listHTML());
         else if (path === "phone") { const p2 = curProfile(), c2 = p2 && natalChart(p2); if (c2 && !c2.err) await load(phoneHTML(c2, q), false); else await showChart(); }
         else if (path === "codechart") { if (!proOn()) { await showChart(); } else { const p2 = curProfile(), c2 = p2 && natalChart(p2); await load(simChartHTML(q, c2), false); } }
         else if (path === "home") { TRS = trsOf(null); XS = null; MPC = null; writeJSON(F_STATE, { ...stateGet(), tab: START_TAB }); navReset(); await showChart(false); try { await wv.evaluateJavaScript("window.scrollTo(0,0)", false); } catch (e) {} }
