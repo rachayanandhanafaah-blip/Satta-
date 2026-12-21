@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T05:00:00+07:00";
+const BUILD_AT = "2026-12-22T05:25:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -13075,6 +13075,49 @@ function computeMonthTransits(chart, taksa) {
   return results;
 }
 
+// Classical per-domain month-transit scoring (KB_04 §1.4–1.5): evaluates each month's real vertical column (base1+base2+base3) + Base-4 grade + all 8 Taksa roles
+const DOM_MONTH_SPEC = {
+  "การงาน–ธุรกิจ": { houses: ["กัมมะ","ศุภะ","ปิตา","อัตตะ"], roles: ["เดช","อุตสาหะ","มนตรี","ศรี"], stars: [1,3,5], badH: ["อริ","หินะ"] },
+  "การเงิน–สินเชื่อ": { houses: ["กระดุมภะ","ธนัง","ลาภะ"], roles: ["มูละ","ศรี","อุตสาหะ"], stars: [6,2,5], badH: ["พยายะ","หินะ"] },
+  "ความรัก–แต่งงาน": { houses: ["ปัตนิ","สหัชชะ","ปุตตะ","มาตา"], roles: ["ศรี","บริวาร","มนตรี"], stars: [6,2,4], badH: ["อริ","มรณะ"] },
+  "สุขภาพ": { houses: ["ตนุ","อัตตะ","มาตา"], roles: ["อายุ","ศรี"], stars: [5], badH: ["อริ","มรณะ","พยายะ","หินะ"], warnStars: [3,7] },
+  "การศึกษา–การสอบ": { houses: ["ศุภะ","ปิตา","ปุตตะ","สหัชชะ"], roles: ["มนตรี","ศรี","เดช"], stars: [5,4,1], badH: ["หินะ","อริ"] },
+  "ที่อยู่อาศัย–ต่างประเทศ": { houses: ["พันธุ","โภคา","ลาภะ","มาตา"], roles: ["มูละ","ศรี","มนตรี"], stars: [7,2,5], badH: ["มรณะ","พยายะ"] },
+  "วิกฤต–คดีความ": { houses: ["ศุภะ","อัตตะ","ตนุ"], roles: ["มนตรี","ศรี","เดช"], stars: [5,1], badH: ["อริ","มรณะ","พยายะ","หินะ"] }
+};
+function computeDomainMonths(chart, taksa, domKey) {
+  const spec = DOM_MONTH_SPEC[domKey] || DOM_MONTH_SPEC["การงาน–ธุรกิจ"];
+  const { bases } = chart;
+  const rolesByStar = (taksa && taksa.roles_by_star) || {};
+  const scored = [];
+  for (let m = 1; m <= 12; m++) {
+    const col = mod(m + 2, 7);
+    const hs = [HOUSE_NAMES.base1[col], HOUSE_NAMES.base2[col], HOUSE_NAMES.base3[col]];
+    const st = bases.base2[col];
+    const b4G = chart.base4_grades[col];
+    const role = rolesByStar[String(st)] || "";
+    let pt = 0;
+    const hitGoodH = hs.filter(h => spec.houses.includes(h));
+    const hitBadH = hs.filter(h => spec.badH.includes(h));
+    pt += hitGoodH.length * 3;
+    pt -= hitBadH.length * 3;
+    if (spec.roles.includes(role)) pt += 3;
+    if (role === "กาลี") pt -= 5;
+    if (spec.stars.includes(st)) pt += 1;
+    if (spec.warnStars && spec.warnStars.includes(st) && (role === "กาลี" || b4G === "bad")) pt -= 3;
+    if (b4G === "very_good") pt += 2;
+    else if (b4G === "good") pt += 1;
+    else if (b4G === "bad") pt -= 2;
+    // Slight tie-breaker by vertical row1/row3 star match so identical columns don't collapse blindly
+    if (spec.stars.includes(bases.base1[col]) || spec.stars.includes(bases.base3[col])) pt += 0.5;
+    scored.push({ thai_month: m, col_index: col, house: hitGoodH[0] || hs[1], houses: hs, star: st, base4: bases.base4[col], base4_grade: b4G, taksa_role: role, pt });
+  }
+  const sorted = [...scored].sort((a, b) => b.pt - a.pt || a.thai_month - b.thai_month);
+  const golden = sorted.filter(x => x.pt >= 3).slice(0, 3);
+  const avoid = [...scored].sort((a, b) => a.pt - b.pt || a.thai_month - b.thai_month).filter(x => x.pt <= -2).slice(0, 3);
+  return { golden, avoid, all: scored };
+}
+
 function computeDayTransits(chart, taksa) {
   const { bases } = chart;
   const rolesByStar = taksa.roles_by_star;
@@ -14654,8 +14697,11 @@ const analyze_chart = analyzeChart;
       5: "ความดื้อในเหตุผลหรือมองข้ามจุดเล็กๆ", 6: "รายจ่ายตามใจตัวและความน้อยใจสะสม",
       7: "ภาระงานสะสมและความเครียดเรื้อรัง", 8: "การรีบเสี่ยงตามกระแสโดยข้อมูลไม่ครบ"
     };
-    const gmGregL = res.month_transits.filter(m => m.quality === "golden").map(m => fmtGregMonth(m.thai_month, false)).slice(0, 3);
-    const amGregL = res.month_transits.filter(m => m.quality === "avoid").map(m => fmtGregMonth(m.thai_month, false)).slice(0, 2);
+    const dmObj = (typeof computeDomainMonths === "function") ? computeDomainMonths(ch, tk, dom) : null;
+    const gmSrc = (dmObj && dmObj.golden.length) ? dmObj.golden : res.month_transits.filter(m => m.quality === "golden");
+    const amSrc = (dmObj && dmObj.avoid.length) ? dmObj.avoid : res.month_transits.filter(m => m.quality === "avoid");
+    const gmGregL = gmSrc.map(m => fmtGregMonth(m.thai_month, false)).slice(0, 3);
+    const amGregL = amSrc.map(m => fmtGregMonth(m.thai_month, false)).slice(0, 2);
     const ytCue = YT_H_PLAIN[yt.house] ? ` โดยบรรยากาศหลักของรอบปีนี้หมุนอยู่รอบเรื่อง${YT_H_PLAIN[yt.house]}` : "";
     const sriCue = SRI_P[tk.sri] ? ` จุดที่ช่วยเสริมเรื่องนี้ได้ชัดในปีนี้คือ${SRI_P[tk.sri]}` : "";
     const kaliCue = KALI_P[tk.kali] ? ` จุดที่ต้องระวังไม่ให้มาฉุดจังหวะคือ${KALI_P[tk.kali]}` : "";
@@ -15617,6 +15663,23 @@ ${TONE_ANCHOR_USER}`;
       avoid_months: amGreg,
       golden_months_pro: gmPro,
       avoid_months_pro: amPro,
+      domain_months: (() => {
+        try {
+          if (typeof computeDomainMonths !== "function") return {};
+          const out = {};
+          for (const dk of Object.keys(DOM_MONTH_SPEC)) {
+            const dm = computeDomainMonths(base.chart, base.taksa, dk);
+            const fmtM = (arr) => arr.map(m => isPro
+              ? `${fmtGregMonth(m.thai_month, true)} (ภพ${m.house} · ${m.taksa_role || "จร"} · ฐาน ${TH(m.base4)})`
+              : fmtGregMonth(m.thai_month, false));
+            out[dk] = {
+              "เดือนจังหวะดีเฉพาะเรื่อง": fmtM(dm.golden),
+              "เดือนที่ควรระวังเฉพาะเรื่อง": fmtM(dm.avoid)
+            };
+          }
+          return out;
+        } catch (e) { return {}; }
+      })(),
       outlook_3y: (() => {
         try {
           const curAge = (base.input_normalized && base.input_normalized.age_ying) || base.age || 1;
