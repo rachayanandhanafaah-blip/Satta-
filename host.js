@@ -1005,6 +1005,7 @@
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
             ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
+            ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
             "อายุย่าง": ctx.age,
             "ขอบเขตการอ่าน": "พื้นดวงกำเนิดเฉพาะเรื่อง (ไม่ต้องกล่าวถึงดวงจรหรือเดือนจร)",
             "พื้นดวงสามจุด": ctx.natal_3pt,
@@ -1023,6 +1024,7 @@
         const baseObj = {
           "ชื่อเจ้าชะตา": ctx.name,
           ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
+            ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
           "อายุย่าง": ctx.age,
           "วันทำนาย": { "วันที่": td.date_th || td.iso || "", "เดือน": td.month_name || "", "ปีพศ": td.be_year || "", "ไตรมาส": td.quarter || "" },
           "สามเดือนข้างหน้า": m3,
@@ -1222,7 +1224,7 @@ ${JSON.stringify(slim)}`;
       const depthTag = (k === "qa" || k === "quarter" || k === "pair") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r5|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r8|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
