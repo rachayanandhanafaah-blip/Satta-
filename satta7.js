@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T16:00:00+07:00";
+const BUILD_AT = "2026-12-22T17:15:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -10571,7 +10571,7 @@ function s6Tab(ch) {
     "🛡️ ทักษาหลวงและตำหนิร่างกาย",
     [
       { b: subBox("ตารางทักษาหลวง", "จุดหนุนและจุดระวังตามเรือน", thPart), src: "ดูที่มาในการ์ดจุติ ปฏิสนธิ พระพุทธรักษา (S6-TH · S6-TH-019)" },
-      ...(bdPart ? [{ b: subBox("🔍 ผังตำหนิร่างกาย ๙ ตำแหน่ง", "ใช้สอบทานดวงชะตา", bdPart), src: "" }] : [])
+      ...(bdPart ? [{ b: subBox("🔍 ตำหนิร่างกายตามภพ (๙ ตำแหน่ง)", "ใช้สอบทานดวงชะตา", bdPart), src: "" }] : [])
     ],
     "ทักษาหลวงตามเรือน · จุดสังเกตตำหนิร่างกาย",
     c3Sum
@@ -15624,11 +15624,24 @@ ${TONE_ANCHOR_USER}`;
     })();
 
     const star_sign_bank = (() => {
+      const cl0 = analyzeNatalClassical(base);
       const tanu = houseBase4Info(base.chart, "ตนุ");
       const atta = houseBase4Info(base.chart, "อัตตะ");
       const pat = houseBase4Info(base.chart, "ปัตนิ");
       const kam = houseBase4Info(base.chart, "กัมมะ");
       const tha = houseBase4Info(base.chart, "ธนัง");
+      const pha = houseBase4Info(base.chart, "พันธุ");
+      let healthStarInfo = tanu;
+      let healthHouseLbl = "ตนุ (พื้นสุขภาพ)";
+      for (let s = 1; s <= 7; s++) {
+        const si = cl0.starInfo(s);
+        if (si && si.badTop && si.badTop.length) {
+          const b3Idx = base.chart.bases.base3.indexOf(s);
+          healthStarInfo = { star: s, base4: b3Idx !== -1 ? base.chart.base4[b3Idx] : tanu.base4 };
+          healthHouseLbl = `ดาวสุขภาพชน${si.badTop.join("·")}`;
+          break;
+        }
+      }
       const SELF_PHYS = {
         1: "รูปร่างสันทัดกระชับ ผิวโทนเข้มหรือแทนอมแดง บุคลิกดูภูมิฐาน มั่นใจ และมีแววตาโดดเด่น",
         2: "รูปร่างโปร่งหรือกะทัดรัด โครงหน้าอ่อนโยนแก้มอิ่ม ผิวโทนขาวเหลืองหรือสว่างนวลตา ดูเข้าถึงง่าย",
@@ -15647,7 +15660,7 @@ ${TONE_ANCHOR_USER}`;
         6: "รูปร่างสูงโปร่งสมส่วน ผิวโทนขาวหรือผ่องใส มีเสน่ห์ ประณีต รักความสวยงามและดูแลตัวเองดี",
         7: "รูปร่างสูงโปร่งหรือโครงใหญ่ ผิวโทนคล้ำหรือสองสี บุคลิกดูสุขุมเป็นผู้ใหญ่หรือดูอายุมากกว่าวัย อดทนและมั่นคง"
       };
-      const mkAxis = (info, houseLbl, physOverride, noteEv) => {
+      const mkAxis = (info, houseLbl, physOverride, noteEv, isHealth) => {
         const st = info.star;
         const pa = (typeof PATTR !== "undefined" && PATTR[st]) ? PATTR[st] : {};
         const rm = (typeof S11_REMEDY !== "undefined" && S11_REMEDY[st]) ? S11_REMEDY[st] : {};
@@ -15659,7 +15672,10 @@ ${TONE_ANCHOR_USER}`;
           occupation: pa.คน || "",
           origin: isPro ? (pa.ชาติ || "") : (originClean ? `ถูกโฉลกกับคนพื้นเพหรือสไตล์แนว${originClean}` : ""),
           direction: pa.ทิศ || "",
-          taste_item: [pa.รส ? `รส${pa.รส}` : "", pa.อาหาร ? `แนวอาหาร: ${pa.อาหาร}` : "", rm.อัญมณี ? `อัญมณี/หินเสริม: ${rm.อัญมณี}` : ""].filter(Boolean).join(" · ")
+          organ: pa.อวัยวะ || "",
+          taste_item: isHealth
+            ? [rm.อาหารระวัง ? `ข้อควรระวังเรื่องอาหารและการดูแล: ${rm.อาหารระวัง}` : "", pa.รส ? `รสประจำกลุ่ม: รส${pa.รส}` : "", pa.อาหาร ? `แนวอาหารที่สัมพันธ์: ${pa.อาหาร}` : ""].filter(Boolean).join(" · ")
+            : [pa.รส ? `รส${pa.รส}` : "", pa.อาหาร ? `แนวอาหาร: ${pa.อาหาร}` : "", rm.อัญมณี ? `อัญมณี/หินเสริม: ${rm.อัญมณี}` : ""].filter(Boolean).join(" · ")
         };
         if (isPro) {
           out.evidence = `${houseLbl} ดาว ${TH_NUM[st]} (${PNAME[st] || ""}) ฐาน ${TH(info.base4)}${noteEv ? " · " + noteEv : ""}`;
@@ -15667,10 +15683,12 @@ ${TONE_ANCHOR_USER}`;
         return out;
       };
       return {
-        self: mkAxis(tanu, "ตนุ", SELF_PHYS[tanu.star], tanu.star !== atta.star ? `อัตตะ ดาว ${TH_NUM[atta.star]} ฐาน ${TH(atta.base4)}` : ""),
-        partner: mkAxis(pat, "ปัตนิ", PARTNER_PHYS[pat.star], "เกณฑ์รูปลักษณ์คู่ครอง S7-LV-049"),
-        work: mkAxis(kam, "กัมมะ", SELF_PHYS[kam.star], ""),
-        money: mkAxis(tha, "ธนัง", SELF_PHYS[tha.star], "")
+        self: mkAxis(tanu, "ตนุ", SELF_PHYS[tanu.star], tanu.star !== atta.star ? `อัตตะ ดาว ${TH_NUM[atta.star]} ฐาน ${TH(atta.base4)}` : "", false),
+        partner: mkAxis(pat, "ปัตนิ", PARTNER_PHYS[pat.star], "เกณฑ์รูปลักษณ์คู่ครอง S7-LV-049", false),
+        work: mkAxis(kam, "กัมมะ", SELF_PHYS[kam.star], "", false),
+        money: mkAxis(tha, "ธนัง", SELF_PHYS[tha.star], "", false),
+        home: mkAxis(pha, "พันธุ", SELF_PHYS[pha.star], "เกณฑ์บ้าน ทำเล และต่างถิ่น", false),
+        health: mkAxis(healthStarInfo, healthHouseLbl, SELF_PHYS[healthStarInfo.star], "อวัยวะและอาหารที่ควรดูแล", true)
       };
     })();
 
