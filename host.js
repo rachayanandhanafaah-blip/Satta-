@@ -141,7 +141,7 @@
     const AI_PROVIDERS = {
       groq:   { label: "Groq (เร็วมาก · GPT-OSS 120B)", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", style: "openai" },
       openai: { label: "OpenAI (ChatGPT API · GPT-5.4 mini)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5.4-mini", style: "openai" },
-      gemini: { label: "Google Gemini API (Gemini 3.6 Flash)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.6-flash", style: "gemini" },
+      gemini: { label: "Google Gemini API (Gemini 3.5 Flash-Lite)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.5-flash-lite", style: "gemini" },
       claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
       custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-5.4-mini", style: "openai" }
     };
@@ -1583,7 +1583,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r33|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r34|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2211,8 +2211,22 @@ ${JSON.stringify(slim)}`;
         };
         let { r: gemR, d: data } = await postGem(usedModel);
         resp = gemR;
+        // v5.6.3-r034: Silent Auto-Queue & Retry on HTTP 429 สำหรับ Gemini (รอพ้นลิมิตต่อนาทีสูงสุด 2 รอบ · หยุดทันทีถ้าหมดโควตารายวัน)
+        let gRetry = 0;
+        while (!resp.ok && resp.status === 429 && gRetry < 2) {
+          const gMsg = String((data && data.error && data.error.message) || "");
+          if (/PerDay|RPD|daily/i.test(gMsg)) break;
+          gRetry++;
+          const gSec = /retry in\s+([0-9]+(?:\.[0-9]+)?)\s*s/i.exec(gMsg);
+          const gHdr = Number(resp.headers && resp.headers.get && resp.headers.get("retry-after")) || 0;
+          const gWait = Math.min(25000, Math.max(4000, Math.ceil((gSec ? parseFloat(gSec[1]) : (gHdr || (gRetry * 7))) * 1000) + 500));
+          setWaitText(`⏳ คิว Gemini หนาแน่น — กำลังรอจังหวะส่งใหม่อัตโนมัติ (${Math.round(gWait / 1000)} วิ · รอบ ${gRetry}/2)…`);
+          await new Promise(rs => setTimeout(rs, gWait));
+          const gTry = await postGem(usedModel);
+          resp = gTry.r; data = gTry.d;
+        }
         if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
-          const fallbacks = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite"].filter(m => m !== usedModel);
+          const fallbacks = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-2.5-flash-lite"].filter(m => m !== usedModel);
           for (const fb of fallbacks) {
             const tryRes = await postGem(fb);
             resp = tryRes.r; data = tryRes.d;

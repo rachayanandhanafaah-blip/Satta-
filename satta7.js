@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T02:00:00+07:00";
+const BUILD_AT = "2026-12-23T02:20:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -20513,7 +20513,7 @@ const F_AI_CFG = DIR + "/ai_cfg.json";
 const AI_PROV_LIST = [
   ["groq", "Groq (เร็วมาก · GPT-OSS 120B)", "openai/gpt-oss-120b"],
   ["openai", "OpenAI (ChatGPT API · GPT-5.4 mini)", "gpt-5.4-mini"],
-  ["gemini", "Google Gemini API (Gemini 3.6 Flash)", "gemini-3.6-flash"],
+  ["gemini", "Google Gemini API (Gemini 3.5 Flash-Lite · ฟรี ~500/วัน)", "gemini-3.5-flash-lite"],
   ["claude", "Anthropic Claude API (Haiku 5.5)", "claude-haiku-5-5"],
   ["custom", "Custom OpenAI-Compatible (OpenRouter / DeepSeek)", "openai/gpt-5.4-mini"]
 ];
@@ -20900,7 +20900,7 @@ ${(() => {
   if (pv === "groq" && !k.startsWith("gsk_")) warn = " ⚠️ คีย์ Groq ต้องขึ้นต้นด้วย gsk_ (คีย์นี้ดูเหมือนของค่ายอื่น)";
   else if (pv === "groq" && k.length > 70) warn = ` ⚠️ คีย์ Groq ปกติยาว 56 ตัวอักษร (ของคุณยาว ${k.length} ตัว — อาจวางซ้อนกัน)`;
   else if (pv === "openai" && !k.startsWith("sk-")) warn = " ⚠️ คีย์ OpenAI ต้องขึ้นต้นด้วย sk-";
-  else if (pv === "gemini" && !k.startsWith("AIza")) warn = " ⚠️ คีย์ Gemini ต้องขึ้นต้นด้วย AIza";
+  else if (pv === "gemini" && !k.startsWith("AIza") && !k.startsWith("AQ.")) warn = " ⚠️ คีย์ Gemini ต้องขึ้นต้นด้วย AQ. หรือ AIza";
   else if (pv === "claude" && !k.startsWith("sk-ant-")) warn = " ⚠️ คีย์ Claude ต้องขึ้นต้นด้วย sk-ant-";
   return `<div style="font-size:.78rem;color:${warn ? "var(--red,#b91c1c)" : "var(--sub)"};">คีย์ที่บันทึกไว้: <code>${esc(mask)}</code> (${k.length} ตัวอักษร)${esc(warn)}</div>`;
 })()}
@@ -20925,7 +20925,7 @@ ${o.fontMsg ? `<div class="pm-msg">✓ ${esc(o.fontMsg)}</div>` : ""}
     var u=document.getElementById("pin-unlock"),i=document.getElementById("pin-in"),sv=document.getElementById("pin-save");
     if(u&&i){var goU=function(){try{i.blur();}catch(e){}location.href="satta7://mode?a=unlock&p="+encodeURIComponent(i.value||"");};u.addEventListener("click",goU);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goU();}});}
     if(sv){sv.addEventListener("click",function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");});}
-    var DEF={groq:"openai/gpt-oss-120b",openai:"gpt-5.4-mini",gemini:"gemini-3.6-flash",claude:"claude-haiku-5-5",custom:"openai/gpt-5.4-mini"};
+    var DEF={groq:"openai/gpt-oss-120b",openai:"gpt-5.4-mini",gemini:"gemini-3.5-flash-lite",claude:"claude-haiku-5-5",custom:"openai/gpt-5.4-mini"};
     var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save"),aey=document.getElementById("ai-eye");
     if(aey&&ak){aey.addEventListener("click",function(){var sh=ak.type==="password";ak.type=sh?"text":"password";aey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
     if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
