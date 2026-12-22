@@ -187,7 +187,7 @@
     }
     function aiHistPush(key, q, a) {
       if (!key || !q || !a) return;
-      const cleanA = String(a).replace(/\s+/g, " ").trim().slice(0, 420);
+      const cleanA = String(a).replace(/\s+/g, " ").trim().slice(0, 320);
       if (!cleanA) return;
       const list = Array.isArray(__AI_HISTORY[key]) ? __AI_HISTORY[key] : [];
       if (list.length && list[list.length - 1].q === q) {
@@ -1237,17 +1237,18 @@
         if (ls.code === "child") {
           return "\nกติกาช่วงวัยเด็ก (อายุต่ำกว่า ๑๒ ปี — สำคัญมาก): ตามจรรยาบรรณตำราห้ามทายชะตาร้าย คู่ครอง หนี้สิน หรือคดีความกับเด็ก จงสื่อสารในมุมให้คำแนะนำผู้ปกครองอย่างอบอุ่น เน้นพื้นนิสัย แววความถนัด การเรียน การดูแลสุขภาพ และวิธีส่งเสริมพัฒนาการของน้องแทน";
         }
+        const openNote = " (ห้ามเหมารวมหรือยัดเยียดบทบาทตายตัวตามอายุ เช่น วัยทำงานหรือวัย ๔๐+ อาจเรียนต่อยอดงาน เปลี่ยนสาย หรือเรียนตามความสนใจก็ได้ และวัยเกษียณอาจยังทำธุรกิจหรือเริ่มต้นสิ่งใหม่ก็ได้ — ให้ตอบภาพรวมที่ใช้ได้จริงกับทุกบริบทอย่างเปิดกว้าง)";
         if (ls.code === "youth") {
-          return "\nกติกาช่วงวัยเรียน–วัยรุ่น (๑๒–๒๒ ปี): ปรับโทนและตัวอย่างชีวิตจริงให้สอดคล้องกับวัยเรียน เน้นการเรียน การสอบ การค้นหาความถนัด เพื่อนฝูง และความรักวัยรุ่นแบบค่อยเป็นค่อยไป ห้ามยัดเยียดกรอบธุรกิจใหญ่หรือภาระหนี้สินที่ยังไม่ถึงวัย";
+          return `\nกติกาช่วงวัย (อายุย่าง ${ctx.age} ปี): ใช้ช่วงวัยเป็นบริบทประกอบเพื่อเลือกภาษาและตัวอย่างที่เป็นธรรมชาติ${openNote}`;
         }
         if (ls.code === "early_adult") {
-          return "\nกติกาช่วงวัยเริ่มต้นสร้างตัว (๒๓–๓๔ ปี): ปรับตัวอย่างชีวิตจริงให้เข้ากับวัยวางรากฐานอาชีพ เงินเก็บ การเลือกคู่ครอง และการสั่งสมประสบการณ์";
+          return `\nกติกาช่วงวัย (อายุย่าง ${ctx.age} ปี): ใช้ช่วงวัยเป็นบริบทประกอบสำหรับวัยเริ่มต้นสร้างรากฐานชีวิต${openNote}`;
         }
         if (ls.code === "mid_adult") {
-          return "\nกติกาช่วงวัยกลางคน (๓๕–๕๙ ปี): ปรับตัวอย่างชีวิตจริงให้เข้ากับวัยสร้างเนื้อสร้างตัว การงาน ครอบครัว หรือบทบาทผู้นำ และหากใน JSON มีข้อมูลบุคลิกเชิงลึกหลังวัย ๓๕ ปี ให้ผสานเล่าอย่างเป็นธรรมชาติ";
+          return `\nกติกาช่วงวัย (อายุย่าง ${ctx.age} ปี): ใช้ช่วงวัยเป็นบริบทประกอบสำหรับวัยผู้ใหญ่ (ห้ามตอบเรื่องการเรียนเหมือนเด็กนักเรียนสอบเข้า) และหากใน JSON มีข้อมูลบุคลิกเชิงลึกหลังวัย ๓๕ ปี ให้ผสานเล่าอย่างเป็นธรรมชาติ${openNote}`;
         }
         if (ls.code === "senior") {
-          return "\nกติกาช่วงวัยผู้ใหญ่–เกษียณ (๖๐ ปีขึ้นไป): ให้ความสำคัญอันดับ ๑ กับสุขภาพและความสบายใจ อันดับ ๒ กับครอบครัว บุตรหลาน และการดูแลทรัพย์สินที่สะสมไว้ ไม่เร่งให้วิ่งหาเงินหรือเริ่มธุรกิจเสี่ยงใหม่";
+          return `\nกติกาช่วงวัย (อายุย่าง ${ctx.age} ปี): ให้ความสำคัญกับสุขภาพและความสบายใจควบคู่กับบริบทที่เจ้าชะตาถามจริง${openNote}`;
         }
         return "";
       })();
@@ -1422,7 +1423,43 @@ ${JSON.stringify(slim)}`;
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r28|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const buildQuickChoices = (qStr, ageNum) => {
+        const q0 = String(qStr || "").trim();
+        if (!q0 || q0.startsWith("ขอเจาะเฉพาะมุม:")) return [];
+        const ag = Number(ageNum) || 30;
+        if (ag < 12) return [];
+        if (/(เรียน|สอบ|ศึกษา|คอร์ส|ใบเซอร์|มหาลัย|ปริญญา|อบรม|ทักษะ)/.test(q0)) {
+          return ag >= 23
+            ? ["🎓 เรียนต่อยอดงาน / สอบใบเซอร์", "🔄 เรียนเปลี่ยนสายอาชีพ", "🎨 เรียนตามความสนใจ / เติมไฟ"]
+            : ["📚 สอบเข้า / เรียนต่อ", "🎯 ค้นหาสายที่ถนัด", "⚡ เพิ่มเกรดและสมาธิ"];
+        }
+        if (/(รัก|คู่|แฟน|แต่ง|เนื้อคู่|สเปก|สเปค|คนคุย|โสด|หย่า)/.test(q0)) {
+          return ["💛 ตอนนี้โสด / รอคนใหม่", "💬 มีคนคุย / กำลังดูใจ", "💍 มีแฟน / คู่ครองแล้ว"];
+        }
+        if (/(งาน|อาชีพ|ธุรกิจ|เลื่อนขั้น|สัมภาษณ์|สมัครงาน|ลาออก|หุ้นส่วน|หัวหน้า|เพื่อนร่วมงาน)/.test(q0)) {
+          return ["💼 พนักงานประจำ / ลุ้นเติบโต", "🏪 ทำธุรกิจ / อาชีพอิสระ", "🔄 กำลังคิดเปลี่ยนงาน / ย้ายสาย"];
+        }
+        if (/(เงิน|สินเชื่อ|กู้|หนี้|ลงทุน|โชคลาภ|รวย|เก็บเงิน|รายได้|โบนัส)/.test(q0)) {
+          return ["💰 เก็บออม / จัดการหนี้", "🏦 ยื่นกู้ / สินเชื่อ / ลงทุน", "🍀 โชคลาภ / รายได้เสริม"];
+        }
+        if (/(บ้าน|คอนโด|ที่ดิน|รถ|ย้าย|ต่างประเทศ|ต่างถิ่น|ทำเล|วีซ่า)/.test(q0)) {
+          return ["🏠 ซื้อ / รีโนเวทที่อยู่", "🚚 ย้ายที่อยู่ / เปลี่ยนทำเล", "✈️ ไปเรียน / ทำงานต่างประเทศ"];
+        }
+        if (/(สุขภาพ|ป่วย|โรค|อุบัติเหตุ|ผ่าตัด|ร่างกาย|พักผ่อน)/.test(q0)) {
+          return ["🛡️ ป้องกัน / ดูแลทั่วไป", "🩺 อาการเรื้อรัง / พักผ่อนน้อย", "🧘 เครียดสะสม / ฟื้นฟูพลังใจ"];
+        }
+        if (/(บุตร|ลูก|บริวาร|ลูกน้อง|ทีมงาน|ครอบครัว|พ่อแม่|ญาติ)/.test(q0)) {
+          return ["👨‍👩‍👧 ดูแลครอบครัว / ผู้ใหญ่", "🌱 เรื่องบุตร / บริวาร", "🤝 บริหารทีมงาน / ลูกน้อง"];
+        }
+        return ["💼 เจาะเรื่องงานปีนี้", "💰 เจาะเรื่องเงินปีนี้", "💞 เจาะเรื่องความรักปีนี้"];
+      };
+      const quickChoices = (k === "qa")
+        ? buildQuickChoices(qaQuestionForHist || qText, ctx.age).map(lbl => ({
+            label: lbl,
+            href: `satta7://aihub?k=qa&q=${encodeURIComponent(`ขอเจาะเฉพาะมุม: ${lbl.replace(/^[^\s]+\s+/, "")}`)}&box=${encodeURIComponent(boxId || "")}`
+          }))
+        : [];
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r29|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1432,7 +1469,10 @@ ${JSON.stringify(slim)}`;
       const resetBtn = (k === "qa")
         ? { label: `🧹 เริ่มเรื่องใหม่${priorHistory.length ? ` (จำ ${Math.min(AI_HIST_MAX_TURNS, Math.ceil(priorHistory.length / 2) + 1)} รอบ)` : ""}`, href: `satta7://aihubreset?box=${encodeURIComponent(boxId || "")}` }
         : null;
-      const maxTokens = (k === "script") ? 1500 : (isDeep ? 3200 : 2400);
+      const isGroqProv = (cfg.provider || "groq") === "groq";
+      const maxTokens = isGroqProv
+        ? ((k === "script") ? 1050 : (isDeep ? 1500 : 1050))
+        : ((k === "script") ? 1500 : (isDeep ? 3200 : 2400));
       if (isDeep && (k === "qa" || k === "quarter" || k === "pair")) title += " (ขยายความเจาะลึก)";
       const aiRes = await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, {
         boxId: boxId || "",
@@ -1444,6 +1484,7 @@ ${JSON.stringify(slim)}`;
         retryUrl,
         expandBtn,
         resetBtn,
+        quickChoices,
         history: priorHistory,
         maxTokens,
         sanitize: (txt) => sanitizeAiOutput(txt, { isPro: outPro })
@@ -1927,6 +1968,33 @@ ${JSON.stringify(slim)}`;
         }
 
         const act = doc.createElement("div"); act.className = "v6-ai-act";
+        if (opts && Array.isArray(opts.quickChoices) && opts.quickChoices.length && statusBadge !== "กำลังวิเคราะห์..." && statusBadge !== "ผิดพลาด" && statusBadge !== "กำลังเรียงร้อยคำตอบ...") {
+          const qrWrap = doc.createElement("div");
+          qrWrap.style.cssText = "margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.07);";
+          const qrTitle = doc.createElement("div");
+          qrTitle.style.cssText = "font-size:.82em;font-weight:700;opacity:.85;margin-bottom:6px;";
+          qrTitle.textContent = "🎯 อยากเจาะให้ตรงกับชีวิตจริงของคุณมากขึ้น? แตะเลือกได้เลย:";
+          const qrRow = doc.createElement("div");
+          qrRow.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
+          opts.quickChoices.forEach(ch => {
+            const btn = doc.createElement("button");
+            btn.type = "button";
+            btn.className = "v6-ai-b";
+            btn.style.cssText = "font-size:.82em;padding:5px 10px;border-radius:999px;";
+            btn.textContent = ch.label;
+            btn.addEventListener("click", () => {
+              try {
+                const qi = doc.getElementById("s7-aihub-q");
+                if (qi) qi.value = `ขอเจาะเฉพาะมุม: ${ch.label.replace(/^[^\s]+\s+/, "")}`;
+              } catch (_) {}
+              pageWin.location.href = ch.href;
+            });
+            qrRow.appendChild(btn);
+          });
+          qrWrap.appendChild(qrTitle);
+          qrWrap.appendChild(qrRow);
+          bd.appendChild(qrWrap);
+        }
         const copySafe = (txt, btn) => {
           const done = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = "📋 คัดลอกคำตอบ"; }, 1800); };
           const fb = () => {
@@ -2094,6 +2162,20 @@ ${JSON.stringify(slim)}`;
         if (!resp.ok && (resp.status === 413 || /Request too large|tokens per minute|TPM/i.test(String((data && data.error && data.error.message) || "")))) {
           const retryRes = await callWithCompat(usedModel, true);
           resp = retryRes.r; data = retryRes.d;
+        }
+        // v5.6.3-r029: Silent Auto-Queue & Retry on HTTP 429 (รอพ้นลิมิตเบื้องหลังแล้วส่งซ้ำอัตโนมัติสูงสุด 2 รอบ)
+        let qRetry = 0;
+        while (!resp.ok && resp.status === 429 && qRetry < 2) {
+          const m429 = String((data && data.error && data.error.message) || "");
+          if (/tokens per day|TPD|daily/i.test(m429)) break; // โควตารายวันหมดจริง → หยุดรอ
+          qRetry++;
+          const secMatch = /try again in\s+([0-9]+(?:\.[0-9]+)?)\s*s/i.exec(m429);
+          const hdrWait = Number(resp.headers && resp.headers.get && resp.headers.get("retry-after")) || 0;
+          const waitSec = Math.min(28, Math.max(5, Math.ceil((secMatch ? Number(secMatch[1]) : hdrWait || 11) + 1.5)));
+          await showResult(`🔮 กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${waitSec} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
+          await new Promise(res => setTimeout(res, waitSec * 1000));
+          const retry429 = await callWithCompat(usedModel, qRetry >= 2);
+          resp = retry429.r; data = retry429.d;
         }
         if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
           let fallbacks = [];
