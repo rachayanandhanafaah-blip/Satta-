@@ -1276,15 +1276,25 @@
           }
           return { ok: true, crisis_intercepted: true };
         }
-        // v5.6.3-r031: Pre-Ask Clarification Card (0 Token) — ถ้าคำถามกว้างและแตกได้หลายบริบท ให้ถามเช็กเด่นพร้อมตัวเลือกหลากหลายก่อนเรียก AI
+        // v5.6.3-r033: Pre-Ask Clarification Card (0 Token) — เช็กความเข้าใจและมุมที่อยากให้ตอบก่อนเรียก AI ทุกครั้ง (100% ครอบคลุมทุกคำถาม)
         const getPreAskClarify = (qStr, ageNum) => {
           const q0 = String(qStr || "").trim();
           const ag = Number(ageNum) || 30;
-          if (!q0 || ag < 12) return null;
-          // ถ้าคำถามระบุบริบทชัดอยู่แล้ว (หรือกดเลือกตัวเลือกมาแล้ว) → ข้ามไปให้ AI ตอบทันที
-          if (/(บริบทของฉัน:|ขอเจาะเฉพาะมุม:|วันนี้|พรุ่งนี้|ยามยาตรา|อดีต|ปีก่อน|ย้อนหลัง|สเปก|สเปค|เนื้อคู่|รูปร่าง|สีผิว|ไฝ|ตำหนิ|แผลเป็น|ทำนายฝัน|สีมงคล|เลขมงคล|ทิศมงคล)/.test(q0)) return null;
+          if (!q0) return null;
+          // ข้ามเฉพาะกรณีที่ผู้ใช้กดเลือกตัวเลือกจากการ์ดนี้มาแล้ว
+          if (/(บริบทของฉัน:|มุมที่อยากให้ตอบ:)/.test(q0)) return null;
+          if (ag < 12) {
+            return {
+              heading: "อยากให้ช่วยดูเรื่องของน้องในมุมไหนเป็นพิเศษครับ?",
+              options: [
+                "🌱 จุดเด่น พรสวรรค์ และแนวทางส่งเสริมการเรียนรู้",
+                "💛 การดูแลอารมณ์ สมาธิ และวิธีสื่อสารให้เข้าใจน้อง",
+                "🛡️ จังหวะที่ควรดูแลสุขภาพและความปลอดภัยเป็นพิเศษ",
+                "✨ ภาพรวมแนวทางเลี้ยงดูและสนับสนุนน้องในปีนี้"
+              ]
+            };
+          }
           if (/(เรียน|สอบ|ศึกษา|คอร์ส|ปริญญา|อบรม|ทักษะ)/.test(q0)) {
-            if (/(สอบเข้า|มหาลัย|ป\.โท|ป\.เอก|ใบเซอร์|ใบประกอบ|สอบบรรจุ|เปลี่ยนสาย|ตามความสนใจ|งานอดิเรก|ต่อยอดงาน|เกรด|ทุน)/.test(q0)) return null;
             return {
               heading: "เรื่องการเรียน–พัฒนาตัวเอง ตอนนี้คุณมองในมุมไหนอยู่ครับ?",
               options: [
@@ -1296,12 +1306,11 @@
               ]
             };
           }
-          if (/(ความรัก|เรื่องรัก|ดวงรัก|คู่ครอง|เรื่องคู่)/.test(q0)) {
-            if (/(โสด|คนคุย|ดูใจ|มีแฟน|แฟนเก่า|แต่งงาน|หย่า|เลิก|นอกใจ|สามี|ภรรยา|กู้ร่วม|เปิดตัว|เข้ากับพ่อแม่)/.test(q0)) return null;
+          if (/(ความรัก|เรื่องรัก|ดวงรัก|คู่ครอง|เรื่องคู่|แฟน|โสด|แต่งงาน|เนื้อคู่|คนคุย)/.test(q0)) {
             return {
               heading: "เรื่องความรัก ตอนนี้สถานะของคุณเป็นแบบไหนครับ?",
               options: [
-                "💛 ตอนนี้โสด / อยากรู้จังหวะเจอคนใหม่",
+                "💛 ตอนนี้โสด / อยากรู้จังหวะเจอคนใหม่และลักษณะคู่",
                 "💬 มีคนคุย / กำลังดูใจยังไม่ชัดเจน",
                 "💍 มีแฟนหรือคู่ครองแล้ว / อยากประคองความสัมพันธ์",
                 "🏡 วางแผนแต่งงาน / ใช้ชีวิตร่วมกัน",
@@ -1310,23 +1319,21 @@
               ]
             };
           }
-          if (/(การงาน|เรื่องงาน|ดวงงาน|อาชีพ|ทำงาน)/.test(q0)) {
-            if (/(พนักงานประจำ|เลื่อนขั้น|เลื่อนตำแหน่ง|ลาออก|ย้ายงาน|เปลี่ยนงาน|สัมภาษณ์|สมัครงาน|ทำธุรกิจ|เปิดร้าน|ค้าขาย|ฟรีแลนซ์|หุ้นส่วน|หัวหน้า|เพื่อนร่วมงาน|ลูกน้อง|โปรเจกต์)/.test(q0)) return null;
+          if (/(การงาน|เรื่องงาน|ดวงงาน|อาชีพ|ทำงาน|ธุรกิจ|ลาออก|เปลี่ยนงาน|เลื่อนขั้น|ค้าขาย|ฟรีแลนซ์)/.test(q0)) {
             return {
               heading: "เรื่องการงาน ตอนนี้คุณอยู่ในสถานการณ์ไหนครับ?",
               options: [
                 "💼 พนักงานประจำ / ลุ้นเติบโต–เลื่อนขั้น",
-                "🔄 กำลังคิดเปลี่ยนงาน / หางานใหม่",
+                "🔄 กำลังคิดเปลี่ยนงาน / ลาออก / หางานใหม่",
                 "🏪 ทำธุรกิจส่วนตัว / ค้าขาย / อาชีพอิสระ",
                 "🚀 อยากเริ่มต้นธุรกิจใหม่ / หารายได้เสริม",
                 "🤝 ปัญหาคนในที่ทำงาน / หัวหน้า / หุ้นส่วน"
               ]
             };
           }
-          if (/(การเงิน|เรื่องเงิน|ดวงเงิน|ทรัพย์สิน)/.test(q0)) {
-            if (/(เก็บออม|เก็บเงิน|หนี้|ยื่นกู้|สินเชื่อ|ลงทุน|หุ้น|คริปโต|โชคลาภ|หวย|ลาภลอย|เงินก้อน|โบนัส|มรดก|ค้ำประกัน|ขายที่|ขายบ้าน)/.test(q0)) return null;
+          if (/(การเงิน|เรื่องเงิน|ดวงเงิน|ทรัพย์สิน|หนี้|กู้|สินเชื่อ|ลงทุน|เก็บเงิน|โชคลาภ|หวย|ลาภลอย)/.test(q0)) {
             return {
-              heading: "เรื่องการเงิน ตอนนี้คุณอยากโฟกัสมุมไหนเป็นพิเศษครับ?",
+              heading: "เรื่องการเงิน–โชคลาภ ตอนนี้คุณอยากโฟกัสมุมไหนเป็นพิเศษครับ?",
               options: [
                 "💰 เก็บออม / บริหารสภาพคล่องรายเดือน",
                 "💳 จัดการภาระหนี้สิน / ปรับโครงสร้างการเงิน",
@@ -1336,8 +1343,7 @@
               ]
             };
           }
-          if (/(ที่อยู่อาศัย|เรื่องบ้าน|ย้าย|ต่างประเทศ|ต่างถิ่น)/.test(q0)) {
-            if (/(ซื้อบ้าน|สร้างบ้าน|รีโนเวท|คอนโด|ออกรถ|ซื้อรถ|วีซ่า|เรียนต่อนอก|ทำงานต่างประเทศ|ทำเลค้าขาย)/.test(q0)) return null;
+          if (/(ที่อยู่อาศัย|เรื่องบ้าน|ซื้อบ้าน|คอนโด|ออกรถ|ย้าย|ต่างประเทศ|ต่างถิ่น|วีซ่า|เดินทาง)/.test(q0)) {
             return {
               heading: "เรื่องที่อยู่อาศัยและการโยกย้าย คุณกำลังวางแผนเรื่องไหนครับ?",
               options: [
@@ -1349,8 +1355,7 @@
               ]
             };
           }
-          if (/(สุขภาพ|ร่างกาย)/.test(q0)) {
-            if (/(ผ่าตัด|ตรวจสุขภาพ|เรื้อรัง|เครียด|นอนไม่หลับ|ซึมเศร้า|อุบัติเหตุ|ลดน้ำหนัก|ออกกำลังกาย|ตั้งครรภ์)/.test(q0)) return null;
+          if (/(สุขภาพ|ร่างกาย|ป่วย|โรค|ผ่าตัด|เครียด|นอนไม่หลับ|อุบัติเหตุ)/.test(q0)) {
             return {
               heading: "เรื่องสุขภาพ คุณอยากดูในมุมไหนเป็นหลักครับ?",
               options: [
@@ -1361,8 +1366,7 @@
               ]
             };
           }
-          if (/(ครอบครัว|บุตร|เรื่องลูก|บริวาร|ญาติ)/.test(q0)) {
-            if (/(ตั้งครรภ์|มีลูก|พ่อแม่|ผู้ใหญ่|ลูกน้อง|ทีมงาน|มรดก|ทะเลาะ)/.test(q0)) return null;
+          if (/(ครอบครัว|บุตร|เรื่องลูก|บริวาร|ญาติ|พ่อแม่|ลูกน้อง|ทีมงาน)/.test(q0)) {
             return {
               heading: "เรื่องครอบครัวและคนรอบข้าง คุณอยากเจาะมุมไหนครับ?",
               options: [
@@ -1373,10 +1377,18 @@
               ]
             };
           }
-          return null;
+          // Fallback ครอบคลุมทุกคำถามทั่วไป: เช็กมุมและรูปแบบคำตอบที่ผู้ใช้ต้องการก่อนใช้ Token
+          return {
+            heading: "ก่อนทำนาย อยากให้ AI โฟกัสคำตอบในรูปแบบไหนครับ?",
+            options: [
+              "🎯 ฟันธงตรงประเด็น + บอกช่วงเวลาที่เด่นที่สุด",
+              "⚠️ เจาะจุดเสี่ยง สิ่งที่ต้องระวัง และวิธีป้องกัน",
+              "🧭 แผนลงมือทำทีละขั้น (ควรเริ่มทำอะไรก่อน–หลัง)",
+              "🔍 วิเคราะห์ละเอียดรอบด้าน (งาน · เงิน · รัก · จังหวะชีวิต)"
+            ]
+          };
         };
-        const priorCheck = aiHistMessages(histKey);
-        const preClarify = (!force && !isDeep && !priorCheck.length && !(sens && outPro)) ? getPreAskClarify(q, ctx.age) : null;
+        const preClarify = (!force && !isDeep && !(sens && outPro)) ? getPreAskClarify(q, ctx.age) : null;
         if (preClarify && boxId && A.evalPage) {
           const optLinks = preClarify.options.map(lbl => {
             const cleanLbl = lbl.replace(/^[^\s]+\s+/, "");
@@ -1394,30 +1406,32 @@
             isAll: true
           });
           try {
-            await A.evalPage(`(function(id,hd,opts){
+            await A.evalPage(`(function(id,qOrig,hd,opts){
               var el=document.getElementById(id); if(!el) return;
               el.classList.add("show");
               var esc=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");};
               var btns=opts.map(function(o){
                 var st=o.isAll
-                  ? "display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 13px;border-radius:11px;text-decoration:none;font-size:.9em;font-weight:700;background:#8b5a2b;color:#ffffff;border:1px solid #784a20;"
-                  : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 13px;border-radius:11px;text-decoration:none;font-size:.9em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
+                  ? "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:700;background:var(--acc,#8b5a2b);color:var(--onacc,#ffffff);border:1.5px solid var(--acc,#784a20);"
+                  : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
                 return '<a class="v6-ai-btn" data-qn="'+esc(o.qNext)+'" href="'+esc(o.href)+'" style="'+st+'">'+esc(o.label)+'</a>';
               }).join("");
-              el.innerHTML='<div class="v6-ai-hd"><span>🎯 ขอเช็กบริบทสั้นๆ ก่อนทำนายครับ</span><span style="font-size:.8em;opacity:.8;">ยังไม่ใช้โควตา AI</span></div>'
+              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>🎯 เช็กความเข้าใจก่อนทำนายครับ</span><span style="font-size:.78em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc,#9a6b32) 15%,var(--card,#fff));color:var(--acc,#8b5a2b);font-weight:700;">0 Token · ยังไม่เรียก AI</span></div>'
                 +'<div style="padding:10px 2px 4px;">'
-                +'<div style="font-size:1em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
-                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะเลือกข้อที่ตรงกับชีวิตจริงของคุณ เพื่อให้คำทำนายแม่นและตรงจุดที่สุด:</div>'
-                +'<div style="display:flex;flex-direction:column;gap:7px;">'+btns+'</div>'
+                +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คำถามของคุณ: <b>“'+esc(qOrig)+'”</b></div>'
+                +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
+                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะเลือกข้อที่ตรงกับความต้องการของคุณ เพื่อให้ AI ตอบตรงจุดในครั้งเดียวไม่เปลืองโควตา:</div>'
+                +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
+                +'<div style="font-size:.78em;opacity:.7;margin-top:10px;text-align:center;">💡 หรือพิมพ์เพิ่มรายละเอียดในช่องคำถามด้านบนแล้วกดถามใหม่ได้ครับ</div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
                 a.addEventListener("click",function(){
-                  var qi=document.getElementById("s7-aihub-q");
+                  var qi=document.getElementById("s7-aiq-inp");
                   if(qi) qi.value=a.getAttribute("data-qn")||"";
                 });
               });
               try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
-            })(${JSON.stringify(boxId)},${JSON.stringify(preClarify.heading)},${JSON.stringify(optLinks)})`);
+            })(${JSON.stringify(boxId)},${JSON.stringify(q)},${JSON.stringify(preClarify.heading)},${JSON.stringify(optLinks)})`);
           } catch (e) {}
           return { ok: true, clarify_intercepted: true };
         }
@@ -1569,7 +1583,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r32|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r33|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
