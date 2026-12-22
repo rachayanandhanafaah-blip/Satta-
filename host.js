@@ -149,15 +149,29 @@
       try {
         const raw = fmObj.readString("/Documents/satta7/ai_cfg.json") || st.getItem(AI_KEY) || "{}";
         const o = JSON.parse(raw);
-        return { provider: o.provider || "groq", apiKey: (o.apiKey || "").trim(), model: (o.model || "").trim(), customUrl: (o.customUrl || "").trim() };
-      } catch (e) { return { provider: "groq", apiKey: "", model: "", customUrl: "" }; }
+        return {
+          provider: o.provider || "groq",
+          apiKey: (o.apiKey || "").trim(),
+          model: (o.model || "").trim(),
+          customUrl: (o.customUrl || "").trim(),
+          backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"),
+          backupApiKey: (o.backupApiKey || "").trim(),
+          backupModel: (o.backupModel || "").trim(),
+          backupCustomUrl: (o.backupCustomUrl || "").trim()
+        };
+      } catch (e) { return { provider: "groq", apiKey: "", model: "", customUrl: "", backupProvider: "gemini", backupApiKey: "", backupModel: "", backupCustomUrl: "" }; }
     }
     function setAiCfg(cfg) {
+      const cleanStr = v => String(v || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
       const clean = {
         provider: (cfg && cfg.provider) || "groq",
-        apiKey: String((cfg && cfg.apiKey) || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, ""),
+        apiKey: cleanStr(cfg && cfg.apiKey),
         model: String((cfg && cfg.model) || "").trim(),
-        customUrl: String((cfg && cfg.customUrl) || "").trim()
+        customUrl: String((cfg && cfg.customUrl) || "").trim(),
+        backupProvider: (cfg && cfg.backupProvider) || ((cfg && cfg.provider) === "gemini" ? "groq" : "gemini"),
+        backupApiKey: cleanStr(cfg && cfg.backupApiKey),
+        backupModel: String((cfg && cfg.backupModel) || "").trim(),
+        backupCustomUrl: String((cfg && cfg.backupCustomUrl) || "").trim()
       };
       try { st.setItem(AI_KEY, JSON.stringify(clean)); } catch (e) {}
       try {
@@ -1583,7 +1597,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r34|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r36|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1595,7 +1609,7 @@ ${JSON.stringify(slim)}`;
         : null;
       const isGroqProv = (cfg.provider || "groq") === "groq";
       const maxTokens = isGroqProv
-        ? ((k === "script") ? 1050 : (isDeep ? 1500 : 1050))
+        ? ((k === "script") ? 1500 : (isDeep ? 2400 : 1800))
         : ((k === "script") ? 1500 : (isDeep ? 3200 : 2400));
       if (isDeep && (k === "qa" || k === "quarter" || k === "pair")) title += " (ขยายความเจาะลึก)";
       const aiRes = await A.callAi(cfg, spec, title, sysPrompt, usrPrompt, {
@@ -2189,6 +2203,30 @@ ${JSON.stringify(slim)}`;
       else if (modalBody) modalBody.textContent = txt;
     };
 
+    // v5.6.3-r036: Automatic Failover ไปยังค่าย AI สำรอง (ไม่บังคับ) เมื่อค่ายหลักติด 429/413/5xx/คำตอบว่าง
+    const BK_SPECS = {
+      groq:   { label: "Groq (เร็วมาก · GPT-OSS 120B)", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", style: "openai" },
+      openai: { label: "OpenAI (ChatGPT API · GPT-5.4 mini)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5.4-mini", style: "openai" },
+      gemini: { label: "Google Gemini API (Gemini 3.5 Flash-Lite)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.5-flash-lite", style: "gemini" },
+      claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
+      custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-5.4-mini", style: "openai" }
+    };
+    const hasBackup = !!(cfg && String(cfg.backupApiKey || "").trim() && !(opts && opts._isBackup));
+    const tryBackup = async (reason) => {
+      if (!hasBackup) return null;
+      const bkProv = cfg.backupProvider || (cfg.provider === "gemini" ? "groq" : "gemini");
+      const bkSpec = BK_SPECS[bkProv] || BK_SPECS.gemini;
+      const bkCfg = {
+        provider: bkProv,
+        apiKey: String(cfg.backupApiKey || "").trim(),
+        model: String(cfg.backupModel || "").trim(),
+        customUrl: String(cfg.backupCustomUrl || "").trim()
+      };
+      await showResult(`🛡️ ค่ายหลักไม่ว่าง (${reason}) — กำลังสลับใช้ค่ายสำรอง (${bkSpec.label.split(" ")[0]}) ให้อัตโนมัติ...`, "🔄 สลับค่ายสำรอง");
+      const bkMaxTok = (bkProv === "groq") ? Math.min((opts && opts.maxTokens) || 1800, 2400) : Math.max((opts && opts.maxTokens) || 2400, 2400);
+      return await callAi(bkCfg, bkSpec, dom, sysPrompt, usrPrompt, { ...(opts || {}), _isBackup: true, force: true, maxTokens: bkMaxTok });
+    };
+
     try {
       if (!/^https?:\/\//i.test(rawUrl)) throw new Error("URL ไม่ถูกต้อง (ต้องขึ้นต้นด้วย https://)");
       if (/[^\x21-\x7E]/.test(cleanKey)) throw new Error("API Key มีอักขระที่ไม่รองรับหรือช่องว่าง กรุณาวางคีย์ใหม่อีกครั้ง");
@@ -2211,6 +2249,10 @@ ${JSON.stringify(slim)}`;
         };
         let { r: gemR, d: data } = await postGem(usedModel);
         resp = gemR;
+        // ถ้ามีค่ายสำรองและชน 429 → สลับทันทีโดยไม่ต้องรอคิว!
+        if (!resp.ok && resp.status === 429 && hasBackup) {
+          return await tryBackup("โควตา Gemini เต็มชั่วคราว");
+        }
         // v5.6.3-r034: Silent Auto-Queue & Retry on HTTP 429 สำหรับ Gemini (รอพ้นลิมิตต่อนาทีสูงสุด 2 รอบ · หยุดทันทีถ้าหมดโควตารายวัน)
         let gRetry = 0;
         while (!resp.ok && resp.status === 429 && gRetry < 2) {
@@ -2220,7 +2262,7 @@ ${JSON.stringify(slim)}`;
           const gSec = /retry in\s+([0-9]+(?:\.[0-9]+)?)\s*s/i.exec(gMsg);
           const gHdr = Number(resp.headers && resp.headers.get && resp.headers.get("retry-after")) || 0;
           const gWait = Math.min(25000, Math.max(4000, Math.ceil((gSec ? parseFloat(gSec[1]) : (gHdr || (gRetry * 7))) * 1000) + 500));
-          setWaitText(`⏳ คิว Gemini หนาแน่น — กำลังรอจังหวะส่งใหม่อัตโนมัติ (${Math.round(gWait / 1000)} วิ · รอบ ${gRetry}/2)…`);
+          await showResult(`🔮 กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${Math.round(gWait / 1000)} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
           await new Promise(rs => setTimeout(rs, gWait));
           const gTry = await postGem(usedModel);
           resp = gTry.r; data = gTry.d;
@@ -2267,11 +2309,11 @@ ${JSON.stringify(slim)}`;
         const isOpenAi = (cfg.provider === "openai") || /api\.openai\.com/i.test(rawUrl);
         const maxTok = (opts && opts.maxTokens) || 1800;
         let usedModel = model;
-        const postOai = async (mName, useMaxCompletion, omitTemp, compactMode) => {
+        const postOai = async (mName, useMaxCompletion, omitTemp, compactMode, omitReason) => {
           const msgsUse = compactMode ? [] : histMsgs;
           const sysUse = compactMode ? String(sysPrompt || "").slice(0, 3200) : sysPrompt;
           const usrUse = compactMode ? String(usrPrompt || "").slice(0, 5200) : usrPrompt;
-          const tokUse = compactMode ? Math.min(maxTok, 1100) : maxTok;
+          const tokUse = compactMode ? Math.min(maxTok, 1500) : maxTok;
           const oaiMsgs = [
             { role: "system", content: sysUse },
             ...msgsUse.map(m => ({ role: m.role, content: String(m.content) })),
@@ -2279,6 +2321,7 @@ ${JSON.stringify(slim)}`;
           ];
           const payload = { model: mName, messages: oaiMsgs };
           if (!omitTemp) payload.temperature = 0.35;
+          if (!omitReason && isGroq && /gpt-oss/i.test(mName)) payload.reasoning_effort = "low";
           if (useMaxCompletion) payload.max_completion_tokens = tokUse; else payload.max_tokens = tokUse;
           const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify(payload) });
           const d = await r.json().catch(() => ({}));
@@ -2286,19 +2329,23 @@ ${JSON.stringify(slim)}`;
         };
         const callWithCompat = async (mName, compactMode) => {
           const preferMaxComp = isOpenAi && /^gpt-5|^o[1-9]/i.test(mName);
-          let res = await postOai(mName, preferMaxComp, false, !!compactMode);
+          let res = await postOai(mName, preferMaxComp, false, !!compactMode, false);
           const errMsg = (res.d && res.d.error && res.d.error.message) || "";
-          if (!res.r.ok && res.r.status === 400 && /max_tokens|max_completion_tokens|temperature/i.test(errMsg)) {
+          if (!res.r.ok && res.r.status === 400 && /max_tokens|max_completion_tokens|temperature|reasoning_effort/i.test(errMsg)) {
             const needMaxComp = /max_completion_tokens/i.test(errMsg) ? true : (/max_tokens/i.test(errMsg) ? !preferMaxComp : preferMaxComp);
-            res = await postOai(mName, needMaxComp, /temperature/i.test(errMsg), !!compactMode);
+            res = await postOai(mName, needMaxComp, /temperature/i.test(errMsg), !!compactMode, /reasoning_effort/i.test(errMsg));
           }
           return res;
         };
         let { r: oaiR, d: data } = await callWithCompat(usedModel, false);
         resp = oaiR;
         if (!resp.ok && (resp.status === 413 || /Request too large|tokens per minute|TPM/i.test(String((data && data.error && data.error.message) || "")))) {
+          if (hasBackup) return await tryBackup("พรอมต์เกินเพดานต่อนาทีของค่ายหลัก");
           const retryRes = await callWithCompat(usedModel, true);
           resp = retryRes.r; data = retryRes.d;
+        }
+        if (!resp.ok && resp.status === 429 && hasBackup) {
+          return await tryBackup("โควตาค่ายหลักเต็มชั่วคราว");
         }
         // v5.6.3-r029: Silent Auto-Queue & Retry on HTTP 429 (รอพ้นลิมิตเบื้องหลังแล้วส่งซ้ำอัตโนมัติสูงสุด 2 รอบ)
         let qRetry = 0;
@@ -2338,14 +2385,36 @@ ${JSON.stringify(slim)}`;
         }
         if (resp.status === 429) { await showResult("⚠️ โควตา AI เต็มชั่วคราว (HTTP 429) — กรุณารอ ~30 วินาทีแล้วลองใหม่ หรืออ่านโหมด Zero-AI ได้ทันที", "HTTP 429"); return { ok: false, status: 429 }; }
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(data.error && data.error.message) || resp.statusText}`);
-        text = data.choices?.[0]?.message?.content || JSON.stringify(data).slice(0, 300);
+        let rawContent = String(data.choices?.[0]?.message?.content || "").trim();
+        // v5.6.3-r035: ดักเคส Reasoning Model ใช้ Token ในช่อง reasoning จน content ว่าง → ลองโมเดลสำรองอัตโนมัติ ห้ามพิมพ์ Raw JSON ออกหน้าจอเด็ดขาด
+        if (!rawContent && isGroq) {
+          const emptyFb = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"].filter(m => m !== usedModel);
+          for (const fb of emptyFb) {
+            const rFb = await callWithCompat(fb, false);
+            if (rFb.r.ok) {
+              const cFb = String(rFb.d?.choices?.[0]?.message?.content || "").trim();
+              if (cFb) { rawContent = cFb; usedModel = fb; break; }
+            }
+          }
+        }
+        if (!rawContent) {
+          if (hasBackup) return await tryBackup("ค่ายหลักส่งคำตอบว่าง");
+          await showResult("⚠️ โมเดลใช้เวลาคิดนานเกินเพดานจึงไม่ได้ส่งคำตอบกลับมา กรุณากดปุ่ม 'วิเคราะห์ใหม่' อีกครั้งครับ", "ไม่พบข้อความคำตอบ");
+          return { ok: false, status: 502 };
+        }
+        text = rawContent;
         model = usedModel;
       }
       if (opts && typeof opts.sanitize === "function") text = opts.sanitize(text);
       if (cacheKey) cache[cacheKey] = text;
-      await showResult(text, `${spec.label.split(" ")[0]} · ${model}`);
+      const provBadge = `${(opts && opts._isBackup) ? "🛡️ สำรอง: " : ""}${spec.label.split(" ")[0]} · ${model}`;
+      await showResult(text, provBadge);
       return { ok: true, text };
     } catch (err) {
+      if (hasBackup) {
+        const bkRes = await tryBackup(String(err.message || "เชื่อมต่อไม่สำเร็จ").slice(0, 48));
+        if (bkRes) return bkRes;
+      }
       const keyMask = cleanKey.length > 10 ? `${cleanKey.slice(0, 6)}••••${cleanKey.slice(-4)} (${cleanKey.length} ตัวอักษร)` : `(${cleanKey.length} ตัวอักษร)`;
       const hint = /Failed to fetch/i.test(String(err.message))
         ? "\n• สาเหตุที่เป็นไปได้: (1) อินเทอร์เน็ต/เครือข่ายองค์กรบล็อกโดเมน API, (2) CORS ของ Custom URL, หรือ (3) ชื่อ Model/Endpoint ไม่ถูกต้อง\n• ตรวจสอบค่ายที่เลือกใน ⚙️ ตั้งค่าแอปพลิเคชัน → ตั้งค่า AI API"

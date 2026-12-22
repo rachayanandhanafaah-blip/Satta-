@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T02:20:00+07:00";
+const BUILD_AT = "2026-12-23T02:55:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -20519,16 +20519,34 @@ const AI_PROV_LIST = [
 ];
 function aiCfgGet() {
   const o = readJSON(F_AI_CFG, {}) || {};
-  return { provider: o.provider || "groq", apiKey: String(o.apiKey || "").trim(), model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
+  return {
+    provider: o.provider || "groq",
+    apiKey: String(o.apiKey || "").trim(),
+    model: String(o.model || "").trim(),
+    customUrl: String(o.customUrl || "").trim(),
+    backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"),
+    backupApiKey: String(o.backupApiKey || "").trim(),
+    backupModel: String(o.backupModel || "").trim(),
+    backupCustomUrl: String(o.backupCustomUrl || "").trim()
+  };
 }
 function aiCfgSet(o) {
-  const cleanKey = String(o.apiKey || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
-  const clean = { provider: o.provider || "groq", apiKey: cleanKey, model: String(o.model || "").trim(), customUrl: String(o.customUrl || "").trim() };
+  const cleanStr = v => String(v || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
+  const clean = {
+    provider: o.provider || "groq",
+    apiKey: cleanStr(o.apiKey),
+    model: String(o.model || "").trim(),
+    customUrl: String(o.customUrl || "").trim(),
+    backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"),
+    backupApiKey: cleanStr(o.backupApiKey),
+    backupModel: String(o.backupModel || "").trim(),
+    backupCustomUrl: String(o.backupCustomUrl || "").trim()
+  };
   writeJSON(F_AI_CFG, clean);
   try { if (typeof localStorage !== "undefined") localStorage.setItem("s7_ai_cfg_v1", JSON.stringify(clean)); } catch (_) {}
 }
 function aiCfgClear() {
-  writeJSON(F_AI_CFG, { provider: "groq", apiKey: "", model: "", customUrl: "" });
+  writeJSON(F_AI_CFG, { provider: "groq", apiKey: "", model: "", customUrl: "", backupProvider: "gemini", backupApiKey: "", backupModel: "", backupCustomUrl: "" });
   try { if (typeof localStorage !== "undefined") localStorage.removeItem("s7_ai_cfg_v1"); } catch (_) {}
 }
 
@@ -20908,6 +20926,39 @@ ${(() => {
 <input id="ai-mod" class="pm-in" type="text" value="${esc(cfg.model || curSpec[2])}" placeholder="ชื่อ Model">
 <label style="font-size:.82rem;font-weight:700;">Custom Endpoint URL (เฉพาะเมื่อเลือก Custom)</label>
 <input id="ai-url" class="pm-in" type="text" value="${esc(cfg.customUrl)}" placeholder="https://openrouter.ai/api/v1/chat/completions">
+${(() => {
+  const bkProv = cfg.backupProvider || (cfg.provider === "gemini" ? "groq" : "gemini");
+  const bkSpec = AI_PROV_LIST.find(x => x[0] === bkProv) || AI_PROV_LIST[2];
+  const bkOpts = AI_PROV_LIST.map(([k, lab]) => `<option value="${esc(k)}"${bkProv === k ? " selected" : ""}>${esc(lab)}</option>`).join("");
+  const bkKey = cfg.backupApiKey || "";
+  const bkMask = bkKey ? (bkKey.length > 10 ? `${bkKey.slice(0, 6)}••••${bkKey.slice(-4)}` : `${bkKey.slice(0, 3)}••••`) : "";
+  let bkWarn = "";
+  if (bkKey) {
+    if (bkProv === "groq" && !bkKey.startsWith("gsk_")) bkWarn = " ⚠️ คีย์ Groq ต้องขึ้นต้นด้วย gsk_";
+    else if (bkProv === "openai" && !bkKey.startsWith("sk-")) bkWarn = " ⚠️ คีย์ OpenAI ต้องขึ้นต้นด้วย sk-";
+    else if (bkProv === "gemini" && !bkKey.startsWith("AIza") && !bkKey.startsWith("AQ.")) bkWarn = " ⚠️ คีย์ Gemini ต้องขึ้นต้นด้วย AQ. หรือ AIza";
+    else if (bkProv === "claude" && !bkKey.startsWith("sk-ant-")) bkWarn = " ⚠️ คีย์ Claude ต้องขึ้นต้นด้วย sk-ant-";
+  }
+  const bkInfo = bkKey ? `<div style="font-size:.78rem;color:${bkWarn ? "var(--red,#b91c1c)" : "var(--sub)"};">คีย์สำรองที่บันทึกไว้: <code>${esc(bkMask)}</code> (${bkKey.length} ตัวอักษร)${esc(bkWarn)}</div>` : "";
+  return `<details${bkKey ? " open" : ""} style="margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);background:var(--tile);">
+<summary style="cursor:pointer;font-weight:700;font-size:.86rem;color:var(--tx);">🛡️ ค่าย AI สำรอง (ไม่บังคับ · สลับอัตโนมัติเมื่อค่ายหลักเต็ม)${bkKey ? ` <span class="pill g" style="margin-left:4px;font-size:.72rem;">เปิดใช้อยู่</span>` : ""}</summary>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+<div style="font-size:.78rem;color:var(--sub);line-height:1.45;">หากใส่คีย์ค่ายที่ 2 ไว้ (เช่น หลัก = Groq · สำรอง = Gemini 3.5 Flash-Lite) เมื่อค่ายหลักติดโควตาเต็มหรือคิวแน่น ระบบจะสลับมาใช้ค่ายสำรองทันทีโดยไม่ต้องรอคิว</div>
+<label style="font-size:.82rem;font-weight:700;">เลือกค่าย AI สำรอง</label>
+<select id="ai-bk-prov" class="pm-in">${bkOpts}</select>
+<label style="font-size:.82rem;font-weight:700;">API Key สำรอง (เว้นว่างไว้หากไม่ใช้)</label>
+<div style="display:flex;gap:6px;align-items:center;">
+<input id="ai-bk-key" class="pm-in" style="flex:1;" type="password" value="${esc(bkKey)}" placeholder="วาง API Key สำรอง เช่น AQ.Ab..., AIza..., gsk_..." autocomplete="new-password" spellcheck="false">
+<button type="button" class="btn" id="ai-bk-eye" style="padding:8px 10px;white-space:nowrap;">👁️ แสดง</button>
+</div>
+${bkInfo}
+<label style="font-size:.82rem;font-weight:700;">ชื่อ Model สำรอง</label>
+<input id="ai-bk-mod" class="pm-in" type="text" value="${esc(cfg.backupModel || bkSpec[2])}" placeholder="ชื่อ Model สำรอง">
+<label style="font-size:.82rem;font-weight:700;">Custom Endpoint URL สำรอง (เฉพาะเมื่อเลือก Custom)</label>
+<input id="ai-bk-url" class="pm-in" type="text" value="${esc(cfg.backupCustomUrl)}" placeholder="https://openrouter.ai/api/v1/chat/completions">
+</div>
+</details>`;
+})()}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
 <button type="button" class="btn pri2 pm-go" id="ai-save">✓ บันทึก AI API</button>
 <a class="btn pm-lock" href="satta7://aiclear">🗑 ลบ API Key</a>
@@ -20927,9 +20978,12 @@ ${o.fontMsg ? `<div class="pm-msg">✓ ${esc(o.fontMsg)}</div>` : ""}
     if(sv){sv.addEventListener("click",function(){var o=document.getElementById("pin-old"),n=document.getElementById("pin-new"),c=document.getElementById("pin-cfm");location.href="satta7://mode?a=chpin&old="+encodeURIComponent(o?o.value:"")+"&n="+encodeURIComponent(n?n.value:"")+"&c="+encodeURIComponent(c?c.value:"");});}
     var DEF={groq:"openai/gpt-oss-120b",openai:"gpt-5.4-mini",gemini:"gemini-3.5-flash-lite",claude:"claude-haiku-5-5",custom:"openai/gpt-5.4-mini"};
     var pr=document.getElementById("ai-prov"),ak=document.getElementById("ai-key"),am=document.getElementById("ai-mod"),au=document.getElementById("ai-url"),asv=document.getElementById("ai-save"),aey=document.getElementById("ai-eye");
+    var bpr=document.getElementById("ai-bk-prov"),bak=document.getElementById("ai-bk-key"),bam=document.getElementById("ai-bk-mod"),bau=document.getElementById("ai-bk-url"),baey=document.getElementById("ai-bk-eye");
     if(aey&&ak){aey.addEventListener("click",function(){var sh=ak.type==="password";ak.type=sh?"text":"password";aey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
+    if(baey&&bak){baey.addEventListener("click",function(){var sh=bak.type==="password";bak.type=sh?"text":"password";baey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
     if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
-    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"");});}
+    if(bpr&&bam){bpr.addEventListener("change",function(){if(DEF[bpr.value])bam.value=DEF[bpr.value];});}
+    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"")+"&bk_provider="+encodeURIComponent(bpr?bpr.value:"gemini")+"&bk_key="+encodeURIComponent(bak?bak.value:"")+"&bk_model="+encodeURIComponent(bam?bam.value:"")+"&bk_url="+encodeURIComponent(bau?bau.value:"");});}
   })();`;
   return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
 }
@@ -21055,8 +21109,17 @@ async function openApp() {
           await load(settingsHTML({}), false);
         }
         else if (path === "aisave") {
-          aiCfgSet({ provider: q.provider || "groq", apiKey: q.key || "", model: q.model || "", customUrl: q.url || "" });
-          await load(settingsHTML({ aiMsg: "บันทึกการตั้งค่า AI API ลงเครื่องเรียบร้อยแล้ว" }), false);
+          aiCfgSet({
+            provider: q.provider || "groq",
+            apiKey: q.key || "",
+            model: q.model || "",
+            customUrl: q.url || "",
+            backupProvider: q.bk_provider || "gemini",
+            backupApiKey: q.bk_key || "",
+            backupModel: q.bk_model || "",
+            backupCustomUrl: q.bk_url || ""
+          });
+          await load(settingsHTML({ aiMsg: q.bk_key ? "บันทึกค่าย AI หลักและค่ายสำรองลงเครื่องเรียบร้อยแล้ว" : "บันทึกการตั้งค่า AI API ลงเครื่องเรียบร้อยแล้ว" }), false);
         }
         else if (path === "aiclear") {
           aiCfgClear();
