@@ -1454,12 +1454,16 @@ ${JSON.stringify(slim)}`;
         return ["💼 เจาะเรื่องงานปีนี้", "💰 เจาะเรื่องเงินปีนี้", "💞 เจาะเรื่องความรักปีนี้"];
       };
       const quickChoices = (k === "qa")
-        ? buildQuickChoices(qaQuestionForHist || qText, ctx.age).map(lbl => ({
-            label: lbl,
-            href: `satta7://aihub?k=qa&q=${encodeURIComponent(`ขอเจาะเฉพาะมุม: ${lbl.replace(/^[^\s]+\s+/, "")}`)}&box=${encodeURIComponent(boxId || "")}`
-          }))
+        ? buildQuickChoices(qaQuestionForHist || qText, ctx.age).map(lbl => {
+            const qNext = `ขอเจาะเฉพาะมุม: ${lbl.replace(/^[^\s]+\s+/, "")}`;
+            return {
+              label: lbl,
+              qNext,
+              href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId || "")}&topic=&q=${encodeURIComponent(qNext)}&deep=0`
+            };
+          })
         : [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r29|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r30|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1977,17 +1981,16 @@ ${JSON.stringify(slim)}`;
           const qrRow = doc.createElement("div");
           qrRow.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
           opts.quickChoices.forEach(ch => {
-            const btn = doc.createElement("button");
-            btn.type = "button";
-            btn.className = "v6-ai-b";
-            btn.style.cssText = "font-size:.82em;padding:5px 10px;border-radius:999px;";
+            const btn = doc.createElement("a");
+            btn.className = "v6-ai-btn";
+            btn.style.cssText = "font-size:.82em;padding:5px 11px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;";
             btn.textContent = ch.label;
+            btn.href = ch.href;
             btn.addEventListener("click", () => {
               try {
                 const qi = doc.getElementById("s7-aihub-q");
-                if (qi) qi.value = `ขอเจาะเฉพาะมุม: ${ch.label.replace(/^[^\s]+\s+/, "")}`;
+                if (qi && ch.qNext) qi.value = ch.qNext;
               } catch (_) {}
-              pageWin.location.href = ch.href;
             });
             qrRow.appendChild(btn);
           });
