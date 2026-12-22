@@ -187,7 +187,7 @@
     }
     function aiHistPush(key, q, a) {
       if (!key || !q || !a) return;
-      const cleanA = String(a).trim().slice(0, 900);
+      const cleanA = String(a).replace(/\s+/g, " ").trim().slice(0, 420);
       if (!cleanA) return;
       const list = Array.isArray(__AI_HISTORY[key]) ? __AI_HISTORY[key] : [];
       if (list.length && list[list.length - 1].q === q) {
@@ -1127,8 +1127,10 @@
         if (!cats.length || /(ตัวตน|นิสัย|พื้นดวง|ภาพรวม|จุดแข็ง|จุดอ่อน)/.test(q0)) pushC("self");
         const out = {};
         const lbls = (ctxObj.chart_synthesis && ctxObj.chart_synthesis.labels) || {};
-        cats.slice(0, 2).forEach(c => {
-          const items = syn[c].slice(0, 6);
+        const picked = cats.slice(0, 2);
+        const perCat = picked.length > 1 ? 3 : 4;
+        picked.forEach(c => {
+          const items = syn[c].slice(0, perCat);
           if (items.length) out[lbls[c] || c] = items;
         });
         return Object.keys(out).length ? out : null;
@@ -1143,6 +1145,7 @@
         const dailyObj = o.dailyObj || null;
         const pastList = o.pastList || null;
         const synthObj = o.synthObj || null;
+        const isKarmaQ = /(กรรม|แก้เคล็ด|อดีตชาติ|บุญ|เวร|ขอขมา|เจ้ากรรม|พยากรณ์กรรม|สะเดาะ|ทำบุญ)/.test(String(qText || ""));
         if (natalOnly) {
           const baseNatal = {
             "ชื่อเจ้าชะตา": ctx.name,
@@ -1158,7 +1161,7 @@
             ...(pastList ? { "ข้อมูลสอบทานเหตุการณ์อดีต_๒_ปีก่อน": pastList } : {}),
             ...(synthObj ? { "คลังเกร็ดสังเคราะห์เฉพาะดวง": synthObj } : {}),
             ...(natProfs ? { "พื้นดวงเฉพาะเรื่องที่ถาม": natProfs } : {}),
-            ...(outPro && ctx.karma_pro ? { "ข้อมูลพยากรณ์กรรม": ctx.karma_pro } : {})
+            ...(outPro && isKarmaQ && ctx.karma_pro ? { "ข้อมูลพยากรณ์กรรม": ctx.karma_pro } : {})
           };
           return Object.assign(baseNatal, extra || {});
         }
@@ -1219,7 +1222,7 @@
           baseObj["ปีจร"] = ctx.year ? { "ภพ": ctx.year.house, "ดาว": ctx.year.star, "ฐาน๔": ctx.year.base4, "คู่ดาว": ctx.year.pair || "" } : {};
           baseObj["ทักษาจร"] = ctx.taksa ? { "ศรี": ctx.taksa.sri, "เดช": ctx.taksa.dech, "มนตรี": ctx.taksa.montri, "กาลี": ctx.taksa.kali } : {};
           baseObj["รังสีดาว"] = ctx.b59_rays;
-          if (ctx.karma_pro) baseObj["ข้อมูลพยากรณ์กรรม"] = ctx.karma_pro;
+          if (isKarmaQ && ctx.karma_pro) baseObj["ข้อมูลพยากรณ์กรรม"] = ctx.karma_pro;
         }
         const merged = Object.assign(baseObj, extra || {});
         if (domObj) {
@@ -1419,7 +1422,7 @@ ${JSON.stringify(slim)}`;
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r24|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r25|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2059,31 +2062,39 @@ ${JSON.stringify(slim)}`;
         const isOpenAi = (cfg.provider === "openai") || /api\.openai\.com/i.test(rawUrl);
         const maxTok = (opts && opts.maxTokens) || 1800;
         let usedModel = model;
-        const postOai = async (mName, useMaxCompletion, omitTemp) => {
+        const postOai = async (mName, useMaxCompletion, omitTemp, compactMode) => {
+          const msgsUse = compactMode ? [] : histMsgs;
+          const sysUse = compactMode ? String(sysPrompt || "").slice(0, 3200) : sysPrompt;
+          const usrUse = compactMode ? String(usrPrompt || "").slice(0, 5200) : usrPrompt;
+          const tokUse = compactMode ? Math.min(maxTok, 1100) : maxTok;
           const oaiMsgs = [
-            { role: "system", content: sysPrompt },
-            ...histMsgs.map(m => ({ role: m.role, content: String(m.content) })),
-            { role: "user", content: usrPrompt }
+            { role: "system", content: sysUse },
+            ...msgsUse.map(m => ({ role: m.role, content: String(m.content) })),
+            { role: "user", content: usrUse }
           ];
           const payload = { model: mName, messages: oaiMsgs };
           if (!omitTemp) payload.temperature = 0.35;
-          if (useMaxCompletion) payload.max_completion_tokens = maxTok; else payload.max_tokens = maxTok;
+          if (useMaxCompletion) payload.max_completion_tokens = tokUse; else payload.max_tokens = tokUse;
           const r = await G.fetch(rawUrl, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanKey}` }, body: JSON.stringify(payload) });
           const d = await r.json().catch(() => ({}));
           return { r, d };
         };
-        const callWithCompat = async (mName) => {
+        const callWithCompat = async (mName, compactMode) => {
           const preferMaxComp = isOpenAi && /^gpt-5|^o[1-9]/i.test(mName);
-          let res = await postOai(mName, preferMaxComp, false);
+          let res = await postOai(mName, preferMaxComp, false, !!compactMode);
           const errMsg = (res.d && res.d.error && res.d.error.message) || "";
           if (!res.r.ok && res.r.status === 400 && /max_tokens|max_completion_tokens|temperature/i.test(errMsg)) {
             const needMaxComp = /max_completion_tokens/i.test(errMsg) ? true : (/max_tokens/i.test(errMsg) ? !preferMaxComp : preferMaxComp);
-            res = await postOai(mName, needMaxComp, /temperature/i.test(errMsg));
+            res = await postOai(mName, needMaxComp, /temperature/i.test(errMsg), !!compactMode);
           }
           return res;
         };
-        let { r: oaiR, d: data } = await callWithCompat(usedModel);
+        let { r: oaiR, d: data } = await callWithCompat(usedModel, false);
         resp = oaiR;
+        if (!resp.ok && (resp.status === 413 || /Request too large|tokens per minute|TPM/i.test(String((data && data.error && data.error.message) || "")))) {
+          const retryRes = await callWithCompat(usedModel, true);
+          resp = retryRes.r; data = retryRes.d;
+        }
         if (!resp.ok && isModelErr(resp.status, data && data.error && data.error.message)) {
           let fallbacks = [];
           if (isGroq) {
