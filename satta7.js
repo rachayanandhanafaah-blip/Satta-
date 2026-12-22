@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T01:25:00+07:00";
+const BUILD_AT = "2026-12-23T01:40:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1320,7 +1320,7 @@ details.ck>summary::-webkit-details-marker{display:none}.ci{flex:none;width:22px
 .cell::before{content:"";position:absolute;inset:2px 3px;border-radius:10px;pointer-events:none;z-index:0;transition:background .15s,box-shadow .15s}
 .cell.is-sri:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--mid) 11%,var(--card))}
 .cell.is-kal:not(.sm):not(.rp):not(.rb):not(.rpc):not(.rpf):not(.rs)::before{background:color-mix(in srgb,var(--bad) 10%,var(--card))}
-.cell b{position:relative;z-index:1;box-sizing:border-box;font:700 calc(var(--fs0) * 1.12)/1 -apple-system,"Thonburi",sans-serif;display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cell b{position:relative;z-index:1;box-sizing:border-box;font:700 calc(var(--fs0) * 1.12)/1 -apple-system,"Thonburi",sans-serif;display:inline-grid;place-items:center;width:34px;height:34px;padding:0 0 .22em;border-radius:50%;text-align:center;letter-spacing:0;font-variant-numeric:tabular-nums}
 .cell.lo b{width:32px;height:32px}
 .cell.sm b{width:auto;min-width:36px;height:30px;padding:0 7px;border-radius:99px;font-size:calc(var(--fs1) * 1.08);letter-spacing:0}
 .cell .chn{position:relative;z-index:1;display:block;max-width:100%;padding:0 2px;font-size:calc(var(--k)*10px);line-height:1.15;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.3px;margin-top:2px}
