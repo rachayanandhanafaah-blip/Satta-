@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T00:10:00+07:00";
+const BUILD_AT = "2026-12-23T00:25:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -2891,13 +2891,22 @@ function b15DailyColorOf(ch, nowIn) {
   const badSet = new Set(ch && ch.rows ? [ch.rows.day[1], ch.rows.month[5], ch.rows.year[0], ch.rows.year[4]] : []);
   const natClean = st => st <= 7 && st !== natKali && !badSet.has(st);
   const colOf = st => (S11_REMEDY[st] && S11_REMEDY[st].สีเสริม) || "";
+  const COL_ROOTS = ["แดง", "ขาว", "ครีม", "เหลือง", "ชมพู", "เขียว", "แสด", "ส้ม", "ฟ้า", "น้ำเงิน", "ม่วง", "ดำ", "เทา", "ทอง"];
+  const rootOf = tok => COL_ROOTS.find(r => tok.includes(r)) || tok;
+  const banRoots = new Set();
+  [natKali, dayKali].forEach(bs => {
+    if (!bs) return;
+    colOf(bs).split(/\s+/).filter(Boolean).forEach(tok => banRoots.add(rootOf(tok)));
+  });
   const goodRoles = ["ศรี", "เดช", "มนตรี", "มูละ"];
   const rec = [];
   for (const role of goodRoles) {
     for (let st = 1; st <= 8; st++) {
       if (dayTk[st] !== role) continue;
       if (st === natKali || st === dayKali) continue; // ชั้น ๑: ตัดกาลกิณีกำเนิดเด็ดขาด
-      rec.push({ st, role, color: colOf(st), dual: natClean(st), natRole: natTk[st] || "" });
+      const safeToks = colOf(st).split(/\s+/).filter(tok => tok && !banRoots.has(rootOf(tok)));
+      if (!safeToks.length) continue; // ชั้น ๒: ตัดตระกูลสีที่ชนสีต้องห้าม (เช่น ดำ/ม่วง ของ ๗–๘, แดง ของ ๑–๓, น้ำเงิน ของ ๖–๗)
+      rec.push({ st, role, color: safeToks.join(" "), dual: natClean(st), natRole: natTk[st] || "" });
     }
   }
   // เรียงหนุนคู่ (ตรงสีประจำตัวปลอดเสีย) ขึ้นก่อน
