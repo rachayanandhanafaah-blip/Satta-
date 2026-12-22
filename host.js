@@ -1276,6 +1276,151 @@
           }
           return { ok: true, crisis_intercepted: true };
         }
+        // v5.6.3-r031: Pre-Ask Clarification Card (0 Token) — ถ้าคำถามกว้างและแตกได้หลายบริบท ให้ถามเช็กเด่นพร้อมตัวเลือกหลากหลายก่อนเรียก AI
+        const getPreAskClarify = (qStr, ageNum) => {
+          const q0 = String(qStr || "").trim();
+          const ag = Number(ageNum) || 30;
+          if (!q0 || ag < 12) return null;
+          // ถ้าคำถามระบุบริบทชัดอยู่แล้ว (หรือกดเลือกตัวเลือกมาแล้ว) → ข้ามไปให้ AI ตอบทันที
+          if (/(บริบทของฉัน:|ขอเจาะเฉพาะมุม:|วันนี้|พรุ่งนี้|ยามยาตรา|อดีต|ปีก่อน|ย้อนหลัง|สเปก|สเปค|เนื้อคู่|รูปร่าง|สีผิว|ไฝ|ตำหนิ|แผลเป็น|ทำนายฝัน|สีมงคล|เลขมงคล|ทิศมงคล)/.test(q0)) return null;
+          if (/(เรียน|สอบ|ศึกษา|คอร์ส|ปริญญา|อบรม|ทักษะ)/.test(q0)) {
+            if (/(สอบเข้า|มหาลัย|ป\.โท|ป\.เอก|ใบเซอร์|ใบประกอบ|สอบบรรจุ|เปลี่ยนสาย|ตามความสนใจ|งานอดิเรก|ต่อยอดงาน|เกรด|ทุน)/.test(q0)) return null;
+            return {
+              heading: "เรื่องการเรียน–พัฒนาตัวเอง ตอนนี้คุณมองในมุมไหนอยู่ครับ?",
+              options: [
+                "🎓 เรียนต่อยอดงาน / ปริญญา / ใบเซอร์เพิ่มคุณค่า",
+                "🔄 เรียนอัปสกิลเพื่อเปลี่ยนสายอาชีพ",
+                "🎨 เรียนตามความสนใจ / งานอดิเรก / เติมไฟชีวิต",
+                "📚 สอบเข้า / สอบแข่งขัน / สอบบรรจุ",
+                "🎯 ค้นหาความถนัดและสายที่ใช่สำหรับตัวเอง"
+              ]
+            };
+          }
+          if (/(ความรัก|เรื่องรัก|ดวงรัก|คู่ครอง|เรื่องคู่)/.test(q0)) {
+            if (/(โสด|คนคุย|ดูใจ|มีแฟน|แฟนเก่า|แต่งงาน|หย่า|เลิก|นอกใจ|สามี|ภรรยา|กู้ร่วม|เปิดตัว|เข้ากับพ่อแม่)/.test(q0)) return null;
+            return {
+              heading: "เรื่องความรัก ตอนนี้สถานะของคุณเป็นแบบไหนครับ?",
+              options: [
+                "💛 ตอนนี้โสด / อยากรู้จังหวะเจอคนใหม่",
+                "💬 มีคนคุย / กำลังดูใจยังไม่ชัดเจน",
+                "💍 มีแฟนหรือคู่ครองแล้ว / อยากประคองความสัมพันธ์",
+                "🏡 วางแผนแต่งงาน / ใช้ชีวิตร่วมกัน",
+                "💔 ความสัมพันธ์กำลังมีปัญหา / ลังเลว่าจะไปต่อดีไหม",
+                "🔄 คนเก่า / ความสัมพันธ์ค้างคาใจ"
+              ]
+            };
+          }
+          if (/(การงาน|เรื่องงาน|ดวงงาน|อาชีพ|ทำงาน)/.test(q0)) {
+            if (/(พนักงานประจำ|เลื่อนขั้น|เลื่อนตำแหน่ง|ลาออก|ย้ายงาน|เปลี่ยนงาน|สัมภาษณ์|สมัครงาน|ทำธุรกิจ|เปิดร้าน|ค้าขาย|ฟรีแลนซ์|หุ้นส่วน|หัวหน้า|เพื่อนร่วมงาน|ลูกน้อง|โปรเจกต์)/.test(q0)) return null;
+            return {
+              heading: "เรื่องการงาน ตอนนี้คุณอยู่ในสถานการณ์ไหนครับ?",
+              options: [
+                "💼 พนักงานประจำ / ลุ้นเติบโต–เลื่อนขั้น",
+                "🔄 กำลังคิดเปลี่ยนงาน / หางานใหม่",
+                "🏪 ทำธุรกิจส่วนตัว / ค้าขาย / อาชีพอิสระ",
+                "🚀 อยากเริ่มต้นธุรกิจใหม่ / หารายได้เสริม",
+                "🤝 ปัญหาคนในที่ทำงาน / หัวหน้า / หุ้นส่วน"
+              ]
+            };
+          }
+          if (/(การเงิน|เรื่องเงิน|ดวงเงิน|ทรัพย์สิน)/.test(q0)) {
+            if (/(เก็บออม|เก็บเงิน|หนี้|ยื่นกู้|สินเชื่อ|ลงทุน|หุ้น|คริปโต|โชคลาภ|หวย|ลาภลอย|เงินก้อน|โบนัส|มรดก|ค้ำประกัน|ขายที่|ขายบ้าน)/.test(q0)) return null;
+            return {
+              heading: "เรื่องการเงิน ตอนนี้คุณอยากโฟกัสมุมไหนเป็นพิเศษครับ?",
+              options: [
+                "💰 เก็บออม / บริหารสภาพคล่องรายเดือน",
+                "💳 จัดการภาระหนี้สิน / ปรับโครงสร้างการเงิน",
+                "🏦 ยื่นกู้ / สินเชื่อบ้าน–รถ–ธุรกิจ",
+                "📈 ลงทุน / ต่อยอดทรัพย์สิน",
+                "🍀 โชคลาภ / รายได้พิเศษ / เงินก้อน"
+              ]
+            };
+          }
+          if (/(ที่อยู่อาศัย|เรื่องบ้าน|ย้าย|ต่างประเทศ|ต่างถิ่น)/.test(q0)) {
+            if (/(ซื้อบ้าน|สร้างบ้าน|รีโนเวท|คอนโด|ออกรถ|ซื้อรถ|วีซ่า|เรียนต่อนอก|ทำงานต่างประเทศ|ทำเลค้าขาย)/.test(q0)) return null;
+            return {
+              heading: "เรื่องที่อยู่อาศัยและการโยกย้าย คุณกำลังวางแผนเรื่องไหนครับ?",
+              options: [
+                "🏠 ซื้อ / สร้าง / รีโนเวทบ้านหรือคอนโด",
+                "🚚 ย้ายที่อยู่ / เปลี่ยนทำเลค้าขาย",
+                "🚗 ออกรถใหม่ / เปลี่ยนยานพาหนะ",
+                "✈️ ไปเรียน / ทำงาน / ย้ายไปต่างประเทศ",
+                "🧳 เดินทางไกล / ทริปสำคัญ"
+              ]
+            };
+          }
+          if (/(สุขภาพ|ร่างกาย)/.test(q0)) {
+            if (/(ผ่าตัด|ตรวจสุขภาพ|เรื้อรัง|เครียด|นอนไม่หลับ|ซึมเศร้า|อุบัติเหตุ|ลดน้ำหนัก|ออกกำลังกาย|ตั้งครรภ์)/.test(q0)) return null;
+            return {
+              heading: "เรื่องสุขภาพ คุณอยากดูในมุมไหนเป็นหลักครับ?",
+              options: [
+                "🛡️ แนวทางดูแลป้องกันสุขภาพโดยรวม",
+                "🩺 จุดเปราะบางที่ควรตรวจเช็ก / อาการเรื้อรัง",
+                "🧘 ความเครียดสะสม / การพักผ่อนและพลังใจ",
+                "🏃 ปรับพฤติกรรม / ออกกำลังกาย / ฟื้นฟูร่างกาย"
+              ]
+            };
+          }
+          if (/(ครอบครัว|บุตร|เรื่องลูก|บริวาร|ญาติ)/.test(q0)) {
+            if (/(ตั้งครรภ์|มีลูก|พ่อแม่|ผู้ใหญ่|ลูกน้อง|ทีมงาน|มรดก|ทะเลาะ)/.test(q0)) return null;
+            return {
+              heading: "เรื่องครอบครัวและคนรอบข้าง คุณอยากเจาะมุมไหนครับ?",
+              options: [
+                "👨‍👩‍👧 ดูแลพ่อแม่ / ผู้ใหญ่ในบ้าน",
+                "🌱 วางแผนมีบุตร / ดูแลลูกหลาน",
+                "🤝 บริหารทีมงาน / ลูกน้อง / บริวาร",
+                "🏡 ความสัมพันธ์คนในครอบครัว / ญาติพี่น้อง"
+              ]
+            };
+          }
+          return null;
+        };
+        const priorCheck = aiHistMessages(histKey);
+        const preClarify = (!force && !isDeep && !priorCheck.length && !(sens && outPro)) ? getPreAskClarify(q, ctx.age) : null;
+        if (preClarify && boxId && A.evalPage) {
+          const optLinks = preClarify.options.map(lbl => {
+            const cleanLbl = lbl.replace(/^[^\s]+\s+/, "");
+            const qNext = `${q} (บริบทของฉัน: ${cleanLbl})`;
+            return {
+              label: lbl,
+              qNext,
+              href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(qNext)}&deep=0&force=1`
+            };
+          });
+          optLinks.push({
+            label: "✨ ตอบภาพรวมทุกมุมเลย (ไม่ต้องเจาะ)",
+            qNext: q,
+            href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(q)}&deep=0&force=1`,
+            isAll: true
+          });
+          try {
+            await A.evalPage(`(function(id,hd,opts){
+              var el=document.getElementById(id); if(!el) return;
+              el.classList.add("show");
+              var esc=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");};
+              var btns=opts.map(function(o){
+                var st=o.isAll
+                  ? "display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 13px;border-radius:11px;text-decoration:none;font-size:.9em;font-weight:700;background:#8b5a2b;color:#ffffff;border:1px solid #784a20;"
+                  : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 13px;border-radius:11px;text-decoration:none;font-size:.9em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
+                return '<a class="v6-ai-btn" data-qn="'+esc(o.qNext)+'" href="'+esc(o.href)+'" style="'+st+'">'+esc(o.label)+'</a>';
+              }).join("");
+              el.innerHTML='<div class="v6-ai-hd"><span>🎯 ขอเช็กบริบทสั้นๆ ก่อนทำนายครับ</span><span style="font-size:.8em;opacity:.8;">ยังไม่ใช้โควตา AI</span></div>'
+                +'<div style="padding:10px 2px 4px;">'
+                +'<div style="font-size:1em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
+                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะเลือกข้อที่ตรงกับชีวิตจริงของคุณ เพื่อให้คำทำนายแม่นและตรงจุดที่สุด:</div>'
+                +'<div style="display:flex;flex-direction:column;gap:7px;">'+btns+'</div>'
+                +'</div>';
+              el.querySelectorAll("a[data-qn]").forEach(function(a){
+                a.addEventListener("click",function(){
+                  var qi=document.getElementById("s7-aihub-q");
+                  if(qi) qi.value=a.getAttribute("data-qn")||"";
+                });
+              });
+              try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
+            })(${JSON.stringify(boxId)},${JSON.stringify(preClarify.heading)},${JSON.stringify(optLinks)})`);
+          } catch (e) {}
+          return { ok: true, clarify_intercepted: true };
+        }
         title = (sens && outPro) ? `วิเคราะห์เชิงสถิติ (นักพยากรณ์) · ${sens.label}` : "ตอบคำถามเจาะโจทย์";
         const matchedKeys = [];
         const matchMap = [
@@ -1423,47 +1568,8 @@ ${JSON.stringify(slim)}`;
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
-      const buildQuickChoices = (qStr, ageNum) => {
-        const q0 = String(qStr || "").trim();
-        if (!q0 || q0.startsWith("ขอเจาะเฉพาะมุม:")) return [];
-        const ag = Number(ageNum) || 30;
-        if (ag < 12) return [];
-        if (/(เรียน|สอบ|ศึกษา|คอร์ส|ใบเซอร์|มหาลัย|ปริญญา|อบรม|ทักษะ)/.test(q0)) {
-          return ag >= 23
-            ? ["🎓 เรียนต่อยอดงาน / สอบใบเซอร์", "🔄 เรียนเปลี่ยนสายอาชีพ", "🎨 เรียนตามความสนใจ / เติมไฟ"]
-            : ["📚 สอบเข้า / เรียนต่อ", "🎯 ค้นหาสายที่ถนัด", "⚡ เพิ่มเกรดและสมาธิ"];
-        }
-        if (/(รัก|คู่|แฟน|แต่ง|เนื้อคู่|สเปก|สเปค|คนคุย|โสด|หย่า)/.test(q0)) {
-          return ["💛 ตอนนี้โสด / รอคนใหม่", "💬 มีคนคุย / กำลังดูใจ", "💍 มีแฟน / คู่ครองแล้ว"];
-        }
-        if (/(งาน|อาชีพ|ธุรกิจ|เลื่อนขั้น|สัมภาษณ์|สมัครงาน|ลาออก|หุ้นส่วน|หัวหน้า|เพื่อนร่วมงาน)/.test(q0)) {
-          return ["💼 พนักงานประจำ / ลุ้นเติบโต", "🏪 ทำธุรกิจ / อาชีพอิสระ", "🔄 กำลังคิดเปลี่ยนงาน / ย้ายสาย"];
-        }
-        if (/(เงิน|สินเชื่อ|กู้|หนี้|ลงทุน|โชคลาภ|รวย|เก็บเงิน|รายได้|โบนัส)/.test(q0)) {
-          return ["💰 เก็บออม / จัดการหนี้", "🏦 ยื่นกู้ / สินเชื่อ / ลงทุน", "🍀 โชคลาภ / รายได้เสริม"];
-        }
-        if (/(บ้าน|คอนโด|ที่ดิน|รถ|ย้าย|ต่างประเทศ|ต่างถิ่น|ทำเล|วีซ่า)/.test(q0)) {
-          return ["🏠 ซื้อ / รีโนเวทที่อยู่", "🚚 ย้ายที่อยู่ / เปลี่ยนทำเล", "✈️ ไปเรียน / ทำงานต่างประเทศ"];
-        }
-        if (/(สุขภาพ|ป่วย|โรค|อุบัติเหตุ|ผ่าตัด|ร่างกาย|พักผ่อน)/.test(q0)) {
-          return ["🛡️ ป้องกัน / ดูแลทั่วไป", "🩺 อาการเรื้อรัง / พักผ่อนน้อย", "🧘 เครียดสะสม / ฟื้นฟูพลังใจ"];
-        }
-        if (/(บุตร|ลูก|บริวาร|ลูกน้อง|ทีมงาน|ครอบครัว|พ่อแม่|ญาติ)/.test(q0)) {
-          return ["👨‍👩‍👧 ดูแลครอบครัว / ผู้ใหญ่", "🌱 เรื่องบุตร / บริวาร", "🤝 บริหารทีมงาน / ลูกน้อง"];
-        }
-        return ["💼 เจาะเรื่องงานปีนี้", "💰 เจาะเรื่องเงินปีนี้", "💞 เจาะเรื่องความรักปีนี้"];
-      };
-      const quickChoices = (k === "qa")
-        ? buildQuickChoices(qaQuestionForHist || qText, ctx.age).map(lbl => {
-            const qNext = `ขอเจาะเฉพาะมุม: ${lbl.replace(/^[^\s]+\s+/, "")}`;
-            return {
-              label: lbl,
-              qNext,
-              href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId || "")}&topic=&q=${encodeURIComponent(qNext)}&deep=0`
-            };
-          })
-        : [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r30|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const quickChoices = [];
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r31|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
