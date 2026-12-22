@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T23:30:00+07:00";
+const BUILD_AT = "2026-12-22T23:55:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -3272,35 +3272,55 @@ function b15MonthCalCard(ch, nowIn) {
   const panelsH = months.map((M, idx) => {
     const goodItems = M.days.filter(x => x.cls === "g");
     const avoidItems = M.days.filter(x => x.cls === "b");
-    const nextGood = goodItems.find(x => idx > 0 || x.d >= todayD) || null;
-    let nextHtml = "";
-    if (nextGood) {
-      const colRec = (nextGood.DC && nextGood.DC.rec ? nextGood.DC.rec.slice(0, 2) : []).map(c => esc(c.color)).join(" · ");
-      const dirGood = nextGood.R.dir.safeGood.length ? nextGood.R.dir.safeGood.slice(0, 2).map(d => `${esc(d.name)} (${esc(d.dir)})`).join(" · ") : "";
-      const isTodayG = idx === 0 && nextGood.d === todayD;
-      nextHtml = `<div class="mhl-next"><small>${isTodayG ? "✨ วันนี้ตรงฤกษ์เด่นของคุณ!" : "🎯 วันฤกษ์เด่นใกล้ที่สุดในเดือนนี้"}</small><b>วัน${esc(DAYS[nextGood.R.dayIdx])}ที่ ${TH(nextGood.d)} ${esc(M.monthName)} ${TH(M.be)} · ${esc(lunarLabel(nextGood.R.lunar))}</b><span>${colRec ? `สีแนะนำ: ${colRec}` : ""}${colRec && dirGood ? " · " : ""}${dirGood ? `ทิศดี: ${dirGood}` : ""}</span></div>`;
-    }
-    const gChips = goodItems.length
-      ? goodItems.map(x => `<span class="mhl-ch g${idx === 0 && x.d === todayD ? " td" : ""}">${WD_SHORT[x.R.dayIdx]} ${TH(x.d)}${idx === 0 && x.d === todayD ? " (วันนี้)" : ""}</span>`).join("")
-      : `<div class="mhl-empty">เดือนนี้ไม่มีวันฤกษ์เด่นล้วน — สามารถใช้วันปกติทั่วไปและเลือกยามดีในวันนั้นได้</div>`;
-    const bChips = avoidItems.length
-      ? avoidItems.map(x => `<span class="mhl-ch b${idx === 0 && x.d === todayD ? " td" : ""}">${WD_SHORT[x.R.dayIdx]} ${TH(x.d)}${idx === 0 && x.d === todayD ? " (วันนี้)" : ""}</span>`).join("")
-      : `<div class="mhl-empty">เดือนนี้ไม่มีวันต้องเลี่ยงเป็นพิเศษ</div>`;
+    const defDay = (idx === 0 ? M.days.find(x => x.d === todayD) : null) || goodItems[0] || M.days[0] || null;
+    const defId = defDay ? `b15d-${idx}-${defDay.d}` : "";
+    const blanks = Array.from({ length: M.leadBlank || 0 }, () => `<div class="b15c-e"></div>`).join("");
+    const wdH = WD_SHORT.map(w => `<div>${w}</div>`).join("");
+    const cellsH = M.days.map(x => {
+      const id = `b15d-${idx}-${x.d}`;
+      const isTd = idx === 0 && x.d === todayD;
+      const isSel = id === defId;
+      const cls = `b15c-d${x.cls ? " " + x.cls : ""}${isTd ? " today" : ""}${isSel ? " sel" : ""}`;
+      return `<button type="button" class="${cls}" data-b15d="${id}"><span class="b15c-dn">${TH(x.d)}</span></button>`;
+    }).join("");
+    const detsH = M.days.map(x => {
+      const id = `b15d-${idx}-${x.d}`;
+      const isOn = id === defId;
+      const isTd = idx === 0 && x.d === todayD;
+      const st = x.R && x.R.stObj ? x.R.stObj : { cls: "", sym: "●", label: "ปกติ" };
+      const colRec = (x.DC && x.DC.rec ? x.DC.rec.slice(0, 3) : [])
+        .map(c => `${c.dual ? "⭐⭐ " : "⭐ "}<b>${esc(c.color)}</b> (${esc(c.role)}วัน${c.dual ? " · หนุนดวงคุณ" : ""})`)
+        .join(" · ");
+      const avParts = [];
+      if (x.DC && x.DC.avoidPerm) avParts.push(`<b>${esc(x.DC.avoidPerm.color)}</b> (${x.DC.avoidPerm.doubleBad ? "เลี่ยงเด็ดขาด" : "สีต้องห้ามประจำตัว"})`);
+      if (x.DC && x.DC.avoidToday) avParts.push(`<b>${esc(x.DC.avoidToday.color)}</b> (เลี่ยงเฉพาะวันนี้)`);
+      const tagsTxt = (x.R && x.R.tags && x.R.tags.length)
+        ? x.R.tags.slice(0, 5).map(t => `${B15_ST[t.st].sym} ${esc(t.k)}`).join(" · ")
+        : "วันปกติ ทำกิจวัตรทั่วไปได้";
+      const dirGood = (x.R && x.R.dir && x.R.dir.safeGood && x.R.dir.safeGood.length)
+        ? x.R.dir.safeGood.slice(0, 2).map(d => `${esc(d.name)} (${esc(d.dir)})`).join(" · ")
+        : "";
+      const dirBad = (x.R && x.R.dir && x.R.dir.bad && x.R.dir.bad.length)
+        ? x.R.dir.bad.slice(0, 2).map(d => `${esc(d.name)} (${esc(d.dir)})`).join(" · ")
+        : "";
+      return `<div class="b15c-det${isOn ? " on" : ""}" id="${id}">
+  <div class="b15c-dh"><span>วัน${esc(DAYS[x.R.dayIdx])}ที่ ${TH(x.d)} ${esc(M.monthName)} ${TH(M.be)}${isTd ? " (วันนี้)" : ""}</span><span class="${st.cls}">${st.sym} ${esc(st.label)}</span></div>
+  <div class="kv">🌙 <b>ดิถีจันทรคติ:</b> ${esc(lunarLabel(x.R.lunar))}</div>
+  <div class="kv">🎨 <b>สีมงคลประจำวัน:</b> ${colRec || "ใช้สีสุภาพทั่วไปได้"}</div>
+  ${avParts.length ? `<div class="kv">🚫 <b>สีควรเลี่ยง:</b> ${avParts.join(" · ")}</div>` : ""}
+  <div class="kv">✨ <b>ฤกษ์และเกณฑ์วัน:</b> ${tagsTxt}</div>
+  ${dirGood || dirBad ? `<div class="kv">🧭 ${dirGood ? `<b>ทิศดี:</b> ${dirGood}` : ""}${dirGood && dirBad ? " · " : ""}${dirBad ? `<b>เลี่ยงทิศ:</b> ${dirBad}` : ""}</div>` : ""}
+</div>`;
+    }).join("");
     return `<div class="b15c-mp b15c-mp${idx}">
-  <div class="mhl-box">
-    ${nextHtml}
-    <div class="mhl-sec g">
-      <div class="mhl-hd"><span>✨ วันฤกษ์เด่นน่าลงมือ</span><span>${TH(goodItems.length)} วัน</span></div>
-      <div class="mhl-chips">${gChips}</div>
-    </div>
-    <div class="mhl-sec b">
-      <div class="mhl-hd"><span>⚠️ วันที่ควรเลี่ยงงานสำคัญ</span><span>${TH(avoidItems.length)} วัน</span></div>
-      <div class="mhl-chips">${bChips}</div>
-    </div>
-  </div>
+  <div class="b15c-sum"><b>${esc(M.monthName)} ${TH(M.be)}</b>ฤกษ์เด่น ${TH(goodItems.length)} วัน · ควรเลี่ยง ${TH(avoidItems.length)} วัน · แตะวันที่ในปฏิทินเพื่อดูสีมงคลและฤกษ์รายวัน</div>
+  <div class="b15c-wd">${wdH}</div>
+  <div class="b15c-g">${blanks}${cellsH}</div>
+  <div class="b15c-leg"><span class="g"><i></i>ฤกษ์เด่น</span><span class="b"><i></i>ควรเลี่ยง</span><span><i></i>วันปกติ</span></div>
+  ${detsH}
 </div>`;
   }).join("");
-  return `<div class="card" id="b15-month"><h2>📅 สรุปวันดี–วันเลี่ยงประจำเดือน <span>เฉพาะดวงคุณ · ล่วงหน้า ๓ เดือน (ไม่แสดงตารางเต็ม)</span></h2>
+  return `<div class="card" id="b15-month"><h2>📅 ปฏิทินฤกษ์และสีมงคล ๓ เดือน <span>เฉพาะดวงคุณ · แตะวันดูรายละเอียดล่วงหน้าได้ทุกวัน</span></h2>
 <div class="b15c-wrap">
   <input type="radio" name="b15cm" id="b15cm-0" class="b15c-r" checked>
   <input type="radio" name="b15cm" id="b15cm-1" class="b15c-r">
