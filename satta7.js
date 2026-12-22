@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-22T23:55:00+07:00";
+const BUILD_AT = "2026-12-23T00:10:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -2934,33 +2934,28 @@ function b15TodayCard(ch) {
 <div class="kv">• <b class="g">สีแนะนำวันนี้</b> = ${dcRecH || "ใช้สีประจำตัวปลอดเสียของคุณ"}</div>
 ${dcAvoidParts.length ? `<div class="kv">• <b class="b">สีควรเลี่ยง</b> = ${dcAvoidParts.join(" · ")}</div>` : ""}${dcMidH}
 <div class="kv sub pro-only">กรอง ๒ ชั้นจากทักษาวันวันนี้ × กาลกิณีกำเนิดของคุณ (สีประจำตัวระยะยาวดูที่การ์ดเสริมดวงชะตา)</div></div>`;
-  return `<div class="card" id="b15-today"><h2>ฤกษ์วันนี้ · ดิถี ยามอุบากอง และทิศ ◇ <span>วัน${esc(DAYS[R.dayIdx])} ${esc(lunarLabel(R.lunar))}</span></h2>
+  return `<div class="card" id="b15-today"><h2>ฤกษ์วันนี้ · ดิถี สีมงคล และทิศ ◇ <span>วัน${esc(DAYS[R.dayIdx])} ${esc(lunarLabel(R.lunar))}</span></h2>
 <div class="b15-hero ${st.cls}"><span class="b15-bs ${st.cls}" aria-hidden="true">${st.sym}</span><div class="b15-hd"><small>วันนี้เป็น</small><b>${esc(st.label)}</b><span class="b15-act">${esc(heroAct)}</span></div></div>
-<div class="b15-now"><div class="b15-nc"><small>⏱️ ตอนนี้</small><b class="${B15_ST[R.ub.cur.st].cls}">${B15_ST[R.ub.cur.st].sym} ${esc(R.ub.cur.name)}</b><span>${esc(TH(R.ub.cur.time))} น.</span></div><div class="b15-nc"><small>${nextGood ? "✨ ช่วงดีถัดไป" : "✨ ช่วงดีวันนี้"}</small><b class="${nextGood ? "g" : ""}">${nextGood ? esc(nextGood.name) : "ไม่มีช่วงเด่น"}</b><span>${nextGood ? esc(TH(nextGood.time)) + " น." : "ใช้ช่วงกลาง ๆ"}</span></div><div class="b15-nc"><small>🧭 หันหน้าไป</small><b class="${R.dir.safeGood.length ? "g" : "b"}">${R.dir.safeGood.length ? esc(R.dir.safeGood[0].dir) : "ระวังทิศ"}</b><span>${R.dir.safeGood.length ? esc(R.dir.safeGood[0].name) : "ทิศมงคลชนทิศห้าม"}</span></div></div>
 <div class="b15-tags">${tagH}</div>
 ${goodSum.length ? `<div class="kv">• <b class="g">เกณฑ์หนุน</b> = ${esc(goodSum.join(" · "))}</div>` : ""}
 ${badSum.length ? `<div class="kv">• <b class="b">เกณฑ์ระวัง</b> = ${esc(badSum.join(" · "))}</div>` : ""}
 ${R.isPillow ? `<div class="kv">• <b class="g">ดิถีเรียงหมอน</b> = ตรงฤกษ์สมรส/แต่งงาน (${esc(lunarLabel(R.lunar))})</div>` : ""}
-<div class="b15-sec"><div class="b15-sh">⏱️ ยามอุบากองตอนนี้ (${esc(R.ub.halfTxt)} · ข้าง${esc(R.ub.phase)})</div>
-<div class="kv">• <b>${esc(TH(R.ub.cur.time))} น.</b> = <span class="${B15_ST[R.ub.cur.st].cls}"><b>${B15_ST[R.ub.cur.st].sym} ${esc(R.ub.cur.name)} (${esc(R.ub.cur.mk)})</b></span> — ${esc(R.ub.cur.tx)}</div>
-<div class="b15-ym">${ubRow}</div></div>
 <div class="b15-sec"><div class="b15-sh">🧭 ทิศมงคล &amp; ทิศต้องห้ามวันนี้</div>
 <div class="kv">• <b class="g">ทิศควรบ่ายหน้า</b> = ${R.dir.safeGood.length ? R.dir.safeGood.map(x => `${esc(x.name)} (${esc(x.dir)})`).join(" · ") : `<span class="b">ทิศมงคลวันนี้ชนทิศห้าม ควรระวัง</span>`}</div>
 <div class="kv">• <b>ทิศนั่งทำการ/เจรจา</b> = นั่งทิศ<b>${esc(R.dir.sit.sit)}</b> หันหน้าทิศ<b>${esc(R.dir.sit.face)}</b>${R.dir.sitClash ? ` <span class="b">(◐ ชนทิศห้าม)</span>` : ""}</div>
 <div class="kv">• <b class="b">ทิศควรเลี่ยง</b> = พระกาฬจร (${esc(R.dir.kala)}) · ราหูจรช่วง ${esc(TH(R.dir.rahu.r))} (${esc(R.dir.rahu.d)}) · มฤตยู (${esc(R.dir.dd.mru)})</div></div>
 ${dcSec}
-<details class="grp pro-only"><summary>📐 รายละเอียด ๓ ชั้น จุดขัดแย้ง และเทียบยาม ๘ (โหมดนักทำนาย)</summary><div class="gb">
+<details class="grp pro-only"><summary>📐 รายละเอียด ๓ ชั้น จุดขัดแย้ง และทิศเทียบ (โหมดนักทำนาย)</summary><div class="gb">
 ${proCf}
 <div class="kv">• <b>ชั้น ๑ (เฉพาะตัวเจ้าชะตา)</b> = ${R.t1Bad.length ? `<span class="b">${esc(R.t1Bad.join(" · "))}</span>` : R.t1Good.length ? `<span class="g">${esc(R.t1Good.join(" · "))}</span>` : "ไม่ติดเกณฑ์ห้ามเฉพาะตัว"}</div>
 <div class="kv">• <b>ชั้น ๒ (ดิถีหลัก + กาลโยค)</b> = ดี [${esc(R.t2Good.join(" · ") || "ไม่มี")}] · ร้าย [${esc(R.t2Bad.join(" · ") || "ไม่มี")}]</div>
 <div class="kv">• <b>ชั้น ๓ (วันฟู/จม/เปิด–ปิด)</b> = ดี [${esc(R.t3Good.join(" · ") || "ไม่มี")}] · ร้าย [${esc(R.t3Bad.join(" · ") || "ไม่มี")}]</div>
 ${proNoteH}${nakNote}
-<div class="kv">• <b>เทียบยาม ๘ เดิม</b> = ยามอัฐกาลที่ ${TH(R.ub.yam8No)} (${esc(TH(R.ub.yam8Time))} น. · ช่วงละ ๑ ชม. ๓๐ นาที) คู่กับยามอุบากอง (${esc(TH(R.ub.cur.time))} น. · ช่วงละ ๒ ชม. ๒๔ นาที)</div>
 <div class="kv">• <b>ทิศห้ามตามวัน</b> = ผีหลวง (${esc(R.dir.dd.phi)}) · หลาวเหล็ก (${esc(R.dir.dd.lao)}) · มฤตยู (${esc(R.dir.dd.mru)})</div>
 <div class="kv">• <b>ทิศตามเดือน ${TH(R.lunar.month)} (ชุดเทียบ)</b> = เทวดา (${esc(R.dir.dm.tewa.join(", "))}) · มฤตยู (${esc(R.dir.dm.mru)})</div>
 </div></details>
 <details><summary>ที่มาและวิธีคิด</summary><div class="foot">
-บูรณาการชุดดิถีดี–ดิถีร้ายครบสูตร ยามอุบากอง (ข้างขึ้น–ข้างแรม) ทิศมงคล–ทิศต้องห้าม ทิศพระกาฬจร และมหากาลโยค ด้วยกติกาตัดสิน ๓ ชั้น (ชั้น ๑ เฉพาะตัวเจ้าชะตา &gt; ชั้น ๒ ดิถีหลักสากล+กาลโยค &gt; ชั้น ๓ เกณฑ์เดือน/เวลา/ทิศ) แสดงผล ๔ สถานะ ▲ ฤกษ์เด่น · ◐ ดีปนระวัง · ▼ ควรเลี่ยง · ○ วันกลาง
+บูรณาการชุดดิถีดี–ดิถีร้ายครบสูตร ทิศมงคล–ทิศต้องห้าม ทิศพระกาฬจร และมหากาลโยค ด้วยกติกาตัดสิน ๓ ชั้น (ชั้น ๑ เฉพาะตัวเจ้าชะตา &gt; ชั้น ๒ ดิถีหลักสากล+กาลโยค &gt; ชั้น ๓ เกณฑ์เดือน/ทิศ) แสดงผล ๔ สถานะ ▲ ฤกษ์เด่น · ◐ ดีปนระวัง · ▼ ควรเลี่ยง · ○ วันกลาง
 </div></details></div>`;
 }
 
@@ -20252,7 +20247,7 @@ function mcCheck() {
     const t1Test = b15EvalDay(chSat103, new Date(2026, 11, 11, 10, 0, 0), { phase: "ขึ้น", kham: 1, month: forbM });
     const c117a = b15TodayCard(chSat103), c117b = b15PersonalCard(chSat103);
     const ok117 = b15Ok210 === 210 && b15Mix4 === 8 && t1Test && t1Test.isForbidMon && t1Test.status === "bad"
-      && c117a.includes("ยามอุบากอง") && c117a.includes('class="grp pro-only"')
+      && c117a.includes("ทิศมงคล") && c117a.includes('class="grp pro-only"')
       && c117b.includes("เดือนห้ามประจำปี") && c117b.includes("ไม้มงคล") && c117b.includes('class="grp pro-only"');
     T(ok117, `รอบ 117: ฤกษ์ยามครบสูตรตรวจชน ${TH(b15Ok210)}/๒๑๐ กรณี · ดีชนร้าย ${TH(b15Mix4)}/๘ · ชั้น ๑ ทับดิถีสากล · การ์ด s4 แยกโหมดผู้ใช้/นักทำนายครบ`);
     // 57. รอบ 121: ยกระดับหน้าเทียบดวงคู่ (นักษัตร ๓๑ คู่ · คู่ดาวเฉพาะคู่ · ลัคนา ๑๒ ราศี · หลังคาบ้าน ๔ ฐาน · จุดดึงดูด vs จุดปรับตัว) + ปลอด (ไม่ดี·ไม่เสีย)
