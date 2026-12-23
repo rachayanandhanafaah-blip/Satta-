@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T05:10:00+07:00";
+const BUILD_AT = "2026-12-23T05:25:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -16875,7 +16875,7 @@ const MP_BAR_NODE = `<div class="bar"><a class="bb pri" href="satta7://up">←<s
 const mpPage = (M, title, body, bar) => page(`${APP} · ${title}`, tmStrip(body), "", bar).replace("</style>", fontCSS(mpCSS()) + "</style>");
 function mpTabs(M, cur) {
   return `<div class="dock" id="dock"><div class="tabs" id="tabs">${M.order.map(id => { const x = M.tabs[id];
-    return `<a class="tab${id === cur ? " on" : ""}${id === "s6" ? " pro-only" : ""}" data-s="${id}" href="satta7://tab?t=${id}"><i>${x.ic}</i><span>${esc(x.nav)}</span></a>`; }).join("")}</div></div>`;
+    return `<a class="tab${id === cur ? " on" : ""}${(id === "s6" || id === "s8") ? " pro-only" : ""}" data-s="${id}" href="satta7://tab?t=${id}"><i>${x.ic}</i><span>${esc(x.nav)}</span></a>`; }).join("")}</div></div>`;
 }
 function mpCrumb(M, tab, chain) {
   const t = M.tabs[tab]; const parts = [`<a href="satta7://tabtop">${t.ic} ${esc(t.nav)}</a>`];
@@ -21179,7 +21179,7 @@ async function openApp() {
   let ON_NATAL = false, NAV = null, MPC = null, CURHTML = "", XS = null, TRS = trsOf(null), TRP = null;   // รอบ ๑๕ TRS = สถานะแท็บดวงจร (รอบที่ดู · ดูรายเรื่องตาม · เรื่องที่เลือก) · TRP = ดวงที่ใช้สถานะนี้
   const getY = async () => { try { return +(await wv.evaluateJavaScript("window.pageYOffset||0", false)) || 0; } catch (e) { return 0; } };
   const loadX = async html => { const sp = mpSplit(html); XS = { nodes: sp.nodes, stack: [], title: ((/<title>([^<]*)</.exec(html) || [])[1] || "").replace(/^.*· /, "") }; await load(sp.html, false); };
-  const tabOK = t => (proOn() ? ["s1", "s2", "s3", "s4", "s6", "s5"] : ["s1", "s2", "s3", "s4", "s5"]).includes(t) ? t : "s1";
+  const tabOK = t => (proOn() ? ["s1", "s2", "s3", "s4", "s6", "s5", "s8", "s7"] : ["s1", "s2", "s3", "s4", "s5", "s7"]).includes(t) ? t : "s1";
   // v3.2.1 เปิดแอป เลือกดวง หรือบันทึกดวง → เริ่มที่แท็บพื้นดวงเสมอ · ระหว่างใช้ สลับแท็บได้ตามปกติ
   const START_TAB = "s1", navReset = () => { NAV = [{ r: "tab", k: START_TAB, y: 0 }]; };
   const navTop = () => NAV[NAV.length - 1];
@@ -21194,7 +21194,7 @@ async function openApp() {
     if (!p) return load(formHTML(null, null));
     const ch = natalChart(p);
     if (ch.err) return load(formHTML(p, ch.err));
-    if (!NAV || (NAV[0].r === "tab" && NAV[0].k === "s6" && !proOn())) navReset();
+    if (!NAV || (NAV[0].r === "tab" && (NAV[0].k === "s6" || NAV[0].k === "s8") && !proOn())) navReset();
     const tab = NAV[0].k, M = mpGet(p, ch, tab === "s3");
     let html = mpRender(M, navTop(), tab);
     if (!html) { navReset(); html = mpRender(M, navTop(), NAV[0].k); restore = false; }
