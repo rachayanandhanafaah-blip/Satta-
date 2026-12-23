@@ -143,7 +143,7 @@
       openai: { label: "OpenAI (ChatGPT API · GPT-5.4 mini)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5.4-mini", style: "openai" },
       gemini: { label: "Google Gemini API (Gemini 3.5 Flash-Lite)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.5-flash-lite", style: "gemini" },
       claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
-      custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-5.4-mini", style: "openai" }
+      custom: { label: "Custom OpenAI-Compatible (OpenRouter ฟรี / DeepSeek)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free", style: "openai" }
     };
     function getAiCfg() {
       try {
@@ -1538,7 +1538,59 @@ ${JSON.stringify(slim)}`;
           return { ok: false, reason: "no_pair_ctx" };
         }
         const pairQuestion = (qText || "").trim() || "สรุปเคมีและแนวทางการอยู่ร่วมกันของคู่นี้ให้หน่อย";
-        const pairEthics = "กฎจรรยาบรรณคู่ครองเด็ดขาด: ห้ามยุยงให้เลิกราหรือหย่าร้าง ห้ามตัดสินว่าไปไม่รอดแบบปิดประตู ให้เน้นอธิบายเคมี จุดที่มักเข้าใจผิดกัน และวิธีปรับตัวที่ทำได้จริงทั้งสองฝ่าย เรียกชื่อจริงของทั้งสองฝ่ายเสมอ (ห้ามใช้ตัวย่อ ก/ข หรือลูกศร →)";
+        // v5.6.3-r037: ด่านเช็กความสัมพันธ์ 0 Token ก่อนวิเคราะห์ดวงคู่ (ไม่เรียก AI จนกว่าจะเลือกบริบทความสัมพันธ์)
+        if (!force && !isDeep && !/(ความสัมพันธ์คู่นี้:)/.test(pairQuestion) && boxId && A.evalPage) {
+          const relOpts = [
+            "💑 คู่รัก / คนคุย / กำลังดูใจ",
+            "💍 คู่แต่งงาน / ใช้ชีวิตร่วมกัน",
+            "🤝 หุ้นส่วนธุรกิจ / คู่ค้า / ทำเงินร่วมกัน",
+            "💼 เพื่อนร่วมงาน / หัวหน้า–ลูกน้อง",
+            "👨‍👩‍👧 ครอบครัว / พ่อแม่–ลูก / พี่น้อง"
+          ].map(lbl => {
+            const cleanLbl = lbl.replace(/^[^\s]+\s+/, "");
+            const qNext = `${pairQuestion} (ความสัมพันธ์คู่นี้: ${cleanLbl})`;
+            return {
+              label: lbl,
+              qNext,
+              href: `satta7://aihubrun?kind=pair&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(qNext)}&deep=0&force=1`
+            };
+          });
+          relOpts.push({
+            label: "✨ วิเคราะห์ภาพรวมทุกมิติเลย (ไม่ต้องเจาะ)",
+            qNext: pairQuestion,
+            href: `satta7://aihubrun?kind=pair&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(pairQuestion)}&deep=0&force=1`,
+            isAll: true
+          });
+          try {
+            await A.evalPage(`(function(id,nA,nB,qOrig,opts){
+              var el=document.getElementById(id); if(!el) return;
+              el.classList.add("show");
+              var esc=function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");};
+              var btns=opts.map(function(o){
+                var st=o.isAll
+                  ? "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:700;background:var(--acc,#8b5a2b);color:var(--onacc,#ffffff);border:1.5px solid var(--acc,#784a20);"
+                  : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
+                return '<a class="v6-ai-btn" data-qn="'+esc(o.qNext)+'" href="'+esc(o.href)+'" style="'+st+'">'+esc(o.label)+'</a>';
+              }).join("");
+              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>🎯 เช็กความสัมพันธ์ของคู่นี้ก่อนวิเคราะห์</span><span style="font-size:.78em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc,#9a6b32) 15%,var(--card,#fff));color:var(--acc,#8b5a2b);font-weight:700;">0 Token · ยังไม่เรียก AI</span></div>'
+                +'<div style="padding:10px 2px 4px;">'
+                +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คู่ที่เทียบ: <b>'+esc(nA)+' × '+esc(nB)+'</b></div>'
+                +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">ความสัมพันธ์ของคู่นี้อยู่ในสถานะไหนครับ?</div>'
+                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">เลือกให้ตรงกับความจริง เพื่อให้ AI อ่านเคมีตรงบริบท (ไม่เอาเรื่องรักไปปนตอนเทียบหุ้นส่วนหรือครอบครัว):</div>'
+                +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
+                +'</div>';
+              el.querySelectorAll("a[data-qn]").forEach(function(a){
+                a.addEventListener("click",function(){
+                  var qi=document.getElementById("s7-pair-q");
+                  if(qi) qi.value=a.getAttribute("data-qn")||"";
+                });
+              });
+              try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
+            })(${JSON.stringify(boxId)},${JSON.stringify(pWrap.nameA)},${JSON.stringify(pWrap.nameB)},${JSON.stringify(pairQuestion)},${JSON.stringify(relOpts)})`);
+          } catch (e) {}
+          return { ok: true, pair_clarify_intercepted: true };
+        }
+        const pairEthics = "กฎจรรยาบรรณคู่ครองเด็ดขาด: ห้ามยุยงให้เลิกราหรือหย่าร้าง ห้ามตัดสินว่าไปไม่รอดแบบปิดประตู ให้เน้นอธิบายเคมี จุดที่มักเข้าใจผิดกัน และวิธีปรับตัวที่ทำได้จริงทั้งสองฝ่าย เรียกชื่อจริงของทั้งสองฝ่ายเสมอ (ห้ามใช้ตัวย่อ ก/ข หรือลูกศร →) และหากคำถามระบุ 'ความสัมพันธ์คู่นี้' ว่าเป็นหุ้นส่วนธุรกิจ เพื่อนร่วมงาน หรือครอบครัว ให้วิเคราะห์ตรงตามบทบาทความสัมพันธ์นั้นเท่านั้น ห้ามนำกรอบความรักชู้สาวมาตอบปนเด็ดขาด";
         title = `✨ AI วิเคราะห์คู่ ${pWrap.nameA} × ${pWrap.nameB}`;
         sysPrompt = `${ethics}\n${pairEthics}\n${clarityRule}\n${modeRule}`;
         usrPrompt = `คำถามเกี่ยวกับคู่นี้: "${pairQuestion}"\n\nข้อมูลผังเทียบดวงคู่จริง:\n${JSON.stringify(pWrap.data, null, 2)}\n\n${isDeep ? "กรุณาตอบอย่างละเอียดเป็น ๓ ย่อหน้าชัดเจน: ๑) ภาพรวมเคมีและจุดเข้าขากัน ๒) จุดที่มักสะดุดพร้อมระบุว่าฝั่งไหนมีผลต่ออีกฝั่งอย่างไร ๓) แนวทางปรับตัวระยะยาวที่ทำได้จริง" : "กรุณาตอบกระชับ อบอุ่น อ่านจบใน ๓๐ วินาที (๓–๔ ประโยคหลัก + ๑–๒ คำแนะนำปฏิบัติจริงที่ทำได้ทันที)"}`;
@@ -1597,7 +1649,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r36|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r39|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1655,6 +1707,54 @@ ${JSON.stringify(slim)}`;
       if (u.indexOf("satta7://aiwhy?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
         invokeWhyAi(qs.get("box") || "", qs.get("force") === "1");
+        return true;
+      }
+      if (u.indexOf("satta7://aitest") === 0) {
+        (async () => {
+          const cfg = getAiCfg();
+          const setOut = (htmlStr) => {
+            if (!A.evalPage) return;
+            A.evalPage(`(function(h){var el=document.getElementById("ai-test-out");if(el)el.innerHTML=h;})(${JSON.stringify(htmlStr)})`).catch(() => {});
+          };
+          if (!cfg.apiKey && !cfg.backupApiKey) {
+            setOut('<div style="color:var(--bad,#b91c1c);font-weight:600;">⚠️ ยังไม่ได้บันทึก API Key กรุณาวางคีย์แล้วกด "✓ บันทึก AI API" ก่อนทดสอบครับ</div>');
+            return;
+          }
+          setOut('<div style="color:var(--sub);">⏳ กำลังทดสอบการเชื่อมต่อคีย์ที่บันทึกไว้...</div>');
+          const pingOne = async (roleLabel, provId, rawKey, modIn, urlIn) => {
+            const sp = AI_PROVIDERS[provId] || AI_PROVIDERS.groq;
+            const cleanK = String(rawKey || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
+            const mod = String(modIn || "").trim() || sp.model;
+            const ep = (provId === "custom" && urlIn) ? urlIn : sp.url;
+            const t0 = Date.now();
+            try {
+              let r, d;
+              if (sp.style === "gemini") {
+                const uGem = ep.replace("{model}", encodeURIComponent(mod)) + `?key=${encodeURIComponent(cleanK)}`;
+                r = await fetch(uGem, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply OK" }] }], generationConfig: { maxOutputTokens: 8 } }) });
+                d = await r.json().catch(() => ({}));
+              } else if (sp.style === "anthropic") {
+                r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanK, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: mod, max_tokens: 8, messages: [{ role: "user", content: "Reply OK" }] }) });
+                d = await r.json().catch(() => ({}));
+              } else {
+                const pBody = { model: mod, messages: [{ role: "user", content: "Reply OK" }], max_tokens: 16 };
+                if ((provId === "groq" || /api\.groq\.com/i.test(ep)) && /gpt-oss/i.test(mod)) pBody.reasoning_effort = "low";
+                r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanK}` }, body: JSON.stringify(pBody) });
+                d = await r.json().catch(() => ({}));
+              }
+              const sec = ((Date.now() - t0) / 1000).toFixed(1);
+              if (r.ok) return `<div style="color:var(--good,#15803d);font-weight:600;">✅ ${roleLabel} (${sp.label.split(" ")[0]} · ${mod}): เชื่อมต่อสำเร็จ (${sec} วิ)</div>`;
+              const errM = (d && d.error && (d.error.message || d.error.status)) || r.statusText || "Error";
+              return `<div style="color:var(--bad,#b91c1c);font-weight:600;">❌ ${roleLabel} (${sp.label.split(" ")[0]} · ${mod}): HTTP ${r.status} — ${String(errM).replace(/</g, "&lt;").slice(0, 120)}</div>`;
+            } catch (e) {
+              return `<div style="color:var(--bad,#b91c1c);font-weight:600;">❌ ${roleLabel} (${sp.label.split(" ")[0]}): ${String(e.message || e).replace(/</g, "&lt;").slice(0, 120)}</div>`;
+            }
+          };
+          const rows = [];
+          if (cfg.apiKey) rows.push(await pingOne("ค่ายหลัก", cfg.provider, cfg.apiKey, cfg.model, cfg.customUrl));
+          if (cfg.backupApiKey) rows.push(await pingOne("ค่ายสำรอง", cfg.backupProvider, cfg.backupApiKey, cfg.backupModel, cfg.backupCustomUrl));
+          setOut(`<div style="padding:9px 11px;border-radius:10px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;">${rows.join("")}</div>`);
+        })();
         return true;
       }
       if (u.indexOf("satta7://aihubrun?") === 0) {
@@ -2209,7 +2309,7 @@ ${JSON.stringify(slim)}`;
       openai: { label: "OpenAI (ChatGPT API · GPT-5.4 mini)", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5.4-mini", style: "openai" },
       gemini: { label: "Google Gemini API (Gemini 3.5 Flash-Lite)", url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model: "gemini-3.5-flash-lite", style: "gemini" },
       claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
-      custom: { label: "Custom OpenAI-Compatible (OpenRouter / DeepSeek / อื่นๆ)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-5.4-mini", style: "openai" }
+      custom: { label: "Custom OpenAI-Compatible (OpenRouter ฟรี / DeepSeek)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free", style: "openai" }
     };
     const hasBackup = !!(cfg && String(cfg.backupApiKey || "").trim() && !(opts && opts._isBackup));
     const tryBackup = async (reason) => {
