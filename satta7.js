@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T05:35:00+07:00";
+const BUILD_AT = "2026-12-23T05:50:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15574,7 +15574,37 @@ ${TONE_ANCHOR_USER}`;
         });
       }
 
-      // Layer 2: s9EvalAll(ch) — กฎโยงภพ 9 ฐานที่ตรงกับดวงนี้จริง
+      // Layer 2: s9EvalAll(ch) — กฎโยงภพ 9 ฐานที่ตรงกับดวงนี้จริง (v5.6.3-r045: ประกอบประโยคสั้นจาก pseg ให้สมบูรณ์ด้วยภาษาไทยธรรมดา)
+      const S9_LEAD_PREFIX = [
+        [/ในภพ\s*ลาภะ/, "มีโชคลาภหรือผลประโยชน์"],
+        [/ในภพ\s*(?:ธนัง|กดุมภะ|กระดุมพะ)/, "มีเรื่องการเงินและรายได้"],
+        [/ในภพ\s*มรณะ/, "มีความเปลี่ยนแปลงหรือเรื่องต้องระวัง"],
+        [/ในภพ\s*อริ/, "มีอุปสรรคหรือเรื่องต้องแก้ไข"],
+        [/ในภพ\s*พยายะ/, "มีเรื่องยืดเยื้อหรือเรื่องต้องระวัง"],
+        [/ในภพ\s*หินะ/, "มีเรื่องติดขัดหรือล่าช้า"],
+        [/ในภพ\s*(?:พันธุ|โภคา|เคหัง)/, "มีเรื่องบ้าน ครอบครัว และทรัพย์สิน"],
+        [/ในภพ\s*(?:ปัตนิ|ภริยัง)/, "มีเรื่องความรักและคู่ครอง"],
+        [/ในภพ\s*กัมมะ/, "มีเรื่องการงานและหน้าที่"],
+        [/ในภพ\s*(?:สุภะ|ศุภะ)/, "มีความก้าวหน้าและเกียรติยศ"],
+        [/ในภพ\s*ปุตตะ/, "มีเรื่องบุตร บริวาร หรือสิ่งใหม่"],
+        [/ในภพ\s*(?:สหัชชะ|สักกะ)/, "มีเรื่องสังคม การติดต่อ และมิตรสหาย"],
+        [/ในภพ\s*(?:ปิตา|มาตา)/, "มีเรื่องผู้ใหญ่และครอบครัว"],
+        [/ในภพ\s*(?:อัตตะ|ตนุ)/, "มีแนวโน้มเด่นในเรื่อง"]
+      ];
+      const completeS9Fragment = (rawTxt, leadStr) => {
+        let t = String(rawTxt || "").trim();
+        if (!t) return t;
+        const isFrag = /^(?:จาก|ผลจาก|ผ่าน|เพราะ|ด้วย|ทาง|เรื่อง|ด้าน|แบบ|ใน|กับ|ต่อ|เพื่อ)/.test(t) || ([...t].length < 22 && !/^(?:มี|ได้|เป็น|มัก|อาจ|ควร|ระวัง|ต้อง|ชอบ|เก่ง|เด่น|ไม่)/.test(t));
+        if (!isFrag) return t;
+        const ld = String(leadStr || "");
+        let pref = "มีแนวโน้มเด่น";
+        for (const [rx, p] of S9_LEAD_PREFIX) {
+          if (rx.test(ld)) { pref = p; break; }
+        }
+        if (/^ผลจาก/.test(t) && /ผลประโยชน์$/.test(pref)) t = t.replace(/^ผลจาก/, "จาก");
+        if (/^(?:จาก|ผ่าน|เพราะ|ด้วย|ใน|กับ|ต่อ|เพื่อ)/.test(t)) return `${pref}${t}`;
+        return `${pref}เกี่ยวกับ${t.replace(/^เรื่อง/, "")}`;
+      };
       if (typeof s9EvalAll === "function") {
         const s9 = s9EvalAll(ch);
         (s9 && s9.matched || []).forEach(m => {
@@ -15582,8 +15612,9 @@ ${TONE_ANCHOR_USER}`;
           const cat = buckets[tg] ? tg : "self";
           (m.lines || []).forEach(ln => {
             if (!ln) return;
-            const txt = ln.text || (ln.plain && typeof ln.plain === "string" ? ln.plain : "") || (m.c && m.c.pseg && ln.pair ? m.c.pseg[ln.pair] : "");
+            const rawTxt = ln.text || (ln.plain && typeof ln.plain === "string" ? ln.plain : "") || (m.c && m.c.pseg && ln.pair ? m.c.pseg[ln.pair] : "");
             const ev = ln.pos || ln.lead || (m.c && D.S9E && D.S9E.e && D.S9E.e[m.c.id] ? D.S9E.e[m.c.id].n : "");
+            const txt = completeS9Fragment(rawTxt, ln.lead || ev);
             if (txt) addItem(cat, txt, String(ev || "").replace(/\s*ส่งผลให้\s*$/, ""), "S9E", 2);
           });
         });
