@@ -1436,7 +1436,12 @@
                 +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
                 +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะเลือกข้อที่ตรงกับความต้องการของคุณ เพื่อให้ AI ตอบตรงจุดในครั้งเดียวไม่เปลืองโควตา:</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
-                +'<div style="font-size:.78em;opacity:.7;margin-top:10px;text-align:center;">💡 หรือพิมพ์เพิ่มรายละเอียดในช่องคำถามด้านบนแล้วกดถามใหม่ได้ครับ</div>'
+                +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
+                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">✍️ ไม่ตรงข้อไหนเลย? พิมพ์บริบทเพิ่มเติมเองได้เลย:</div>'
+                +'<div style="display:flex;gap:6px;align-items:center;">'
+                +'<input id="s7-pre-custom" type="text" maxlength="120" placeholder="เช่น จะเปิดร้านกาแฟกับพี่สาวเดือนหน้า..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
+                +'<a id="s7-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง ↗</a>'
+                +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
                 a.addEventListener("click",function(){
@@ -1444,6 +1449,19 @@
                   if(qi) qi.value=a.getAttribute("data-qn")||"";
                 });
               });
+              var ci=el.querySelector("#s7-pre-custom"), cg=el.querySelector("#s7-pre-go");
+              var sendCustom=function(ev){
+                var v=(ci?ci.value:"").trim();
+                if(!v){ if(ev)ev.preventDefault(); if(ci)ci.focus(); return; }
+                var qNext=qOrig+" (บริบทของฉัน: "+v+")";
+                var qi=document.getElementById("s7-aiq-inp");
+                if(qi) qi.value=qNext;
+                var u="satta7://aihubrun?kind=qa&box="+encodeURIComponent(id)+"&topic=&q="+encodeURIComponent(qNext)+"&deep=0&force=1";
+                if(cg) cg.setAttribute("href", u);
+                if(!ev || ev.type==="keydown"){ location.href=u; }
+              };
+              if(cg) cg.addEventListener("click", sendCustom);
+              if(ci) ci.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); sendCustom(e); } });
               try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
             })(${JSON.stringify(boxId)},${JSON.stringify(q)},${JSON.stringify(preClarify.heading)},${JSON.stringify(optLinks)})`);
           } catch (e) {}
@@ -1578,6 +1596,12 @@ ${JSON.stringify(slim)}`;
                 +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">ความสัมพันธ์ของคู่นี้อยู่ในสถานะไหนครับ?</div>'
                 +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">เลือกให้ตรงกับความจริง เพื่อให้ AI อ่านเคมีตรงบริบท (ไม่เอาเรื่องรักไปปนตอนเทียบหุ้นส่วนหรือครอบครัว):</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
+                +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
+                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">✍️ หรือพิมพ์ความสัมพันธ์ / บริบทของคู่นี้เอง:</div>'
+                +'<div style="display:flex;gap:6px;align-items:center;">'
+                +'<input id="s7-pair-pre-custom" type="text" maxlength="120" placeholder="เช่น แฟนเก่าที่กลับมาคุยกัน / ลูกค้ารายใหญ่..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
+                +'<a id="s7-pair-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง ↗</a>'
+                +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
                 a.addEventListener("click",function(){
@@ -1585,6 +1609,19 @@ ${JSON.stringify(slim)}`;
                   if(qi) qi.value=a.getAttribute("data-qn")||"";
                 });
               });
+              var pci=el.querySelector("#s7-pair-pre-custom"), pcg=el.querySelector("#s7-pair-pre-go");
+              var sendPairCustom=function(ev){
+                var v=(pci?pci.value:"").trim();
+                if(!v){ if(ev)ev.preventDefault(); if(pci)pci.focus(); return; }
+                var qNext=qOrig+" (ความสัมพันธ์คู่นี้: "+v+")";
+                var qi=document.getElementById("s7-pair-q");
+                if(qi) qi.value=qNext;
+                var u="satta7://aihubrun?kind=pair&box="+encodeURIComponent(id)+"&topic=&q="+encodeURIComponent(qNext)+"&deep=0&force=1";
+                if(pcg) pcg.setAttribute("href", u);
+                if(!ev || ev.type==="keydown"){ location.href=u; }
+              };
+              if(pcg) pcg.addEventListener("click", sendPairCustom);
+              if(pci) pci.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); sendPairCustom(e); } });
               try{el.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
             })(${JSON.stringify(boxId)},${JSON.stringify(pWrap.nameA)},${JSON.stringify(pWrap.nameB)},${JSON.stringify(pairQuestion)},${JSON.stringify(relOpts)})`);
           } catch (e) {}
@@ -1649,7 +1686,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r39|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r40|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
