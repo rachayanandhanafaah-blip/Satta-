@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.2";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-23T08:15:00+07:00";
+const BUILD_AT = "2026-12-23T09:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -15502,6 +15502,10 @@ ${TONE_ANCHOR_USER}`;
         s = parts.join(" · ").trim();
       }
       s = s.replace(/\s*(?:และ)?ผู้สอน[^·;]*$/g, "").replace(/\s*ตรวจดาวและฐาน[^·;]*$/g, "").replace(/\s*ในโจทย์ชื่อหรือที่[^·;]*$/g, "").replace(/ในโจทย์(?=[ก-๛])/g, "ด้าน").trim();
+      // v5.6.3-r053: แปลงคำย่อตำราที่อ่านแข็งให้เป็นภาษาไทยธรรมชาติ
+      s = s.replace(/ด้วยวิธีต่างแบบ/g, "ด้วยวิธีที่ต่างจากคนทั่วไป").replace(/ทำต่างแบบ/g, "ทำในแบบที่ต่างจากคนทั่วไป").replace(/ต่างแบบ/g, "แตกต่างจากคนทั่วไป").replace(/สวนแบบ/g, "นอกกรอบเดิม");
+      s = s.replace(/^เจ้าชะตาติดการติดต่อ$/g, "มักติดการติดต่อสื่อสารและชอบเข้าสังคมเป็นประจำ");
+      s = s.replace(/^คล้ายผู้ปกครองหรือช่วยท่าน$/g, "มีบทบาทคล้ายผู้ปกครองหรือได้ช่วยดูแลผู้ใหญ่");
       if (!pro) {
         s = s.replace(/ตามเรือน/g, "ตามจังหวะชีวิต");
         s = s.replace(/\([^)]*(?:ดาว|ฐาน|ภพ|เรือน|อัตตะ|ตนุ|ปัตนิ|กัมมะ|ธนัง|ลาภะ|มรณะ|อริ|พยายะ|หินะ|ศุภะ|ปุตตะ|โภคา|พันธุ|ทักษา|กาลี|ศุภเคราะห์|บาปเคราะห์|ราหู|เกตุ)[^)]*\)/g, "");
@@ -15531,7 +15535,7 @@ ${TONE_ANCHOR_USER}`;
       return "self";
     };
 
-    const addItem = (cat, text, evidence, srcTag, priority) => {
+    const addItem = (cat, text, evidence, srcTag, priority, noteTag) => {
       const t = cleanTxt(text, isPro);
       if (!t || t.length < 8) return;
       const c = verifyCat(cat, t);
@@ -15543,12 +15547,15 @@ ${TONE_ANCHOR_USER}`;
         if (srcTag && !existing.sources.includes(srcTag)) existing.sources.push(srcTag);
         if (isPro && evidence && !existing.evList.includes(evidence)) existing.evList.push(evidence);
         if (t.length > existing.text.length && t.length <= 220) existing.text = t;
+        if (!noteTag) { existing.isNote = false; existing.noteTag = ""; }
       } else {
         buckets[c].push({
           _norm: norm,
           text: t.slice(0, 220),
           priority,
           weight: 1,
+          isNote: Boolean(noteTag),
+          noteTag: noteTag || "",
           sources: [srcTag],
           evList: (isPro && evidence) ? [evidence] : []
         });
@@ -15582,72 +15589,29 @@ ${TONE_ANCHOR_USER}`;
         });
       }
 
-      // Layer 2: s9EvalAll(ch) — กฎโยงภพ 9 ฐาน (v5.6.3-r048: ตัดโน้ตหลัง ; ก่อน แล้วประกอบประโยคภาษาไทยธรรมชาติครบทั้ง 28 ภพฐาน 1–9)
-      const S9_HOUSE_CTX = [
-        [/ในภพ\s*มหาอุปถัมภ์/, { verb: "มีผู้ใหญ่หรือคนอุปถัมภ์", noun: "มีแรงหนุนและคนอุปถัมภ์เกี่ยวกับ" }],
-        [/ในภพ\s*สิทธิโชค/, { verb: "มีจังหวะโชคดีช่วย", noun: "มีจังหวะโชคดีและโอกาสเด่นเกี่ยวกับ" }],
-        [/ในภพ\s*โภคสมบัติ/, { verb: "มีเกณฑ์สั่งสมทรัพย์และ", noun: "มีเกณฑ์สั่งสมทรัพย์สินและหลักฐานเกี่ยวกับ" }],
-        [/ในภพ\s*มหาโจร/, { verb: "ระวังจังหวะกะทันหันเรื่อง", noun: "ระวังเหตุเปลี่ยนแปลงกะทันหันเกี่ยวกับ" }],
-        [/ในภพ\s*มหาอุบาทว์/, { verb: "ระวังเหตุผิดแผนเรื่อง", noun: "ระวังเหตุไม่คาดคิดหรือเรื่องผิดแผนเกี่ยวกับ" }],
-        [/ในภพ\s*อาตมา/, { verb: "มีแรงผลักดันจากตัวเองในการ", noun: "มีพลังและแรงผลักดันภายในเกี่ยวกับ" }],
-        [/ในภพ\s*(?:ทาสา|ทาสี)/, { verb: "มีภาระหน้าที่ต้อง", noun: "มีภาระหน้าที่หรือเรื่องบริวารเกี่ยวกับ" }],
-        [/ในภพ\s*ญาติ/, { verb: "มีเครือญาติเข้ามา", noun: "มีความผูกพันหรือเรื่องราวเกี่ยวกับ" }],
-        [/ในภพ\s*(?:พันธุ|โภคา|เคหัง)/, { verb: "มีเรื่องบ้านและครอบครัวที่ต้อง", noun: "มีเรื่องบ้าน ครอบครัว และทรัพย์สินเกี่ยวกับ" }],
-        [/ในภพ\s*นาวัง/, { verb: "มีจังหวะเดินทางหรือย้ายถิ่นเพื่อ", noun: "มีเรื่องการเดินทางหรือการย้ายถิ่นเกี่ยวกับ" }],
-        [/ในภพ\s*ลาภะ/, { verb: "มีโชคลาภและผลประโยชน์จากการ", noun: "มีโชคลาภหรือผลประโยชน์เกี่ยวกับ" }],
-        [/ในภพ\s*(?:ธนัง|กดุมภะ|กระดุมพะ)/, { verb: "มีเรื่องการเงินและรายได้จากการ", noun: "มีเรื่องการเงินและรายได้เกี่ยวกับ" }],
-        [/ในภพ\s*มรณะ/, { verb: "มีความเปลี่ยนแปลงหรือเรื่องต้องระวังจากการ", noun: "มีความเปลี่ยนแปลงหรือเรื่องต้องระวังเกี่ยวกับ" }],
-        [/ในภพ\s*อริ/, { verb: "อาจเจออุปสรรคหรือเรื่องต้องแก้ไขจากการ", noun: "อาจเจออุปสรรคหรือเรื่องต้องแก้ไขเกี่ยวกับ" }],
-        [/ในภพ\s*พยายะ/, { verb: "ควรระวังเรื่องยืดเยื้อจากการ", noun: "ควรระวังเรื่องยืดเยื้อหรือซ่อนเร้นเกี่ยวกับ" }],
-        [/ในภพ\s*หินะ/, { verb: "อาจเจอความติดขัดหรือล่าช้าในการ", noun: "อาจเจอความติดขัดหรือล่าช้าเกี่ยวกับ" }],
-        [/ในภพ\s*(?:ปัตนิ|ภริยัง)/, { verb: "มีเรื่องความรักและคู่ครองที่", noun: "มีเรื่องความรักและคู่ครองเกี่ยวกับ" }],
-        [/ในภพ\s*กัมมะ/, { verb: "มีเรื่องการงานและหน้าที่ที่ต้อง", noun: "มีเรื่องการงานและหน้าที่เกี่ยวกับ" }],
-        [/ในภพ\s*(?:สุภะ|ศุภะ)/, { verb: "มีความก้าวหน้าและเกียรติยศจากการ", noun: "มีความก้าวหน้าและเกียรติยศเกี่ยวกับ" }],
-        [/ในภพ\s*ปุตตะ/, { verb: "มีเรื่องบุตร บริวาร หรือสิ่งใหม่ที่", noun: "มีเรื่องบุตร บริวาร หรือสิ่งใหม่เกี่ยวกับ" }],
-        [/ในภพ\s*(?:สหัชชะ|สักกะ)/, { verb: "มีสังคมและมิตรสหายเข้ามา", noun: "มีเรื่องสังคม มิตรสหาย และการติดต่อเกี่ยวกับ" }],
-        [/ในภพ\s*(?:ปิตา|มาตา)/, { verb: "มีผู้ใหญ่หรือครอบครัวเข้ามา", noun: "มีเรื่องผู้ใหญ่และครอบครัวเกี่ยวกับ" }],
-        [/ในภพ\s*(?:อัตตะ|ตนุ)/, { verb: "มีแนวโน้มโดดเด่นในการ", noun: "มีบุคลิกและแนวโน้มเด่นเกี่ยวกับ" }]
-      ];
-      const COMPLETE_START = /^(?:มี|ได้|เป็น|มัก|อาจ|ควร|ระวัง|ต้อง|ชอบ|เก่ง|ไม่|ครอบครัว|ฐานะ|ชีวิต|ความรัก|สุขภาพ|ผู้ใหญ่|บริวาร|ศัตรู|คู่ครอง|การงาน|การเงิน|การศึกษา|รายได้|รายจ่าย|พลัง|ใจ|อารมณ์|นิสัย|บุคลิก|ทำงาน|เกิด|พบ|เจอ|ถูก|โดดเด่น)/;
-      const ALREADY_CLAUSE = /(?:อาจ|มัก|จะ|ต้อง|ช่วย|เด่น|กินแรง|เปลี่ยน|ไม่ราบรื่น|กลายเป็น|เกี่ยวกับ|ได้มา|เสียไป|เป็นส่วนหนึ่ง|เกิดเร็ว)/;
-      const POS_ACTION_VERB = /^(?:ช่วย|ซื้อ|ขาย|ย้าย|เดินทาง|ทำ|รับ|เก็บ|สร้าง|หา|ดูแล|ปรับ|สะสม|ลงมือ|รัก|คบ|พูด|คิด|สื่อสาร)/;
-      const NEG_ACTION_VERB = /^(?:เสีย|ฝืน|เหนื่อย|ฉวย|จ่าย|แข่งขัน|ผิดพลาด|จังหวะผิดพลาด)/;
-      const completeS9Fragment = (rawTxt, leadStr) => {
-        // ทำความสะอาดโน้ตหลัง ; ก่อนตัดสินว่าประโยคสมบูรณ์หรือไม่
-        let t = cleanTxt(rawTxt, isPro);
-        if (!t) return "";
-        const len = [...t].length;
-        if (/^จังหวะผิดพลาด/.test(t)) return `ระวัง${t}`;
-        if (t === "อุปสรรคเรื้อรัง") return "อาจเจออุปสรรคเรื้อรังที่ต้องค่อยๆ แก้ไข";
-        if (t === "การเดินทาง") return "มีเกณฑ์เดินทางหรือเคลื่อนไหวเปลี่ยนแปลงบ่อย";
-        const startsPrep = /^(?:จาก|ผลจาก|ผ่าน|เพราะ|ด้วย|ทาง|เรื่อง|ด้าน|แบบ|ใน|กับ|ต่อ|เพื่อ(?!น))/.test(t);
-        // ถ้าเป็นประโยคที่สมบูรณ์อยู่แล้ว (มีกริยา/ตัวช่วยครบและยาวพอ และไม่ขึ้นต้นด้วยกริยาไร้ประธาน) ไม่ต้องห่อซ้ำ
-        if (!startsPrep && !POS_ACTION_VERB.test(t) && !NEG_ACTION_VERB.test(t) && len >= 20 && (COMPLETE_START.test(t) || ALREADY_CLAUSE.test(t))) return t;
-        const needsCtx = startsPrep || len < 18 || (!COMPLETE_START.test(t) && len < 52);
-        if (!needsCtx) return t;
-        const ld = String(leadStr || "");
-        let ctx = { verb: "มีแนวโน้มที่จะ", noun: "มีจุดเด่นเฉพาะดวงเกี่ยวกับ" };
-        for (const [rx, c] of S9_HOUSE_CTX) {
-          if (rx.test(ld)) { ctx = c; break; }
-        }
-        if (/^(?:จาก|ผ่าน|เพราะ|ด้วย|ใน|กับ|ต่อ)/.test(t)) {
-          return `${ctx.noun.replace(/เกี่ยวกับ$/, "")}${t}`;
-        }
-        if (/^ผลจาก/.test(t)) {
-          return `${ctx.noun.replace(/เกี่ยวกับ$/, "")}${t.replace(/^ผลจาก/, "จาก")}`;
-        }
-        if (NEG_ACTION_VERB.test(t)) {
-          return `ควรระวังเรื่อง${t}`;
-        }
-        if (POS_ACTION_VERB.test(t)) {
-          return `${ctx.verb}${t}`;
-        }
-        const body = t.replace(/^เรื่อง/, "").trim();
-        // กันคำซ้ำระหว่างหัวเรื่องกับเนื้อหา (เช่น เดินทาง...เกี่ยวกับการเดินทาง / เกียรติยศ...เกี่ยวกับเกียรติ)
-        const echoWord = ["เดินทาง", "บ้าน", "งาน", "เงิน", "เกียรติ", "คู่", "รัก", "ญาติ", "ทรัพย์"].find(w => ctx.noun.includes(w) && body.startsWith(w) || (ctx.noun.includes(w) && body.startsWith("การ" + w)));
-        if (echoWord) return `มีแนวโน้มเด่นเรื่อง${body}`;
-        return `${ctx.noun}${body}`;
+      // Layer 2: s9EvalAll(ch) — กฎโยงภพ 9 ฐาน (v5.6.3-r054: แยกประโยคสมบูรณ์กับบันทึกย่อคีย์เวิร์ด pseg ออกจากกัน ไม่ต่อคำนำหน้าแบบหุ่นยนต์)
+      const H_PLAIN = {
+        "อัตตะ": "ตัวตน", "ตนุ": "ตัวตน", "หินะ": "จุดติดขัด", "ธานัง": "การเงิน", "ธนัง": "การเงิน",
+        "กดุมภะ": "การเงิน", "กระดุมพะ": "การเงิน", "ปิตา": "พ่อ·ผู้ใหญ่", "มาตา": "แม่·ผู้ใหญ่",
+        "โภคา": "บ้าน·ทรัพย์สิน", "มัชฌิมา": "สมดุลชีวิต", "สหัชชะ": "สังคม·มิตร", "สักกะ": "สังคม·มิตร",
+        "พันธุ": "ครอบครัว·บ้าน", "ปุตตะ": "บุตร·บริวาร", "อริ": "อุปสรรค", "ปัตนิ": "คู่ครอง",
+        "ภริยัง": "คู่ครอง", "มรณะ": "การเปลี่ยนแปลง", "สุภะ": "ความก้าวหน้า", "ศุภะ": "ความก้าวหน้า",
+        "กัมมะ": "การงาน", "ลาภะ": "โชคลาภ", "พยายะ": "เรื่องยืดเยื้อ", "ทาสา": "ภาระ·บริวาร",
+        "ทาสี": "ภาระ·บริวาร", "อาตมา": "แรงผลักดันตน", "สิทธิโชค": "จังหวะโชคดี", "โภคสมบัติ": "ทรัพย์สมบัติ",
+        "มหาโจร": "เหตุกะทันหัน", "มหาอุบาทว์": "เหตุผิดแผน", "มหาอุปถัมภ์": "แรงหนุน·อุปถัมภ์",
+        "ญาติ": "เครือญาติ", "เคหัง": "บ้าน·ที่อยู่", "นาวัง": "การเดินทาง"
       };
+      const extractPairTag = (leadStr) => {
+        const s = String(leadStr || "");
+        const m = s.match(/ในภพ\s*([ก-๛]+)(?:\s*\([^)]*\))?\s*สัมพันธ์กับ\s*([ก-๛]+)/);
+        if (m) {
+          return isPro ? `${m[1]} ↔ ${m[2]}` : `${H_PLAIN[m[1]] || m[1]} ↔ ${H_PLAIN[m[2]] || m[2]}`;
+        }
+        const m1 = s.match(/ในภพ\s*([ก-๛]+)/);
+        if (m1) return isPro ? `ภพ${m1[1]}` : (H_PLAIN[m1[1]] || "โยงภพฐาน ๙");
+        return isPro ? "โยงภพฐาน ๙" : "เกร็ดเสริมเฉพาะดวง";
+      };
+      const FULL_PROSE_START = /^(?:มี|ได้|เป็น|มัก|อาจ|ควร|ระวัง|ต้อง|ชอบ|เก่ง|ไม่|ครอบครัว|ฐานะ|ชีวิต|ความรัก|สุขภาพ|ผู้ใหญ่|บริวาร|ศัตรู|คู่ครอง|การงาน|การเงิน|การศึกษา|รายได้|รายจ่าย|อุปสรรค|ความโดดเด่น|งานอาจ|งานเด่น|บ้านอาจ|คนในบ้านอาจ|ลูกหรือโครงการ)/;
       if (typeof s9EvalAll === "function") {
         const s9 = s9EvalAll(ch);
         (s9 && s9.matched || []).forEach(m => {
@@ -15657,8 +15621,11 @@ ${TONE_ANCHOR_USER}`;
             if (!ln) return;
             const rawTxt = ln.text || (ln.plain && typeof ln.plain === "string" ? ln.plain : "") || (m.c && m.c.pseg && ln.pair ? m.c.pseg[ln.pair] : "");
             const ev = ln.pos || ln.lead || (m.c && D.S9E && D.S9E.e && D.S9E.e[m.c.id] ? D.S9E.e[m.c.id].n : "");
-            const txt = completeS9Fragment(rawTxt, ln.lead || ev);
-            if (txt) addItem(cat, txt, String(ev || "").replace(/\s*ส่งผลให้\s*$/, ""), "S9E", 2);
+            const cleaned = cleanTxt(rawTxt, isPro);
+            if (!cleaned) return;
+            const isFullProse = ([...cleaned].length >= 38) && FULL_PROSE_START.test(cleaned);
+            const noteTag = isFullProse ? "" : extractPairTag(ln.lead || ev);
+            addItem(cat, cleaned, String(ev || "").replace(/\s*ส่งผลให้\s*$/, ""), "S9E", isFullProse ? 2 : 1, noteTag);
           });
         });
       }
@@ -15692,10 +15659,11 @@ ${TONE_ANCHOR_USER}`;
     const categories = {};
     let totalMerged = 0;
     CATS.forEach(c => {
-      buckets[c].sort((a, b) => (b.weight - a.weight) || (a.priority - b.priority));
+      buckets[c].sort((a, b) => (Number(a.isNote) - Number(b.isNote)) || (b.weight - a.weight) || (a.priority - b.priority));
       categories[c] = buckets[c].map(x => {
         totalMerged++;
         const obj = { "ประเด็น": x.text, "น้ำหนักพ้อง": x.weight };
+        if (x.isNote) { obj.is_note = true; obj.note_tag = x.noteTag || ""; }
         if (isPro && x.evList.length) obj["หลักฐาน"] = x.evList.slice(0, 3).join(" · ");
         return obj;
       });
@@ -15741,17 +15709,30 @@ ${TONE_ANCHOR_USER}`;
         const ev = (pro && x["หลักฐาน"]) ? `<div class="syn-ev">🔎 ${eH(x["หลักฐาน"])}</div>` : "";
         return `<div class="syn-it${hi ? " hi" : ""}"><div class="syn-it-top"><div class="syn-it-tx">${eH(x["ประเด็น"])}</div>${badge}</div>${ev}</div>`;
       };
+      const fmtNote = (x) => {
+        const tag = x.note_tag ? `<span class="syn-wt" style="margin-right:6px;">${eH(x.note_tag)}</span>` : "";
+        const ev = (pro && x["หลักฐาน"]) ? `<div class="syn-ev">🔎 ${eH(x["หลักฐาน"])}</div>` : "";
+        return `<div class="syn-it"><div class="syn-it-tx">${tag}${eH(x["ประเด็น"])}</div>${ev}</div>`;
+      };
       const panes = ORDER.map((c, i) => {
         const list = syn.categories[c] || [];
         if (!list.length) {
           return `<div class="syn-p syn-p${i}"><div class="syn-hd"><b>${IC[c]} ${eH(syn.labels[c] || SHORT[c])}</b><small>๐ ประเด็น</small></div><div class="kv sub" style="padding:8px 4px;">ไม่พบเกร็ดเฉพาะเพิ่มเติมในหมวด${eH(SHORT[c])}</div></div>`;
         }
-        const top5 = list.slice(0, 5);
-        const rest = list.slice(5);
-        const restFold = rest.length
-          ? `<details class="s5wk-det" style="margin-top:10px;"><summary>📚 ดูเกร็ดทั้งหมดที่เหลือในหมวด${eH(SHORT[c])} (+${TH(rest.length)} ข้อ · ครบทุกประเด็น)</summary><div class="syn-list" style="margin-top:8px;">${rest.map(fmtItem).join("")}</div></details>`
+        const prose = list.filter(x => !x.is_note);
+        const notes = list.filter(x => x.is_note);
+        const topProse = prose.slice(0, 6);
+        const restProse = prose.slice(6);
+        const restFold = restProse.length
+          ? `<details class="s5wk-det" style="margin-top:10px;"><summary>📚 ดูคำทำนายเพิ่มเติมในหมวด${eH(SHORT[c])} (+${TH(restProse.length)} ข้อ)</summary><div class="syn-list" style="margin-top:8px;">${restProse.map(fmtItem).join("")}</div></details>`
           : "";
-        return `<div class="syn-p syn-p${i}"><div class="syn-hd"><b>${IC[c]} ${eH(syn.labels[c] || SHORT[c])}</b><small>${TH(list.length)} ประเด็น</small></div><div class="syn-list">${top5.map(fmtItem).join("")}</div>${restFold}</div>`;
+        const noteFold = notes.length
+          ? `<details class="s5wk-det" style="margin-top:8px;"><summary>📖 คีย์เวิร์ดโยงภพฐาน ๙ เพิ่มเติม (+${TH(notes.length)} จุด · บันทึกย่อตำรา)</summary><div class="syn-list" style="margin-top:8px;">${notes.map(fmtNote).join("")}</div></details>`
+          : "";
+        const mainBlock = topProse.length
+          ? `<div class="syn-list">${topProse.map(fmtItem).join("")}</div>`
+          : `<div class="kv sub" style="padding:6px 4px;">เกร็ดหมวด${eH(SHORT[c])}ทั้งหมดเป็นคีย์เวิร์ดโยงภพย่อย เปิดดูได้ด้านล่าง</div>`;
+        return `<div class="syn-p syn-p${i}"><div class="syn-hd"><b>${IC[c]} ${eH(syn.labels[c] || SHORT[c])}</b><small>${TH(list.length)} ประเด็น</small></div>${mainBlock}${restFold}${noteFold}</div>`;
       }).join("");
       const subNote = pro
         ? `สังเคราะห์ครบ ${TH(syn.stats.total_merged)} ประเด็นจาก ๔ คลังมาตรฐาน ๙ ฐาน · จัดหมวดตามความหมายจริง ๑๐๐% · แตะเลือกหมวดด้านล่างได้เลย`
