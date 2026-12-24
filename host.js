@@ -1578,8 +1578,16 @@ ${JSON.stringify(slim)}`;
           return { ok: false, reason: "no_pair_ctx" };
         }
         const pairQuestion = (qText || "").trim() || "สรุปเคมีและแนวทางการอยู่ร่วมกันของคู่นี้ให้หน่อย";
+        // v5.6.3-r062: มีเด็กต่ำกว่า ๑๒ ปี ตอบได้เฉพาะเรื่องครอบครัว ไม่ถามสถานะคู่รัก ไม่เรียก AI กับคำถามเรื่องคู่ครอง
+        if (pWrap.kid && (/แฟน|คบกัน|จีบ|แอบชอบ|รักแรก/.test(pairQuestion) || (pWrap.kidHit && pWrap.kidHit(pairQuestion)))) {
+          const kidMsg = "มีดวงเด็กอายุต่ำกว่า ๑๒ ปีอยู่ในการเทียบนี้ จึงไม่อ่านเรื่องความรักหรือคู่ครอง ถามเรื่องการดูแล การสื่อสาร หรือกิจกรรมในครอบครัวแทนได้เลย";
+          if (boxId && A.evalPage) {
+            try { await A.evalPage(`(function(id,t){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🌱 มุมมองครอบครัว</span></div><div style="line-height:1.7">'+t+'</div>';}})(${JSON.stringify(boxId)},${JSON.stringify(kidMsg)})`); } catch (e) {}
+          } else await A.dialog({ title: "🌱 มุมมองครอบครัว", message: kidMsg, actions: ["รับทราบ"], cancel: null });
+          return { ok: true, kid_intercepted: true };
+        }
         // v5.6.3-r037: ด่านเช็กความสัมพันธ์ 0 Token ก่อนวิเคราะห์ดวงคู่ (ไม่เรียก AI จนกว่าจะเลือกบริบทความสัมพันธ์)
-        if (!force && !isDeep && !/(ความสัมพันธ์คู่นี้:)/.test(pairQuestion) && boxId && A.evalPage) {
+        if (!pWrap.kid && !force && !isDeep && !/(ความสัมพันธ์คู่นี้:)/.test(pairQuestion) && boxId && A.evalPage) {
           const relOpts = [
             "💑 คู่รัก / คนคุย / กำลังดูใจ",
             "💍 คู่แต่งงาน / ใช้ชีวิตร่วมกัน",
@@ -1651,7 +1659,7 @@ ${JSON.stringify(slim)}`;
         }
         const pairEthics = "กฎจรรยาบรรณคู่ครองเด็ดขาด: ห้ามยุยงให้เลิกราหรือหย่าร้าง ห้ามตัดสินว่าไปไม่รอดแบบปิดประตู ให้เน้นอธิบายเคมี จุดที่มักเข้าใจผิดกัน และวิธีปรับตัวที่ทำได้จริงทั้งสองฝ่าย เรียกชื่อจริงของทั้งสองฝ่ายเสมอ (ห้ามใช้ตัวย่อ ก/ข หรือลูกศร →) และหากคำถามระบุ 'ความสัมพันธ์คู่นี้' ว่าเป็นหุ้นส่วนธุรกิจ เพื่อนร่วมงาน หรือครอบครัว ให้วิเคราะห์ตรงตามบทบาทความสัมพันธ์นั้นเท่านั้น ห้ามนำกรอบความรักชู้สาวมาตอบปนเด็ดขาด";
         title = `✨ AI วิเคราะห์คู่ ${pWrap.nameA} × ${pWrap.nameB}`;
-        sysPrompt = `${ethics}\n${pairEthics}\n${clarityRule}\n${modeRule}`;
+        sysPrompt = `${ethics}\n${pairEthics}\n${clarityRule}\n${modeRule}${pWrap.kid ? "\nกติกาเด็ก (สำคัญมาก): มีเด็กอายุต่ำกว่า ๑๒ ปีในการเทียบนี้ อ่านเฉพาะความสัมพันธ์ในครอบครัว การดูแล และการสื่อสาร ห้ามพูดเรื่องความรัก คู่ครอง หรือทายร้าย" : ""}`;
         usrPrompt = `คำถามเกี่ยวกับคู่นี้: "${pairQuestion}"\n\nข้อมูลผังเทียบดวงคู่จริง:\n${JSON.stringify(pWrap.data, null, 2)}\n\n${isDeep ? "กรุณาตอบอย่างละเอียดเป็น ๓ ย่อหน้าชัดเจน: ๑) ภาพรวมเคมีและจุดเข้าขากัน ๒) จุดที่มักสะดุดพร้อมระบุว่าฝั่งไหนมีผลต่ออีกฝั่งอย่างไร ๓) แนวทางปรับตัวระยะยาวที่ทำได้จริง" : "กรุณาตอบกระชับ อบอุ่น อ่านจบใน ๓๐ วินาที (๓–๔ ประโยคหลัก + ๑–๒ คำแนะนำปฏิบัติจริงที่ทำได้ทันที)"}`;
       } else if (k === "quarter") {
         const m3List = ctx.next_3_months || [];
@@ -1708,7 +1716,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r61|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r63|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1849,7 +1857,7 @@ ${JSON.stringify(slim)}`;
           const r = bundle.byDom[dom].res, sc = r.scorecard, norm = r.input_normalized, cal = r.three_point_calibration;
           const code3 = `${norm.day_num}-${norm.month_num}-${norm.year_num}`;
           const calStr = `${norm.day_shifted ? "ถอยวัน <06:00" : "ปกติ"} · ปาก=${cal.pita_mouth.star} ใจ=${cal.phanthu_heart.star} วิถี=${cal.lapha_seat.star}`;
-          const gm = r.month_transits.filter(m => m.quality === "golden").map(m => "เดือน " + m.thai_month).join(", ") || "-";
+          const gm = r.month_transits.filter(m => (m.ql || m.quality) === "golden").map(m => "เดือน " + m.thai_month).join(", ") || "-";
           return [
             `C-${String(idx + 1).padStart(2, "0")}`,
             today,
