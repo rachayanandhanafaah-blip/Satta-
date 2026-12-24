@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-24T23:16:00+07:00";
+const BUILD_AT = "2026-12-24T23:33:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -21091,20 +21091,19 @@ const AI_PROV_LIST = [
   ["claude", "Anthropic Claude API (Haiku 5.5)", "claude-haiku-5-5"],
   ["custom", "Custom OpenAI-Compatible (OpenRouter ฟรี / DeepSeek)", "openrouter/free"]
 ];
-// r060: อ่านและเขียนคีย์ผ่าน host จุดเดียว · ไม่มี host (ชุดตรวจ/Scriptable) ใช้ไฟล์ตั้งค่าโดยตรง
+// อ่านและเขียนคีย์ผ่าน host จุดเดียว · ไม่มี host (ชุดตรวจ/Scriptable) ใช้ไฟล์ตั้งค่าโดยตรง · r061: จำคีย์ไว้ในเครื่องเสมอ
 const aiStore = () => (typeof globalThis !== "undefined" && globalThis.S7_AI_STORE) || null;
-let AI_SES_MEM = null;
 function aiCfgGet() {
   const h = aiStore(); if (h) return h.get();
-  const o = readJSON(F_AI_CFG, {}) || {}, s = v => String(v || "").trim(), keep = o.keep !== false, k = keep ? o : AI_SES_MEM || {};
-  return { provider: o.provider || "groq", apiKey: s(k.apiKey), model: s(o.model), customUrl: s(o.customUrl), backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: s(k.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl), keep };
+  const o = readJSON(F_AI_CFG, {}) || {}, s = v => String(v || "").trim();
+  return { provider: o.provider || "groq", apiKey: s(o.apiKey), model: s(o.model), customUrl: s(o.customUrl), backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: s(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
 }
 function aiCfgSet(o) {
   const h = aiStore(); if (h) return h.set(o);
-  const c = v => String(v || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, ""), keep = o.keep !== false, keys = { apiKey: c(o.apiKey), backupApiKey: c(o.backupApiKey) };
-  AI_SES_MEM = keep ? null : keys; writeJSON(F_AI_CFG, { ...o, keep, ...(keep ? keys : { apiKey: "", backupApiKey: "" }) });
+  const c = v => String(v || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
+  writeJSON(F_AI_CFG, { ...o, apiKey: c(o.apiKey), backupApiKey: c(o.backupApiKey) }); return true;
 }
-function aiCfgClear() { const h = aiStore(); if (h) return h.clear(); AI_SES_MEM = null; writeJSON(F_AI_CFG, {}); }
+function aiCfgClear() { const h = aiStore(); if (h) return h.clear(); writeJSON(F_AI_CFG, {}); }
 const aiMask = k => (k.length > 8 ? `••••${k.slice(-4)}` : "••••");
 const aiUrlOk = u => /^https:\/\/|^http:\/\/(?:localhost|127\.0\.0\.1)(?:[:\/]|$)/i.test(String(u || "").trim());
 // บันทึกจากหน้าตั้งค่า · ช่องคีย์ว่าง = ใช้คีย์เดิม (หน้าเว็บไม่มีคีย์เต็มอยู่เลย)
@@ -21113,9 +21112,9 @@ function aiSaveForm(q) {
   if (!key && cur.apiKey && pv !== cur.provider) return { aiErr: "เปลี่ยนค่าย AI แล้ว กรุณาวาง API Key ของค่ายใหม่ด้วย (ยังไม่ได้บันทึก)" };
   if (!bdel && !bk && cur.backupApiKey && bp !== cur.backupProvider) return { aiErr: "เปลี่ยนค่ายสำรองแล้ว กรุณาวาง API Key ของค่ายสำรองใหม่ด้วย (ยังไม่ได้บันทึก)" };
   if ((pv === "custom" && q.url && !aiUrlOk(q.url)) || (bp === "custom" && !bdel && q.bk_url && !aiUrlOk(q.bk_url))) return { aiErr: "Endpoint URL ต้องขึ้นต้นด้วย https:// เพื่อไม่ให้คีย์ถูกอ่านระหว่างทาง (ยังไม่ได้บันทึก)" };
-  const n = { provider: pv, apiKey: key || cur.apiKey, model: q.model || "", customUrl: q.url || "", backupProvider: bp, backupApiKey: bdel ? "" : bk || cur.backupApiKey, backupModel: q.bk_model || "", backupCustomUrl: q.bk_url || "", keep: q.keep !== "0" };
-  aiCfgSet(n);
-  return { aiMsg: `บันทึกการตั้งค่า AI แล้ว${n.apiKey || n.backupApiKey ? (n.keep ? " · จำคีย์ไว้ในเครื่องนี้" : " · ไม่จำคีย์ ปิดแอปแล้วต้องใส่ใหม่") : ""}` };
+  const n = { provider: pv, apiKey: key || cur.apiKey, model: q.model || "", customUrl: q.url || "", backupProvider: bp, backupApiKey: bdel ? "" : bk || cur.backupApiKey, backupModel: q.bk_model || "", backupCustomUrl: q.bk_url || "" };
+  if (aiCfgSet(n) === false) return { aiErr: "เครื่องนี้ไม่ยอมให้บันทึกคีย์ถาวร อาจเปิดแบบไม่ระบุตัวตนหรือพื้นที่เต็ม ให้เปิดแอปในหน้าต่างปกติแล้วบันทึกใหม่" };
+  return { aiMsg: `บันทึกการตั้งค่า AI แล้ว${n.apiKey || n.backupApiKey ? " · จำคีย์ไว้ในเครื่องนี้แล้ว ไม่ต้องใส่ใหม่" : ""}` };
 }
 
 function settingsGateHTML(errMsg) {
@@ -21535,9 +21534,7 @@ ${bkInfo}
 </div>
 </details>`;
 })()}
-<label class="kv"><input type="checkbox" id="ai-keep"${cfg.keep !== false ? " checked" : ""}> <b>จำคีย์ไว้ในเครื่องนี้</b></label>
-<div class="kv sub">ถ้าจำไว้ คีย์จะเก็บในเบราว์เซอร์นี้โดยไม่ได้เข้ารหัส ผู้ที่ใช้เครื่องนี้ได้อาจเปิดดูได้ · ถ้าใช้เครื่องร่วมกับผู้อื่นให้เอาเครื่องหมายออก คีย์จะหายเมื่อปิดแอป · ควรตั้งวงเงินสูงสุดไว้ที่หน้าเว็บของค่าย AI ด้วย</div>
-${cfg.keep === false && !cfg.apiKey && !cfg.backupApiKey ? `<div class="pm-err">เลือกไว้ว่าไม่จำคีย์ จึงต้องวางคีย์ใหม่ทุกครั้งที่เปิดแอป</div>` : ""}
+<div class="kv sub">🔒 แอปจำคีย์ไว้ในเครื่องนี้ให้เสมอ ใส่ครั้งเดียวพอ · คีย์ของแต่ละเครื่องแยกกัน ไม่ถูกส่งเข้าส่วนกลาง · ถ้าเป็นเครื่องที่ใช้ร่วมกับผู้อื่น กด "ลบ API Key" เมื่อใช้เสร็จ</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
 <button type="button" class="btn pri2 pm-go" id="ai-save">✓ บันทึก AI API</button>
 <a class="btn" href="satta7://aitest" id="ai-test-btn">🔌 ทดสอบคีย์ที่บันทึกไว้</a>
@@ -21564,7 +21561,7 @@ ${o.fontMsg ? `<div class="pm-msg">✓ ${esc(o.fontMsg)}</div>` : ""}
     if(baey&&bak){baey.addEventListener("click",function(){var sh=bak.type==="password";bak.type=sh?"text":"password";baey.textContent=sh?"🙈 ซ่อน":"👁️ แสดง";});}
     if(pr&&am){pr.addEventListener("change",function(){if(DEF[pr.value])am.value=DEF[pr.value];});}
     if(bpr&&bam){bpr.addEventListener("change",function(){if(DEF[bpr.value])bam.value=DEF[bpr.value];});}
-    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"")+"&bk_provider="+encodeURIComponent(bpr?bpr.value:"gemini")+"&bk_key="+encodeURIComponent(bak?bak.value:"")+"&bk_model="+encodeURIComponent(bam?bam.value:"")+"&bk_url="+encodeURIComponent(bau?bau.value:"")+"&keep="+((document.getElementById("ai-keep")||{checked:true}).checked?"1":"0")+"&bk_del="+((document.getElementById("ai-bk-del")||{}).checked?"1":"0");});}
+    if(asv){asv.addEventListener("click",function(){location.href="satta7://aisave?provider="+encodeURIComponent(pr?pr.value:"groq")+"&key="+encodeURIComponent(ak?ak.value:"")+"&model="+encodeURIComponent(am?am.value:"")+"&url="+encodeURIComponent(au?au.value:"")+"&bk_provider="+encodeURIComponent(bpr?bpr.value:"gemini")+"&bk_key="+encodeURIComponent(bak?bak.value:"")+"&bk_model="+encodeURIComponent(bam?bam.value:"")+"&bk_url="+encodeURIComponent(bau?bau.value:"")+"&bk_del="+((document.getElementById("ai-bk-del")||{}).checked?"1":"0");});}
   })();`;
   return page(`ตั้งค่าแอปพลิเคชัน · ${APP}`, body, js, BAR_BACK);
 }

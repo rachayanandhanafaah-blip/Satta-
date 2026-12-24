@@ -145,30 +145,34 @@
       claude: { label: "Anthropic Claude API (Haiku 5.5)", url: "https://api.anthropic.com/v1/messages", model: "claude-haiku-5-5", style: "anthropic" },
       custom: { label: "Custom OpenAI-Compatible (OpenRouter ฟรี / DeepSeek)", url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free", style: "openai" }
     };
-    // r060: ที่เก็บคีย์จุดเดียว · keep=false คือไม่เขียนคีย์ลงเครื่อง เก็บในหน่วยความจำของแท็บนี้เท่านั้น
-    const AI_FILE = "/Documents/satta7/ai_cfg.json", AI_SES = "s7_ai_ses_v1";
-    const aiMem = {}, SS = A.session || { getItem: k => (k in aiMem ? aiMem[k] : null), setItem: (k, v) => { aiMem[k] = v; }, removeItem: k => { delete aiMem[k]; } };
+    // r061: ที่เก็บคีย์จุดเดียว · จำไว้ในเครื่องของผู้ใช้เสมอ ไม่ส่งเข้าส่วนกลาง
+    const AI_FILE = "/Documents/satta7/ai_cfg.json";
     const aiClean = v => String(v || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
     const aiJson = t => { try { const o = JSON.parse(t || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
     function aiFileRead() { try { return fmObj.readString(AI_FILE) || ""; } catch (e) { return ""; } }
     try { if (aiFileRead() && st.getItem(AI_KEY) !== null) st.removeItem(AI_KEY); } catch (e) {}   // สำเนาคีย์ชุดเก่าที่ซ้ำกับไฟล์ตั้งค่า
+    try {   // ผู้ที่เคยเลือก "ไม่จำคีย์" ใน r060: ย้ายคีย์ที่ยังอยู่ในแท็บนี้ลงเครื่อง
+      const o = aiJson(aiFileRead()), SS = A.session;
+      if (o.keep === false) { const k = aiJson(SS && SS.getItem("s7_ai_ses_v1")); setAiCfg({ ...o, apiKey: k.apiKey || o.apiKey, backupApiKey: k.backupApiKey || o.backupApiKey }); }
+      if (SS) SS.removeItem("s7_ai_ses_v1");
+    } catch (e) {}
     function getAiCfg() {
       let o = {}; try { o = aiJson(aiFileRead() || st.getItem(AI_KEY)); } catch (e) {}
-      const keep = o.keep !== false, s = v => String(v || "").trim(); let k = o;
-      if (!keep) { try { k = aiJson(SS.getItem(AI_SES)); } catch (e) { k = {}; } }
-      return { provider: o.provider || "groq", apiKey: aiClean(k.apiKey), model: s(o.model), customUrl: s(o.customUrl),
-        backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(k.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl), keep };
+      const s = v => String(v || "").trim();
+      return { provider: o.provider || "groq", apiKey: aiClean(o.apiKey), model: s(o.model), customUrl: s(o.customUrl),
+        backupProvider: o.backupProvider || (o.provider === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(o.backupApiKey), backupModel: s(o.backupModel), backupCustomUrl: s(o.backupCustomUrl) };
     }
-    function setAiCfg(cfg) {
-      const c = cfg || {}, s = v => String(v || "").trim(), keep = c.keep !== false, keys = { apiKey: aiClean(c.apiKey), backupApiKey: aiClean(c.backupApiKey) };
-      const disk = { provider: c.provider || "groq", model: s(c.model), customUrl: s(c.customUrl), backupProvider: c.backupProvider || (c.provider === "gemini" ? "groq" : "gemini"), backupModel: s(c.backupModel), backupCustomUrl: s(c.backupCustomUrl), keep, ...(keep ? keys : { apiKey: "", backupApiKey: "" }) };
-      try { if (keep) SS.removeItem(AI_SES); else SS.setItem(AI_SES, JSON.stringify(keys)); } catch (e) {}
-      try { if (!fmObj.isDirectory("/Documents/satta7")) fmObj.createDirectory("/Documents/satta7"); fmObj.writeString(AI_FILE, JSON.stringify(disk)); } catch (e) {}
+    function setAiCfg(cfg) {   // คืน false เมื่อเครื่องไม่ยอมให้บันทึกถาวร
+      const c = cfg || {}, s = v => String(v || "").trim();
+      const t = JSON.stringify({ provider: c.provider || "groq", apiKey: aiClean(c.apiKey), model: s(c.model), customUrl: s(c.customUrl), backupProvider: c.backupProvider || (c.provider === "gemini" ? "groq" : "gemini"), backupApiKey: aiClean(c.backupApiKey), backupModel: s(c.backupModel), backupCustomUrl: s(c.backupCustomUrl) });
+      try { if (!fmObj.isDirectory("/Documents/satta7")) fmObj.createDirectory("/Documents/satta7"); fmObj.writeString(AI_FILE, t); } catch (e) {}
+      if (aiFileRead() !== t) return false;
       try { st.removeItem(AI_KEY); } catch (e) {}
       try { if (A.vault) A.vault(); } catch (e) {}   // ให้สำเนาสำรองตรงกับที่เพิ่งบันทึกหรือลบทันที
+      try { if (A.persist) A.persist(); } catch (e) {}
+      return !A.noStore;
     }
     function clearAiCfg() {
-      try { SS.removeItem(AI_SES); } catch (e) {}
       try { st.removeItem(AI_KEY); } catch (e) {}
       try { fmObj.writeString(AI_FILE, "{}"); } catch (e) {}
       try { if (A.vault) A.vault(); } catch (e) {}
@@ -1704,7 +1708,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r60|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r61|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -1738,6 +1742,9 @@ ${JSON.stringify(slim)}`;
       }
       return aiRes;
     }
+    // r061: evalPage ของหน้าเว็บคืนค่าตรง ๆ ไม่ใช่ Promise · เรียก .catch ต่อทันทีทำให้โค้ดล้มและปุ่มทดสอบค้าง
+    const pgEval = async code => { try { return await A.evalPage(code); } catch (e) { return 0; } };
+    let aiTestNo = 0;
     function nav(url) {   // ลิงก์ satta7:// ทุกตัวในหน้า และปุ่มย้อนกลับ
       const u = String(url || "");
       if (u.indexOf("satta7://aihubreset") === 0) {
@@ -1749,7 +1756,7 @@ ${JSON.stringify(slim)}`;
           aiHistClear(aiHistKey(ctx0, true));
         }
         if (box && A.evalPage) {
-          A.evalPage(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:.92em;opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`).catch(() => {});
+          pgEval(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:.92em;opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`);
         }
         return true;
       }
@@ -1764,52 +1771,58 @@ ${JSON.stringify(slim)}`;
         return true;
       }
       if (u.indexOf("satta7://aitest") === 0) {
+        const my = ++aiTestNo;
         (async () => {
-          const cfg = getAiCfg();
-          const setOut = (htmlStr) => {
-            if (!A.evalPage) return;
-            A.evalPage(`(function(h){var el=document.getElementById("ai-test-out");if(el)el.innerHTML=h;})(${JSON.stringify(htmlStr)})`).catch(() => {});
-          };
-          if (!cfg.apiKey && !cfg.backupApiKey) {
-            setOut('<div style="color:var(--bad,#b91c1c);font-weight:600;">⚠️ ยังไม่ได้บันทึก API Key กรุณาวางคีย์แล้วกด "✓ บันทึก AI API" ก่อนทดสอบครับ</div>');
-            return;
-          }
-          setOut('<div style="color:var(--sub);">⏳ กำลังทดสอบการเชื่อมต่อคีย์ที่บันทึกไว้...</div>');
-          const pingOne = async (roleLabel, provId, rawKey, modIn, urlIn) => {
-            const sp = AI_PROVIDERS[provId] || AI_PROVIDERS.groq;
-            const cleanK = String(rawKey || "").replace(/^Bearer\s+/i, "").replace(/["'`\r\n\s\u200B-\u200D\uFEFF]+/g, "");
-            const mod = String(modIn || "").trim() || sp.model;
-            const fetch = (u2, init) => { const ac = typeof AbortController === "function" ? new AbortController() : null; let tm = 0; return Promise.race([G.fetch(u2, ac ? { ...init, signal: ac.signal } : init), new Promise((_, rej) => { tm = setTimeout(() => { rej(new Error("ไม่ตอบภายใน ๒๐ วินาที")); if (ac) ac.abort(); }, 20000); })]).finally(() => clearTimeout(tm)); };
-            const red = t => (A.redact ? A.redact(t, cleanK) : String(t)).replace(/</g, "&lt;").slice(0, 120);
-            const ep = (provId === "custom" && urlIn) ? urlIn : sp.url;
-            const t0 = Date.now();
+          const cfg = getAiCfg(), BAD = "var(--bad,#b91c1c)", LIM = 20;
+          const setOut = h => { if (my === aiTestNo) pgEval(`(function(h){var el=document.getElementById("ai-test-out");if(el)el.innerHTML=h;})(${JSON.stringify(h)})`); };
+          const line = (c, t, sub) => `<div style="color:${c};font-weight:600;">${t}</div>${sub ? `<div class="kv sub">${sub}</div>` : ""}`;
+          const typed = await pgEval(`(function(){var a=document.getElementById("ai-key"),b=document.getElementById("ai-bk-key");return ((a&&a.value)||(b&&b.value))?1:0;})()`);
+          const unsaved = typed === 1 ? line(BAD, "⚠️ คีย์ที่เพิ่งวางยังไม่ได้บันทึก", 'กด "✓ บันทึก AI API" ก่อน แล้วค่อยกดทดสอบอีกครั้ง') : "";
+          if (!cfg.apiKey && !cfg.backupApiKey) { setOut(unsaved || line(BAD, "⚠️ ยังไม่ได้บันทึก API Key", 'วางคีย์แล้วกด "✓ บันทึก AI API" ก่อนทดสอบ')); return; }
+          const pingOne = async (provId, rawKey, modIn, urlIn) => {
+            const sp = AI_PROVIDERS[provId] || AI_PROVIDERS.groq, key = aiClean(rawKey), mod = String(modIn || "").trim() || sp.model;
+            const ep = (provId === "custom" && urlIn) ? urlIn : sp.url, name = `${sp.label.split(" ")[0]} · ${mod}`, t0 = Date.now();
+            const clean = t => (A.redact ? A.redact(t, key) : String(t)).slice(0, 160).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            const nm = clean(name), fail = (why, tech) => ({ ok: false, nm, why, tech: tech ? clean(tech) : "" });
+            if (!/^https:\/\/|^http:\/\/(?:localhost|127\.0\.0\.1)(?:[:\/]|$)/i.test(ep)) return fail("ที่อยู่ปลายทางต้องขึ้นต้นด้วย https://");
+            if (/[^\x21-\x7E]/.test(key)) return fail("คีย์มีอักขระแปลกปน ให้คัดลอกคีย์จากเว็บของค่าย AI แล้ววางใหม่");
+            const ac = typeof AbortController === "function" ? new AbortController() : null; let tm = 0;
+            // จับเวลารวมตั้งแต่เชื่อมต่อจนอ่านคำตอบจบ
+            const guard = new Promise((_, rej) => { tm = setTimeout(() => { rej(Object.assign(new Error("timeout"), { late: true })); try { if (ac) ac.abort(); } catch (e) {} }, LIM * 1000); });
+            const post = async (url, headers, body) => { const r = await G.fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body), ...(ac ? { signal: ac.signal } : {}) }); return { r, d: (await r.json().catch(() => ({}))) || {} }; };
+            const msg = x => String((x.d.error && (x.d.error.message || x.d.error.status)) || x.r.statusText || "");
+            const job = (async () => {
+              if (sp.style === "gemini") return post(ep.replace("{model}", encodeURIComponent(mod)), { "x-goog-api-key": key }, { contents: [{ role: "user", parts: [{ text: "Reply OK" }] }], generationConfig: { maxOutputTokens: 64 } });
+              if (sp.style === "anthropic") return post(ep, { "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, { model: mod, max_tokens: 16, messages: [{ role: "user", content: "Reply OK" }] });
+              const b = { model: mod, messages: [{ role: "user", content: "Reply OK" }] }, h = { "Authorization": `Bearer ${key}` };
+              let x = await post(ep, h, { ...b, max_tokens: 256 });
+              if (x.r.status === 400 && /max_tokens|max_completion_tokens/i.test(msg(x))) x = await post(ep, h, { ...b, max_completion_tokens: 256 });   // OpenAI รุ่นใหม่ใช้ชื่อพารามิเตอร์นี้
+              return x;
+            })();
             try {
-              let r, d;
-              if (sp.style === "gemini") {
-                const uGem = ep.replace("{model}", encodeURIComponent(mod));
-                r = await fetch(uGem, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": cleanK }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply OK" }] }], generationConfig: { maxOutputTokens: 8 } }) });
-                d = await r.json().catch(() => ({}));
-              } else if (sp.style === "anthropic") {
-                r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": cleanK, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: mod, max_tokens: 8, messages: [{ role: "user", content: "Reply OK" }] }) });
-                d = await r.json().catch(() => ({}));
-              } else {
-                const pBody = { model: mod, messages: [{ role: "user", content: "Reply OK" }], max_tokens: 16 };
-                if ((provId === "groq" || /api\.groq\.com/i.test(ep)) && /gpt-oss/i.test(mod)) pBody.reasoning_effort = "low";
-                r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cleanK}` }, body: JSON.stringify(pBody) });
-                d = await r.json().catch(() => ({}));
-              }
-              const sec = ((Date.now() - t0) / 1000).toFixed(1);
-              if (r.ok) return `<div style="color:var(--good,#15803d);font-weight:600;">✅ ${roleLabel} (${sp.label.split(" ")[0]} · ${mod}): เชื่อมต่อสำเร็จ (${sec} วิ)</div>`;
-              const errM = (d && d.error && (d.error.message || d.error.status)) || r.statusText || "Error";
-              return `<div style="color:var(--bad,#b91c1c);font-weight:600;">❌ ${roleLabel} (${sp.label.split(" ")[0]} · ${mod}): HTTP ${r.status} — ${red(errM)}</div>`;
+              const x = await Promise.race([job, guard]), s = x.r.status, m = msg(x);
+              if (x.r.ok) return { ok: true, nm, sec: ((Date.now() - t0) / 1000).toFixed(1) };
+              const why = s === 429 ? "เชื่อมต่อถึงแล้ว แต่โควตาเต็มหรือเครดิตหมด รอสักครู่แล้วทดสอบใหม่ หรือตรวจยอดที่เว็บของค่าย AI"
+                : s === 401 || s === 403 || /api.?key|unauthorized/i.test(m) ? "คีย์ใช้ไม่ได้ อาจคัดลอกมาไม่ครบ หมดอายุ หรือเลือกค่าย AI ไม่ตรงกับคีย์"
+                : s === 402 ? "เครดิตของคีย์นี้หมด ตรวจยอดที่เว็บของค่าย AI"
+                : s === 404 || /model/i.test(m) ? "ไม่พบรุ่น AI ที่เลือก ตรวจชื่อ Model แล้วบันทึกใหม่"
+                : s >= 500 ? "ระบบของค่าย AI ขัดข้องชั่วคราว รอสักครู่แล้วทดสอบใหม่" : "ค่าย AI ไม่รับคำขอนี้";
+              return fail(why, `HTTP ${s}${m ? " · " + m : ""}`);
             } catch (e) {
-              return `<div style="color:var(--bad,#b91c1c);font-weight:600;">❌ ${roleLabel} (${sp.label.split(" ")[0]}): ${red(e.message || e)}</div>`;
-            }
+              return e && e.late ? fail(`ไม่ตอบกลับภายใน ${LIM} วินาที ตรวจอินเทอร์เน็ตแล้วทดสอบใหม่`) : fail("เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ต หรือเครือข่ายที่ใช้อาจปิดกั้นค่าย AI นี้", (e && e.message) || e);
+            } finally { clearTimeout(tm); }
           };
-          const rows = [];
-          if (cfg.apiKey) rows.push(await pingOne("ค่ายหลัก", cfg.provider, cfg.apiKey, cfg.model, cfg.customUrl));
-          if (cfg.backupApiKey) rows.push(await pingOne("ค่ายสำรอง", cfg.backupProvider, cfg.backupApiKey, cfg.backupModel, cfg.backupCustomUrl));
-          setOut(`<div style="padding:9px 11px;border-radius:10px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;">${rows.join("")}</div>`);
+          const L = [];
+          if (cfg.apiKey) L.push({ role: "ค่ายหลัก", go: () => pingOne(cfg.provider, cfg.apiKey, cfg.model, cfg.customUrl) });
+          if (cfg.backupApiKey) L.push({ role: "ค่ายสำรอง", go: () => pingOne(cfg.backupProvider, cfg.backupApiKey, cfg.backupModel, cfg.backupCustomUrl) });
+          const t1 = Date.now();
+          const draw = () => setOut(`<div role="status" style="padding:9px 11px;border-radius:10px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;">${unsaved}${L.map(x => !x.res
+            ? `<div style="color:var(--sub);">⏳ ${x.role}: กำลังทดสอบ... ${Math.floor((Date.now() - t1) / 1000)} วินาที (รอไม่เกิน ${LIM} วินาที)</div>`
+            : x.res.ok ? line("var(--good,#15803d)", `✅ ${x.role}: ใช้งานได้ (${x.res.sec} วินาที)`, x.res.nm)
+            : line(BAD, `❌ ${x.role}: ใช้งานไม่ได้`, `${x.res.why}<br>${x.res.nm}${x.res.tech ? ` · ${x.res.tech}` : ""}`)).join("")}</div>`);
+          draw(); const iv = setInterval(() => { if (my !== aiTestNo) clearInterval(iv); else draw(); }, 1000);
+          try { await Promise.all(L.map(async x => { try { x.res = await x.go(); } catch (e) { x.res = { ok: false, nm: "", why: "ทดสอบไม่สำเร็จ กดทดสอบใหม่อีกครั้ง", tech: "" }; } draw(); })); }
+          finally { clearInterval(iv); }
         })();
         return true;
       }
@@ -1984,12 +1997,14 @@ ${JSON.stringify(slim)}`;
         paths.concat(["/"]).forEach(p => { D.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=" + p; });
       });
     } catch (e) {}
-    try { if (G.sessionStorage) { const k = G.sessionStorage.getItem("s7_ai_ses_v1"); G.sessionStorage.clear(); if (k) G.sessionStorage.setItem("s7_ai_ses_v1", k); } } catch (e) {}   // คีย์แบบใช้ครั้งนี้ยังอยู่หลังกดอัปเดต
+    try { G.sessionStorage && G.sessionStorage.clear(); } catch (e) {}
   }
   // ตู้เซฟสำรองอัตโนมัติใน IndexedDB (ล็อกโหมดผู้ใช้ · PIN · API Key · รายชื่อดวง ไม่ให้หายเวลาอัปเดตแอปหรือเคลียร์แคช)
   const VAULT_KEYS = ["s7fs:/Documents/satta7/state.json", "s7fs:/Documents/satta7/ai_cfg.json", "s7fs:/Documents/satta7/profiles.json", "s7_ai_cfg_v1"];
   const AI_OLD = "s7_ai_cfg_v1", AI_NOW = "s7fs:/Documents/satta7/ai_cfg.json";
   const aiSession = (() => { try { const s = G.sessionStorage; s.setItem("s7t", "1"); s.removeItem("s7t"); return s; } catch (e) { return null; } })();
+  // ขอให้เบราว์เซอร์ไม่ลบข้อมูลของแอปเองเมื่อพื้นที่เหลือน้อย (ไม่รองรับก็ข้าม)
+  function keepStorage() { try { const s = G.navigator.storage; if (s && s.persist) Promise.resolve(s.persist()).catch(() => {}); } catch (e) {} }
   function vaultOpen() {
     return new Promise((res, rej) => {
       try {
@@ -2626,7 +2641,7 @@ ${JSON.stringify(slim)}`;
       return { ok: false, reason: kind, status: err && err.status || 0 };
     }
   }
-  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, print: printPage, refresh: refreshApp, callAi, redact: aiRedact, session: aiSession, vault: () => vaultBackup(), reload: () => G.location.reload() });
+  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, print: printPage, refresh: refreshApp, callAi, redact: aiRedact, session: aiSession, noStore: !!G.__S7_NOSTORE, persist: keepStorage, vault: () => vaultBackup(), reload: () => G.location.reload() });
   // ปุ่มย้อนกลับ: เก็บสถานะประวัติไว้หนึ่งช่องเสมอ · กดย้อน → ปุ่มกลับของหน้า · ถ้าหน้าไม่เปลี่ยน (หน้าแรก) ปล่อยให้ออกจากแอป
   function go(u) { H.nav(u); }
   G.history.replaceState({ s7: 0 }, ""); G.history.pushState({ s7: 1 }, "");
