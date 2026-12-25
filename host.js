@@ -261,6 +261,7 @@
         await A.dialog({ title: "ไม่พบข้อมูลดวง", message: "กรุณาเปิดผังดวงก่อนกดปุ่มทำนายด้วย AI", actions: ["ตกลง"], cancel: null });
         return { ok: false, reason: "no_chart" };
       }
+      if (entry.kidBlock) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: entry.kidBlock, actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
       if (!A.callAi) return { ok: false, reason: "no_adapter" };
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
       const pid = (bundle && (bundle.code || bundle.name)) || "cur";
@@ -300,7 +301,8 @@
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
       const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
       const pid = (bundle && (bundle.code || bundle.name)) || "cur";
-            const sysPrompt = `คุณคือครูผู้สอนวิชา "เลข 7 ตัว 9 ฐาน มาตรฐาน" ทำหน้าที่อธิบายเหตุผลข้อ ①–⑦ ให้ "นักพยากรณ์มือใหม่" เข้าใจกลไกการชั่งน้ำหนักของผลรวมนี้ได้อย่างแจ่มแจ้ง
+      if (bundle && bundle.kid && /คู่ครอง|ความรัก|แต่งงาน|คู่รัก|เนื้อคู่|หนี้|คดี/.test(ctx.title)) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: bundle.kid, actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
+      const sysPrompt = (bundle && bundle.kid ? "ดวงนี้เป็นของเด็กอายุต่ำกว่า ๑๒ ปี ห้ามพูดเรื่องคู่ครอง ความรัก หนี้สิน คดีความ หรือเหตุร้าย ให้อธิบายเป็นแนวทางดูแลสำหรับผู้ปกครองเท่านั้น\n\n" : "") + `คุณคือครูผู้สอนวิชา "เลข 7 ตัว 9 ฐาน มาตรฐาน" ทำหน้าที่อธิบายเหตุผลข้อ ①–⑦ ให้ "นักพยากรณ์มือใหม่" เข้าใจกลไกการชั่งน้ำหนักของผลรวมนี้ได้อย่างแจ่มแจ้ง
 กฎเหล็ก:
 - ยึดเฉพาะข้อมูลข้อ ①–⑦ และคะแนนที่ส่งให้ ห้ามคำนวณเลขใหม่เอง
 - Zero-Pali 100% และยึดกฎจรรยาบรรณ 4 ข้อห้าม (ห้ามทายวันตาย, ห้ามสาปแช่ง, ห้ามยุยงเลิกรา, ห้ามขายของขลัง/พิธีกรรม)
@@ -1293,7 +1295,7 @@
       const ageStageRule = (() => {
         const ls = ctx.life_stage || {};
         if (ls.code === "child") {
-          return "\nกติกาช่วงวัยเด็ก (อายุต่ำกว่า ๑๒ ปี — สำคัญมาก): ตามจรรยาบรรณตำราห้ามทายชะตาร้าย คู่ครอง หนี้สิน หรือคดีความกับเด็ก จงสื่อสารในมุมให้คำแนะนำผู้ปกครองอย่างอบอุ่น เน้นพื้นนิสัย แววความถนัด การเรียน การดูแลสุขภาพ และวิธีส่งเสริมพัฒนาการของน้องแทน";
+          return "\nกติกาช่วงวัยเด็ก (อายุต่ำกว่า ๑๒ ปี — สำคัญมาก): ตามจรรยาบรรณตำราห้ามทายชะตาร้าย คู่ครอง หนี้สิน หรือคดีความกับเด็ก จงสื่อสารในมุมให้คำแนะนำผู้ปกครองอย่างอบอุ่น เน้นพื้นนิสัย แววความถนัด การเรียน การดูแลสุขภาพ และวิธีส่งเสริมพัฒนาการของน้องแทน หากถูกถามเรื่องคู่ครอง หนี้สิน คดีความ หรือเคราะห์ร้ายของเด็ก ให้บอกตรงๆ อย่างสุภาพในประโยคแรกว่าไม่อ่านเรื่องนี้ในดวงเด็กอายุต่ำกว่า ๑๒ ปี แล้วแนะนำสิ่งที่ผู้ปกครองดูแลได้จริง ห้ามเดาหรือแต่งข้อมูลเอง";
         }
         const openNote = " (ห้ามเหมารวมหรือยัดเยียดบทบาทตายตัวตามอายุ เช่น วัยทำงานหรือวัย ๔๐+ อาจเรียนต่อยอดงาน เปลี่ยนสาย หรือเรียนตามความสนใจก็ได้ และวัยเกษียณอาจยังทำธุรกิจหรือเริ่มต้นสิ่งใหม่ก็ได้ — ให้ตอบภาพรวมที่ใช้ได้จริงกับทุกบริบทอย่างเปิดกว้าง)";
         if (ls.code === "youth") {
@@ -1511,7 +1513,10 @@
           ["ที่อยู่อาศัย–ต่างประเทศ", /(ย้ายบ้าน|ซื้อบ้าน|คอนโด|ที่อยู่|ทำเล|ต่างประเทศ|ย้ายประเทศ|วีซ่า|ไปนอก|ต่างถิ่น|ต่างจังหวัด|อพยพ)/]
         ];
         matchMap.forEach(([dm, rx]) => { if (rx.test(q)) matchedKeys.push(dm); });
-        const keys = matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
+        // v5.6.3-r067: ดวงเด็กใช้เฉพาะการเรียน สุขภาพ และแววความถนัด ไม่ดึงหมวดความรัก การเงิน หรือคดีความ
+        const isKidAsk = !!(ctx.life_stage && ctx.life_stage.code === "child");
+        const kidKeys = isKidAsk ? matchedKeys.filter(k0 => k0 === "การศึกษา–การสอบ" || k0 === "สุขภาพ" || k0 === "การงาน–ธุรกิจ") : [];
+        const keys = isKidAsk ? (kidKeys.length ? kidKeys : ["การศึกษา–การสอบ", "สุขภาพ"]) : matchedKeys.length ? matchedKeys : ["การงาน–ธุรกิจ", "การเงิน–สินเชื่อ", "ความรัก–แต่งงาน"];
         const qScope = classifyQuestionScope(q);
         const isNatalQ = qScope === "natal";
         const isHybridQ = qScope === "hybrid";
@@ -1577,7 +1582,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 เรื่องที่ควรระวังให้ดี: บอกตรงๆ เลยว่าจะเจอเหตุการณ์หรือเรื่องกวนใจแบบไหนในชีวิตจริง (ห้ามใช้คำกว้างลอยๆ) และควรรับมืออย่างไร 2–3 ประโยคกระชับ
 จังหวะเวลาและเดือนสำคัญ: ระบุชื่อเดือนสากลไทยพร้อมปี พ.ศ. ที่จังหวะดี และเดือนที่ควรใจเย็นหรือเลี่ยง 2 ประโยคสั้นชัด
 คำแนะนำที่ทำตามได้ทันที: สรุป 3 ข้อสั้นๆ (ข้อละ 1 ประโยค) ที่นำไปใช้ในชีวิตประจำวันได้เลย`);
-        const fewShotEx = formatFewShot(pickFewShotExample(q, keys, qScope, isMindReadQ, !!sens, matchedKeys.length > 0, outPro), outPro);
+        const fewShotEx = formatFewShot(pickFewShotExample(q, isKidAsk && keys[0] === "การงาน–ธุรกิจ" ? ["การศึกษา–การสอบ"] : keys, qScope, isMindReadQ && !isKidAsk, !!sens, isKidAsk || matchedKeys.length > 0, outPro), outPro);
         usrPrompt = `${fewShotEx ? fewShotEx + "\n\n---\n" : ""}คำถามของเจ้าชะตา: ${q}
 
 ข้อมูลดวง (Compact JSON):
@@ -1708,6 +1713,7 @@ ${m3}: สรุปสั้น 2 ประโยค รูปแบบ "จั�
 ${JSON.stringify(slim)}`;
       } else {
         const tp = String(topic || "ภาพรวมปีนี้");
+        if (ctx.life_stage && ctx.life_stage.code === "child" && tp !== "ภาพรวมปีนี้" && !(ctx.domains || {})[tp] && !(ctx.natal_profiles || {})[tp]) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: "หัวข้อนี้ไม่อ่านในดวงเด็กอายุต่ำกว่า ๑๒ ปี แนะนำให้เลือกเรื่องการเรียน สุขภาพ หรือภาพรวมแทน", actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
         title = "สคริปต์ส่งลูกดวง · " + tp;
         const keys = tp === "ภาพรวมปีนี้" ? Object.keys(ctx.domains_plain || ctx.domains || {}) : [tp];
         const slim = buildSlim({ domains: pickDomainMap(keys) }, { "หัวข้อที่ร่าง": tp });
@@ -1721,12 +1727,14 @@ ${modeRule}${ageStageRule}
 ข้อมูลดวง (Compact JSON):
 ${JSON.stringify(slim)}`;
       }
+      // v5.6.3-r067: คำสั่ง ๓ เดือนและสคริปต์ของดวงเด็กไม่สั่งให้เล่าเรื่องงาน เงิน ความรัก
+      if (k !== "pair" && ctx.life_stage && ctx.life_stage.code === "child") sysPrompt = sysPrompt.split("งาน เงิน ความรัก สุขภาพ").join("การเรียนรู้ สุขภาพ อารมณ์ และครอบครัว");
       const depthTag = (k === "qa" || k === "quarter" || k === "pair") ? (isDeep ? "deep" : "concise") : "std";
       const baseRunUrl = `satta7://aihubrun?kind=${encodeURIComponent(k)}&box=${encodeURIComponent(boxId || "")}&topic=${encodeURIComponent(topic || "")}&q=${encodeURIComponent(qText || "")}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r66|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r67|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
