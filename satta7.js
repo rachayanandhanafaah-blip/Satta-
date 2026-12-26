@@ -53,7 +53,7 @@
 const VERSION_LOCK = "5.6.3";
 const VERSION = "5.6.3";
 // 🔔 แจ้งรุ่นใหม่ (๑ ธ.ค. ๒๕๖๙ ผู้ใช้สั่ง): เลขรุ่นล็อกไว้ จึงตัดสินรุ่นใหม่จาก BUILD_AT · แก้ BUILD_AT ทุกครั้งที่ออกรุ่น (ใส่เวลาตามจริง +07:00)
-const BUILD_AT = "2026-12-26T15:00:00+07:00";
+const BUILD_AT = "2026-12-26T17:00:00+07:00";
 try { globalThis.S7_BUILD_AT = BUILD_AT; } catch (e) {}   // ๒ ธ.ค. ๒๕๖๙ ให้ host.js (เว็บ) อ่านรุ่นที่ใช้อยู่ เพื่อเทียบกับ version.json
 // ลิงก์ที่ใช้ตรวจ (เว้นว่าง = ปิดการตรวจ ไม่ต่อเน็ต):
 //   meta = ไฟล์ version.json เล็ก ๆ เช่น {"version":"5.2.6","build":"2026-12-02T09:00:00+07:00","note":"…"} (ราคาถูก ตรวจเร็ว)
@@ -1992,7 +1992,7 @@ function tbFlat(html) {
 const BAR_PIN = true;
 const BAR_PIN_CSS = `.bar.bot{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;z-index:5;border-width:1px 0 0;border-radius:16px 16px 0 0;padding:4px max(8px, calc((100% - var(--wmax,600px)) / 2)) max(4px, calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) - 20px));box-shadow:0 -4px 16px rgba(0,0,0,.28)}body.pin .wrap{padding-bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 64px)}`;
 // รอบ 92 ข้อ 124: ปุ่ม ↑ กลับด้านบน แสดงเมื่อเลื่อนเกิน ๑ หน้าจอ (สคริปต์สลับคลาสปุ่มอย่างเดียว ไม่แตะเนื้อหา) · แตะ = satta7://top
-const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - 600px) / 2 + 12px));bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:var(--fs2);font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}
+const TOTOP_CSS = `.totop{position:fixed;right:max(12px, calc((100% - var(--wmax,600px)) / 2 + 12px));bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 18px);z-index:6;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.3);font-size:var(--fs2);font-weight:700;line-height:1;text-decoration:none;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:.94;pointer-events:auto;transform:none}body.pin .totop{bottom:calc(max(env(safe-area-inset-bottom), var(--s7sab, 0px)) + 78px)}@media (prefers-reduced-motion: reduce){.totop{transition:none}}
 @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.totop,.bar.bot{display:none!important}.wrap{padding-bottom:12px!important}.mc-uni,.kb00-it,.occ-it,.mc-d7-row,.mc-d7-cf,.zk-wrap,.b15c-wrap,.pr-syn,.bp-sec,.b15-hero,.b15-sec,.pr-col,.zk-dual,.zk-box2{break-inside:avoid;page-break-inside:avoid}.mc-uni{border:1px solid var(--line);border-inline-start:3px solid var(--acc)}}
 .s7print .totop,.s7print .bar.bot{display:none!important}.s7print .wrap{padding-bottom:12px!important}`;
 const TOTOP_HTML = `<a class="totop" id="s7top" href="satta7://top" title="กลับด้านบน" aria-label="กลับด้านบน">↑</a>`;
@@ -16103,6 +16103,201 @@ ${TONE_ANCHOR_USER}`;
     " สถานบันเทิง": "",
     "อวัยวะสืบพันธุ์ มดลูก ": ""
   };
+  // ================= v5.6.3-r072: Engine v2 (ลักเข้าตากลาง · Event/Valence pass · ผลปลายทางฐาน 4 · ดาวพลิกบทบาทแรง) =================
+  const engineV2 = (() => {
+    const HOUSES = [
+      "อัตตะ", "หินะ", "ธนัง", "ปิตา", "มาตา", "โภคา", "มัชฌิมา",
+      "ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ",
+      "มรณะ", "ศุภะ", "กัมมะ", "ลาภะ", "พยายะ", "ทาสา", "ทาสี",
+    ];
+    const HOUSE_ALIASES = { 20: ["ทาสา", "ทาสี(สายครู)"], 21: ["ทาสี", "ทาสา(สายครู)"] };
+    const POWER_TO_STAR = { 6: 1, 8: 3, 10: 7, 20: 7, 15: 2, 17: 4, 19: 5, 21: 6 };
+    const STAR_NAMES = { 1: "อาทิตย์", 2: "จันทร์", 3: "อังคาร", 4: "พุธ", 5: "พฤหัส", 6: "ศุกร์", 7: "เสาร์", 8: "ราหู" };
+    const TAKSA_RING = [1, 2, 3, 4, 7, 5, 8, 6];
+    const TAKSA_RING_WITH_CENTER = [1, "C", 2, 3, 4, 7, 5, 8, 6];
+    const ROLES = ["บริวาร", "อายุ", "เดช", "ศรี", "มูละ", "อุตสาหะ", "มนตรี", "กาลี"];
+    const WEIGHTS = { "ศรี": 100, "เดช": 80, "มนตรี": 80, "มูละ": 50, "อุตสาหะ": 40, "บริวาร": 30, "อายุ": 30, "กาลี": -100 };
+    const GOOD_ROLES = new Set(["ศรี", "เดช", "มนตรี"]);
+
+    function build_chart(day, month, year) {
+      const row = start => Array.from({ length: 7 }, (_, i) => ((start - 1 + i) % 7) + 1);
+      const m = ((month - 1) % 7) + 1;
+      const rows = [row(day), row(m), row(year)];
+      const base4 = Array.from({ length: 7 }, (_, c) => rows[0][c] + rows[1][c] + rows[2][c]);
+      const houses = {};
+      for (let i = 0; i < 21; i++) houses[i + 1] = rows[Math.floor(i / 7)][i % 7];
+      return { rows, base4, houses };
+    }
+    const col_of = h => (h - 1) % 7;
+    const row_of = h => Math.floor((h - 1) / 7);
+    const name = h => HOUSES[h - 1];
+    const houses_of_star = (chart, star) => {
+      const out = [];
+      for (let h = 1; h <= 21; h++) if (chart.houses[h] === star) out.push(h);
+      return out;
+    };
+    const base_under = (chart, h) => chart.base4[col_of(h)];
+
+    function chase(chart, star, max_depth = 3, _seen = null) {
+      const seen = _seen ? new Set(_seen) : new Set();
+      const hs = houses_of_star(chart, star);
+      const row3 = hs.filter(h => row_of(h) === 2);
+      const node = { star, houses: hs.map(name), base: null, next: null };
+      if (row3.length) {
+        const b = base_under(chart, row3[0]);
+        node.base = b;
+        const nxt = POWER_TO_STAR[b];
+        if (nxt && nxt !== star && !seen.has(nxt) && max_depth > 1) {
+          seen.add(star);
+          node.next = chase(chart, nxt, max_depth - 1, seen);
+        }
+      }
+      return node;
+    }
+
+    function natal_taksa(day_star) {
+      const i = TAKSA_RING.indexOf(day_star);
+      const out = {};
+      for (let k = 0; k < 8; k++) out[TAKSA_RING[(i + k) % 8]] = ROLES[k];
+      return out;
+    }
+
+    function transit_taksa(day_star, age) {
+      const n = (age % 9) || 9;
+      const i = TAKSA_RING_WITH_CENTER.indexOf(day_star);
+      const landed = TAKSA_RING_WITH_CENTER[(i + n - 1) % 9];
+      const bori = landed === "C" ? 5 : landed;
+      return natal_taksa(bori);
+    }
+
+    const age_house = age => ((age - 1) % 21) + 1;
+
+    function yearly_events(chart, age) {
+      const h = age_house(age);
+      const col = col_of(h);
+      const row3_house = 15 + col;
+      return {
+        age_house: name(h),
+        chain_age_star: chase(chart, chart.houses[h]),
+        base4: chart.base4[col],
+        standing_star_house: name(row3_house),
+        chain_standing_star: chase(chart, chart.houses[row3_house]),
+      };
+    }
+
+    function base_valence(chart, house_idx, transit) {
+      const src = chart.houses[house_idx];
+      const b = chart.base4[col_of(house_idx)];
+      const owner = POWER_TO_STAR[b] || null;
+      const src_role = transit[src];
+      const owner_role = owner ? (transit[owner] || null) : null;
+      let pattern = null;
+      if (src_role === "กาลี" && GOOD_ROLES.has(owner_role)) {
+        pattern = "เสียของเดิมเพื่อได้ของใหม่ที่ดีกว่า";
+      } else if (GOOD_ROLES.has(src_role) && owner_role === "กาลี") {
+        pattern = "เริ่มดีแต่ปลายทางสะดุด ต้องตั้งรับ";
+      } else if (src_role === "กาลี" && owner_role === "กาลี") {
+        pattern = "เสียซ้อน ต้องตั้งรับเต็มรูปแบบ";
+      }
+      return { house: name(house_idx), src, src_role, base: b, owner, owner_role, pattern };
+    }
+
+    function role_swings(natal, transit) {
+      return TAKSA_RING.map(s => ({
+        star: s,
+        natal: natal[s],
+        transit: transit[s],
+        delta: WEIGHTS[transit[s]] - WEIGHTS[natal[s]],
+      })).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+    }
+
+    function coverage_warnings(swings, read_stars, threshold = 100) {
+      const rs = read_stars instanceof Set ? read_stars : new Set(read_stars || []);
+      return swings.filter(s => Math.abs(s.delta) >= threshold && !rs.has(s.star));
+    }
+
+    function cohort_badge(rows_used, uses_base4 = false, uses_transit = false) {
+      const sz = rows_used instanceof Set ? rows_used.size : (Array.isArray(rows_used) ? new Set(rows_used).size : 0);
+      if (uses_base4 || uses_transit || sz >= 3) return "เฉพาะคุณ";
+      return sz === 2 ? "กลุ่มย่อย" : "ทั้งรุ่น";
+    }
+
+    function triangle_pairs(chart, star) {
+      const hs = houses_of_star(chart, star).sort((a, b) => a - b);
+      const pairs = [];
+      for (let i = 0; i < hs.length; i++) {
+        for (let j = i + 1; j < hs.length; j++) pairs.push([name(hs[i]), name(hs[j])]);
+      }
+      return pairs;
+    }
+
+    function fmtChain(node) {
+      const parts = [];
+      let cur = node;
+      while (cur) {
+        parts.push(`ดาว ${TH(cur.star)} ${STAR_NAMES[cur.star] || ""} (${cur.houses.join("·")})${cur.base != null ? ` → ฐาน ${TH(cur.base)}` : ""}`);
+        cur = cur.next;
+      }
+      return parts.join(" → ชิ่ง");
+    }
+
+    function analyzeForAi(ch, ageYing, isPro) {
+      try {
+        if (!ch || !ch.rows || !ch.rows.day || !ch.rows.month || !ch.rows.year || !ageYing || ageYing < 1) return null;
+        const chart = build_chart(ch.rows.day[0], ch.rows.month[0], ch.rows.year[0]);
+        const dayStar = TAKSA_RING.includes(ch.taksaLord) ? ch.taksaLord : ch.rows.day[0];
+        const natal = natal_taksa(dayStar);
+        const transit = transit_taksa(dayStar, ageYing);
+        const ev = yearly_events(chart, ageYing);
+        const valences = [];
+        for (let h = 15; h <= 21; h++) {
+          const v = base_valence(chart, h, transit);
+          if (v.pattern) valences.push(v);
+        }
+        const swings = role_swings(natal, transit).filter(s => Math.abs(s.delta) >= 100);
+        if (!isPro) {
+          const hints = [];
+          const pats = new Set(valences.map(v => v.pattern));
+          if (pats.has("เสียของเดิมเพื่อได้ของใหม่ที่ดีกว่า")) hints.push("ปีนี้มีจังหวะต้องปล่อยหรือปรับของเดิมเพื่อเปิดทางสู่ของใหม่ที่ดีกว่า (เล่าเรียง ปัญหา → จุดคลี่คลาย → แผนตั้งรับ)");
+          if (pats.has("เริ่มดีแต่ปลายทางสะดุด ต้องตั้งรับ")) hints.push("บางเรื่องที่เริ่มได้สวยมีเกณฑ์สะดุดช่วงปลาย ควรเตรียมแผนตั้งรับไว้ล่วงหน้า");
+          if (pats.has("เสียซ้อน ต้องตั้งรับเต็มรูปแบบ")) hints.push("มีจุดที่แรงกดดันซ้อนกัน ควรตั้งรับอย่างรอบคอบและไม่รีบตัดสินใจ");
+          if (swings.length) {
+            const up = swings.some(s => s.delta > 0), dn = swings.some(s => s.delta < 0);
+            if (up && dn) hints.push("ปีนี้มีทั้งเรื่องที่เคยติดขัดพลิกกลับมาคล่องตัว และเรื่องที่เคยง่ายต้องระวังมากขึ้น");
+            else if (up) hints.push("ปีนี้มีจังหวะพลิกฟื้นเด่นในเรื่องที่เคยติดขัดมาก่อน");
+            else hints.push("ปีนี้มีเรื่องที่เคยคล่องตัวกลับต้องเพิ่มความรอบคอบเป็นพิเศษ");
+          }
+          return hints.length ? { "แนวโน้มผลปลายทางและจุดพลิกปีนี้": hints.slice(0, 3) } : null;
+        }
+        return {
+          "เรือนอายุจร": ev.age_house,
+          "ฐานหลักอายุจร": TH(ev.base4),
+          "สายชิ่งดาวอายุจร": fmtChain(ev.chain_age_star),
+          "สายชิ่งดาวยืนหลัก": `${ev.standing_star_house}: ${fmtChain(ev.chain_standing_star)}`,
+          "ผลปลายทางฐาน๔": valences.map(v => ({
+            "เรือน": v.house,
+            "ต้นทาง": `ดาว ${TH(v.src)} ${STAR_NAMES[v.src] || ""} (${v.src_role}จร)`,
+            "ปลายทาง": `ฐาน ${TH(v.base)} → ดาว ${TH(v.owner)} ${STAR_NAMES[v.owner] || ""} (${v.owner_role}จร)`,
+            "รูปแบบ": v.pattern,
+          })),
+          "ดาวพลิกบทบาทแรง": swings.map(s => ({
+            "ดาว": `${TH(s.star)} ${STAR_NAMES[s.star] || ""}`,
+            "เดิม": s.natal,
+            "ปีนี้": s.transit,
+            "ส่วนต่าง": (s.delta > 0 ? "+" : "") + s.delta,
+          })),
+        };
+      } catch (e) { return null; }
+    }
+
+    return {
+      HOUSES, HOUSE_ALIASES, POWER_TO_STAR, STAR_NAMES, TAKSA_RING, TAKSA_RING_WITH_CENTER, ROLES, WEIGHTS, GOOD_ROLES,
+      build_chart, col_of, row_of, name, houses_of_star, base_under, chase,
+      natal_taksa, transit_taksa, age_house, yearly_events, base_valence,
+      role_swings, coverage_warnings, cohort_badge, triangle_pairs, analyzeForAi,
+    };
+  })();
+
   // v5.6.3-r067: คัดข้อมูลที่เตรียมให้ AI ของดวงเด็ก — ตัดคู่ครอง หนี้สิน คดีความ และคำทายร้ายออกที่ต้นทาง
   function kidAiCtx(x) {
     const keep = (o, ks) => { const r = {}; ks.forEach(k => { if (o && o[k]) r[k] = o[k]; }); return r; };
@@ -16117,6 +16312,7 @@ ${TONE_ANCHOR_USER}`;
     if (x.domains_plain[HL]) Object.assign(x.domains_plain[HL], { focus: "ดูแลการกิน การนอน และการเคลื่อนไหวให้สม่ำเสมอ", actions: ["ให้น้องนอนพักให้พอและกินอาหารให้หลากหลาย", "พาไปรับวัคซีนและตรวจสุขภาพตามนัด", "หากมีอาการผิดปกติควรพาไปพบแพทย์"] });
     x.karma_pro = null;
     x.deep_star_mechanics = null;
+    x.engine_v2 = null;
     const ib = x.intha_cross_check;
     if (ib) ["อินทภาสรายด้าน", "มิติเสริมรายด้าน"].forEach(k => { if (ib[k]) ib[k] = keep(ib[k], [HL, "บ้าน–ที่อยู่อาศัย"]); });
     const walk = kidWalk;
@@ -17545,6 +17741,7 @@ ${TONE_ANCHOR_USER}`;
           };
         } catch (e) { return null; }
       })(),
+      engine_v2: engineV2.analyzeForAi(ch, base.input_normalized.age_ying, isPro),
       domains,
       domains_plain
     };
@@ -17553,7 +17750,7 @@ ${TONE_ANCHOR_USER}`;
     return ctx;
   }
 
-  return { runAll, aiHubContext, buildChartSynthesis, renderSynthesisCard, renderYear12MonthDash, buildShareCardText, domainForTopic, computeScore100, computeNatalScore100, buildNatalNarrative, buildNatalTopicNarrative, renderNatalTopicBox, buildTransitTopicNarrative, buildTransitOverviewNarrative, buildPairNarrative, renderPairEditorial, renderTemplateHTML, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, renderUnifiedTrOverview, renderUnifiedTrTopic, buildDualModeAiRule, getLast: () => LAST };
+  return { runAll, aiHubContext, engineV2, buildChartSynthesis, renderSynthesisCard, renderYear12MonthDash, buildShareCardText, domainForTopic, computeScore100, computeNatalScore100, buildNatalNarrative, buildNatalTopicNarrative, renderNatalTopicBox, buildTransitTopicNarrative, buildTransitOverviewNarrative, buildPairNarrative, renderPairEditorial, renderTemplateHTML, renderNatalCard, renderNatalEvidence, renderDomainCard, renderTransitEvidence, renderUnifiedTrOverview, renderUnifiedTrTopic, buildDualModeAiRule, getLast: () => LAST };
 })();
 
 function mpBuild0(ch) {

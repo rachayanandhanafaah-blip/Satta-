@@ -355,7 +355,17 @@
       const spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
       const bundle = (typeof G !== "undefined" && G.__S7V6_LAST) ? G.__S7V6_LAST : null;
       const pid = (bundle && (bundle.code || bundle.name)) || "cur";
-      if (bundle && bundle.kid && /คู่ครอง|ความรัก|แต่งงาน|คู่รัก|เนื้อคู่|หนี้|คดี/.test(ctx.title)) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: bundle.kid, actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
+      const KID_WHY_RX = /คู่ครอง|คู่รัก|คู่ชีวิต|เนื้อคู่|คนรัก|ความรัก|แต่งงาน|แฟน|สามี|ภรรยา|ปัตนิ|ชู้|หย่า|เพศตรงข้าม|มดลูก|สืบพันธุ์|หนี้|คดี|อุบัติเหตุ|ฟ้องร้อง|พลัดพราก|เสียชีวิต|ล้มละลาย|ชะตาร้าย|วิวาท|ผ่าตัด/;
+      let whyText = ctx.text;
+      if (bundle && bundle.kid) {
+        if (KID_WHY_RX.test(ctx.title)) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: bundle.kid, actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
+        whyText = String(ctx.text || "").split(/\r?\n/).map(ln => {
+          if (!KID_WHY_RX.test(ln)) return ln;
+          const parts = ln.split(/\s*[·;|]\s*/).filter(p => p && !KID_WHY_RX.test(p));
+          return parts.length ? parts.join(" · ") : "";
+        }).filter(ln => ln.trim()).join("\n").trim();
+        if (!whyText) { await A.dialog({ title: "🌱 ดวงเด็กอายุต่ำกว่า ๑๒ ปี", message: bundle.kid, actions: ["ตกลง"], cancel: null }); return { ok: false, reason: "kid_topic" }; }
+      }
       const sysPrompt = (bundle && bundle.kid ? "ดวงนี้เป็นของเด็กอายุต่ำกว่า ๑๒ ปี ห้ามพูดเรื่องคู่ครอง ความรัก หนี้สิน คดีความ หรือเหตุร้าย ให้อธิบายเป็นแนวทางดูแลสำหรับผู้ปกครองเท่านั้น\n\n" : "") + `คุณคือครูผู้สอนวิชา "เลข 7 ตัว 9 ฐาน มาตรฐาน" ทำหน้าที่อธิบายเหตุผลข้อ ①–⑦ ให้ "นักพยากรณ์มือใหม่" เข้าใจกลไกการชั่งน้ำหนักของผลรวมนี้ได้อย่างแจ่มแจ้ง
 กฎเหล็ก:
 - ยึดเฉพาะข้อมูลข้อ ①–⑦ และคะแนนที่ส่งให้ ห้ามคำนวณเลขใหม่เอง
@@ -366,7 +376,7 @@
 แกนตัดสินของจุดนี้: อธิบายว่าในข้อ ①–⑦ ข้อไหนมีน้ำหนักชี้ขาดที่สุดและทำไมจึงได้ผลรวมระดับนี้
 แรงปะทะและจุดสมดุล: อธิบายว่าปัจจัยหนุนกับปัจจัยถ่วง (หรือจุดสังเกตที่ไม่ได้หักคะแนน) หักล้างหรือประคองกันอย่างไร
 ตัวอย่างประโยคสื่อสารกับลูกดวง: เขียนตัวอย่างคำพูดภาษาคน 2–3 ประโยคที่นักพยากรณ์มือใหม่หยิบไปเล่าให้ลูกดวงฟังได้ทันทีอย่างสุภาพและตรงประเด็น`;
-      const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${ctx.text}`;
+      const usrPrompt = `หัวข้อ: ${ctx.title}\n\nรายละเอียดเหตุผลที่ได้ผลรวมนี้ (เพราะ ①–⑦):\n${whyText}`;
       const cacheKey = [pid, "WHY", boxId, cfg.provider, cfg.model || spec.model, aiPromptSig(sysPrompt, usrPrompt)].join("|");
       return await callAiSafe(cfg, spec, ctx.title, sysPrompt, usrPrompt, { boxId: boxId || "", force: !!force, cache: __AI_CACHE, cacheKey, mode: "why", isPro: true });
     }
@@ -1290,6 +1300,7 @@
           "ชื่อเจ้าชะตา": ctx.name,
           ...(ctx.intha_cross_check ? { "ข้อมูลสอบยันเวลาเกิด": ctx.intha_cross_check } : {}),
             ...(ctx.deep_star_mechanics ? { "กลไกคู่ดาวและฐานกำลัง": ctx.deep_star_mechanics } : {}),
+            ...(ctx.engine_v2 ? { "สายชิ่งและผลปลายทางฐาน๔": ctx.engine_v2 } : {}),
           "อายุย่าง": ctx.age,
           ...(ctx.gender_profile ? { "เพศและบุคลิกตามพื้นดวง": ctx.gender_profile } : {}),
           ...(ctx.life_stage ? { "ช่วงวัยและบริบทอายุ": ctx.life_stage } : {}),
@@ -1589,6 +1600,7 @@
         const synthRule = synthObj ? "\nกติกาเกร็ดสังเคราะห์เฉพาะดวง (ระบบมาตรฐาน ๙ ฐาน): ระบบยุบรวมเกร็ดเฉพาะดวงจากตำรา ๙ ฐานที่ตรงกับหมวดคำถามนี้ไว้ในคีย์ 'คลังเกร็ดสังเคราะห์เฉพาะดวง' แล้ว ให้คัดประเด็นที่น้ำหนักพ้องสูงหรือเข้ากับคำถามที่สุดมาผสมผสานลงในคำทำนายอย่างเป็นธรรมชาติ เพื่อให้คำทำนายเจาะจงกับดวงนี้โดยเฉพาะ" : "";
         const physicalTraitRule = ctxAttrs ? "\nกติกาการตอบข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม (สำคัญมาก — บังคับทำตาม): ระบบคัดข้อมูลเฉพาะมิติที่ตรงคำถาม (เช่น รูปร่าง–สีผิวและบุคลิกภายนอก, สีสัน, สถานที่, อาชีพ, วรรณะ/ชาติ, ทิศ, อาหาร/อัญมณี) ส่งไว้ในคีย์ 'ข้อมูลลักษณะและสิ่งแวดล้อมตามบริบทคำถาม' แล้ว ห้ามเลี่ยงหรือข้ามข้อมูลนี้เด็ดขาด — โดยเฉพาะเมื่อมีคีย์ 'รูปร่าง–สีผิวและบุคลิกภายนอก' ส่งมา (เช่น คำถามเรื่องสเปกคู่ครอง ลักษณะเนื้อคู่ หรือบุคลิกภายนอก) ต้องระบุแนวโน้มรูปร่าง สีผิว และลักษณะภายนอกให้เห็นภาพชัดในคำตอบเสมอ ห้ามข้ามไปเล่าแค่นิสัยอย่างเดียว (แม้ตัวอย่างคำตอบครูจะไม่ได้กล่าวถึง) พร้อมย้ำสั้นๆ อย่างเป็นธรรมชาติว่าเป็นแนวโน้มตามพื้นดวงที่ใช้ประกอบกับพันธุกรรมและสภาพแวดล้อมจริง" : "";
         const hybridRule = isHybridQ ? "\nกติกาคำถามผสม (พื้นดวง + เวลา): คำถามนี้ถามทั้งพื้นดวงและจังหวะเวลา ให้ตอบส่วนพื้นดวงให้ชัดจาก 'พื้นดวงเฉพาะเรื่องที่ถาม' ก่อน แล้วค่อยระบุเดือนจังหวะดี/เดือนระวังจากดวงจรให้ครบทั้งสองส่วน" : "";
+        const engineV2Rule = (!isNatalQ && ctx.engine_v2) ? "\nกติกาผลปลายทางฐาน ๔ และดาวพลิกบทบาทแรง: ระบบส่งข้อมูล 'สายชิ่งและผลปลายทางฐาน๔' (ทักษาจรแบบลักเข้าตากลาง) มาด้วย ห้ามตัดสินดีหรือร้ายจากเกรดฐาน ๔ แบบตายตัว หากพบรูปแบบ 'เสียของเดิมเพื่อได้ของใหม่ที่ดีกว่า' หรือ 'เริ่มดีแต่ปลายทางสะดุด' ให้เล่าเรียงลำดับ ปัญหา → จุดคลี่คลาย → แผนตั้งรับ และหากมีดาวพลิกบทบาทแรงให้หยิบจุดเปลี่ยนนั้นมาชี้ให้เห็นชัด (โหมดคนทั่วไปให้แปลเป็นภาษาคนล้วน ห้ามยกศัพท์โหร)" : "";
         const isMindReadQ = /((เค้า|เขา|เธอ|อีกฝ่าย|คนคุย|แฟน|คนที่ชอบ).*(ชอบ|รู้สึก|คิดยังไง|คิดกับ|คิดถึง|รัก|สนใจ|จริงจัง|เบื่อ|โกรธ|หึง|นอกใจ)|(ชอบเรา|รู้สึกกับเรา|คิดยังไงกับเรา|คิดกับเรา|แอบชอบเรา|ใจเขา|ใจเค้า))/.test(q);
         const mindReadRule = isMindReadQ ? "\nกติกาเหล็กเรื่องขอบเขตผังดวง (สำคัญมาก): ผังดวงนี้เป็นผังของเจ้าชะตาคนเดียว ไม่สามารถชี้ขาดความคิดหรือความรู้สึกในใจของอีกคนหนึ่งได้ ห้ามฟันธงหรือแกล้งอ่านใจอีกฝ่ายเด็ดขาด (ห้ามพูดว่า 'เขาชอบคุณ', 'เขารู้สึกดีกับคุณ', 'เขากำลังคิดถึงคุณ') ต้องเปิดประโยคแรกด้วยการบอกอย่างอบอุ่นและตรงไปตรงมาว่าผังดวงนี้ดูจากฝั่งเจ้าชะตาจึงไม่ได้อ่านใจอีกฝ่ายโดยตรง แล้วค่อยวิเคราะห์เฉพาะสิ่งที่ผังเจ้าชะตาบอกได้จริง ได้แก่ ๑) กระแสเสน่ห์และจังหวะความรักฝั่งเจ้าชะตาในช่วงนี้ ๒) นิสัยการสื่อสารหรือจุดที่เจ้าชะตามักเผลอคิดไปเอง ๓) วิธีสังเกตจากพฤติกรรมจริงและจังหวะเดือนที่เหมาะชวนคุยให้ชัดเจน พร้อมแนะนำสั้นๆ ว่าหากมีวันเดือนปีเกิดของอีกฝ่าย สามารถเปิดหน้า 'เทียบดวงคู่' เพื่อดูความเข้ากันของทั้งสองคนได้ตรงจุดกว่า" : "";
         const slim = buildSlim(isNatalQ ? null : { relevant_domains: pickDomainMap(keys) }, null, { natalOnly: isNatalQ, matchedKeys: keys, ctxAttrs, dailyObj, pastList, synthObj });
@@ -1618,7 +1630,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
-${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${followUpRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${engineV2Rule}${followUpRule}${mindReadRule}
 กติกาโหมดเจาะลึก: ผู้ใช้อ่านสรุปแบบสั้นไปแล้ว ห้ามตอบสั้นหรือวนคำเดิม จงเล่าขยายความให้เห็นภาพชีวิตจริงอย่างอบอุ่นและตรงไปตรงมาตาม 5 หัวข้อนี้ (เว้นบรรทัดระหว่างหัวข้อ):
 เบื้องหลังนิสัยและจังหวะดวงที่ทำให้เกิดเรื่องนี้: เล่า 4–5 ประโยคว่าทำไมเรื่องนี้จึงเข้ามาในช่วงนี้ มีนิสัยเดิม ความรู้สึกลึกๆ หรือจังหวะชีวิตอะไรที่ส่งผลต่อเรื่องนี้โดยตรง
 เหตุการณ์จริงที่มักเจอและเรื่องที่เผลอพลาดบ่อย: ยกตัวอย่างสถานการณ์จริงที่เจ้าชะตามักเจอในชีวิตประจำวัน 4–5 ประโยค ทั้งด้านดีที่จะมีคนหรือโอกาสเข้ามาช่วย และด้านที่ต้องระวัง (บอกชัดเลยว่าเหตุการณ์อะไร ห้ามพูดลอยๆ)
@@ -1629,7 +1641,7 @@ ${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRul
 ${ethics}
 ${timeRule}
 ${qaClarityOrSens}
-${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${followUpRule}${mindReadRule}
+${modeRule}${genderRule}${ageStageRule}${physicalTraitRule}${dailyRule}${pastRule}${synthRule}${hybridRule}${engineV2Rule}${followUpRule}${mindReadRule}
 แนวทางความกระชับสำหรับอ่านบนมือถือ: ตัดคำเกริ่นและน้ำทิ้งทั้งหมด ตอบตรงคำถามด้วยภาษาคนคุยกัน อ่านจบสบายๆ ใน 45–60 วินาที
 โครงสร้างคำตอบ (แบ่งย่อหน้าชัดเจน เว้นบรรทัดระหว่างหัวข้อ):
 คำตอบตรงประเด็น: ตอบคำถามทันทีใน 1–2 ประโยคสั้นชัด เลือกให้ชัดว่าดี ปานกลาง หรือไม่ดี (หรือ ควร / ยังไม่ควร) และเพราะอะไร
@@ -1789,7 +1801,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r70|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r72|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2364,9 +2376,9 @@ ${JSON.stringify(slim)}`;
           const tone = kind === "good" ? "pos" : kind === "warn" ? "neg" : "neu";
           const evIc = tone === "pos" ? "✦" : tone === "neg" ? "⚡" : "🔎";
           return safe.replace(/\(([^()]{4,360})\)/g, (m, inner) => {
-            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร)/.test(inner)) return m;
-            const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว)/.test(inner) ? "neg"
-              : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน)/.test(inner) ? "pos" : tone;
+            if (!/(ดาว|ฐาน|ภพ|วัยจร|ปีจร|ศรีจร|กาลีจร|เดชจร|มนตรีจร|รังสี|พับดวง|คู่|อัตตะ|ตนุ|ปิตา|พันธุ|ลาภะ|กัมมะ|ปัตนิ|ธนัง|กดุมภะ|หลังคา|นักษัตร|อินทภาส|บาทจันทร์|ทักษา|เดือน(?:จังหวะดี|ที่ควรระวัง|ควรระวัง|เด่น|จร)|(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s*[๐-๙0-9]{4})/.test(inner)) return m;
+            const cTone = /(กาลี|เสีย|คู่ศัตรู|พลัดพราก|หัก|ทอน|รั่ว|เดือน(?:ที่)?ควรระวัง)/.test(inner) ? "neg"
+              : /(ศรี|เดช|มนตรี|คู่มิตร|คู่สมพล|จักรพรรดิ|โสฬส|อุปถัมภ์|หนุน|เดือน(?:จังหวะดี|เด่น))/.test(inner) ? "pos" : tone;
             return `<span class="v6-ev ${cTone}" data-pro="1">(${inner})</span>`;
           });
         };
@@ -2466,8 +2478,7 @@ ${JSON.stringify(slim)}`;
           bExp.href = opts.expandBtn.href;
           act.appendChild(bExp);
         }
-        // v5.6.3-r070: ทุกปุ่มเห็นตรงๆ ไม่มี "เพิ่มเติม" · ในแชทใช้ชื่อ "ขอคำตอบใหม่" ตรงกับข้อความที่ขึ้นในแชท
-        if (opts.chat) bRe.textContent = "ขอคำตอบใหม่";
+        // v5.6.3-r071: แชทตอนสำเร็จไม่แสดงปุ่ม "ขอคำตอบใหม่" เหลือ อธิบายเพิ่ม / คัดลอก (ตอนผิดพลาด/ยกเลิกยังมี ลองใหม่)
         let bRst = null;
         if (opts && opts.resetBtn && opts.resetBtn.href) {
           bRst = doc.createElement("a");
@@ -2482,7 +2493,7 @@ ${JSON.stringify(slim)}`;
           bStop.onclick = () => aiStop(run, "cancel"); act.appendChild(bStop);
         } else {
           if (!isBad) act.appendChild(bCopy);
-          act.appendChild(bRe);
+          if (!opts.chat || isBad) act.appendChild(bRe);
           if (isBad && opts._needSet) { const bSet = doc.createElement("a"); bSet.className = "v6-ai-btn"; bSet.textContent = "⚙️ หน้าตั้งค่า"; bSet.href = "satta7://settings"; act.appendChild(bSet); }
           if (!opts.chat) act.appendChild(bHide);
           if (!isBad && bRst) act.appendChild(bRst);
