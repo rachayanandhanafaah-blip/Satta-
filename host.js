@@ -1789,7 +1789,7 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r69|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r70|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
@@ -2461,19 +2461,19 @@ ${JSON.stringify(slim)}`;
         if (!isBad && opts && opts.expandBtn && opts.expandBtn.href) {
           const bExp = doc.createElement("a");
           bExp.className = "v6-ai-btn" + (opts.expandBtn.pri ? " pri" : "");
-          if (opts.expandBtn.pri) bExp.style.cssText = "background:#8b5a2b;color:#ffffff;border-color:#784a20;font-weight:700;padding:6px 13px;";
+          if (opts.expandBtn.pri) bExp.style.cssText = "background:#8b5a2b;color:#ffffff;border-color:#784a20;font-weight:700;";
           bExp.textContent = opts.expandBtn.label;
           bExp.href = opts.expandBtn.href;
           act.appendChild(bExp);
         }
-        // v5.6.3-r068: ปุ่มที่ใช้ไม่บ่อยอยู่ใต้ "เพิ่มเติม" · ตอนผิดพลาดแสดงปุ่มลองใหม่ตรงๆ
-        const more = doc.createElement("div");
+        // v5.6.3-r070: ทุกปุ่มเห็นตรงๆ ไม่มี "เพิ่มเติม" · ในแชทใช้ชื่อ "ขอคำตอบใหม่" ตรงกับข้อความที่ขึ้นในแชท
+        if (opts.chat) bRe.textContent = "ขอคำตอบใหม่";
+        let bRst = null;
         if (opts && opts.resetBtn && opts.resetBtn.href) {
-          const bRst = doc.createElement("a");
+          bRst = doc.createElement("a");
           bRst.className = "v6-ai-btn";
           bRst.textContent = opts.resetBtn.label;
           bRst.href = opts.resetBtn.href;
-          more.appendChild(bRst);
         }
         if (isBad) bRe.textContent = "ลองใหม่";
         if (isLoad) {
@@ -2482,14 +2482,10 @@ ${JSON.stringify(slim)}`;
           bStop.onclick = () => aiStop(run, "cancel"); act.appendChild(bStop);
         } else {
           if (!isBad) act.appendChild(bCopy);
-          (isBad ? act : more).appendChild(bRe);
+          act.appendChild(bRe);
           if (isBad && opts._needSet) { const bSet = doc.createElement("a"); bSet.className = "v6-ai-btn"; bSet.textContent = "⚙️ หน้าตั้งค่า"; bSet.href = "satta7://settings"; act.appendChild(bSet); }
-          if (!opts.chat) (isBad ? act : more).appendChild(bHide);
-          if (!isBad) {
-            const dt = doc.createElement("details"), sm = doc.createElement("summary");
-            dt.className = "v6-ai-more"; sm.className = "v6-ai-btn"; sm.textContent = "เพิ่มเติม";
-            dt.appendChild(sm); dt.appendChild(more); act.appendChild(dt);
-          }
+          if (!opts.chat) act.appendChild(bHide);
+          if (!isBad && bRst) act.appendChild(bRst);
         }
         targetEl.appendChild(hd); targetEl.appendChild(bd); targetEl.appendChild(act);
         if (!opts.chat) try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
