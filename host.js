@@ -131,7 +131,7 @@
     const waitNext = ms => new Promise(res => { const s0 = SEQ; let t = null; const f = () => { if (t) clearTimeout(t); res(SEQ !== s0); }; waiters.push(f); t = setTimeout(() => { waiters = waiters.filter(x => x !== f); res(false); }, ms); });
     class WebView {
       constructor() { this.shouldAllowRequest = null; CUR = this; }
-      async loadHTML(html) { HTML = rewritePage(html); await A.render(HTML); bump(); }
+      async loadHTML(html) { HTML = rewritePage(html); await A.render(HTML); bump(); chatPageKey = /id="s7-chat-log"/.test(HTML) && G.__S7_AIHUB_CTX ? aiHistKey(G.__S7_AIHUB_CTX, !!G.__S7_AIHUB_CTX.isPro) : ""; if (chatPageKey) await chatRestore(chatPageKey); }
       async evaluateJavaScript(code) { return A.evalPage(String(code)); }
       async present() { return new Promise(() => {}); }   // แอปเปิดค้างจนผู้ใช้ปิดแท็บ
     }
@@ -210,6 +210,15 @@
       const o = opts || {};
       return A.callAi(cfg, spec, title, `${sys}\n\n${DIRECT_RULE}`, usr, { ...o, sanitize: txt => sanitizeAiOutput(txt, { isPro: !!o.isPro }) });
     }
+    // v5.6.3-r068: ตัดชื่อหัวข้อ คำบอกเวลา และคำเติมออก ถ้าแทบไม่เหลืออะไร แปลว่ายังไม่รู้ว่าอยากถามเรื่องไหน
+    function isBroadQ(qText) {
+      const TOPIC = /การศึกษา|การเรียน|เรียน|การสอบ|แฟน|หนี้|ลูก|หวย|รถ|ความรัก|เรื่องรัก|คู่ครอง|เนื้อคู่|การงาน|อาชีพ|ธุรกิจ|การเงิน|ทรัพย์สิน|โชคลาภ|ที่อยู่อาศัย|สุขภาพ|ร่างกาย|ครอบครัว|รัก|งาน|เงิน|โชค|บ้าน|คู่/g;
+      const FILL = /เป็นอย่างไรบ้าง|เป็นอย่างไร|เป็นยังไงบ้าง|เป็นยังไง|เป็นไงบ้าง|เป็นไง|อย่างไร|ยังไง|ว่าไง|อยากรู้|อยากทราบ|อยากถาม|ขอถาม|ช่วยดู|ช่วยทำนาย|ทำนาย|ดูดวง|ดวงชะตา|ดวง|ช่วย|เรื่อง|ด้าน|เกี่ยวกับ|ช่วงนี้|ตอนนี้|ปีนี้|ปีหน้า|เดือนนี้|เดือนหน้า|วันนี้|ของผม\/ฉัน|ของ|ผม|ดิฉัน|ฉัน|หนู|เรา|น้อง|ให้|หน่อย|บ้าง|ที|ดู|ครับ|คับ|ค่ะ|คะ|นะ|จ้า|จ้ะ|ล่ะ|จะ|และ|กับ|[\s?？!.,~…"'“”()\u200B-\u200D\uFEFF]+/g;
+      const q = String(qText || ""), t = q.replace(TOPIC, ""), hasTopic = t !== q;
+      let r = t.replace(FILL, "");
+      if (!hasTopic) r = r.replace(/ดีไหม|ดีมั้ย|ดีมั๊ย|ได้ไหม|ได้มั้ย|ควรทำ|ทำ|ดี|ไหม|มั้ย|อะไร|เมื่อไหร่|เมื่อไร|ไง/g, "");
+      return [...r].length <= 2;
+    }
     function aiHistMessages(key) {
       const list = __AI_HISTORY[key];
       if (!Array.isArray(list) || !list.length) return [];
@@ -234,6 +243,51 @@
     }
     function aiHistClear(key) {
       if (key && __AI_HISTORY[key]) delete __AI_HISTORY[key];
+    }
+    // v5.6.3-r069: หน้าแชท · บทสนทนาอยู่ในหน่วยความจำเท่านั้น ไม่เขียนลงเครื่อง · แยกตามดวงและโหมด (คีย์เดียวกับ __AI_HISTORY)
+    const __AI_CHAT = {}, AI_CHAT_MAX = 30, isChatBox = id => /^s7-chat-/.test(String(id || ""));
+    const chatLabel = (q, deep, force) => (deep ? "อธิบายเพิ่ม: " : force ? "ขอคำตอบใหม่: " : "") + String(q).replace(/\s*\(บริบทของฉัน: ([\s\S]*)\)\s*$/, " · $1");
+    const chatUrl = (r, deep, force) => `satta7://aihubrun?kind=qa&box=${encodeURIComponent(r.id)}&topic=&q=${encodeURIComponent(r.raw)}&deep=${deep ? 1 : 0}&force=${force ? 1 : 0}`;
+    const chatCall = (fn, ...a) => pgEval(`window.S7CHAT?window.S7CHAT.${fn}(${a.map(x => JSON.stringify(x)).join(",")}):"gone"`);
+    const chatFail = r => chatCall("fail", r.id, r.st === "stop" ? "หยุดรอคำตอบข้อนี้แล้ว" : "ยังไม่ได้คำตอบข้อนี้", chatUrl(r, r.deep, r.force));
+    let chatPageKey = "";
+    async function chatRestore(key) {   // วาดบทสนทนาของดวงที่เปิดอยู่กลับขึ้นหน้าจอ ไม่เรียก AI
+      if (!key || key !== chatPageKey) return;
+      const list = __AI_CHAT[key] || [];
+      for (let i = list.length - 1; i >= 0; i--) if (list[i].st === "hold") list.splice(i, 1);
+      if (!list.length) return;
+      if (await chatCall("restore", list.map(r => ({ id: r.id, q: r.q, st: r.st }))) === "gone") return;
+      const cfg = aiUseCfg(), spec = AI_PROVIDERS[cfg.provider] || AI_PROVIDERS.groq;
+      for (const r of list) {
+        if (r.st === "safe") await invokeAiHub("qa", "", r.raw, r.id, false, false);
+        else if (r.st === "done" && A.drawAi) await A.drawAi(cfg, spec, r.a, { boxId: r.id, chat: true, mode: "aihub", isPro: r.pro, retryUrl: chatUrl(r, r.deep, true), expandBtn: r.deep ? null : { label: "อธิบายเพิ่ม", href: chatUrl(r, true, false), pri: true } });
+        else if (r.st !== "wait") await chatFail(r);
+      }
+      const z = list[list.length - 1]; if (z.st !== "wait") await chatCall("end", z.id, z.st);
+    }
+    async function runChat(raw, id, force, deep) {
+      const ctx = G.__S7_AIHUB_CTX || null, key = ctx ? aiHistKey(ctx, !!ctx.isPro) : "";
+      const list = __AI_CHAT[key] || (__AI_CHAT[key] = []);
+      let r = list.find(x => x.id === id);
+      if (!r) { r = { id, raw, q: chatLabel(raw, deep, force) }; list.push(r); if (list.length > AI_CHAT_MAX) list.splice(0, list.length - AI_CHAT_MAX); }
+      else if (r.raw !== raw) { r.raw = raw; r.q = chatLabel(raw, deep, false); }
+      const tok = {}; Object.assign(r, { deep: !!deep, force: !!force, pro: !!(ctx && ctx.isPro), st: "wait", tok, a: "" });
+      await chatCall("start", id, r.q);
+      let x; try { x = await invokeAiHub("qa", "", raw, id, force, deep); } catch (e) { x = { ok: false }; }
+      if ((__AI_CHAT[key] || []).indexOf(r) < 0 || r.tok !== tok) return x;   // ล้างแชทหรือกดลองใหม่ไปแล้ว
+      r.st = x && x.crisis_intercepted ? "safe" : x && x.clarify_intercepted ? "hold" : x && x.ok && x.text ? "done" : x && x.cancelled ? "stop" : "bad";
+      if (r.st === "done") r.a = x.text;
+      const was = await chatCall("end", id, r.st);
+      if (r.st === "done" ? was !== "done" : was === "gone") await chatRestore(key);   // ผู้ใช้ออกจากหน้าไปแล้วกลับมาระหว่างรอ
+      else if ((r.st === "bad" || r.st === "stop") && was !== "bad") await chatFail(r);
+      return x;
+    }
+    function chatClear(ctx) {
+      for (const p of [false, true]) {
+        const k = aiHistKey(ctx, p), had = (__AI_CHAT[k] || []).some(r => r.st === "wait");
+        aiHistClear(k); delete __AI_CHAT[k];
+        if (had && A.stopAi) A.stopAi("chat|" + k);
+      }
     }
     async function invokeAiSummary(dom, mode, boxId, force) {
       const cfg = aiUseCfg();
@@ -1324,13 +1378,14 @@
       if (k === "qa") {
         const q = String(qText || "").trim().slice(0, 200);
         const sens = classifySensitiveQuery(q);
-        // v5.6.3-r033: Pre-Ask Clarification Card (0 Token) — เช็กความเข้าใจและมุมที่อยากให้ตอบก่อนเรียก AI ทุกครั้ง (100% ครอบคลุมทุกคำถาม)
+        // v5.6.3-r068: ถามกลับก่อนเรียก AI เฉพาะคำถามที่กว้างหรือกำกวม (isBroadQ) · คำถามที่เจาะจงหรือถามต่อจากเรื่องเดิมตอบเลย
         const getPreAskClarify = (qStr, ageNum) => {
           const q0 = String(qStr || "").trim();
           const ag = Number(ageNum) || 30;
           if (!q0) return null;
           // ข้ามเฉพาะกรณีที่ผู้ใช้กดเลือกตัวเลือกจากการ์ดนี้มาแล้ว
           if (/(บริบทของฉัน:|มุมที่อยากให้ตอบ:)/.test(q0)) return null;
+          if (!isBroadQ(q0)) return null;
           if (ag < 12) {
             return {
               heading: "อยากให้ช่วยดูเรื่องของน้องในมุมไหนเป็นพิเศษครับ?",
@@ -1427,7 +1482,7 @@
           }
           // Fallback ครอบคลุมทุกคำถามทั่วไป: เช็กมุมและรูปแบบคำตอบที่ผู้ใช้ต้องการก่อนใช้ Token
           return {
-            heading: "ก่อนทำนาย อยากให้ AI โฟกัสคำตอบในรูปแบบไหนครับ?",
+            heading: "อยากให้เน้นตอบแบบไหนครับ?",
             options: [
               "🎯 ฟันธงตรงประเด็น + บอกช่วงเวลาที่เด่นที่สุด",
               "⚠️ เจาะจุดเสี่ยง สิ่งที่ต้องระวัง และวิธีป้องกัน",
@@ -1436,19 +1491,19 @@
             ]
           };
         };
-        const preClarify = (!force && !isDeep && !(sens && outPro)) ? getPreAskClarify(q, ctx.age) : null;
+        const preClarify = (!force && !isDeep && !(sens && outPro) && !aiHistMessages(histKey).length) ? getPreAskClarify(q, ctx.age) : null;
         if (preClarify && boxId && A.evalPage) {
           const optLinks = preClarify.options.map(lbl => {
             const cleanLbl = lbl.replace(/^[^\s]+\s+/, "");
             const qNext = `${q} (บริบทของฉัน: ${cleanLbl})`;
             return {
-              label: lbl,
+              label: cleanLbl,
               qNext,
               href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(qNext)}&deep=0&force=1`
             };
           });
           optLinks.push({
-            label: "✨ ตอบภาพรวมทุกมุมเลย (ไม่ต้องเจาะ)",
+            label: "ตอบภาพรวมเลย",
             qNext: q,
             href: `satta7://aihubrun?kind=qa&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(q)}&deep=0&force=1`,
             isAll: true
@@ -1464,23 +1519,23 @@
                   : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
                 return '<a class="v6-ai-btn" data-qn="'+esc(o.qNext)+'" href="'+esc(o.href)+'" style="'+st+'">'+esc(o.label)+'</a>';
               }).join("");
-              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>🎯 เช็กความเข้าใจก่อนทำนายครับ</span><span style="font-size:.78em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc,#9a6b32) 15%,var(--card,#fff));color:var(--acc,#8b5a2b);font-weight:700;">0 Token · ยังไม่เรียก AI</span></div>'
+              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>ขอถามเพิ่มอีกนิด</span></div>'
                 +'<div style="padding:10px 2px 4px;">'
                 +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คำถามของคุณ: <b>“'+esc(qOrig)+'”</b></div>'
                 +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">'+esc(hd)+'</div>'
-                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะเลือกข้อที่ตรงกับความต้องการของคุณ เพื่อให้ AI ตอบตรงจุดในครั้งเดียวไม่เปลืองโควตา:</div>'
+                +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">แตะข้อที่ใกล้เคียงที่สุด จะได้ตอบตรงเรื่องของคุณ</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
                 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
-                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">✍️ ไม่ตรงข้อไหนเลย? พิมพ์บริบทเพิ่มเติมเองได้เลย:</div>'
+                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
                 +'<div style="display:flex;gap:6px;align-items:center;">'
                 +'<input id="s7-pre-custom" type="text" maxlength="120" placeholder="เช่น จะเปิดร้านกาแฟกับพี่สาวเดือนหน้า..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
-                +'<a id="s7-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง ↗</a>'
+                +'<a id="s7-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
                 +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
                 a.addEventListener("click",function(){
                   var qi=document.getElementById("s7-aiq-inp");
-                  if(qi) qi.value=a.getAttribute("data-qn")||"";
+                  if(qi && id.indexOf("s7-chat-")!==0) qi.value=a.getAttribute("data-qn")||"";
                 });
               });
               var ci=el.querySelector("#s7-pre-custom"), cg=el.querySelector("#s7-pre-go");
@@ -1489,10 +1544,10 @@
                 if(!v){ if(ev)ev.preventDefault(); if(ci)ci.focus(); return; }
                 var qNext=qOrig+" (บริบทของฉัน: "+v+")";
                 var qi=document.getElementById("s7-aiq-inp");
-                if(qi) qi.value=qNext;
+                if(qi && id.indexOf("s7-chat-")!==0) qi.value=qNext;
                 var u="satta7://aihubrun?kind=qa&box="+encodeURIComponent(id)+"&topic=&q="+encodeURIComponent(qNext)+"&deep=0&force=1";
                 if(cg) cg.setAttribute("href", u);
-                if(!ev || ev.type==="keydown"){ location.href=u; }
+                if(!ev || ev.type==="keydown"){ window.__s7loc=u; }
               };
               if(cg) cg.addEventListener("click", sendCustom);
               if(ci) ci.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); sendCustom(e); } });
@@ -1613,13 +1668,13 @@ ${JSON.stringify(slim)}`;
             const cleanLbl = lbl.replace(/^[^\s]+\s+/, "");
             const qNext = `${pairQuestion} (ความสัมพันธ์คู่นี้: ${cleanLbl})`;
             return {
-              label: lbl,
+              label: cleanLbl,
               qNext,
               href: `satta7://aihubrun?kind=pair&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(qNext)}&deep=0&force=1`
             };
           });
           relOpts.push({
-            label: "✨ วิเคราะห์ภาพรวมทุกมิติเลย (ไม่ต้องเจาะ)",
+            label: "วิเคราะห์ภาพรวมเลย",
             qNext: pairQuestion,
             href: `satta7://aihubrun?kind=pair&box=${encodeURIComponent(boxId)}&topic=&q=${encodeURIComponent(pairQuestion)}&deep=0&force=1`,
             isAll: true
@@ -1635,17 +1690,17 @@ ${JSON.stringify(slim)}`;
                   : "display:block;width:100%;box-sizing:border-box;text-align:left;padding:11px 14px;border-radius:11px;text-decoration:none;font-size:.92em;font-weight:600;background:var(--card,#ffffff);color:var(--tx,#222);border:1.5px solid var(--acc,#9a6b32);";
                 return '<a class="v6-ai-btn" data-qn="'+esc(o.qNext)+'" href="'+esc(o.href)+'" style="'+st+'">'+esc(o.label)+'</a>';
               }).join("");
-              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>🎯 เช็กความสัมพันธ์ของคู่นี้ก่อนวิเคราะห์</span><span style="font-size:.78em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc,#9a6b32) 15%,var(--card,#fff));color:var(--acc,#8b5a2b);font-weight:700;">0 Token · ยังไม่เรียก AI</span></div>'
+              el.innerHTML='<div class="v6-ai-hd" style="border-bottom:2px solid var(--acc,#9a6b32);padding-bottom:8px;"><span>ขอถามเพิ่มอีกนิด</span></div>'
                 +'<div style="padding:10px 2px 4px;">'
                 +'<div style="font-size:.86em;opacity:.85;margin-bottom:8px;padding:7px 10px;border-radius:9px;background:var(--tile,rgba(0,0,0,.04));">คู่ที่เทียบ: <b>'+esc(nA)+' × '+esc(nB)+'</b></div>'
                 +'<div style="font-size:1.02em;font-weight:700;margin-bottom:4px;line-height:1.45;">ความสัมพันธ์ของคู่นี้อยู่ในสถานะไหนครับ?</div>'
                 +'<div style="font-size:.84em;opacity:.8;margin-bottom:10px;">เลือกให้ตรงกับความจริง เพื่อให้ AI อ่านเคมีตรงบริบท (ไม่เอาเรื่องรักไปปนตอนเทียบหุ้นส่วนหรือครอบครัว):</div>'
                 +'<div style="display:flex;flex-direction:column;gap:8px;">'+btns+'</div>'
                 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#d6c8b4);">'
-                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">✍️ หรือพิมพ์ความสัมพันธ์ / บริบทของคู่นี้เอง:</div>'
+                +'<div style="font-size:.82em;font-weight:700;margin-bottom:6px;opacity:.9;">ไม่ตรงข้อไหน พิมพ์เองได้เลย</div>'
                 +'<div style="display:flex;gap:6px;align-items:center;">'
                 +'<input id="s7-pair-pre-custom" type="text" maxlength="120" placeholder="เช่น แฟนเก่าที่กลับมาคุยกัน / ลูกค้ารายใหญ่..." style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line,#cfc2ae);background:var(--card,#fff);color:var(--tx,#222);font-size:.9em;box-sizing:border-box;">'
-                +'<a id="s7-pair-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง ↗</a>'
+                +'<a id="s7-pair-pre-go" class="v6-ai-btn" href="#" style="padding:9px 13px;border-radius:10px;text-decoration:none;font-size:.88em;font-weight:700;white-space:nowrap;background:var(--acc,#8b5a2b);color:var(--onacc,#fff);border:1.5px solid var(--acc,#784a20);">ส่ง</a>'
                 +'</div></div>'
                 +'</div>';
               el.querySelectorAll("a[data-qn]").forEach(function(a){
@@ -1663,7 +1718,7 @@ ${JSON.stringify(slim)}`;
                 if(qi) qi.value=qNext;
                 var u="satta7://aihubrun?kind=pair&box="+encodeURIComponent(id)+"&topic=&q="+encodeURIComponent(qNext)+"&deep=0&force=1";
                 if(pcg) pcg.setAttribute("href", u);
-                if(!ev || ev.type==="keydown"){ location.href=u; }
+                if(!ev || ev.type==="keydown"){ window.__s7loc=u; }
               };
               if(pcg) pcg.addEventListener("click", sendPairCustom);
               if(pci) pci.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); sendPairCustom(e); } });
@@ -1734,23 +1789,25 @@ ${JSON.stringify(slim)}`;
       const pairKeyPart = (k === "pair" && typeof globalThis !== "undefined" && globalThis.__S7_PAIR_CTX) ? `${globalThis.__S7_PAIR_CTX.nameA}x${globalThis.__S7_PAIR_CTX.nameB}|${globalThis.__S7_PAIR_CTX.md}` : `${ctx.name}|${ctx.age}`;
       const histTag = priorHistory.length ? `|h${priorHistory.length}` : "";
       const quickChoices = [];
-      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r67|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
+      const cacheKey = `${cfg.provider}|${cfg.model}|aihub563r69|${k}|${depthTag}|${pro ? "pro" : "user"}|${topic || ""}|${qText || ""}|${pairKeyPart}|${ctx.uid || ""}|${aiPromptSig(sysPrompt, usrPrompt)}${histTag}`;
       const retryUrl = `${baseRunUrl}&deep=${isDeep ? "1" : "0"}&force=1`;
       const expandBtn = (k === "qa" || k === "quarter" || k === "pair")
         ? (isDeep
-            ? { label: "⚡ กลับแบบกระชับ", href: `${baseRunUrl}&deep=0`, pri: false }
-            : { label: "📖 ขยายความเจาะลึก", href: `${baseRunUrl}&deep=1`, pri: true })
+            ? isChatBox(boxId) ? null : { label: "ดูแบบสั้น", href: `${baseRunUrl}&deep=0`, pri: false }
+            : { label: "อธิบายเพิ่ม", href: `${baseRunUrl}&deep=1`, pri: true })
         : null;
-      const resetBtn = (k === "qa")
-        ? { label: `🧹 เริ่มเรื่องใหม่${priorHistory.length ? ` (จำ ${Math.min(AI_HIST_MAX_TURNS, Math.ceil(priorHistory.length / 2) + 1)} รอบ)` : ""}`, href: `satta7://aihubreset?box=${encodeURIComponent(boxId || "")}` }
+      const resetBtn = (k === "qa" && !isChatBox(boxId))
+        ? { label: "เริ่มเรื่องใหม่", href: `satta7://aihubreset?box=${encodeURIComponent(boxId || "")}` }
         : null;
       const isGroqProv = (cfg.provider || "groq") === "groq";
       const maxTokens = isGroqProv
         ? ((k === "script") ? 1500 : (isDeep ? 2400 : 1800))
         : ((k === "script") ? 1500 : (isDeep ? 3200 : 2400));
       if (isDeep && (k === "qa" || k === "quarter" || k === "pair")) title += " (ขยายความเจาะลึก)";
+      const histGen = __AI_CHAT[histKey];
       const aiRes = await callAiSafe(cfg, spec, title, sysPrompt, usrPrompt, {
         boxId: boxId || "",
+        ...(isChatBox(boxId) ? { chat: true, flyId: "chat|" + histKey } : {}),
         force: !!(force || priorHistory.length),
         cache: __AI_CACHE,
         cacheKey,
@@ -1763,7 +1820,7 @@ ${JSON.stringify(slim)}`;
         history: priorHistory,
         maxTokens
       });
-      if (k === "qa" && aiRes && aiRes.ok && aiRes.text && qaQuestionForHist) {
+      if (k === "qa" && aiRes && aiRes.ok && aiRes.text && qaQuestionForHist && histGen === __AI_CHAT[histKey]) {
         aiHistPush(histKey, qaQuestionForHist, aiRes.text);
       }
       return aiRes;
@@ -1778,9 +1835,9 @@ ${JSON.stringify(slim)}`;
         const box = qs.get("box") || "";
         const ctx0 = (typeof G !== "undefined" && G.__S7_AIHUB_CTX) ? G.__S7_AIHUB_CTX : null;
         if (ctx0) {
-          aiHistClear(aiHistKey(ctx0, false));
-          aiHistClear(aiHistKey(ctx0, true));
+          chatClear(ctx0);
         }
+        if (qs.get("chat") === "1") { chatCall("clear"); return true; }
         if (box && A.evalPage) {
           pgEval(`(function(id){var el=document.getElementById(id);if(el){el.classList.add("show");el.innerHTML='<div class="v6-ai-hd"><span>🧹 เริ่มบทสนทนาใหม่แล้ว</span></div><div style="font-size:.92em;opacity:.85">ล้างประวัติการคุยต่อเนื่องของดวงนี้เรียบร้อย พิมพ์คำถามเรื่องใหม่ด้านบนได้เลยครับ</div>';}})(${JSON.stringify(box)})`);
         }
@@ -1854,6 +1911,7 @@ ${JSON.stringify(slim)}`;
       }
       if (u.indexOf("satta7://aihubrun?") === 0) {
         const qs = new URLSearchParams(u.slice(u.indexOf("?") + 1));
+        if ((qs.get("kind") || "qa") === "qa" && isChatBox(qs.get("box"))) { runChat(qs.get("q") || "", qs.get("box"), qs.get("force") === "1", qs.get("deep") === "1"); return true; }
         invokeAiHub(qs.get("kind") || "qa", qs.get("topic") || "", qs.get("q") || "", qs.get("box") || "", qs.get("force") === "1", qs.get("deep") === "1");
         return true;
       }
@@ -2264,12 +2322,15 @@ ${JSON.stringify(slim)}`;
   async function callAi(cfg, spec, dom, sysPrompt, usrPrompt, opts) {
     const o = { ...(opts || {}) }; if (!o._doc) o._doc = (pageWin && pageWin.document) || null;
     if (o._run) return callAiOnce(cfg, spec, dom, sysPrompt, usrPrompt, o);
-    const id = o.boxId || "_", run = { stop: "", until: 0, per: AI_T.per };
+    const id = o.flyId || o.boxId || "_", run = { stop: "", until: 0, per: AI_T.per, t0: Date.now() };
     aiStop(AI_FLY[id], "replace"); AI_FLY[id] = run;   // กดซ้ำหรือถามใหม่ในช่องเดิม → หยุดคำขอเก่า คำตอบเก่าไม่มาทับ
     run.slow = setTimeout(() => { try { if (run.stop || !pageWin || pageWin.document !== o._doc) return; const e = o._doc.getElementById(o.boxId).querySelector(".v6-ai-hd span:last-child"); if (e) e.textContent = "⏳ ใช้เวลานานกว่าปกติ รอต่อหรือกดยกเลิกได้"; } catch (e) {} }, AI_T.slow);
     try { return await callAiOnce(cfg, spec, dom, sysPrompt, usrPrompt, { ...o, _run: run }); }
     finally { clearTimeout(run.slow); if (AI_FLY[id] === run) delete AI_FLY[id]; }
   }
+  // v5.6.3-r069: วาดคำตอบที่ได้มาแล้วกลับขึ้นจอ (ไม่ส่งอะไรให้ AI) และหยุดคำขอที่ค้างเมื่อล้างแชท
+  const drawAi = (cfg, spec, text, o) => callAi(cfg, spec, "", "", "", { ...o, drawOnly: true, cache: { a: text }, cacheKey: "a" });
+  const stopAi = id => aiStop(AI_FLY[id], "cancel");
   async function callAiOnce(cfg, spec, dom, sysPrompt, usrPrompt, opts) {
     const run = opts._run;
     const boxId = opts.boxId || "";
@@ -2292,7 +2353,7 @@ ${JSON.stringify(slim)}`;
         targetEl.classList.add("show");
         targetEl.innerHTML = "";
         const hd = doc.createElement("div"); hd.className = "v6-ai-hd";
-        const t = doc.createElement("span"); t.textContent = "🔮 คำทำนายสรุปโดย AI — " + dom;
+        const t = doc.createElement("span"); t.textContent = opts.chat ? "ผู้ช่วย AI" : "คำตอบจาก AI — " + dom;
         const b = doc.createElement("span"); b.style.cssText = "font-size:.82em;opacity:.78;font-weight:500;"; b.textContent = statusBadge || "";
         hd.appendChild(t); hd.appendChild(b);
 
@@ -2318,7 +2379,7 @@ ${JSON.stringify(slim)}`;
           blocks.forEach((blk, idx) => {
             const m = /^([^:\n]{4,72}):\s+([\s\S]+)$/.exec(blk);
             if (idx === 0 && !m) {
-              parts.push(`<div class="v6-lead"><div class="v6-lead-tag">✨ สรุปแก่นสำคัญ</div><div>${fmtBody(blk, "lead")}</div></div>`);
+              parts.push(`<div class="v6-lead"><div class="v6-lead-tag">สรุป</div><div>${fmtBody(blk, "lead")}</div></div>`);
             } else if (m) {
               const hTxt = m[1].trim(), b2 = m[2].trim();
               if (/^(กติกาสั้น|หลักคิดสั้น|วิธีรับมือ|สรุปกติกา|ตัวอย่างประโยค|วิธีสื่อสาร)/.test(hTxt)) {
@@ -2339,6 +2400,11 @@ ${JSON.stringify(slim)}`;
 
         const act = doc.createElement("div"); act.className = "v6-ai-act";
         const isLoad = /^(?:⏳|🔄|กำลัง)/.test(statusBadge || ""), isBad = statusBadge === "ผิดพลาด" || statusBadge === "ยกเลิกแล้ว";
+        // v5.6.3-r069: แชทบอกขั้นตอนระหว่างรอ · คำตอบขึ้นหลังตรวจถ้อยคำครบแล้วเท่านั้น
+        if (opts.chat) {
+          targetEl.setAttribute("data-st", isLoad ? "load" : isBad ? "bad" : "done");
+          if (isLoad) bd.innerHTML = `<ol class="aih-steps"><li class="ok">✓ เตรียมข้อมูลดวงแล้ว</li><li class="on">● ${/วิเคราะห์/.test(statusBadge) ? "กำลังรอคำตอบจาก AI" : escH(htmlText)}<span class="aih-sec" data-t0="${run.t0}"></span></li><li>○ ตรวจถ้อยคำก่อนแสดง</li></ol>`;
+        }
         if (opts && Array.isArray(opts.quickChoices) && opts.quickChoices.length && statusBadge !== "กำลังวิเคราะห์..." && statusBadge !== "ผิดพลาด" && statusBadge !== "กำลังเรียงร้อยคำตอบ...") {
           const qrWrap = doc.createElement("div");
           qrWrap.style.cssText = "margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.07);";
@@ -2366,7 +2432,7 @@ ${JSON.stringify(slim)}`;
           bd.appendChild(qrWrap);
         }
         const copySafe = (txt, btn) => {
-          const done = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = "📋 คัดลอกคำตอบ"; }, 1800); };
+          const done = () => { btn.textContent = "✓ คัดลอกแล้ว"; setTimeout(() => { btn.textContent = "คัดลอก"; }, 1800); };
           const fb = () => {
             try {
               const ta = doc.createElement("textarea");
@@ -2384,15 +2450,15 @@ ${JSON.stringify(slim)}`;
             } else { fb(); }
           } catch (e) { fb(); }
         };
-        const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "📋 คัดลอกคำตอบ";
+        const bCopy = doc.createElement("button"); bCopy.type = "button"; bCopy.className = "v6-ai-btn"; bCopy.textContent = "คัดลอก";
         bCopy.onclick = () => copySafe(plain, bCopy);
-        const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "🔄 วิเคราะห์ใหม่";
+        const bRe = doc.createElement("a"); bRe.className = "v6-ai-btn"; bRe.textContent = "วิเคราะห์ใหม่";
         bRe.href = opts.retryUrl || (mode === "why"
           ? ("satta7://aiwhy?box=" + encodeURIComponent(boxId) + "&force=1")
           : ("satta7://ai?dom=" + encodeURIComponent(dom) + "&mode=" + encodeURIComponent(mode) + "&box=" + encodeURIComponent(boxId) + "&force=1"));
         const bHide = doc.createElement("button"); bHide.type = "button"; bHide.className = "v6-ai-btn"; bHide.textContent = "ซ่อน";
         bHide.onclick = () => { targetEl.classList.remove("show"); };
-        if (opts && opts.expandBtn && opts.expandBtn.href) {
+        if (!isBad && opts && opts.expandBtn && opts.expandBtn.href) {
           const bExp = doc.createElement("a");
           bExp.className = "v6-ai-btn" + (opts.expandBtn.pri ? " pri" : "");
           if (opts.expandBtn.pri) bExp.style.cssText = "background:#8b5a2b;color:#ffffff;border-color:#784a20;font-weight:700;padding:6px 13px;";
@@ -2400,35 +2466,43 @@ ${JSON.stringify(slim)}`;
           bExp.href = opts.expandBtn.href;
           act.appendChild(bExp);
         }
+        // v5.6.3-r068: ปุ่มที่ใช้ไม่บ่อยอยู่ใต้ "เพิ่มเติม" · ตอนผิดพลาดแสดงปุ่มลองใหม่ตรงๆ
+        const more = doc.createElement("div");
         if (opts && opts.resetBtn && opts.resetBtn.href) {
           const bRst = doc.createElement("a");
           bRst.className = "v6-ai-btn";
           bRst.textContent = opts.resetBtn.label;
           bRst.href = opts.resetBtn.href;
-          act.appendChild(bRst);
+          more.appendChild(bRst);
         }
-        if (isBad) bRe.textContent = "🔄 ลองใหม่";
+        if (isBad) bRe.textContent = "ลองใหม่";
         if (isLoad) {
           act.textContent = "";
           const bStop = doc.createElement("button"); bStop.type = "button"; bStop.className = "v6-ai-btn"; bStop.textContent = "✕ ยกเลิก";
           bStop.onclick = () => aiStop(run, "cancel"); act.appendChild(bStop);
         } else {
           if (!isBad) act.appendChild(bCopy);
-          act.appendChild(bRe);
+          (isBad ? act : more).appendChild(bRe);
           if (isBad && opts._needSet) { const bSet = doc.createElement("a"); bSet.className = "v6-ai-btn"; bSet.textContent = "⚙️ หน้าตั้งค่า"; bSet.href = "satta7://settings"; act.appendChild(bSet); }
-          act.appendChild(bHide);
+          if (!opts.chat) (isBad ? act : more).appendChild(bHide);
+          if (!isBad) {
+            const dt = doc.createElement("details"), sm = doc.createElement("summary");
+            dt.className = "v6-ai-more"; sm.className = "v6-ai-btn"; sm.textContent = "เพิ่มเติม";
+            dt.appendChild(sm); dt.appendChild(more); act.appendChild(dt);
+          }
         }
         targetEl.appendChild(hd); targetEl.appendChild(bd); targetEl.appendChild(act);
-        try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        if (!opts.chat) try { targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
         return true;
       } catch (e) { return false; }
     };
 
     if (!opts.force && cacheKey && cache[cacheKey]) {
-      const inlined = await renderInline(cache[cacheKey], (opts && opts.isPro) ? "⚡ แคชในเครื่อง (0 Token)" : "⚡ อ่านจากที่บันทึกไว้ในเครื่อง", cache[cacheKey]);
+      const inlined = await renderInline(cache[cacheKey], opts.drawOnly ? "" : "คำตอบเดิม", cache[cacheKey]);
       if (inlined) return { ok: true, cached: true, text: cache[cacheKey] };
     }
 
+    if (opts.drawOnly) return { ok: false };
     let modalBody = null, ov = null;
     const inlinedLoading = await renderInline((opts && opts.isPro) ? `กำลังเรียก AI (${spec.label} · ${model}) สรุปคำทำนายเรื่อง ${dom}...` : `กำลังวิเคราะห์คำทำนายเรื่อง ${dom} ให้คุณ...`, "⏳ กำลังวิเคราะห์", "");
     const pageMoved = !!(opts._doc && (!pageWin || pageWin.document !== opts._doc));
@@ -2438,7 +2512,7 @@ ${JSON.stringify(slim)}`;
       modalBody = el("div", { style: "white-space:pre-wrap;font-size:.92rem;line-height:1.6;margin:10px 0;" }, [`กำลังเรียก AI (${spec.label}) สรุปคำทำนายเรื่อง ${dom}...`]);
       const btnClose = el("button", { style: "padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;", onclick: () => ov.remove() }, ["ปิด"]);
       const btnCopy = el("button", { style: "padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;", onclick: () => { share(modalBody.textContent); } }, ["📋 คัดลอกคำทำนาย"]);
-      box.append(el("h3", { style: "margin:0;font-size:1.05rem;" }, [`🔮 คำทำนายสรุปโดย AI — ${dom}`]), modalBody, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
+      box.append(el("h3", { style: "margin:0;font-size:1.05rem;" }, [`คำตอบจาก AI — ${dom}`]), modalBody, el("div", { style: "display:flex;gap:8px;justify-content:flex-end;" }, [btnCopy, btnClose]));
       ov.appendChild(box); D.body.appendChild(ov);
     }
 
@@ -2514,7 +2588,7 @@ ${JSON.stringify(slim)}`;
           const gSec = /retry in\s+([0-9]+(?:\.[0-9]+)?)\s*s/i.exec(gMsg);
           const gHdr = Number(resp.headers && resp.headers.get && resp.headers.get("retry-after")) || 0;
           const gWait = Math.min(25000, Math.max(4000, Math.ceil((gSec ? parseFloat(gSec[1]) : (gHdr || (gRetry * 7))) * 1000) + 500));
-          await showResult(`🔮 กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${Math.round(gWait / 1000)} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
+          await showResult(`กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${Math.round(gWait / 1000)} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
           await aiWait(run, gWait);
           const gTry = await postGem(usedModel);
           resp = gTry.r; data = gTry.d;
@@ -2602,7 +2676,7 @@ ${JSON.stringify(slim)}`;
           const secMatch = /try again in\s+([0-9]+(?:\.[0-9]+)?)\s*s/i.exec(m429);
           const hdrWait = Number(resp.headers && resp.headers.get && resp.headers.get("retry-after")) || 0;
           const waitSec = Math.min(28, Math.max(5, Math.ceil((secMatch ? Number(secMatch[1]) : hdrWait || 11) + 1.5)));
-          await showResult(`🔮 กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${waitSec} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
+          await showResult(`กำลังเรียงร้อยคำทำนายให้ครบถ้วนและตรงดวงที่สุด โปรดรอสักครู่ (ประมาณ ${waitSec} วินาที)...`, "กำลังเรียงร้อยคำตอบ...");
           await aiWait(run, waitSec * 1000);
           const retry429 = await callWithCompat(usedModel, qRetry >= 2);
           resp = retry429.r; data = retry429.d;
@@ -2667,7 +2741,7 @@ ${JSON.stringify(slim)}`;
       return { ok: false, reason: kind, status: err && err.status || 0 };
     }
   }
-  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, print: printPage, refresh: refreshApp, callAi, redact: aiRedact, session: aiSession, noStore: !!G.__S7_NOSTORE, persist: keepStorage, vault: () => vaultBackup(), reload: () => G.location.reload() });
+  const H = createHost({ store, render, evalPage, dialog, askImport, exportFile, share, print: printPage, refresh: refreshApp, callAi, drawAi, stopAi, redact: aiRedact, session: aiSession, noStore: !!G.__S7_NOSTORE, persist: keepStorage, vault: () => vaultBackup(), reload: () => G.location.reload() });
   // ปุ่มย้อนกลับ: เก็บสถานะประวัติไว้หนึ่งช่องเสมอ · กดย้อน → ปุ่มกลับของหน้า · ถ้าหน้าไม่เปลี่ยน (หน้าแรก) ปล่อยให้ออกจากแอป
   function go(u) { H.nav(u); }
   G.history.replaceState({ s7: 0 }, ""); G.history.pushState({ s7: 1 }, "");
